@@ -17,11 +17,12 @@ STRIKE_D = TOGGLE_D + 2 * LOOP_TURNS * TAPE_T  # toggle + wrapped loop: what the
 LOOP_DROP = 22.0     # toggle centre to webbing centre
 
 # --- Housing stack (Z) -------------------------------------------------------
-BASE_T = 2.5
+BASE_T = 4.0          # PETG bulkhead: the catch and pawl pins bear in it
 GAP = 0.5
-CATCH_T = TAPE_W + 2.0   # the catch is a drum as wide as the tape, so it cradles the whole loop
-PAWL_T = 5.0             # pawl sits in the first 5 mm next to the base plate
-COVER_T = 2.5
+CATCH_T = TAPE_W + 2.0   # catch spans the tape width so it supports the toggle at both ends
+CATCH_PLATE_T = 3.0      # twin 3 mm catch plates (cabinet-lock profile, doubled), 14 mm apart outside
+PAWL_T = 3.0             # pawl works on the rear catch plate only
+COVER_T = 4.0         # PETG front cover: other end of the pins
 Z_CATCH = BASE_T + GAP
 Z_COVER = Z_CATCH + CATCH_T + GAP
 STACK_T = Z_COVER + COVER_T

@@ -2,9 +2,9 @@
 
 A concept model and first-pass engineering numbers for the Scotch release, based on a cabinet-style electric lock: a spring-loaded rotary catch, held shut by a pawl, tripped by a short solenoid pulse. It holds with no power (fail-secure) and only uses the battery to release.
 
-The strike is **tape only**. A loop of **TESA filament tape, 12 mm wide**, is wound 5 times round the highline webbing. At its top end it wraps a 7 mm toggle of tightly rolled TESA. The catch is a 14 mm wide drum, so it cradles the toggle and loop across the full tape width. After release, only tape is left on the highline.
+The strike is **tape only**. A loop of **TESA filament tape, 12 mm wide**, is wound 5 times round the highline webbing. At its top end it wraps a 7 mm toggle of tightly rolled TESA. The catch is two 3 mm plates with the cabinet-lock profile, 14 mm apart outside, joined by a hub round the pin and one spacer pin. They hold the toggle at both ends, through the tape wrapped round it. After release, only tape is left on the highline.
 
-The mechanism plate is **57 × 39 mm**, and the stack is 20 mm deep (set by the 14 mm drum). The earlier stirrup version was 78 × 70 mm.
+The mechanism plate is **57 × 39 mm**, and the stack is 23 mm deep including the 4 mm PETG bulkhead and cover. The earlier stirrup version was 78 × 70 mm.
 
 **The whole Scotch box comes out at about 71 × 44 × 45 mm** (about 140 cm³) with the Heltec V4, a 1500 mAh LiPo, a 915 MHz helical antenna, the boost converter and a 1000 µF capacitor (see [Whole box](#whole-box-electronics-antenna-battery)). The previous version, with 20 mm tape, a 69 mm flexible antenna and 3000 mAh, was 72 × 76 × 45 mm (about 245 cm³).
 
@@ -27,6 +27,7 @@ The mechanism plate is **57 × 39 mm**, and the stack is 20 mm deep (set by the 
 | `params.py` | Every dimension, in one place |
 | `latch_model.py` | CadQuery model. `python3 latch_model.py` writes `out/` (STEP assembly and STLs of the catch, pawl and base plate) and the renders |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
+| `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, gasket groove, mouth and lug. `python3 housing.py` exports their STLs |
 | `electronics.py` | Envelopes of the board, battery, antenna, boost and capacitor, and the enclosure. `python3 electronics.py` prints the box size and antenna clearances |
 | `analysis.py` | Loads, release force, tape strength and drive energy. `python3 analysis.py` prints the tables below and draws the charts |
 
@@ -132,14 +133,16 @@ The 0.35 knockdown is an assumption that lumps together bends, creep at the over
 
 That leads to these rules:
 
-- **Never let the loop go into the catch as a bare fold.** The toggle keeps the radius at 3.5 mm, and the 14 mm drum supports it across the whole width. Because the drum carries the full width, the toggle never has to resist bending, so a tight roll of the same tape is enough. Bearing pressure on the drum stays modest: 3 MPa at 300 N and 10 MPa at 1000 N. Nylon or aluminium is fine; avoid soft PLA there.
+- **Never let the loop go into the catch as a bare fold.** The toggle keeps the radius at 3.5 mm. Each catch plate presses the tape onto the toggle over a 3 mm band, so the tape is always backed by the toggle and can't fold. Between the plates the toggle spans only 8 mm (11 mm centre to centre), so the bending stress is small (about 12 MPa at 300 N) and a tight roll of the same tape is enough. Bearing on the tape under the plates is about 6 MPa at 300 N. Round the slot edges of the plates.
+
+Why not a single thin plate like the photo: it grabs a rigid steel bar there. With a soft tape strike, one plate bears on a narrow slice in the middle of the toggle. The toggle bends round the plate edge and the tape folds there.
 - **Wind the loop as a continuous coil**, at least 5 full turns of 12 mm tape round the toggle and the webbing, finishing with a 50 mm overlap. Load is then carried by the filaments, not the adhesive. Adhesive alone creeps under constant load, and it won't stick well to dirty nylon or polyester anyway.
 - **Pad the webbing edges** (a strip of rubber or a folded layer of tape under the wrap), or wrap main and backup together, so the tape never turns round a 1 mm edge.
 - Keep the legs short and flat (laminated to each other) so they can't flop and crease in the wind.
 
 **What's left on the line:** only the loop and its toggle, both tape. They come off when the dogbones are collected, or they can stay on as a marker.
 
-- **Tape on the catch:** tape sliding on a plastic drum has more friction than steel (μ about 0.3 to 0.4). The load still opens the catch, with about 2× margin (5 mm arm against about 2.6 mm of friction arm), and the catch spring helps. Polish the slot, or line it with a strip of PTFE tape.
+- **Tape on the catch:** tape sliding on plastic catch plates has more friction than steel (μ about 0.3 to 0.4). The load still opens the catch, with about 2× margin (5 mm arm against about 2.6 mm of friction arm), and the catch spring helps. Polish the slot, or line it with a strip of PTFE tape.
 - **Webbing edges:** the bend table above still applies. Pad the edges, or wrap main and backup together.
 
 ## 4. Solenoid drive and battery
@@ -192,6 +195,50 @@ Further ways to shrink it:
 | Heltec without the OLED, or a custom board (about 35 × 25 × 4) | about 6 mm of depth |
 | 5 V coil straight off the cell, if the sear's margin allows. No boost converter | the cap and boost board |
 
+## Housing (PETG)
+
+`housing.py` builds three printed parts, held together with M3 screws into brass heat-set inserts:
+
+| Part | What it does | Fixings |
+|---|---|---|
+| **Tub** | Walls, floor with the mouth for the tape loop, the dogbone lug, the antenna pocket, the USB-C charging port, and the 4 mm **bulkhead** that the latch is built on (it is the latch base plate) | M3 heat-set inserts: 4 for the front cover, 4 for the back lid, 2 for the solenoid |
+| **Front cover** (4 mm) | Closes the latch bay and carries the front ends of the catch and pawl pins | 4 × M3 × 10 countersunk |
+| **Back lid** (2.5 mm) | Closes the dry electronics bay; 1.5 mm cord gasket (or printed TPU) in a groove | 4 × M3 × 8 |
+
+![exploded](renders/housing_exploded.png)
+
+![front open](renders/housing_front_open.png)
+
+**Inside:**
+- Catch and pawl turn on **3 mm hardened steel dowels**. Each dowel sits in a blind hole in the bulkhead and another in the front cover, so the cover traps them. No circlips are needed.
+- The solenoid screws to the bulkhead into two inserts. The latch switch is glued or screwed beside the catch.
+- The Heltec, cap and boost board sit on standoffs on the back of the bulkhead, with the Heltec pushed against the left wall for the USB-C port. The LiPo goes behind them in a foam pad, under the back lid.
+
+**Wet and dry:**
+- The latch bay is open at the bottom (the mouth), so it gets wet and drains the same way. There is a second small drain at the solenoid side.
+- Everything electronic is behind the bulkhead. The back lid is gasketed.
+- The antenna pocket is walled off from the latch bay and opens only into the dry bay.
+- The solenoid and switch wires go through one 3 mm hole in the bulkhead, sealed with silicone.
+- **Charging:** the Heltec sits against the left wall so its USB-C port lines up with a slot in the wall. The Heltec charges the LiPo from any USB-C charger or power bank. The slot has a recess for a silicone USB-C dust plug (or a printed TPU plug) to keep rain out. A panel-mount waterproof USB-C socket is the upgrade if the plug proves fiddly.
+
+![usb](renders/housing_usb.png)
+
+**Print orientation:** print the tub standing on its back opening. Then every layer is a horizontal slice, and the hanging load (top to bottom) runs along the layers, not across them. PETG is weakest between layers. Print the covers flat. 4 perimeters and 40 % infill round the pins and the lug.
+
+**Load path:** tape loop → toggle → catch plates → catch pin → bulkhead and front cover → tub walls → lug → dogbone.
+
+| At line load | Pin load | Bearing on PETG per pin end (3 mm pin, 4 mm wall) | Pin shear | Walls in tension | Lug ligament shear |
+|---|---|---|---|---|---|
+| 300 N (release target) | about 415 N | 17 MPa | 29 MPa | 2 MPa | 1 MPa |
+| 1000 N (hold target) | about 1390 N | **58 MPa** | 98 MPa | 6 MPa | 4 MPa |
+
+PETG yields at about 50 MPa (less after creep and in the sun), so the housing is fine at the release load but the pin holes would crush at the 1 kN hold target. Two fixes, either one enough:
+
+- **A stainless strap:** 1.5 mm stainless, 12 mm wide, on the outside of the front cover. The catch and pawl pins go through it and its top end bolts through the lug. The metal then carries the load and the PETG only locates. It stays with the box, not the line.
+- **4 mm pins in 6 mm thick bosses:** halves the bearing stress, but costs about 4 mm of depth.
+
+Hardware per Scotch: 10 × M3 brass heat-set inserts (5.7 mm long), 4 × M3 × 10 countersunk and 4 × M3 × 8 screws, 2 × 3 mm × 24 mm hardened dowels, one spacer pin for the catch plates, 1.5 mm gasket cord, and 2 small torsion springs.
+
 ## 5. Firmware hooks
 
 - **Latch switch input.** On the Scotch, GPIO4 (the remote's arm switch pin) is free. Wire it to GND with a pull-up. Closed means latched.
@@ -204,5 +251,5 @@ Further ways to shrink it:
 
 1. Measure the solenoid's force at a 1.5 mm and a 4.4 mm gap, at 12 V and with a 20 V capacitor dump. Also try a 5 V coil straight off the cell.
 2. Print the catch, pawl and plate (PETG or nylon is fine for a test; the production parts should be steel or hardened at the notch and the pawl tip). Hang weights from a tape loop and find the stall load, with and without a roller on the pawl tip.
-3. Break-test TESA loops with rolled-tape toggles: 2, 3 and 4 turns round a webbing pair. Check that the toggle doesn't crush or pull through the drum slot.
+3. Break-test TESA loops with rolled-tape toggles: 2, 3 and 4 turns round a webbing pair. Check that the toggle doesn't crush, bend or pull through between the catch plates.
 4. Measure the dogbone load on a real rig, before and after tensioning the mainline.

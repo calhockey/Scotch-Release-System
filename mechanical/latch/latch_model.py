@@ -3,8 +3,8 @@
 A rotary catch held by a spring pawl, tripped by a solenoid, modelled on a
 cabinet-style electric lock. The strike is tape only: a loop of TESA filament
 tape (20 mm wide) wound round the highline webbing and round a 7 mm toggle of
-rolled TESA. The catch is a drum as wide as the tape, so it cradles the loop
-across its full width. Only tape is left on the highline after release.
+rolled TESA. The catch is two 3 mm plates (the cabinet-lock profile, doubled)
+spanning the tape width, so the toggle is held at both ends. Only tape is left on the highline after release.
 
     python3 latch_model.py           # writes STEP/STL to out/ and PNG renders to renders/
 
@@ -128,10 +128,17 @@ def catch():
     lobe = (
         wp.center(p.CATCH_R * math.cos(lobe_a), p.CATCH_R * math.sin(lobe_a))
         .circle(2.5)
-        .extrude(p.PAWL_T)
+        .extrude(p.CATCH_PLATE_T)
     )
     body = body.union(lobe)
     body = body.cut(wp.circle(1.6).extrude(p.CATCH_T))  # 3 mm pivot shaft
+    # twin plates (like the cabinet lock's catch, doubled) joined by a hub tube
+    # round the pin and one spacer pin: the toggle spans the gap between plates
+    gap0, gap1 = p.Z_CATCH + p.CATCH_PLATE_T, p.Z_COVER - p.GAP - p.CATCH_PLATE_T
+    body = body.cut(cq.Workplane("XY").workplane(offset=gap0).circle(p.CATCH_R + 6).extrude(gap1 - gap0))
+    wg = cq.Workplane("XY").workplane(offset=gap0)
+    body = body.union(wg.circle(3.0).circle(1.6).extrude(gap1 - gap0))
+    body = body.union(wg.center(0, 9.0).circle(1.5).extrude(gap1 - gap0))
     return body
 
 

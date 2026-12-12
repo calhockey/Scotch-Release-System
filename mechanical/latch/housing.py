@@ -1,0 +1,161 @@
+"""Printable PETG housing for the Scotch.
+
+Three printed parts, held with M3 screws into brass heat-set inserts:
+
+- tub: perimeter walls, the bulkhead that the latch is built on (the latch
+  "base plate"), the floor with the mouth for the tape loop, the dogbone lug,
+  and the antenna pocket. Print it standing on its back opening, so every
+  layer is an XY plane and the hanging load (along Y) runs along the layers.
+- front cover: closes the latch bay and carries the front ends of the steel
+  catch and pawl pins. 4 x M3 x 10 countersunk screws into inserts in the tub.
+- back lid: closes the dry electronics bay. 4 x M3 x 8 screws into inserts,
+  with a 1.5 mm cord gasket (or a printed TPU gasket) in a groove.
+
+The latch bay is wet by design: the tape loop mouth is open at the bottom, so
+water drains out the same way. The electronics bay behind the bulkhead is the
+dry side. The antenna sits in a pocket open to the dry side only. Solenoid and
+latch-switch wires pass through one 3 mm hole in the bulkhead, sealed with
+silicone or hot glue.
+"""
+
+import cadquery as cq
+
+import electronics as el
+import params as p
+
+W = el.WALL
+INSERT_HOLE = 4.0   # M3 heat-set insert, 4.6 mm OD knurl, 5.7 mm long: 4.0 mm hole, 6.5 mm deep
+BOSS_D = 7.5
+SCREW_CLEAR = 3.4
+
+X0, X1, Y0, Y1, Z0 = el.X0, el.X1, el.Y0, el.Y1, el.Z0
+ZF = p.Z_COVER                     # front face of the tub, where the cover sits
+ANT_WALL_X = p.PLATE_X[0] - 0.5    # inner wall that separates the antenna pocket from the latch bay
+
+# front cover screws, placed clear of the antenna, mouth, solenoid and latch switch
+FRONT_SCREWS = [(X1 - 2.5, Y1 - 2.5), (X1 - 2.5, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (-15.0, Y0 + 2.5)]
+BACK_SCREWS = [(X0 + 2.5, Y0 + 2.5), (X1 - 2.5, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X1 - 2.5, Y1 - 2.5)]
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return el.box(x0, x1, y0, y1, z0, z1)
+
+
+def bosses(points, z0, z1):
+    return cq.Workplane("XY").workplane(offset=z0).pushPoints(points).circle(BOSS_D / 2).extrude(z1 - z0)
+
+
+def insert_holes(points, z_face, depth, direction=-1):
+    """Blind holes for heat-set inserts, drilled from z_face into the part."""
+    if direction < 0:
+        return cq.Workplane("XY").workplane(offset=z_face - depth).pushPoints(points).circle(INSERT_HOLE / 2).extrude(depth)
+    return cq.Workplane("XY").workplane(offset=z_face).pushPoints(points).circle(INSERT_HOLE / 2).extrude(depth)
+
+
+def tub():
+    outer = box(X0 - W, X1 + W, Y0 - W, Y1 + W, Z0, ZF).edges("|Z").fillet(3)
+    t = outer.cut(box(X0, X1, Y0, Y1, Z0 - 1, ZF + 1))
+    # bulkhead = the latch base plate, across the whole inside
+    t = t.union(box(X0, X1, Y0, Y1, 0.0, p.BASE_T))
+    # antenna pocket: open to the dry bay through the bulkhead, walled off from the latch bay
+    t = t.cut(box(X0, ANT_WALL_X - 1.5, Y0, Y0 + 26.0, -0.1, p.BASE_T + 0.1))
+    t = t.union(box(ANT_WALL_X - 1.5, ANT_WALL_X, Y0, Y0 + 27.5, p.BASE_T, ZF))
+    t = t.union(box(X0, ANT_WALL_X, Y0 + 26.0, Y0 + 27.5, p.BASE_T, ZF))
+    # screw bosses with inserts: front (latch bay) and back (electronics bay)
+    t = t.union(bosses(FRONT_SCREWS, p.BASE_T, ZF)).cut(insert_holes(FRONT_SCREWS, ZF, 6.5))
+    t = t.union(bosses(BACK_SCREWS, Z0, Z0 + 8.0)).cut(insert_holes(BACK_SCREWS, Z0, 6.5, +1))
+    # pin holes in the bulkhead: 3 mm hardened dowels, catch and pawl
+    P = p.pawl_pivot()
+    t = t.cut(cq.Workplane("XY").pushPoints([(0, 0), P]).circle(1.5).extrude(p.BASE_T))
+    # solenoid and latch switch mounting: M2/M3 inserts from the front face of the bulkhead
+    T = p.pawl_tail()
+    sol_pts = [(T[0] - 4.5, T[1] - p.SOL_GAP - 3.0), (T[0] + 4.5, T[1] - p.SOL_GAP - 3.0)]
+    t = t.cut(insert_holes(sol_pts, p.BASE_T, 3.5))
+    # wire pass-through for solenoid and switch (seal with silicone)
+    t = t.cut(cq.Workplane("XY").center(T[0], T[1] - p.SOL_GAP - p.SOL_BODY[1] - 2.0).circle(1.5).extrude(p.BASE_T))
+    # USB-C charging port through the left wall, lined up with the Heltec's connector,
+    # with a recess for a silicone dust plug (or a printed TPU plug)
+    t = t.cut(usb_port())
+    # mouth for the toggle and loop in the floor, latch bay only
+    bx, _ = p.bar_closed()
+    w = p.STRIKE_D + 1.5
+    t = t.cut(box(bx - w / 2, bx + w / 2, Y0 - W - 1, Y0 + 0.1, p.BASE_T, ZF + 0.1))
+    # small drain in the floor of the latch bay at the solenoid side
+    t = t.cut(cq.Workplane("XZ", origin=(0, Y0 + 0.1, 0)).center(26.0, (p.BASE_T + ZF) / 2).circle(1.5).extrude(W + 0.2))
+    # dogbone lug on top, centred over the catch pin so the box hangs straight
+    lug = (
+        box(-7.0, 7.0, Y1 + W - 0.1, Y1 + W + 14.0, Z0 + 4.0, ZF - 2.0)
+        .edges("|Z").fillet(4)
+    )
+    hole = cq.Workplane("YZ").center(Y1 + W + 5.5, (Z0 + 4.0 + ZF - 2.0) / 2).slot2D(9.0, 6.0, 90).extrude(16).translate((-8, 0, 0))
+    t = t.union(lug).cut(hole)
+    return t
+
+
+def usb_centre():
+    bx, by, bz = el.BOARD
+    w, hgt, th = el.BOARD_DIM
+    return (by + 12.75, bz + th - 3.45)  # y, z of the USB-C receptacle centre
+
+
+def usb_port():
+    yc, zc = usb_centre()
+    hole = box(X0 - W - 0.1, X0 + 0.1, yc - 4.9, yc + 4.9, zc - 2.0, zc + 2.0)
+    recess = box(X0 - W - 0.1, X0 - W + 1.2, yc - 6.5, yc + 6.5, zc - 3.5, zc + 3.5)
+    return hole.union(recess)
+
+
+def front_cover():
+    c = box(X0 - W, X1 + W, Y0 - W, Y1 + W, ZF, ZF + p.COVER_T).edges("|Z").fillet(3)
+    # countersunk clearance holes
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).pushPoints(FRONT_SCREWS).circle(SCREW_CLEAR / 2).extrude(p.COVER_T))
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T - 1.7).pushPoints(FRONT_SCREWS).circle(3.0).extrude(1.8))
+    # blind holes for the front ends of the pins (3 mm deep)
+    P = p.pawl_pivot()
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).pushPoints([(0, 0), P]).circle(1.5).extrude(3.0))
+    # leave the mouth open at the bottom edge
+    bx, _ = p.bar_closed()
+    w = p.STRIKE_D + 1.5
+    c = c.cut(box(bx - w / 2, bx + w / 2, Y0 - W - 1, Y0 + 0.1, ZF - 0.1, ZF + 1.0))
+    return c
+
+
+def back_lid():
+    lid = box(X0 - W, X1 + W, Y0 - W, Y1 + W, Z0 - W, Z0).edges("|Z").fillet(3)
+    lid = lid.cut(cq.Workplane("XY").workplane(offset=Z0 - W).pushPoints(BACK_SCREWS).circle(SCREW_CLEAR / 2).extrude(W))
+    # gasket groove on the inner face, on the wall centreline
+    g = W / 2
+    ring = box(X0 - g - 0.75, X1 + g + 0.75, Y0 - g - 0.75, Y1 + g + 0.75, Z0 - 0.9, Z0).cut(
+        box(X0 - g + 0.75, X1 + g - 0.75, Y0 - g + 0.75, Y1 + g - 0.75, Z0 - 1.0, Z0 + 0.1)
+    )
+    return lid.cut(ring)
+
+
+def pins():
+    """3 mm hardened steel dowels: catch and pawl pivots, bulkhead to cover."""
+    P = p.pawl_pivot()
+    return cq.Workplane("XY").pushPoints([(0, 0), P]).circle(1.5).extrude(ZF + 3.0)
+
+
+def inserts():
+    pts_f = [(x, y, ZF - 5.7) for x, y in FRONT_SCREWS]
+    pts_b = [(x, y, Z0) for x, y in BACK_SCREWS]
+    out = None
+    for x, y, z in pts_f + pts_b:
+        s = cq.Workplane("XY").workplane(offset=z).center(x, y).circle(2.3).circle(1.25).extrude(5.7)
+        out = s if out is None else out.union(s)
+    return out
+
+
+def outer_size():
+    return (X1 - X0 + 2 * W, Y1 - Y0 + 2 * W, ZF + p.COVER_T - (Z0 - W))
+
+
+if __name__ == "__main__":
+    import os
+
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
+    os.makedirs(out, exist_ok=True)
+    for name, fn in [("housing_tub", tub), ("housing_front_cover", front_cover), ("housing_back_lid", back_lid)]:
+        cq.exporters.export(fn(), os.path.join(out, f"{name}.stl"))
+    print("outer", [round(v, 1) for v in outer_size()])
