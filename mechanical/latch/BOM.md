@@ -3,7 +3,7 @@
 This is the build list for one Scotch box, as modelled in this folder. It is a
 **bench prototype**: the solenoid drives the pawl directly. The sear stage
 (see README section 2) is not modelled yet, so this build only releases at low
-line load: about 20 N with the 20 V capacitor dump (about 60 N with a roller on
+line load: about 10 N with the 20 V capacitor dump (about 30 N with a roller on
 the pawl tip), and not at all from a plain 12 V supply. Use it to measure the solenoid's force and the stall
 load before you hang a highline on it.
 
@@ -76,12 +76,12 @@ bench; buy a mixed assortment.
 | Part | Amount | Notes |
 |---|---|---|
 | tesa 4590 or 4591 filament tape, 12 mm wide | about 0.6 m per loop | 5 turns round the toggle and webbing |
-| Same tape for the toggle | about 0.3 m | Rolled tight to 8 mm diameter, 19.5 mm long, ends trimmed square |
+| Same tape for the toggle | about 0.4 m | Rolled tight to 8 mm diameter, 23.5 mm long, ends trimmed square. The ends ride in the throat slots, so keep them round and firm (a drop of thin CA on each end face helps) |
 
 ## 5. Not yet in this list
 
 - The sear stage that lets the solenoid trip the catch at 300 N. Until it is
-  modelled, the solenoid stalls above roughly 20 N of line load (60 N with
+  modelled, the solenoid stalls above roughly 10 N of line load (30 N with
   the tip roller).
 - A schematic and PCB for the driver.
 - The dogbone, rolling carabiner and curtain line.

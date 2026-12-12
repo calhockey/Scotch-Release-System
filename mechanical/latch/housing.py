@@ -81,6 +81,8 @@ def tub():
     bx, _ = p.bar_closed()
     w = MOUTH_W
     t = t.cut(box(bx - w / 2, bx + w / 2, Y0 - W - 1, Y0 + 0.1, p.BASE_T, ZF + 0.1))
+    # fixed throat in the bulkhead face: the toggle's rear end rides in it
+    t = t.cut(throat_slot(p.BASE_T - p.THROAT_D))
     # small drain in the floor of the latch bay at the solenoid side
     t = t.cut(cq.Workplane("XZ", origin=(0, Y0 + 0.1, 0)).center(26.0, (p.BASE_T + ZF) / 2).circle(1.5).extrude(W + 0.2))
     # dogbone lug on top: a rib the full depth of the tub, with concave root
@@ -137,7 +139,19 @@ def front_cover():
     bx, _ = p.bar_closed()
     w = MOUTH_W
     c = c.cut(box(bx - w / 2, bx + w / 2, Y0 - W - 1, Y0 + 0.1, ZF - 0.1, ZF + 1.0))
-    return c
+    # fixed throat in the inner face: the toggle's front end rides in it
+    return c.cut(throat_slot(ZF))
+
+
+def throat_slot(z0):
+    """Vertical slot from below the floor up to the latched toggle position,
+    THROAT_D deep. With the matching slot in the other part it is the latch's
+    fishmouth: the toggle can only move up and down in it."""
+    bx, by = p.bar_closed()
+    r = (p.TOGGLE_D + 0.5) / 2
+    wp = cq.Workplane("XY").workplane(offset=z0)
+    rect = wp.center(bx, (Y0 - W - 1 + by) / 2).rect(2 * r, by - (Y0 - W - 1)).extrude(p.THROAT_D)
+    return rect.union(wp.center(bx, by).circle(r).extrude(p.THROAT_D))
 
 
 def back_lid():

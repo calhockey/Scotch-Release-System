@@ -79,11 +79,30 @@ def base_plate():
         cq.Workplane("XY").pushPoints([(0, 0), (px, py)]).circle(1.6).extrude(p.BASE_T)
     )
     plate = plate.cut(cq.Workplane("XY").center(-6.5, 18.5).slot2D(9, 4.5).extrude(p.BASE_T))  # dogbone
-    return plate
+    return plate.cut(throat(p.BASE_T - p.THROAT_D))
+
+
+def throat(z0):
+    """Fixed throat (fishmouth): a vertical slot from the bottom edge up to
+    the latched toggle position. The toggle ends ride in it, so the toggle
+    can only move up and down; it is trapped where the throat crosses the
+    catch slot until the catch turns."""
+    bx, by = p.bar_closed()
+    wp = cq.Workplane("XY").workplane(offset=z0)
+    return slot2d(wp, (bx, p.PLATE_Y[0] - 8), (bx, by), p.TOGGLE_D + 0.5).extrude(p.THROAT_D)
 
 
 def cover_plate():
-    return base_plate().translate((0, 0, p.Z_COVER))
+    x0, x1 = p.PLATE_X
+    y0, y1 = p.PLATE_Y
+    plate = (
+        cq.Workplane("XY").workplane(offset=p.Z_COVER)
+        .center((x0 + x1) / 2, (y0 + y1) / 2).rect(x1 - x0, y1 - y0).extrude(p.COVER_T)
+        .edges("|Z").fillet(3)
+    )
+    px, py = p.pawl_pivot()
+    plate = plate.cut(cq.Workplane("XY").pushPoints([(0, 0), (px, py)]).circle(1.6).extrude(p.STACK_T + 1))
+    return plate.cut(throat(p.Z_COVER))
 
 
 def bottom_wall():
@@ -91,7 +110,7 @@ def bottom_wall():
     x0, x1 = p.PLATE_X
     y0 = p.PLATE_Y[0]
     bx, _ = p.bar_closed()
-    w = p.STRIKE_D + 1.2
+    w = 20.0  # housing.MOUTH_W: room for the loop legs
     wp = cq.Workplane("XY").workplane(offset=p.BASE_T)
     h = 1.6
     left = wp.center((x0 + 1 + bx - w / 2) / 2, y0 + h / 2).rect(bx - w / 2 - x0 - 1, h).extrude(p.Z_COVER - p.BASE_T)

@@ -88,8 +88,8 @@ def timeline():
 
     for k, (att, rel_step) in enumerate([("1  Attach", "2  Release"), ("3  Reattach", "4  Release")]):
         seg(8, "Open: catch spring holds the slot facing the mouth", att, lambda t: approach(0), hold=True)
-        seg(26, "Push the tape toggle up into the mouth: it turns the catch", att, approach)
-        seg(16, "Latched: pawl snaps into the notch. No power needed to hold", att, latched, hold=True)
+        seg(26, "Push the toggle up the throat: it turns the catch", att, approach)
+        seg(16, "Latched: toggle trapped where throat and slot cross", att, latched, hold=True)
         seg(7, "FIRE: solenoid pushes the pawl tail and lifts the tip", rel_step, fire)
         seg(16, "Catch spring and line load spin the catch open: loop drops out", rel_step, fall)
         seg(7, "Pulse ends: plunger drops, pawl rests on the catch rim", rel_step, settle)
@@ -104,6 +104,11 @@ def meshes():
     out = []
     for name, shape, rgb, alpha in lm.build("latched"):
         out.append((name, rd.tessellate(shape), rgb, alpha))
+    # display only: a light floor in the throat slot so the fixed throat shows
+    floor = lm.throat(p.BASE_T - p.THROAT_D).faces("<Z").wires().toPending().extrude(0.3)
+    floor = floor.intersect(lm.base_plate().translate((0, 0, 0)).union(lm.throat(p.BASE_T - p.THROAT_D)).intersect(
+        lm.cq.Workplane("XY").center(0, p.PLATE_Y[0] + 50).rect(200, 100).extrude(10)))
+    out.insert(1, ("throat_floor", rd.tessellate(floor.val()), (0.62, 0.66, 0.74), 1.0))
     return out
 
 

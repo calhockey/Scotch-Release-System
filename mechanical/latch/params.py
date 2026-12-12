@@ -14,7 +14,9 @@ TOGGLE_D = 8.0       # toggle: TESA rolled tight into a 7 mm plug, as wide as th
                      # The catch cradles it across its full width, so it never has to resist bending
 LOOP_TURNS = 5      # 12 mm tape is 300 N per ply: 5 turns = 10 plies = 3 kN raw
 STRIKE_D = TOGGLE_D   # the catch plates grip the bare toggle ends, outside the tape
-TOGGLE_L = TAPE_W + 0.5 + 2 * 3.0 + 1.0  # tape in the middle, a bare end in each catch plate
+THROAT_D = 2.2       # depth of the fixed throat slots in the bulkhead and front cover
+TOGGLE_L = TAPE_W + 0.5 + 2 * 3.0 + 2 * (0.5 + THROAT_D - 0.2)  # tape in the middle, bare ends through
+                     # each catch plate and on into the fixed throat slots
 LOOP_DROP = 22.0     # toggle centre to webbing centre
 
 # --- Housing stack (Z) -------------------------------------------------------
@@ -67,8 +69,15 @@ def bar_closed():
 
 
 def lever_a():
-    """Moment arm of the line load about the catch pivot (load acts in -Y)."""
-    return abs(CHANNEL_X)
+    """Effective moment arm of the line load about the catch pivot.
+
+    The toggle is trapped where the fixed vertical throat (x = CHANNEL_X)
+    crosses the catch's radial slot. For the catch to turn by d(theta) the
+    toggle must slide d(y) = r^2 / |x| * d(theta) down the throat, so by
+    virtual work the catch torque is F * r^2 / |x|, not F * |x|. The throat
+    walls take the rest of the load sideways."""
+    bx, by = bar_closed()
+    return (bx**2 + by**2) / abs(bx)
 
 
 def notch_point():

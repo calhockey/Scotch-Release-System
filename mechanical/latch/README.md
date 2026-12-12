@@ -41,13 +41,13 @@ This is a concept model to check proportions and kinematics, not a manufacturing
 
 ![latch cycle](renders/latch_cycle.gif)
 
-1. **Arm by hand:** push the tape toggle up through the mouth in the bottom of the box. It drives the catch round about 20° (clockwise in the front view) until the pawl drops into the notch. The latch switch closes.
-2. **Hold:** the line load pulls the bar down and tries to turn the catch back (counter-clockwise). The pawl is a short strut bearing on a radial face of the notch. The strut leans 3° past neutral, so the load presses the pawl *into* the notch. Vibration or shock load can't shake it open. Holding needs no current.
+1. **Arm by hand:** push the tape toggle up through the mouth in the bottom of the box. The toggle is longer than the catch is wide, and its ends ride in a fixed vertical **throat**: a 2.2 mm deep slot in the bulkhead and a matching one in the front cover. It can only move straight up and down. It drives the catch round about 20° (clockwise in the front view) until the pawl drops into the notch. The latch switch closes.
+2. **Hold:** the toggle is trapped where the throat crosses the catch's slot: it can't go down the throat unless the catch turns, and it can't slide out along the catch slot because the throat walls stop it. The line load pulls the bar down and tries to turn the catch back (counter-clockwise). The pawl is a short strut bearing on a radial face of the notch. The strut leans 3° past neutral, so the load presses the pawl *into* the notch. Vibration or shock load can't shake it open. Holding needs no current.
 3. **Fire:** the solenoid stands beside the catch and pushes the pawl tail up about 4.4 mm. The tip lifts 2.2 mm clear of the 1.8 mm notch, the load (helped by the catch spring when the load is small) spins the catch open, and the toggle and loop drop out with the webbing. The switch opens, which confirms the release.
 
 The lever ratios do the work:
 
-- The load acts 5 mm from the catch pivot, and the pawl holds it 13 mm out, so the pawl only sees **0.38 ×** the line load. In the cabinet lock in the photo the two radii look about equal (1 ×).
+- The toggle sits 7.4 mm from the catch pivot, 5 mm to the side of it. Because it is guided by the throat, the catch has to turn the toggle down the throat, and by virtual work the load acts on an effective lever of r²/x = **11 mm** (an earlier version of this README said 5 mm, which ignored the throat). The pawl holds the catch 13 mm out, so it sees **0.85 ×** the line load. The throat walls take the rest of the load sideways.
 - The pawl tip is 10 mm from its pivot, and the solenoid pushes 20 mm out, a 2 × gain on the solenoid.
 
 ## 1. Loads on one Scotch
@@ -92,10 +92,10 @@ with a sear    F_s = F_t × lever × (μ_s + tan β_s) + sear spring
 | Design | Solenoid stroke | Needed at 300 N | Available at 12 V | Available, 20 V dump | Max release, 12 V | Max release, 20 V |
 |---|---|---|---|---|---|---|
 | A: cabinet lock as bought (estimated) | 4.0 mm | 62 N | 0.76 N | 2.1 N | 0 | 3 N |
-| B: this model, sliding pawl (μ 0.15, β 3°) | 4.4 mm | 12.7 N | 0.67 N | 1.9 N | 0 | 22 N |
-| C: B + roller on the pawl tip (μ 0.02) | 4.4 mm | 5.2 N | 0.67 N | 1.9 N | 0 | 62 N |
-| D: B + 3-ring stage, 1:15 | 4.4 mm | 1.8 N | 0.67 N | 1.9 N | 0 | 334 N |
-| **E: C + sear stage in the box** | **1.5 mm** | **0.49 N** | **2.0 N** | **5.5 N** | **> 3 kN** | **> 10 kN** |
+| B: this model, sliding pawl (μ 0.15, β 3°) | 4.4 mm | 27 N | 0.67 N | 1.9 N | 0 | 10 N |
+| C: B + roller on the pawl tip (μ 0.02) | 4.4 mm | 10 N | 0.67 N | 1.9 N | 0 | 28 N |
+| D: B + 3-ring stage, 1:15 | 4.4 mm | 2.7 N | 0.67 N | 1.9 N | 0 | 151 N |
+| **E: C + sear stage in the box** | **1.5 mm** | **0.67 N** | **2.0 N** | **5.5 N** | **about 1.5 kN** | **> 4 kN** |
 
 ![release force](renders/release_force.png)
 
@@ -103,7 +103,7 @@ What the numbers say:
 
 - **An off-the-shelf cabinet lock will stall under load.** It releases a couple of kg at most. That matches how those locks behave when a door is pushed against them.
 - **Driving the pawl directly with the small solenoid doesn't work.** Even with good geometry and a roller (C), it needs 5 N at a 4.4 mm stroke, and this solenoid only gives about 2 N there when overdriven. An earlier version of this README assumed 5 N at 5 mm, which was too optimistic.
-- **Recommended: add a sear (E).** A small second lever inside the box holds the pawl tail on a roller, and the solenoid only has to flick the sear with a short 1.5 mm stroke, where it is strong. That needs 0.5 N, and the solenoid gives 2 N at 12 V (4× margin) and about 5.5 N overdriven. The tape loop then sets the release limit, not the solenoid. The sear adds about one 15 mm lever and fits in the same box. The model doesn't show it yet.
+- **Recommended: add a sear (E).** A small second lever inside the box holds the pawl tail on a roller, and the solenoid only has to flick the sear with a short 1.5 mm stroke, where it is strong. That needs 0.67 N at 300 N, and the solenoid gives 2 N at 12 V (3× margin) and about 5.5 N overdriven (8×). A 5 V coil straight off the cell would give about 1.1 N, only 1.6× margin, so keep the boost for now. The tape loop then sets the release limit, not the solenoid. The sear adds about one 15 mm lever and fits in the same box. The model doesn't show it yet.
 - With E, the margin is big enough that a **5 V version of the coil, run straight off the cell**, may do. That would remove the boost converter and make the box smaller. Worth a bench test.
 - **A 3-ring stage (D)** would also work, but it puts more parts on the highline side. The sear does the same job inside the box.
 - Don't set the pawl or sear angle β to zero or negative to save force. With zero or negative β, tolerance or wear can let the load push them open by themselves.
