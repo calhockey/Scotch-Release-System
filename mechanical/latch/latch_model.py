@@ -196,14 +196,15 @@ def solenoid():
 def plunger(lift=0.0):
     T = p.pawl_tail()
     zc = p.BASE_T + p.SOL_BODY[2] / 2
-    y_top = T[1] + lift - 1.5
+    y_top = T[1] + lift - p.PAWL_W / 2 - 2.0
     rod = (
         cq.Workplane("XZ", origin=(0, y_top, 0))
         .center(T[0], zc)
         .circle(p.SOL_PLUNGER_D / 2)
         .extrude(p.SOL_GAP + 8.0 - 1.5)
     )
-    pad = cq.Workplane("XY").workplane(offset=p.Z_CATCH).center(T[0], T[1] + lift - 3.7).rect(6, 2).extrude(p.PAWL_T)
+    # round nose (a 3 mm cross pin) so the pawl tail can roll across it as it swings
+    pad = cq.Workplane("XY").workplane(offset=p.Z_CATCH - 0.5).center(T[0], T[1] + lift - p.PAWL_W / 2 - 1.6).circle(1.5).extrude(p.PAWL_T + 1.0)
     return rod.union(pad)
 
 

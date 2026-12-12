@@ -237,7 +237,7 @@ PETG yields at about 50 MPa (less after creep and in the sun), so the housing is
 - **A stainless strap:** 1.5 mm stainless, 12 mm wide, on the outside of the front cover. The catch and pawl pins go through it and its top end bolts through the lug. The metal then carries the load and the PETG only locates. It stays with the box, not the line.
 - **4 mm pins in 6 mm thick bosses:** halves the bearing stress, but costs about 4 mm of depth.
 
-The model has been checked for interference between every pair of parts (latch, electronics, housing, pins); the only overlaps left are parts inside their own assembly, like the coil inside the solenoid frame, and the inserts melted into their holes.
+The model has been checked for interference between every pair of parts (latch, electronics, housing, pins), latched and fired, and through the swing: pawl and plunger at 25 % steps of the stroke, then the catch opening at 25 % steps. The plunger pushes the pawl through a round 3 mm cross-pin nose so the tail can roll over it as it swings; it stays about 0.1 mm from contact all the way; the only overlaps left are parts inside their own assembly, like the coil inside the solenoid frame, and the inserts melted into their holes.
 
 Hardware per Scotch: 10 × M3 brass heat-set inserts (5.7 mm long), 4 × M3 × 10 countersunk and 4 × M3 × 8 screws, 2 × 3 mm × 30 mm hardened dowels, one spacer pin for the catch plates, 1.5 mm gasket cord, and 2 small torsion springs.
 
