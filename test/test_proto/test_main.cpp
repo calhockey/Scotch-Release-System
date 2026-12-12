@@ -14,7 +14,7 @@ void setUp() {}
 void tearDown() {}
 
 static void hex(const uint8_t *d, size_t n, char *out) {
-  for (size_t i = 0; i < n; ++i) sprintf(out + 2 * i, "%02x", d[i]);
+  for (size_t i = 0; i < n; ++i) snprintf(out + 2 * i, 3, "%02x", d[i]);
 }
 
 void test_sha256_abc() {
