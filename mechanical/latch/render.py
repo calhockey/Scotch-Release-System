@@ -120,6 +120,33 @@ def render(parts, path, view=(0, 0), size=(1600, 1200), title=None, labels=None,
     print("wrote", path)
 
 
+def box_views():
+    import electronics as el
+
+    latch = [q for q in lm.build("latched") if q[0] not in ("webbing",)]
+    inside = latch + [(n, s.val(), c, 1.0) for n, s, c in el.parts()]
+    shell = [("shell", el.shell().val(), (0.55, 0.7, 0.85), 0.18)]
+    W, H, D = el.outer_size()
+    title = f"Whole Scotch box, about {W:.0f} x {H:.0f} x {D:.0f} mm (shell translucent)"
+    labels = [
+        ("Heltec V4", (el.BOARD[0] + 45, el.BOARD[1] + 4, el.BOARD[2] + 10.7)),
+        ("3000 mAh LiPo (behind)", (el.BATT[0] + 3, el.BATT[1] + 30, el.BATT[2] + 10)),
+        ("915 MHz FPC antenna", (el.ANT[0], el.ANT[1] + 60, el.ANT[2] + 20)),
+        ("2200 uF cap + boost", (el.BOARD[0] + 10, el.BOARD[1] + 18, el.BOARD[2] + 25)),
+        ("latch", (10, 0, p_stack())),
+        ("tape loop exits here", (-5, -18, 14)),
+    ]
+    render(inside + shell, os.path.join(RENDERS, "box_iso.png"), view=(-35, 25), title=title, labels=labels)
+    render(inside, os.path.join(RENDERS, "box_front.png"), view=(0, 0), size=(1400, 1400),
+           title="Box layout from the front, shell hidden", labels=labels[:5])
+
+
+def p_stack():
+    import params as p
+
+    return p.STACK_T
+
+
 def main():
     import params as p
 
@@ -148,6 +175,7 @@ def main():
            view=(-40, 22), title="Latched, cover translucent: box hangs from the dogbone, loop holds the webbing")
     render([q for q in lm.build("latched") if q[0] not in ("webbing", "tesa_loop")], os.path.join(RENDERS, "iso_mechanism.png"),
            view=(-28, 30), title="Mechanism (cover off), loop hidden to show the tape toggle in the catch")
+    box_views()
 
 
 if __name__ == "__main__":

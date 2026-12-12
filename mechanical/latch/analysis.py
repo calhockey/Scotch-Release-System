@@ -56,32 +56,61 @@ DESIGN_HOLD_N = 1000.0    # must hold this without slipping or breaking
 
 # ----------------------------------------------------------------------------- 2. latch force chain
 # F_line -> catch torque F*a -> pawl contact N = F*a/r_c
-# pawl release torque = N*r_p*(mu + tan(beta)) ; solenoid force = that / r_s + pawl spring
+# pawl release torque = N*r_p*(mu + tan(beta)) ; force at the pawl tail = that / r_s + pawl spring
+# with a sear: the pawl tail force becomes the sear's load, and the solenoid only trips the sear
+_P = dict(a=p.lever_a(), r_c=p.CATCH_R, r_p=p.PAWL_ARM, r_s=p.PAWL_TAIL, beta=p.PAWL_LOCK_ANGLE, spring=1.0, ratio=1.0)
+SEAR = dict(lever=0.5, mu=0.02, beta=3.0, spring=0.3)  # sear roller 5 mm from its pivot, solenoid 10 mm out
 DESIGNS = {
-    "A: cabinet lock as bought": dict(a=10.0, r_c=10.0, r_p=15.0, r_s=25.0, mu=0.25, beta=5.0, spring=1.5, ratio=1.0),
-    "B: this model (sliding pawl)": dict(a=p.lever_a(), r_c=p.CATCH_R, r_p=p.PAWL_ARM, r_s=p.PAWL_TAIL, mu=0.15, beta=p.PAWL_LOCK_ANGLE, spring=1.0, ratio=1.0),
-    "C: B + roller on pawl tip": dict(a=p.lever_a(), r_c=p.CATCH_R, r_p=p.PAWL_ARM, r_s=p.PAWL_TAIL, mu=0.02, beta=p.PAWL_LOCK_ANGLE, spring=1.0, ratio=1.0),
-    "D: B + 3-ring stage (1:15)": dict(a=p.lever_a(), r_c=p.CATCH_R, r_p=p.PAWL_ARM, r_s=p.PAWL_TAIL, mu=0.15, beta=p.PAWL_LOCK_ANGLE, spring=1.0, ratio=1 / 15),
+    "A: cabinet lock as bought": dict(a=10.0, r_c=10.0, r_p=15.0, r_s=25.0, mu=0.25, beta=5.0, spring=1.5, ratio=1.0, stroke=4.0),
+    "B: this model (sliding pawl)": dict(_P, mu=0.15, stroke=None),
+    "C: B + roller on pawl tip": dict(_P, mu=0.02, stroke=None),
+    "D: B + 3-ring stage (1:15)": dict(_P, mu=0.15, ratio=1 / 15, stroke=None),
+    "E: C + sear stage in the box": dict(_P, mu=0.02, sear=SEAR, stroke=1.5),
 }
+
+# Solenoid: JF-0530B class (Adafruit 412 is one): 12 V, 40 ohm, 0.3 A, 5.5 mm stroke,
+# 0.5 N at full stroke, 5 N when closed (core-electronics.com.au listing of ADA412).
+# Force vs air gap x fitted as F0 * (x0 / (x + x0))^2 through those two points.
+SOL_F0 = 5.0
+SOL_X0 = 5.5 / (math.sqrt(SOL_F0 / 0.5) - 1)  # 2.54 mm
+SOL_OVERDRIVE = (20.0 / 12.0) ** 2  # force ~ I^2: 20 V cap dump into the 12 V coil (optimistic near closed)
+
+
+def solenoid_stroke():
+    return p.PAWL_TAIL * math.sin(math.radians(p.PAWL_RELEASE_ROT))
+
+
+def stroke_of(d):
+    return d["stroke"] if d["stroke"] is not None else solenoid_stroke()
+
+
+def solenoid_available(gap_mm, overdrive=False):
+    """Force at the START of the stroke, where the release friction must be beaten."""
+    f = SOL_F0 * (SOL_X0 / (gap_mm + SOL_X0)) ** 2
+    return f * (SOL_OVERDRIVE if overdrive else 1.0)
 
 
 def solenoid_force(F, d):
     N = F * d["ratio"] * d["a"] / d["r_c"]
     T = N * d["r_p"] * (d["mu"] + math.tan(math.radians(d["beta"])))
-    return T / d["r_s"] + d["spring"], N
+    f = T / d["r_s"] + d["spring"]
+    s = d.get("sear")
+    if s:
+        f = f * s["lever"] * (s["mu"] + math.tan(math.radians(s["beta"]))) + s["spring"]
+    return f, N
 
 
 def max_releasable(F_sol, d):
-    k = d["ratio"] * d["a"] / d["r_c"] * d["r_p"] * (d["mu"] + math.tan(math.radians(d["beta"]))) / d["r_s"]
-    return max(F_sol - d["spring"], 0) / k
-
-
-SOL_NOMINAL_N = 5.0    # JF-0530B class, 12 V, ~5 mm stroke (listed 5 N at 10 mm; ASSUMED similar at 5 mm)
-SOL_OVERDRIVE = (20.0 / 12.0) ** 2  # force ~ I^2: 20 V cap dump into a 12 V coil
-
-
-def solenoid_stroke():
-    return p.PAWL_TAIL * math.sin(math.radians(p.PAWL_RELEASE_ROT))
+    lo, hi = 0.0, 50000.0
+    if solenoid_force(0.0, d)[0] > F_sol:
+        return 0.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if solenoid_force(mid, d)[0] <= F_sol:
+            lo = mid
+        else:
+            hi = mid
+    return lo
 
 
 # ----------------------------------------------------------------------------- 3. tape loop
@@ -101,7 +130,7 @@ def bend_strain(radius_mm, plies=1):
 
 
 # ----------------------------------------------------------------------------- 4. drive energy
-COIL_R = 12.0      # ohm, 12 V / 1 A JF-0530B variant (ASSUMED; 0.3 A variants exist)
+COIL_R = 40.0      # ohm, Adafruit 412 / JF-0530B 12 V coil (0.3 A)
 CAP_F = 2200e-6
 CAP_V = 20.0
 BOOST_EFF = 0.8
@@ -137,12 +166,14 @@ def main():
         print(f"| {gap} m | {n} | {s:.0f} m | {st:.0f} N | {st*DYN:.0f} N | {wind_load(s,5):.0f} N | {wind_load(s,10):.0f} N |")
 
     print("\n## 2. Solenoid force to release\n")
-    print(f"Solenoid stroke at the pawl tail: {solenoid_stroke():.1f} mm")
-    print("| Design | Pawl load at 300 N | Solenoid force at 300 N | Max release, 5 N solenoid | Max release, 14 N overdriven |")
-    print("|---|---|---|---|---|")
+    print(f"Solenoid fit: F = {SOL_F0} N x ({SOL_X0:.2f} / (gap + {SOL_X0:.2f}))^2 at 12 V; x{SOL_OVERDRIVE:.1f} overdriven")
+    print("| Design | Stroke | Needed at 300 N | Available 12 V | Available 20 V dump | Max release 12 V | Max release 20 V |")
+    print("|---|---|---|---|---|---|---|")
     for name, d in DESIGNS.items():
         f, N = solenoid_force(DESIGN_RELEASE_N, d)
-        print(f"| {name} | {N:.0f} N | {f:.1f} N | {max_releasable(SOL_NOMINAL_N, d):.0f} N | {max_releasable(SOL_NOMINAL_N*SOL_OVERDRIVE, d):.0f} N |")
+        st = stroke_of(d)
+        a12, a20 = solenoid_available(st), solenoid_available(st, True)
+        print(f"| {name} | {st:.1f} mm | {f:.2f} N | {a12:.2f} N | {a20:.2f} N | {max_releasable(a12, d):.0f} N | {max_releasable(a20, d):.0f} N |")
 
     print("\n## 3. TESA loop\n")
     for turns in (1, 2, 3, 4):
@@ -195,28 +226,30 @@ def charts(rows):
     fig.savefig(os.path.join(RENDERS, "loads.png"))
     plt.close(fig)
 
-    # Chart 2: solenoid force vs line load
+    # Chart 2: solenoid margin vs line load (20 V capacitor dump)
     fig, ax = plt.subplots(figsize=(9, 5.2), dpi=150)
-    Fs = [i * 5 for i in range(0, 121)]
-    colors = [orange, blue, aqua, yellow]
+    Fs = [i * 5 for i in range(1, 121)]
+    violet = "#6a4ce2"
+    colors = [orange, blue, aqua, yellow, violet]
     for (name, d), c in zip(DESIGNS.items(), colors):
-        ys = [solenoid_force(F, d)[0] for F in Fs]
+        avail = solenoid_available(stroke_of(d), True)
+        ys = [avail / solenoid_force(F, d)[0] for F in Fs]
         ax.plot(Fs, ys, color=c, lw=2, label=name)
-    for val, lab in [(SOL_NOMINAL_N, "small 12 V solenoid, ~5 N"),
-                     (SOL_NOMINAL_N * SOL_OVERDRIVE, "same, 20 V cap overdrive, ~14 N")]:
-        ax.axhline(val, color="#666666", ls=":", lw=1.2)
-        ax.text(598, val * 1.06, lab, ha="right", va="bottom", fontsize=9.5, color=text)
+    ax.axhline(1.0, color="#666666", ls="-", lw=1.0)
+    ax.text(598, 1.04, "stalls below this line", ha="right", va="bottom", fontsize=9.5, color=text)
+    ax.axhline(2.0, color="#666666", ls=":", lw=1.2)
+    ax.text(598, 2.08, "2x margin wanted", ha="right", va="bottom", fontsize=9.5, color=text)
     ax.axvline(DESIGN_RELEASE_N, color="#666666", ls="--", lw=1.0)
-    ax.text(DESIGN_RELEASE_N + 6, 0.6, "design\nrelease load", fontsize=9.5, color=text, va="bottom")
+    ax.text(DESIGN_RELEASE_N + 6, 0.035, "design release load", fontsize=9.5, color=text, va="bottom")
     ax.set_yscale("log")
-    ax.set_ylim(0.5, 200)
+    ax.set_ylim(0.03, 400)
     ax.set_xlim(0, 600)
     ax.set_xlabel("Line load on the tape loop (N)")
-    ax.set_ylabel("Solenoid pull needed to release (N, log)")
-    ax.set_title("Release force: geometry and a leverage stage matter more than the solenoid", loc="left", color=text)
+    ax.set_ylabel("Solenoid force available / needed (log)")
+    ax.set_title("Small solenoid, 20 V capacitor dump: only the sear stage clears 2x at 300 N", loc="left", color=text)
     ax.grid(color=grid, lw=0.8, which="major")
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, loc="upper left", fontsize=9.5)
+    ax.legend(frameon=False, loc="upper right", fontsize=9.5, ncol=2)
     fig.tight_layout()
     fig.savefig(os.path.join(RENDERS, "release_force.png"))
     plt.close(fig)
