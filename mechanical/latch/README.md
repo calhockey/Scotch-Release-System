@@ -41,13 +41,13 @@ This is a concept model to check proportions and kinematics, not a manufacturing
 
 ![latch cycle](renders/latch_cycle.gif)
 
-1. **Arm by hand:** push the tape toggle up through the mouth in the bottom of the box. The toggle is longer than the catch is wide, and its ends ride in a fixed vertical **throat**: a 2.2 mm deep slot in the bulkhead and a matching one in the front cover. It can only move straight up and down. It drives the catch round about 52° (clockwise in the front view) until the pawl drops into the notch. The latch switch closes.
+1. **Arm by hand:** push the tape toggle up through the mouth in the bottom of the box. The toggle is longer than the catch is wide, and its ends ride in a fixed vertical **throat**: a 2.2 mm deep slot in the bulkhead and a matching one in the front cover. It can only move straight up and down. It drives the catch round about 58° (clockwise in the front view) until the pawl drops into the notch. The latch switch closes.
 2. **Hold:** the toggle is trapped where the throat crosses the catch's slot: it can't go down the throat unless the catch turns, and it can't slide out along the catch slot because the throat walls stop it. The line load pulls the bar down and tries to turn the catch back (counter-clockwise). The pawl is a short strut bearing on a radial face of the notch. The strut leans 3° past neutral, so the load presses the pawl *into* the notch. Vibration or shock load can't shake it open. Holding needs no current.
 3. **Fire:** the solenoid stands beside the catch and pushes the pawl tail up about 4.4 mm. The tip lifts 2.2 mm clear of the 1.8 mm notch, the load (helped by the catch spring when the load is small) spins the catch open, and the toggle and loop drop out with the webbing. The switch opens, which confirms the release.
 
 The lever ratios do the work:
 
-- When latched, the toggle sits level with the catch pivot, 8 mm to the side of it, so the catch slot is square to the throat (like a car door latch) and the lower horn closes right under the toggle. The load acts on an 8 mm lever. In general the effective lever is r²/x, because the throat guides the toggle (an earlier version put the toggle 5.5 mm below the pivot, where that came to 11 mm, and before that the README wrongly said 5 mm). The pawl holds the catch 13 mm out, so it sees **0.62 ×** the line load.
+- When latched, the toggle sits level with the catch pivot, 8 mm to the side of it, so the catch slot is square to the throat (like a car door latch) and the lower horn, which reaches out to a 15 mm radius (the rest of the catch is 13 mm), wraps fully under the toggle with about 2.5 mm to spare. The load acts on an 8 mm lever. In general the effective lever is r²/x, because the throat guides the toggle (an earlier version put the toggle 5.5 mm below the pivot, where that came to 11 mm, and before that the README wrongly said 5 mm). The pawl holds the catch 13 mm out, so it sees **0.62 ×** the line load.
 - The pawl tip is 10 mm from its pivot, and the solenoid pushes 20 mm out, a 2 × gain on the solenoid.
 
 ## 1. Loads on one Scotch

@@ -34,7 +34,7 @@ FAR = 24.0  # how far below the latched position the toggle starts and ends
 
 BX, BY = p.bar_closed()
 TH_CLOSED = math.atan2(BY, BX)
-Y_OPEN = -math.sqrt(p.CATCH_R**2 - p.CHANNEL_X**2)
+Y_OPEN = -math.sqrt(p.HORN_R**2 - p.CHANNEL_X**2)
 RIM_ROT = math.degrees(math.asin(p.NOTCH_DEPTH / p.PAWL_ARM)) + 0.3  # tip just on the rim
 
 

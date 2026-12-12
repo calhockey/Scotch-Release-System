@@ -126,6 +126,11 @@ def catch():
     w = p.STRIKE_D + 0.6
     wp = cq.Workplane("XY").workplane(offset=p.Z_CATCH)
     body = wp.circle(p.CATCH_R).extrude(p.CATCH_T)
+    # longer lower horn: the part of the catch under the toggle when latched
+    # reaches out to HORN_R, so it covers the toggle with margin to spare
+    a0, a1 = th_bar, th_bar + math.radians(p.HORN_SPAN)
+    horn_pts = [(0, 0)] + [(p.HORN_R * math.cos(a0 + (a1 - a0) * i / 16), p.HORN_R * math.sin(a0 + (a1 - a0) * i / 16)) for i in range(17)]
+    body = body.union(wp.polyline(horn_pts).close().extrude(p.CATCH_T).edges("|Z").fillet(1.0))
     # radial slot that captures the bar
     far = (math.cos(th_bar) * (p.CATCH_R + 6), math.sin(th_bar) * (p.CATCH_R + 6))
     near = (math.cos(th_bar) * r_bar, math.sin(th_bar) * r_bar)
