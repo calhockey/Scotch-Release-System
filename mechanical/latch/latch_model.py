@@ -317,19 +317,60 @@ def build(state="latched", with_cover=False, with_tape=True):
     return parts
 
 
+SLEEVE_OD = {"hub": 5.4, "spacer": 4.5}
+SPACER_XY = (0.0, 9.0)
+
+
+def catch_plates():
+    """The catch as printed: two flat 3 mm plates. The hub tube and spacer pin
+    of the assembly model become two short printed sleeves on steel 3 mm
+    dowels (pivot shaft and spacer dowel), which also key the plates
+    together. Returned lying flat at z = 0."""
+    gap0, gap1 = p.Z_CATCH + p.CATCH_PLATE_T, p.Z_COVER - p.GAP - p.CATCH_PLATE_T
+    c = catch()
+    big = p.CATCH_R + 8
+    box = lambda z0, z1: cq.Workplane("XY").workplane(offset=z0).rect(2 * big, 2 * big).extrude(z1 - z0)
+    rear = c.intersect(box(p.Z_CATCH - 1, gap0))
+    front = c.intersect(box(gap1, p.Z_CATCH + p.CATCH_T + 1))
+    hole = lambda z0, h: cq.Workplane("XY").workplane(offset=z0).center(*SPACER_XY).circle(1.55).extrude(h)
+    rear = rear.cut(hole(p.Z_CATCH - 1, p.CATCH_PLATE_T + 2)).translate((0, 0, -p.Z_CATCH))
+    front = front.cut(hole(gap1 - 1, p.CATCH_PLATE_T + 2)).translate((0, 0, -gap1))
+    L = gap1 - gap0 - 0.2
+    hub = cq.Workplane("XY").circle(SLEEVE_OD["hub"] / 2).circle(1.65).extrude(L)
+    spacer = cq.Workplane("XY").circle(SLEEVE_OD["spacer"] / 2).circle(1.65).extrude(L)
+    return rear, front, hub, spacer
+
+
+def printable_parts():
+    import housing
+
+    rear, front, hub, spacer = catch_plates()
+    pw = pawl().translate((0, 0, -p.Z_CATCH))
+    return {
+        "catch_plate_rear": rear,
+        "catch_plate_front": front,
+        "catch_hub_sleeve": hub,
+        "catch_spacer_sleeve": spacer,
+        "pawl": pw,
+        "housing_tub": housing.tub(),
+        "housing_front_cover": housing.front_cover(),
+        "housing_back_lid": housing.back_lid(),
+    }
+
+
 def export():
     os.makedirs(OUT, exist_ok=True)
     asm = cq.Assembly(name="scotch_latch")
     for name, shape, rgb, a in build("latched", with_cover=True):
         asm.add(shape, name=name, color=cq.Color(*rgb, a))
     asm.save(os.path.join(OUT, "scotch_latch_latched.step"))
-    printable = {
-        "catch": catch(),
-        "pawl": pawl(),
-        "base_plate": base_plate(),
-    }
-    for n, s in printable.items():
-        cq.exporters.export(s, os.path.join(OUT, f"{n}.stl"))
+    for old in ("catch.stl", "base_plate.stl"):
+        if os.path.exists(os.path.join(OUT, old)):
+            os.remove(os.path.join(OUT, old))
+    for n, s in printable_parts().items():
+        bb = s.val().BoundingBox()
+        print(f"{n:22s} {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:5.1f} mm  vol {s.val().Volume()/1000:5.2f} cm3")
+        cq.exporters.export(s, os.path.join(OUT, f"{n}.stl"), tolerance=0.02, angularTolerance=0.1)
     print("wrote", OUT)
 
 

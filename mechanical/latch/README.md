@@ -25,7 +25,9 @@ The mechanism plate is **57 × 39 mm**, and the stack is 27 mm deep including th
 | File | What it is |
 |---|---|
 | `params.py` | Every dimension, in one place |
-| `latch_model.py` | CadQuery model. `python3 latch_model.py` writes `out/` (STEP assembly and STLs of the catch, pawl and base plate) and the renders |
+| `latch_model.py` | CadQuery model. `python3 latch_model.py` writes `out/` (STEP assembly and print-ready STLs of every printed part: catch plates and sleeves, pawl, housing) and the renders |
+| `BOM.md` | Parts list for one unit: printed parts with print settings, hardware, electronics, tape |
+| `anim.py` | Looping animation of attach, release, reattach (`renders/latch_cycle.gif` and `.mp4`) |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
 | `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, gasket groove, mouth and lug. `python3 housing.py` exports their STLs |
 | `electronics.py` | Envelopes of the board, battery, antenna, boost and capacitor, and the enclosure. `python3 electronics.py` prints the box size and antenna clearances |
@@ -36,6 +38,8 @@ Setup: `pip install cadquery matplotlib numpy pillow`.
 This is a concept model to check proportions and kinematics, not a manufacturing drawing. Clearances, spring seats, the cover fixings and the box are left out.
 
 ## How it works
+
+![latch cycle](renders/latch_cycle.gif)
 
 1. **Arm by hand:** push the tape toggle up through the mouth in the bottom of the box. It drives the catch round about 20° (clockwise in the front view) until the pawl drops into the notch. The latch switch closes.
 2. **Hold:** the line load pulls the bar down and tries to turn the catch back (counter-clockwise). The pawl is a short strut bearing on a radial face of the notch. The strut leans 3° past neutral, so the load presses the pawl *into* the notch. Vibration or shock load can't shake it open. Holding needs no current.
@@ -239,7 +243,7 @@ PETG yields at about 50 MPa (less after creep and in the sun), so the housing is
 
 The model has been checked for interference between every pair of parts (latch, electronics, housing, pins), latched and fired, and through the swing: pawl and plunger at 25 % steps of the stroke, then the catch opening at 25 % steps. The plunger pushes the pawl through a round 3 mm cross-pin nose so the tail can roll over it as it swings; it stays about 0.1 mm from contact all the way; the only overlaps left are parts inside their own assembly, like the coil inside the solenoid frame, and the inserts melted into their holes.
 
-Hardware per Scotch: 10 × M3 brass heat-set inserts (5.7 mm long), 4 × M3 × 10 countersunk and 4 × M3 × 8 screws, 2 × 3 mm × 30 mm hardened dowels, one spacer pin for the catch plates, 1.5 mm gasket cord, and 2 small torsion springs.
+Hardware per Scotch: see [BOM.md](BOM.md).
 
 ## 5. Firmware hooks
 

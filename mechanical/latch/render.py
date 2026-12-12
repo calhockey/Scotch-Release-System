@@ -14,6 +14,8 @@ RENDERS = os.path.join(HERE, "renders")
 
 
 def tessellate(shape, tol=0.08):
+    if isinstance(shape, tuple):  # already (verts, tris)
+        return shape
     verts, tris = shape.tessellate(tol, 0.3)
     v = np.array([[q.x, q.y, q.z] for q in verts], float)
     t = np.array(tris, int)
@@ -115,9 +117,12 @@ def render(parts, path, view=(0, 0), size=(1600, 1200), title=None, labels=None,
             bb = d.textbbox((q[0] + 12, q[1] - 14), text, font=small)
             d.rectangle([bb[0] - 4, bb[1] - 3, bb[2] + 4, bb[3] + 3], fill=(255, 255, 255), outline=(120, 120, 120))
             d.text((q[0] + 12, q[1] - 14), text, fill=(20, 20, 20), font=small)
+    if path is None:
+        return im
     os.makedirs(os.path.dirname(path), exist_ok=True)
     im.save(path)
     print("wrote", path)
+    return im
 
 
 def box_views():
