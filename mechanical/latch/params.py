@@ -32,8 +32,9 @@ STACK_T = Z_COVER + COVER_T
 
 # --- Rotary catch ------------------------------------------------------------
 CATCH_R = 13.0          # catch outer radius = radius of the locking notch (r_c)
-CHANNEL_X = -5.0        # entry channel centreline offset from the catch pivot (a)
-BAR_Y_CLOSED = -5.5     # toggle centre height when latched
+CHANNEL_X = -8.0        # throat centreline offset from the catch pivot
+BAR_Y_CLOSED = 0.0      # toggle centre level with the pivot when latched: the catch slot is then
+                        # square to the throat, like a car door latch, and the lower horn closes right under the toggle
 NOTCH_ANGLE = 30.0      # deg, where the pawl engages the catch rim when latched
 NOTCH_DEPTH = 1.8
 
@@ -61,7 +62,7 @@ def catch_open_rot():
     th_closed = math.atan2(BAR_Y_CLOSED, CHANNEL_X)
     y_open = -math.sqrt(CATCH_R**2 - CHANNEL_X**2)
     th_open = math.atan2(y_open, CHANNEL_X)
-    return math.degrees(th_open - th_closed)
+    return math.degrees((th_open - th_closed + math.pi) % (2 * math.pi) - math.pi)
 
 
 def bar_closed():

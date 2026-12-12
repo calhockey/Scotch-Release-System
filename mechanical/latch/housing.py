@@ -27,14 +27,14 @@ W = el.WALL
 INSERT_HOLE = 4.0   # M3 heat-set insert, 4.6 mm OD knurl, 5.7 mm long: 4.0 mm hole, 6.5 mm deep
 BOSS_D = 7.5
 SCREW_CLEAR = 3.4
-MOUTH_W = 20.0      # wide enough for the loop legs as they spread to the webbing
+MOUTH_W = 27.0      # wide enough for the loop legs as they spread to the webbing
 
 X0, X1, Y0, Y1, Z0 = el.X0, el.X1, el.Y0, el.Y1, el.Z0
 ZF = p.Z_COVER                     # front face of the tub, where the cover sits
 ANT_WALL_X = p.PLATE_X[0] - 0.5    # inner wall that separates the antenna pocket from the latch bay
 
 # front cover screws, placed clear of the antenna, mouth, solenoid and latch switch
-FRONT_SCREWS = [(X1 - 2.5, Y1 - 2.5), (12.0, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (-20.0, Y0 + 2.5)]
+FRONT_SCREWS = [(X1 - 2.5, Y1 - 2.5), (12.0, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X0 + 3.5, Y0 + 3.25)]  # bottom-left one sits in the antenna pocket, below the antenna
 BACK_SCREWS = [(X0 + 2.5, Y0 + 2.5), (X1 - 2.5, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X1 - 2.5, Y1 - 2.5)]
 
 
@@ -59,9 +59,9 @@ def tub():
     # bulkhead = the latch base plate, across the whole inside
     t = t.union(box(X0, X1, Y0, Y1, 0.0, p.BASE_T))
     # antenna pocket: open to the dry bay through the bulkhead, walled off from the latch bay
-    t = t.cut(box(X0, ANT_WALL_X - 1.5, Y0, Y0 + 26.0, -0.1, p.BASE_T + 0.1))
-    t = t.union(box(ANT_WALL_X - 1.5, ANT_WALL_X, Y0, Y0 + 27.5, p.BASE_T, ZF))
-    t = t.union(box(X0, ANT_WALL_X, Y0 + 26.0, Y0 + 27.5, p.BASE_T, ZF))
+    t = t.cut(box(X0, ANT_WALL_X - 1.5, Y0, Y0 + 32.0, -0.1, p.BASE_T + 0.1))
+    t = t.union(box(ANT_WALL_X - 1.5, ANT_WALL_X, Y0, Y0 + 33.5, p.BASE_T, ZF))
+    t = t.union(box(X0, ANT_WALL_X, Y0 + 32.0, Y0 + 33.5, p.BASE_T, ZF))
     # screw bosses with inserts: front (latch bay) and back (electronics bay)
     t = t.union(bosses(FRONT_SCREWS, p.BASE_T, ZF)).cut(insert_holes(FRONT_SCREWS, ZF, 6.5))
     t = t.union(bosses(BACK_SCREWS, Z0, Z0 + 8.0)).cut(insert_holes(BACK_SCREWS, Z0, 6.5, +1))

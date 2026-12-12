@@ -110,7 +110,7 @@ def bottom_wall():
     x0, x1 = p.PLATE_X
     y0 = p.PLATE_Y[0]
     bx, _ = p.bar_closed()
-    w = 20.0  # housing.MOUTH_W: room for the loop legs
+    w = 27.0  # housing.MOUTH_W: room for the loop legs
     wp = cq.Workplane("XY").workplane(offset=p.BASE_T)
     h = 1.6
     left = wp.center((x0 + 1 + bx - w / 2) / 2, y0 + h / 2).rect(bx - w / 2 - x0 - 1, h).extrude(p.Z_COVER - p.BASE_T)

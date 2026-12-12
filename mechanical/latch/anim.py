@@ -42,7 +42,7 @@ def catch_angle(drop):
     y = BY - drop
     if y <= Y_OPEN:
         return p.catch_open_rot()
-    return math.degrees(math.atan2(y, BX) - TH_CLOSED)
+    return math.degrees((math.atan2(y, BX) - TH_CLOSED + math.pi) % (2 * math.pi) - math.pi)
 
 
 def pawl_on_rim(c):
