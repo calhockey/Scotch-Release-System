@@ -134,7 +134,14 @@ def front_cover():
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T - 1.7).pushPoints(FRONT_SCREWS).circle(3.0).extrude(1.8))
     # blind holes for the front ends of the pins (3 mm deep)
     P = p.pawl_pivot()
-    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).pushPoints([(0, 0), P]).circle(1.5).extrude(3.0))
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*P).circle(1.5).extrude(3.0))
+    # catch return spring: pocket round the catch pin, clear of the throat, with
+    # a hole for the spring's fixed leg. A 2 mm boss on the outside gives the
+    # catch pin back the depth the pocket takes: 5 mm blind hole
+    c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).circle(4.5).extrude(2.0))
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CSPRING_POCKET_R).extrude(p.CSPRING_POCKET_D))
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(1.5).extrude(5.0))
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.CSPRING_LEG_COVER).circle(0.45).extrude(p.CSPRING_POCKET_D + 1.5))
     # leave the mouth open at the bottom edge
     bx, _ = p.bar_closed()
     w = MOUTH_W
@@ -168,7 +175,8 @@ def back_lid():
 def pins():
     """3 mm hardened steel dowels: catch and pawl pivots, bulkhead to cover."""
     P = p.pawl_pivot()
-    return cq.Workplane("XY").pushPoints([(0, 0), P]).circle(1.5).extrude(ZF + 3.0)
+    catch_pin = cq.Workplane("XY").circle(1.5).extrude(ZF + 5.0)
+    return catch_pin.union(cq.Workplane("XY").center(*P).circle(1.5).extrude(ZF + 3.0))
 
 
 def inserts():

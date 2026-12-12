@@ -201,6 +201,8 @@ Further ways to shrink it:
 
 ## Housing (PETG)
 
+The catch return spring is a small torsion spring (6 mm OD, 0.5 mm wire) round the catch pin, in a 2.2 mm pocket in the inside face of the front cover, clear of the throat. A 2 mm boss on the outside of the cover keeps the catch pin's blind hole 5 mm deep.
+
 `housing.py` builds three printed parts, held together with M3 screws into brass heat-set inserts:
 
 | Part | What it does | Fixings |

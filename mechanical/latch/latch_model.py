@@ -102,6 +102,7 @@ def cover_plate():
     )
     px, py = p.pawl_pivot()
     plate = plate.cut(cq.Workplane("XY").pushPoints([(0, 0), (px, py)]).circle(1.6).extrude(p.STACK_T + 1))
+    plate = plate.cut(cq.Workplane("XY").workplane(offset=p.Z_COVER).circle(p.CSPRING_POCKET_R).extrude(p.CSPRING_POCKET_D))
     return plate.cut(throat(p.Z_COVER))
 
 
@@ -156,6 +157,7 @@ def catch():
     )
     body = body.union(lobe)
     body = body.cut(wp.circle(1.6).extrude(p.CATCH_T))  # 3 mm pivot shaft
+    body = body.cut(wp.center(*p.CSPRING_LEG_PLATE).circle(0.45).extrude(p.CATCH_T))  # catch spring leg
     # twin plates (like the cabinet lock's catch, doubled) joined by a hub tube
     # round the pin and one spacer pin: the toggle spans the gap between plates
     gap0, gap1 = p.Z_CATCH + p.CATCH_PLATE_T, p.Z_COVER - p.GAP - p.CATCH_PLATE_T
@@ -236,9 +238,11 @@ def springs():
     """Torsion springs on the catch and pawl pivots, shown as coils of wire."""
     out = []
     P = p.pawl_pivot()
-    for c, r, z in [((0, 0), 4.0, p.Z_COVER + p.COVER_T + 0.5), (P, 3.0, p.Z_CATCH + p.PAWL_T + 0.6)]:
-        for k in range(3):
-            out.append(cq.Solid.makeTorus(r, 0.45, pnt=cq.Vector(c[0], c[1], z + 0.9 * k)))
+    for k in range(3):  # pawl spring, above the pawl
+        out.append(cq.Solid.makeTorus(3.0, 0.45, pnt=cq.Vector(P[0], P[1], p.Z_CATCH + p.PAWL_T + 0.6 + 0.9 * k)))
+    w = p.CSPRING_WIRE
+    for k in range(p.CSPRING_TURNS):  # catch spring, in the pocket in the front cover
+        out.append(cq.Solid.makeTorus(p.CSPRING_R, w / 2, pnt=cq.Vector(0, 0, p.Z_COVER + w / 2 + 0.05 + w * k)))
     return out
 
 

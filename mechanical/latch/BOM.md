@@ -37,9 +37,10 @@ press fit.
 | M3 × 10 countersunk screw, stainless | 4 | Front cover |
 | M3 × 8 socket or pan head, stainless | 4 | Back lid |
 | M2 × 4 screw | 2 | Solenoid |
-| 3 mm × 30 mm hardened dowel pin | 2 | Catch pivot and pawl pivot (bulkhead to front cover) |
+| 3 mm × 28 mm hardened dowel pin | 1 | Catch pivot (bulkhead to the 5 mm blind hole in the front cover boss) |
+| 3 mm × 26 mm hardened dowel pin | 1 | Pawl pivot (bulkhead to front cover) |
 | 3 mm × 18 mm dowel pin | 1 | Catch spacer dowel (through both plates) |
-| Torsion spring, about 8 mm coil, 0.5 mm wire | 1 | Catch return (opens the catch) |
+| Torsion spring, 0.5 mm music wire, 6.0 mm OD, 4 turns, straight legs bent axially | 1 | Catch return (opens the catch). Sits in the 6.5 mm pocket in the inside face of the front cover, round the catch pin. One leg goes in the 0.9 mm hole in the cover, the other in the 0.9 mm hole in the front catch plate. Wind it with about 70° of preload when latched |
 | Torsion spring, about 6 mm coil, 0.4 mm wire | 1 | Pawl return (pushes the pawl into the notch) |
 | 1.5 mm silicone or EPDM cord | about 230 mm | Back lid gasket |
 | Silicone USB-C dust plug | 1 | Fits the recess round the charging port |

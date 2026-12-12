@@ -37,6 +37,16 @@ BAR_Y_CLOSED = 0.0      # toggle centre level with the pivot when latched: the c
                         # square to the throat, like a car door latch, and the lower horn closes right under the toggle
 HORN_R = 15.0           # the catch's lower horn reaches out further, so it wraps well under the toggle
 HORN_SPAN = 40.0        # deg below the slot centreline (latched pose) that gets the longer horn
+# catch return spring: small torsion spring round the catch pin, in a pocket in
+# the inner face of the front cover (clear of the throat). One leg in the cover,
+# the other in a hole in the front catch plate
+CSPRING_R = 2.75        # mean coil radius (OD 6.0 with 0.5 mm wire)
+CSPRING_WIRE = 0.5
+CSPRING_TURNS = 4
+CSPRING_POCKET_R = 3.25
+CSPRING_POCKET_D = 2.2
+CSPRING_LEG_PLATE = (2.97, -2.97)   # leg hole in the front catch plate (latched pose), r = 4.2
+CSPRING_LEG_COVER = (0.0, 4.6)      # leg hole in the cover
 NOTCH_ANGLE = 30.0      # deg, where the pawl engages the catch rim when latched
 NOTCH_DEPTH = 1.8
 
