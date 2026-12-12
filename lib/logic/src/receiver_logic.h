@@ -1,0 +1,80 @@
+#pragma once
+// Scotch (receiver) state machine, free of hardware so it runs in native tests.
+// The firmware feeds it decoded packets and the time, and carries out what it
+// returns: send a reply at a given time, or pulse the release output.
+#include <stdint.h>
+
+#include "packet.h"
+
+namespace logic {
+
+struct ReceiverConfig {
+  uint8_t id = 1;                 // 1..254
+  uint16_t kit = 0;
+  uint32_t armWindowMs = 30000;
+  uint32_t maxCountdownMs = 10000;  // FIRE countdowns longer than this are refused
+  uint32_t slotMs = 300;            // reply slot width (airtime + guard)
+  uint8_t fwVersion = 1;
+};
+
+struct Reply {
+  bool valid = false;
+  proto::Packet packet;
+  uint32_t sendAtMs = 0;
+};
+
+struct RxInfo {
+  uint32_t endMs;       // time the packet finished arriving (RX-done interrupt)
+  int16_t rssi;
+  float snr;
+  uint16_t batteryMv;
+};
+
+class ReceiverLogic {
+ public:
+  ReceiverLogic(const ReceiverConfig &cfg, uint32_t lastSeq) : cfg_(cfg), replay_(lastSeq) {}
+
+  // Feed every packet that decoded with this kit's key. Returns a reply to send.
+  Reply onPacket(const proto::Packet &p, const RxInfo &rx);
+
+  // Call often. Returns true exactly once, at the release instant: pulse now.
+  bool tick(uint32_t nowMs);
+
+  // Call after the pulse; returns the FIRED reply.
+  Reply fired(uint32_t nowMs, uint16_t batteryBeforeMv, uint16_t batteryMinMv);
+
+  // Long press on the local button after the latch is re-set by hand.
+  void localReset();
+
+  proto::RxState state() const { return state_; }
+  bool releaseScheduled() const { return scheduled_; }
+  uint32_t lastSeq() const { return replay_.last(); }
+  // True when lastSeq changed in a way that must be saved to flash.
+  bool takePersistFlag() {
+    bool f = persist_;
+    persist_ = false;
+    return f;
+  }
+
+ private:
+  Reply status(const proto::Packet &req, const RxInfo &rx);
+  uint32_t replyTime(const proto::Packet &req, uint32_t nowMs) const;
+  uint8_t armSecondsLeft(uint32_t nowMs) const;
+
+  ReceiverConfig cfg_;
+  proto::ReplayGuard replay_;
+  proto::RxState state_ = proto::RxState::Holding;  // never anything else at boot
+  uint32_t armUntilMs_ = 0;
+  bool scheduled_ = false;
+  uint32_t releaseAtMs_ = 0;
+  uint32_t fireId_ = 0;       // fire command being counted down or last carried out
+  bool firedOnce_ = false;
+  uint16_t lastBefore_ = 0, lastMin_ = 0;
+  uint32_t mySeq_ = 0;        // sequence for my own replies (remote doesn't check order)
+  bool persist_ = false;
+};
+
+// True if time a is at or after time b, safe across millis() wrap.
+inline bool reached(uint32_t now, uint32_t t) { return (int32_t)(now - t) >= 0; }
+
+}  // namespace logic
