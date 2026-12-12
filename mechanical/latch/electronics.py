@@ -2,19 +2,19 @@
 
 Parts (envelopes only):
 - Heltec WiFi LoRa 32 V4: 51.7 x 25.4 x 10.7 mm (heltec.org)
-- 1S LiPo pouch, about 3000 mAh: 60 x 50 x 10 mm (design doc: ~3000 mAh per receiver)
-- 915 MHz flexible PCB antenna, Taoglas FXP895 class: 69.3 x 20 x 0.2 mm on 200 mm U.FL lead
-- Boost converter board: about 22 x 17 x 4 mm
-- 2200 uF 25 V electrolytic: 12.5 mm dia x 20 mm
-- MOSFET driver board: about 15 x 12 x 3 mm
+- 1S LiPo pouch, about 1500 mAh (803450 size): 50 x 34 x 8 mm. The design doc
+  estimates about 975 mAh a week with the LNA bypassed
+- 915 MHz helical (spring) antenna on a U.FL lead: about 6 mm dia x 22 mm
+- Boost converter board: about 15 x 11 x 3 mm (TPS61040 class)
+- 1000 uF 25 V electrolytic: 10 mm dia x 16 mm
+- MOSFET, diode and latch-switch parts on the boost board
 
 Layout (box hangs from the dogbone, Y up):
-- latch at the bottom, the tape loop exits through the bottom
-- battery flat behind the latch and the board
-- board above the latch; capacitor and boost in front of the board
-- antenna stood vertically (vertical polarisation, like a handheld remote held upright)
-  on the inside of the left wall, in the front half of the box, at least ~10 mm from
-  the battery, the board and the solenoid
+- latch at the front, the tape loop exits through the floor
+- Heltec flat behind the latch base plate, the cap and boost beside it in the same layer
+- battery flat behind the Heltec
+- antenna upright (vertical polarisation) in a strip left of the latch, in the
+  front half of the box, about 10 mm from the board and the latch switch
 """
 
 import cadquery as cq
@@ -29,42 +29,41 @@ def box(x0, x1, y0, y1, z0, z1):
 
 
 # envelopes in latch coordinates (catch pivot at origin, base plate front face z = 0..BASE_T)
-X0, X1 = p.PLATE_X[0] - 10.0, p.PLATE_X[1] + 1.0   # inner box; 10 mm left strip for the antenna
-Y0 = p.PLATE_Y[0]
-Z0, Z1 = -12.0, p.STACK_T + 0.5                    # battery behind the base plate
-
-BOARD = (p.PLATE_X[0] + 3.0, p.PLATE_Y[1] + 1.5, 0.5)  # x, y, z of lower-left-back corner
 BOARD_DIM = (51.7, 25.4, 10.7)
-BATT = (-27.0, p.PLATE_Y[0] + 1.0, -11.5)
-BATT_DIM = (60.0, 50.0, 10.0)
-ANT = (X0 + 1.5, Y0 + 2.0, 8.0)                       # x (wall side), y, z of lower corner
-ANT_DIM = (0.2, 69.3, 20.0)
-# top of the box: whichever is higher, the board or the vertical antenna
-Y1 = max(BOARD[1] + BOARD_DIM[1], ANT[1] + ANT_DIM[1]) + 1.0
+BATT_DIM = (50.0, 34.0, 8.0)
+ANT_D, ANT_L = 6.0, 22.0
+
+X0, X1 = p.PLATE_X[0] - 9.0, p.PLATE_X[1] + 1.0   # inner box; 9 mm strip on the left for the antenna
+Y0, Y1 = p.PLATE_Y[0], p.PLATE_Y[1] + 0.5
+BOARD = (p.PLATE_X[0] + 2.0, Y0 + 1.0, -0.5 - BOARD_DIM[2])   # board lies behind the base plate, OLED facing back
+BATT = (p.PLATE_X[0] + 3.0, Y0 + 2.0, BOARD[2] - 1.0 - BATT_DIM[2])
+Z0, Z1 = BATT[2] - 0.5, p.STACK_T + 0.5
+ANT = (X0 + 4.5, Y0 + 1.5, p.STACK_T - 6.0)                   # centre x, bottom y, centre z (kept below the latch switch)
 
 
 def parts():
     out = []
     bx, by, bz = BOARD
     w, h, t = BOARD_DIM
-    pcb = box(bx, bx + w, by, by + h, bz, bz + 1.6)
-    module = box(bx + 4, bx + 22, by + 4, by + 21, bz + 1.6, bz + 4.5)
-    oled = box(bx + 22, bx + 47, by + 2, by + 23, bz + 1.6, bz + t)
-    usb = box(bx - 1, bx + 7, by + 8.5, by + 17, bz + 1.6, bz + 4.8)
+    pcb = box(bx, bx + w, by, by + h, bz + t - 1.6, bz + t)
+    module = box(bx + 4, bx + 22, by + 4, by + 21, bz + t - 4.5, bz + t - 1.6)
+    oled = box(bx + 22, bx + 47, by + 2, by + 23, bz, bz + t - 1.6)
+    usb = box(bx - 1, bx + 7, by + 8.5, by + 17, bz + t - 4.8, bz + t - 1.6)
     out += [("heltec_pcb", pcb, (0.1, 0.1, 0.12)), ("heltec_module", module, (0.7, 0.7, 0.72)),
             ("heltec_oled", oled, (0.05, 0.05, 0.08)), ("usb_c", usb, (0.75, 0.75, 0.78))]
     x, y, z = BATT
     w, h, t = BATT_DIM
-    out.append(("lipo_3000mAh", box(x, x + w, y, y + h, z, z + t).edges("|Z").fillet(2), (0.75, 0.78, 0.82)))
-    x, y, z = ANT
-    w, h, t = ANT_DIM
-    out.append(("fpc_antenna_915", box(x, x + 0.4, y, y + h, z, z + t), (0.85, 0.55, 0.1)))
-    # capacitor lying along X, boost and driver boards, in front of the Heltec board
-    cy = BOARD[1] + 12.0
-    cap = cq.Workplane("YZ").circle(6.25).extrude(20).translate((BOARD[0] + 4, cy, BOARD[2] + 11 + 7.5))
-    out.append(("cap_2200uF", cap, (0.15, 0.25, 0.6)))
-    out.append(("boost_board", box(BOARD[0] + 27, BOARD[0] + 49, cy - 8.5, cy + 8.5, BOARD[2] + 11.5, BOARD[2] + 15.5), (0.1, 0.45, 0.2)))
-    out.append(("driver_board", box(BOARD[0] + 27, BOARD[0] + 42, cy - 6, cy + 6, BOARD[2] + 16, BOARD[2] + 19), (0.1, 0.45, 0.2)))
+    out.append(("lipo_1500mAh", box(x, x + w, y, y + h, z, z + t).edges("|Z").fillet(2), (0.75, 0.78, 0.82)))
+    ax, ay, az = ANT
+    coil = cq.Workplane("XZ", origin=(0, ay, 0)).center(ax, az).circle(ANT_D / 2).circle(ANT_D / 2 - 0.8).extrude(-ANT_L)
+    base = cq.Workplane("XZ", origin=(0, ay, 0)).center(ax, az).circle(ANT_D / 2 + 0.5).extrude(-2.0)
+    out.append(("helical_antenna_915", coil.union(base), (0.85, 0.55, 0.1)))
+    # cap and boost board in the strip above the Heltec, same layer
+    ly = BOARD[1] + BOARD_DIM[1] + 1.0
+    zc = BOARD[2] + BOARD_DIM[2] / 2
+    cap = cq.Workplane("YZ").circle(5.0).extrude(16).translate((BOARD[0] + 2, ly + 5.5, zc))
+    out.append(("cap_1000uF", cap, (0.15, 0.25, 0.6)))
+    out.append(("boost_driver_board", box(BOARD[0] + 22, BOARD[0] + 37, ly + 0.5, ly + 11.5, zc - 1.5, zc + 1.5), (0.1, 0.45, 0.2)))
     return out
 
 
@@ -75,7 +74,7 @@ def shell():
     # mouth for the tape loop in the floor, and the dogbone eye on top
     bx, _ = p.bar_closed()
     w = p.STRIKE_D + 1.5
-    s = s.cut(box(bx - w / 2, bx + w / 2, Y0 - WALL - 1, Y0 + 1, Z0 + 12, Z1))
+    s = s.cut(box(bx - w / 2, bx + w / 2, Y0 - WALL - 1, Y0 + 1, p.Z_CATCH - 0.5, p.Z_COVER + 0.5))
     eye = (
         cq.Workplane("XY").box(16, 10, 6).edges("|Z").fillet(4)
         .faces(">Z").workplane().hole(6)
@@ -89,17 +88,14 @@ def outer_size():
 
 
 def clearances():
-    """Rough antenna clearances (mm) to the nearest metal-ish parts."""
-    ax = ANT[0]
-    ay0, ay1 = ANT[1], ANT[1] + ANT_DIM[1]
-    az0 = ANT[2]
-    batt_back = BATT[2] + BATT_DIM[2]
+    """Rough antenna clearances (mm, surface to surface) to the nearest parts."""
+    ax, ay, az = ANT
+    r = ANT_D / 2
     return {
-        "battery (behind)": round(az0 - batt_back, 1),
-        "board (beside)": round(BOARD[0] - ax, 1),
-        "latch switch / plate edge (beside)": round(p.PLATE_X[0] - ax, 1),
-        "solenoid (across the box)": round(p.pawl_tail()[0] - p.SOL_BODY[0] / 2 - ax, 1),
-        "antenna span y": (round(ay0, 1), round(ay1, 1)),
+        "board / battery (behind)": round(az - r - (BOARD[2] + BOARD_DIM[2]), 1),
+        "base plate edge (beside, plastic)": round(p.PLATE_X[0] - (ax + r), 1),
+        "solenoid (across the box)": round(p.pawl_tail()[0] - p.SOL_BODY[0] / 2 - (ax + r), 1),
+        "antenna top y": round(ay + ANT_L, 1),
     }
 
 

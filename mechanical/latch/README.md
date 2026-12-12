@@ -2,11 +2,11 @@
 
 A concept model and first-pass engineering numbers for the Scotch release, based on a cabinet-style electric lock: a spring-loaded rotary catch, held shut by a pawl, tripped by a short solenoid pulse. It holds with no power (fail-secure) and only uses the battery to release.
 
-The strike is **tape only**. A loop of **TESA filament tape, 20 mm wide**, is wound round the highline webbing. At its top end it wraps a 7 mm toggle of tightly rolled TESA. The catch is a 22 mm wide drum, so it cradles the toggle and loop across the full tape width. After release, only tape is left on the highline.
+The strike is **tape only**. A loop of **TESA filament tape, 12 mm wide**, is wound 5 times round the highline webbing. At its top end it wraps a 7 mm toggle of tightly rolled TESA. The catch is a 14 mm wide drum, so it cradles the toggle and loop across the full tape width. After release, only tape is left on the highline.
 
-The mechanism plate is **57 × 39 mm**, and the stack is 28 mm deep (set by the 22 mm drum). The earlier stirrup version was 78 × 70 mm. From the plate top to the bottom of the loop is about 54 mm.
+The mechanism plate is **57 × 39 mm**, and the stack is 20 mm deep (set by the 14 mm drum). The earlier stirrup version was 78 × 70 mm.
 
-**The whole Scotch box comes out at about 72 × 76 × 45 mm** once the Heltec V4, a 3000 mAh LiPo, the 915 MHz flexible PCB antenna, the boost converter and the capacitor are in it (see [Whole box](#whole-box-electronics-antenna-battery)). The 69 mm antenna, stood vertically, sets the height. The battery, behind the latch and board, sets the depth.
+**The whole Scotch box comes out at about 71 × 44 × 45 mm** (about 140 cm³) with the Heltec V4, a 1500 mAh LiPo, a 915 MHz helical antenna, the boost converter and a 1000 µF capacitor (see [Whole box](#whole-box-electronics-antenna-battery)). The previous version, with 20 mm tape, a 69 mm flexible antenna and 3000 mAh, was 72 × 76 × 45 mm (about 245 cm³).
 
 | Latched | Released |
 |---|---|
@@ -16,7 +16,7 @@ The mechanism plate is **57 × 39 mm**, and the stack is 28 mm deep (set by the 
 |---|---|
 | ![iso](renders/iso_latched.png) | ![mechanism](renders/iso_mechanism.png) |
 
-| Whole box | Box layout |
+| Whole box | Side view |
 |---|---|
 | ![box](renders/box_iso.png) | ![box front](renders/box_front.png) |
 
@@ -108,14 +108,16 @@ Measure the real solenoid force at 1.5 mm and 4.4 mm (a kitchen scale and a feel
 
 ## 3. The TESA loop
 
-Datasheet values: [tesa 4590](https://www.tesa.com/en/industry/tesa-4590.html) is 105 µm thick with 250 N/cm tensile strength. [tesa 4591](https://www.tesa.com/en/industry/tesa-4591.html) is 115 µm, 250 N/cm, with 4 % elongation at break. Both have glass filament in a PET film. **At 20 mm wide that is 500 N per ply.**
+Datasheet values: [tesa 4590](https://www.tesa.com/en/industry/tesa-4590.html) is 105 µm thick with 250 N/cm tensile strength. [tesa 4591](https://www.tesa.com/en/industry/tesa-4591.html) is 115 µm, 250 N/cm, with 4 % elongation at break. Both have glass filament in a PET film. **At 12 mm wide that is 300 N per ply.**
 
 | Full turns round toggle and webbing | Plies in tension | Raw strength | After ×0.35 knockdown | Safety factor on 300 N |
 |---|---|---|---|---|
-| 1 | 2 | 1000 N | 350 N | 1.2 |
-| 2 | 4 | 2000 N | 700 N | 2.3 |
-| **3** | 6 | 3000 N | **1050 N** | **3.5** |
-| 4 | 8 | 4000 N | 1400 N | 4.7 |
+| 3 | 6 | 1800 N | 630 N | 2.1 |
+| 4 | 8 | 2400 N | 840 N | 2.8 |
+| **5** | 10 | 3000 N | **1050 N** | **3.5** |
+| 6 | 12 | 3600 N | 1260 N | 4.2 |
+
+Going from 20 mm to 12 mm tape keeps the same strength with 5 turns instead of 3. Each Scotch's loop takes about 0.6 m of tape.
 
 The 0.35 knockdown is an assumption that lumps together bends, creep at the overlap, abrasion, UV and ageing. Break-test a few loops (a ratchet strap and a luggage scale will do) and replace it with real data.
 
@@ -130,8 +132,8 @@ The 0.35 knockdown is an assumption that lumps together bends, creep at the over
 
 That leads to these rules:
 
-- **Never let the loop go into the catch as a bare fold.** The toggle keeps the radius at 3.5 mm, and the 22 mm drum supports it across the whole width. Because the drum carries the full width, the toggle never has to resist bending, so a tight roll of the same tape is enough. Bearing pressure on the drum is low: 2 MPa at 300 N and 6.6 MPa at 1000 N.
-- **Wind the loop as a continuous coil**, at least 3 full turns round the toggle and the webbing, finishing with a 50 mm overlap. Load is then carried by the filaments, not the adhesive. Adhesive alone creeps under constant load, and it won't stick well to dirty nylon or polyester anyway.
+- **Never let the loop go into the catch as a bare fold.** The toggle keeps the radius at 3.5 mm, and the 14 mm drum supports it across the whole width. Because the drum carries the full width, the toggle never has to resist bending, so a tight roll of the same tape is enough. Bearing pressure on the drum stays modest: 3 MPa at 300 N and 10 MPa at 1000 N. Nylon or aluminium is fine; avoid soft PLA there.
+- **Wind the loop as a continuous coil**, at least 5 full turns of 12 mm tape round the toggle and the webbing, finishing with a 50 mm overlap. Load is then carried by the filaments, not the adhesive. Adhesive alone creeps under constant load, and it won't stick well to dirty nylon or polyester anyway.
 - **Pad the webbing edges** (a strip of rubber or a folded layer of tape under the wrap), or wrap main and backup together, so the tape never turns round a 1 mm edge.
 - Keep the legs short and flat (laminated to each other) so they can't flop and crease in the wind.
 
@@ -146,17 +148,17 @@ Two workable options on a single Li-ion cell:
 
 | | 12 V coil, boost + capacitor (recommended) | 5 V coil straight off the cell |
 |---|---|---|
-| Circuit | Small boost converter charges 2200 µF / 25 V to 20 V. A logic-level MOSFET dumps it into the coil. Flyback diode across the coil | MOSFET plus flyback diode, with 1000 µF or more on the battery rail by the driver |
+| Circuit | Small boost converter (TPS61040 class) charges 1000 µF / 25 V to 20 V. A logic-level MOSFET dumps it into the coil. Flyback diode across the coil | MOSFET plus flyback diode, with 1000 µF or more on the battery rail by the driver |
 | Peak current | 0.5 A from the capacitor into the 40 Ω coil. The cell only sees the slow recharge | 0.74 A from the cell (5 V coil of about 5 Ω) |
-| Force | About 2.8× rated in the first ~50 ms (overdrive: force scales with current squared; τ = 88 ms) | About 55 % of rated (3.7 V into a 5 V coil) |
-| Energy per fire | 0.44 J, about 0.04 mAh | About 0.02 mAh per 100 ms |
+| Force | About 2.8× rated in the first ~20 ms (overdrive: force scales with current squared; τ = 40 ms) | About 55 % of rated (3.7 V into a 5 V coil) |
+| Energy per fire | 0.20 J, about 0.02 mAh | About 0.02 mAh per 100 ms |
 | Notes | Fully charged once the cap is full; the coil can't overheat because the cap empties | Simpler, but the cell sag can brown out the ESP32 |
 
-Either way, the battery cost of a release is negligible. A 3000 mAh cell could fire about 3600 times on 5 % of its charge. The week-long battery budget is set by the radio, not the latch.
+Either way, the battery cost of a release is negligible. A 1500 mAh cell could fire about 4000 times on 5 % of its charge. The week-long battery budget is set by the radio, not the latch.
 
 The boost option fits the arm/fire protocol in [PR 2](https://github.com/calhockey/scotch-release-system/pull/2):
 
-- **ARM** turns the boost converter on and charges the capacitor (under 1 s).
+- **ARM** turns the boost converter on and charges the capacitor (a couple of seconds).
 - **FIRE** pulses `RELEASE_OUT` (GPIO6) into the MOSFET.
 - **Disarm or timeout** turns the boost off, so nothing draws current while holding.
 
@@ -167,28 +169,28 @@ The boost option fits the arm/fire protocol in [PR 2](https://github.com/calhock
 | Part | Size (mm) | Source |
 |---|---|---|
 | Heltec WiFi LoRa 32 V4 | 51.7 × 25.4 × 10.7 | [heltec.org](https://heltec.org/project/wifi-lora-32-v4/) |
-| 1S LiPo, about 3000 mAh | 60 × 50 × 10 (typical pouch) | design doc battery choice |
-| 915 MHz flexible PCB antenna (Taoglas FXP895 class) | 69.3 × 20 × 0.2, 200 mm U.FL lead | [datasheet](https://cdn.sparkfun.com/assets/e/f/2/c/3/FXP895.07.0200C_WRL-28767.pdf) |
-| Boost converter, MOSFET driver | about 22 × 17 × 4, 15 × 12 × 3 | typical modules |
-| 2200 µF 25 V capacitor | 12.5 dia × 20 | typical |
+| 1S LiPo, about 1500 mAh (803450 size) | 50 × 34 × 8 | design doc estimates about 975 mAh a week with the LNA bypassed |
+| 915 MHz helical (spring) antenna on a U.FL lead | about 6 dia × 22 | typical |
+| Boost converter, MOSFET, diode | about 15 × 11 × 3 board | TPS61040 class |
+| 1000 µF 25 V capacitor | 10 dia × 16 | typical |
 
 Layout, with the box hanging from the dogbone:
 
-- The latch sits at the bottom, so the tape loop exits through the floor.
-- The Heltec board sits above the latch, with the capacitor and boost in front of it.
-- The LiPo lies flat behind both.
-- The antenna stands vertically on the inside of the left wall, in the front half of the box. Vertical matches a remote held upright; a horizontal antenna against a vertical remote can lose a lot of signal.
+- The latch is at the front, so the tape loop exits through the floor.
+- The Heltec lies flat behind the latch's base plate, with the capacitor and boost board beside it in the same layer.
+- The LiPo lies flat at the back.
+- The antenna stands upright in a 9 mm strip left of the latch, in the front half of the box. Upright matches a remote held upright. 11.5 mm clearance to the board and battery behind it; about 44 mm to the solenoid.
 
-Antenna clearances in this layout: 9.5 mm to the battery, 11.5 mm to the board, about 50 mm to the solenoid. Keep 10 mm or more from metal (battery foil, coil, ground planes). Don't put the antenna on the battery or the solenoid side.
+**Result: about 71 × 44 × 45 mm outside, with 2 mm walls (about 140 cm³).** The depth is now the biggest dimension: 20 mm latch, 11 mm Heltec, 8 mm battery, and walls.
 
-**Result: about 72 × 76 × 45 mm outside, with 2 mm walls.** Ways to shrink it:
+The helical antenna gives up a few dB against the 69 mm flexible one (a typical small helical is around 0 dBi or a little below, against 2.8 dBi peak). A 1 km line-of-sight link has lots to spare: free-space loss at 1 km and 915 MHz is about 92 dB, against a LoRa link budget of around 150 dB. Check it with the range test anyway.
+
+Further ways to shrink it:
 
 | Change | Saves |
 |---|---|
-| Battery sized to the measured current. The design doc estimates about 975 mAh a week with the LNA bypassed, so a 1500 mAh pouch (about 8 × 40 × 50) gives margin | about 3 mm depth, and some width |
-| 5 V coil straight off the cell, if the sear's margin allows. No boost converter, smaller capacitor | the cap and boost block |
-| Heltec without the OLED | about 6 mm of board height (10.7 to about 5) |
-| Shorter 915 MHz antenna (a chip or a smaller flexible antenna) | box height, at the cost of range; check against the 1000 m link budget |
+| Heltec without the OLED, or a custom board (about 35 × 25 × 4) | about 6 mm of depth |
+| 5 V coil straight off the cell, if the sear's margin allows. No boost converter | the cap and boost board |
 
 ## 5. Firmware hooks
 

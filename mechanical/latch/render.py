@@ -129,16 +129,21 @@ def box_views():
     W, H, D = el.outer_size()
     title = f"Whole Scotch box, about {W:.0f} x {H:.0f} x {D:.0f} mm (shell translucent)"
     labels = [
-        ("Heltec V4", (el.BOARD[0] + 45, el.BOARD[1] + 4, el.BOARD[2] + 10.7)),
-        ("3000 mAh LiPo (behind)", (el.BATT[0] + 3, el.BATT[1] + 30, el.BATT[2] + 10)),
-        ("915 MHz FPC antenna", (el.ANT[0], el.ANT[1] + 60, el.ANT[2] + 20)),
-        ("2200 uF cap + boost", (el.BOARD[0] + 10, el.BOARD[1] + 18, el.BOARD[2] + 25)),
-        ("latch", (10, 0, p_stack())),
-        ("tape loop exits here", (-5, -18, 14)),
+        ("Heltec V4 (behind latch)", (el.BOARD[0] + 50, el.BOARD[1] + 20, el.BOARD[2])),
+        ("1500 mAh LiPo (back)", (el.BATT[0] + 48, el.BATT[1] + 30, el.BATT[2])),
+        ("915 MHz helical antenna", (el.ANT[0], el.ANT[1] + el.ANT_L, el.ANT[2])),
+        ("1000 uF cap + boost", (el.BOARD[0] + 18, el.BOARD[1] + el.BOARD_DIM[1] + 6, el.BOARD[2] + 5)),
+        ("latch", (13, -9, p_stack())),
+        ("tape loop exits here", (-5, -18, 10)),
     ]
     render(inside + shell, os.path.join(RENDERS, "box_iso.png"), view=(-35, 25), title=title, labels=labels)
-    render(inside, os.path.join(RENDERS, "box_front.png"), view=(0, 0), size=(1400, 1400),
-           title="Box layout from the front, shell hidden", labels=labels[:5])
+    render(inside, os.path.join(RENDERS, "box_front.png"), view=(-90, 0), size=(1400, 1100),
+           title="Side view from the left, shell hidden: latch, then board, then battery",
+           labels=[("1500 mAh LiPo", (0, el.BATT[1] + 2, el.BATT[2] + 4)),
+                   ("Heltec V4", (0, el.BOARD[1] + 3, el.BOARD[2] + 3)),
+                   ("1000 uF cap + boost", (0, el.BOARD[1] + el.BOARD_DIM[1] + 12, el.BOARD[2] + 6)),
+                   ("helical antenna", (el.ANT[0], el.ANT[1] + 14, el.ANT[2] + 3)),
+                   ("12 mm tape loop", (-5, -24, p_stack() - 6))])
 
 
 def p_stack():

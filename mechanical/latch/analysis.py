@@ -131,11 +131,11 @@ def bend_strain(radius_mm, plies=1):
 
 # ----------------------------------------------------------------------------- 4. drive energy
 COIL_R = 40.0      # ohm, Adafruit 412 / JF-0530B 12 V coil (0.3 A)
-CAP_F = 2200e-6
+CAP_F = 1000e-6
 CAP_V = 20.0
 BOOST_EFF = 0.8
 VBAT = 3.7
-BATT_MAH = 3000.0  # ASSUMED 18650-class cell
+BATT_MAH = 1500.0  # 803450-size pouch
 
 
 def drive_numbers():
@@ -176,7 +176,7 @@ def main():
         print(f"| {name} | {st:.1f} mm | {f:.2f} N | {a12:.2f} N | {a20:.2f} N | {max_releasable(a12, d):.0f} N | {max_releasable(a20, d):.0f} N |")
 
     print("\n## 3. TESA loop\n")
-    for turns in (1, 2, 3, 4):
+    for turns in (2, 3, 4, 5, 6):
         per_ply, raw, kd = loop_strength(turns)
         print(f"{turns} turn(s): {2*turns} plies, raw {raw:.0f} N, after x{KNOCKDOWN} knockdown {kd:.0f} N, "
               f"SF on {DESIGN_RELEASE_N:.0f} N = {kd/DESIGN_RELEASE_N:.1f}")

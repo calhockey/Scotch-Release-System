@@ -8,11 +8,11 @@ the origin.
 import math
 
 # --- Strike: tape only. A TESA loop wound round a toggle of rolled TESA -------
-TAPE_W = 20.0        # TESA 4590/4591 width as used
+TAPE_W = 12.0        # TESA 4590/4591 width as used (Cal, 2026-12-12: go down to 12 mm)
 TAPE_T = 0.105       # TESA 4590 total thickness (datasheet 105 um; 4591 is 115 um)
-TOGGLE_D = 7.0       # toggle: TESA rolled tight into a 7 mm, 20 mm wide plug inside the loop.
+TOGGLE_D = 7.0       # toggle: TESA rolled tight into a 7 mm plug, as wide as the tape, inside the loop.
                      # The catch cradles it across its full width, so it never has to resist bending
-LOOP_TURNS = 3
+LOOP_TURNS = 5      # 12 mm tape is 300 N per ply: 5 turns = 10 plies = 3 kN raw
 STRIKE_D = TOGGLE_D + 2 * LOOP_TURNS * TAPE_T  # toggle + wrapped loop: what the catch grips
 LOOP_DROP = 22.0     # toggle centre to webbing centre
 
