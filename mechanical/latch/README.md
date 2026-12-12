@@ -2,7 +2,11 @@
 
 A concept model and first-pass engineering numbers for the Scotch release, based on a cabinet-style electric lock: a spring-loaded rotary catch, held shut by a pawl, tripped by a short solenoid pulse. It holds with no power (fail-secure) and only uses the battery to release.
 
-The "strike" that the catch grabs is a loop of **TESA filament tape, 20 mm wide**, wound round the highline webbing. The loop gets a small rigid stirrup (a 5 mm steel bar for the catch, a 12 mm spool for the tape) rather than going into the catch bare. Section 3 explains why.
+The strike is **tape only**. A loop of **TESA filament tape, 20 mm wide**, is wound round the highline webbing. At its top end it wraps a 7 mm toggle of tightly rolled TESA. The catch is a 22 mm wide drum, so it cradles the toggle and loop across the full tape width. After release, only tape is left on the highline.
+
+The mechanism plate is **57 × 39 mm**, and the stack is 28 mm deep (set by the 22 mm drum). The earlier stirrup version was 78 × 70 mm. From the plate top to the bottom of the loop is about 54 mm.
+
+For the whole box, the latch is no longer the biggest part. The Heltec V4 board (about 51 × 25 mm) and the battery set the outline, so the latch can sit beside them in a box about 60 × 45 × 30 mm. A flat LiPo pouch would keep it that small; an 18650 cell would add length. The thin web between the catch slot and the 3 mm pivot shaft (about 1.5 mm) is the first thing to beef up when this goes to metal.
 
 | Latched | Released |
 |---|---|
@@ -17,7 +21,7 @@ The "strike" that the catch grabs is a loop of **TESA filament tape, 20 mm wide*
 | File | What it is |
 |---|---|
 | `params.py` | Every dimension, in one place |
-| `latch_model.py` | CadQuery model. `python3 latch_model.py` writes `out/` (STEP assembly and STLs of the catch, pawl, base plate and stirrup body) and the renders |
+| `latch_model.py` | CadQuery model. `python3 latch_model.py` writes `out/` (STEP assembly and STLs of the catch, pawl and base plate) and the renders |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
 | `analysis.py` | Loads, release force, tape strength and drive energy. `python3 analysis.py` prints the tables below and draws the charts |
 
@@ -27,14 +31,14 @@ This is a concept model to check proportions and kinematics, not a manufacturing
 
 ## How it works
 
-1. **Arm by hand:** push the stirrup bar up the entry channel. It drives the catch round about 38° (clockwise in the front view) until the pawl drops into the notch. The latch switch closes.
+1. **Arm by hand:** push the tape toggle up through the mouth in the bottom of the box. It drives the catch round about 20° (clockwise in the front view) until the pawl drops into the notch. The latch switch closes.
 2. **Hold:** the line load pulls the bar down and tries to turn the catch back (counter-clockwise). The pawl is a short strut bearing on a radial face of the notch. The strut leans 3° past neutral, so the load presses the pawl *into* the notch. Vibration or shock load can't shake it open. Holding needs no current.
-3. **Fire:** the solenoid pulls the pawl tail up about 4.7 mm. The tip lifts 2.2 mm clear of the 1.8 mm notch, the load (helped by the catch spring when the load is small) spins the catch open, and the stirrup and loop drop out with the webbing. The switch opens, which confirms the release.
+3. **Fire:** the solenoid stands beside the catch and pushes the pawl tail up about 4.4 mm. The tip lifts 2.2 mm clear of the 1.8 mm notch, the load (helped by the catch spring when the load is small) spins the catch open, and the toggle and loop drop out with the webbing. The switch opens, which confirms the release.
 
 The lever ratios do the work:
 
-- The load acts 5 mm from the catch pivot, and the pawl holds it 14 mm out, so the pawl only sees **0.36 ×** the line load. In the cabinet lock in the photo the two radii look about equal (1 ×).
-- The pawl tip is 12 mm from its pivot, and the solenoid pulls 26 mm out, a 2.2 × gain on the solenoid.
+- The load acts 5 mm from the catch pivot, and the pawl holds it 13 mm out, so the pawl only sees **0.38 ×** the line load. In the cabinet lock in the photo the two radii look about equal (1 ×).
+- The pawl tip is 10 mm from its pivot, and the solenoid pushes 20 mm out, a 2 × gain on the solenoid.
 
 ## 1. Loads on one Scotch
 
@@ -67,27 +71,27 @@ solenoid   F_s = N × r_p × (μ + tan β) / r_s + pawl spring
 | Design | Pawl load at 300 N | Solenoid force at 300 N | Max release with a 5 N solenoid | Max release, overdriven (~14 N) |
 |---|---|---|---|---|
 | A: cabinet lock as bought (estimated) | 300 N | 62 N | 17 N | 61 N |
-| **B: this model, sliding pawl** (μ 0.15, β 3°) | 107 N | 11 N | 120 N | 386 N |
-| **C: B + roller on the pawl tip** (μ 0.02) | 107 N | 4.6 N | 335 N | 1080 N |
-| D: B + 3-ring stage, 1:15 | 7 N | 1.7 N | 1800 N | 5800 N |
+| **B: this model, sliding pawl** (μ 0.15, β 3°) | 115 N | 12.7 N | 103 N | 331 N |
+| **C: B + roller on the pawl tip** (μ 0.02) | 115 N | 5.2 N | 287 N | 926 N |
+| D: B + 3-ring stage, 1:15 | 8 N | 1.8 N | 1540 N | 4970 N |
 
 ![release force](renders/release_force.png)
 
 What the numbers say:
 
 - **An off-the-shelf cabinet lock will stall under load.** It releases a couple of kg at most. That matches how those locks behave when a door is pushed against them. Use one to learn the mechanism, but not on the line.
-- **Geometry gives about 6× for free** (design B). On its own that still needs overdrive at 300 N.
-- **A roller on the pawl tip is the cheapest big win** (design C): a 3 mm hardened dowel or an MR63 bearing riding on the notch face. With it, a small 12 V solenoid releases 300 N even without overdrive, and with about 3× margin when overdriven. **Recommended baseline: C.**
+- **Geometry gives about 5× for free** (design B). On its own that still needs overdrive at 300 N.
+- **A roller on the pawl tip is the cheapest big win** (design C): a 3 mm hardened dowel or an MR63 bearing riding on the notch face. With it, a small 12 V solenoid releases just under 300 N without overdrive, and about 900 N (3× margin) when overdriven. **Recommended baseline: C, overdriven.** The compact layout costs about 10 % of force compared with the bigger first version; a 22 mm pawl tail would win it back for 2 mm more width.
 - **A 3-ring stage (D)** makes the latch nearly load-independent, but it adds parts and height that hang on the highline side. Keep it in reserve in case bench tests of C stall or the measured loads are higher.
 - Don't set the pawl angle β to zero or negative to save force. With zero or negative β, tolerance or wear can let the load push the pawl open by itself.
 
-Solenoid assumption: a JF-0530B-class open-frame push/pull unit, 12 V at about 1 A. It is listed at 5 N at 10 mm stroke; the model uses 5 N at the 4.7 mm stroke this geometry needs. Measure the real force at 5 mm on a scale before trusting any of the above.
+Solenoid assumption: a JF-0530B-class open-frame push/pull unit, 12 V at about 1 A, used as a push. It is listed at 5 N at 10 mm stroke; the model uses 5 N at the 4.4 mm stroke this geometry needs. Measure the real force at 5 mm on a scale before trusting any of the above.
 
 ## 3. The TESA loop
 
 Datasheet values: [tesa 4590](https://www.tesa.com/en/industry/tesa-4590.html) is 105 µm thick with 250 N/cm tensile strength. [tesa 4591](https://www.tesa.com/en/industry/tesa-4591.html) is 115 µm, 250 N/cm, with 4 % elongation at break. Both have glass filament in a PET film. **At 20 mm wide that is 500 N per ply.**
 
-| Full turns round spool and webbing | Plies in tension | Raw strength | After ×0.35 knockdown | Safety factor on 300 N |
+| Full turns round toggle and webbing | Plies in tension | Raw strength | After ×0.35 knockdown | Safety factor on 300 N |
 |---|---|---|---|---|
 | 1 | 2 | 1000 N | 350 N | 1.2 |
 | 2 | 4 | 2000 N | 700 N | 2.3 |
@@ -100,20 +104,22 @@ The 0.35 knockdown is an assumption that lumps together bends, creep at the over
 
 | Bent round | Strain | Verdict |
 |---|---|---|
-| 12 mm spool (R 6) | 0.9 % | fine |
-| 5 mm catch bar (R 2.5) | 2.1 % | marginal, and it flexes every time the catch opens |
+| 7 mm rolled-tape toggle (R 3.5) | 1.5 % | fine |
 | Edge of one webbing (R ≈ 1) | 5.2 % | **filaments crack while you wrap it** |
 | Edge of main + backup stacked (R ≈ 2) | 2.6 % | marginal |
 | A fold or crease | very large | **filaments snap** |
 
 That leads to these rules:
 
-- **Never put bare tape in the catch.** The catch works on a steel bar. The tape only wraps the 12 mm spool, which has flanges to keep the 20 mm tape square.
-- **Wind the loop as a continuous coil**, at least 3 full turns round the spool and the webbing, finishing with a 50 mm overlap. Load is then carried by the filaments, not the adhesive. Adhesive alone creeps under constant load, and it won't stick well to dirty nylon or polyester anyway.
+- **Never let the loop go into the catch as a bare fold.** The toggle keeps the radius at 3.5 mm, and the 22 mm drum supports it across the whole width. Because the drum carries the full width, the toggle never has to resist bending, so a tight roll of the same tape is enough. Bearing pressure on the drum is low: 2 MPa at 300 N and 6.6 MPa at 1000 N.
+- **Wind the loop as a continuous coil**, at least 3 full turns round the toggle and the webbing, finishing with a 50 mm overlap. Load is then carried by the filaments, not the adhesive. Adhesive alone creeps under constant load, and it won't stick well to dirty nylon or polyester anyway.
 - **Pad the webbing edges** (a strip of rubber or a folded layer of tape under the wrap), or wrap main and backup together, so the tape never turns round a 1 mm edge.
 - Keep the legs short and flat (laminated to each other) so they can't flop and crease in the wind.
 
-**Open question:** the stirrup and loop go with the highline after release. That conflicts with the earlier goal of leaving nothing on the highline. The stirrup body is printable and weighs a few grams (only the bar is steel), but it is a hard item on the line. One option is to make the spool and links smooth, ride them on the top of the webbing, and collect them with the dogbones.
+**What's left on the line:** only the loop and its toggle, both tape. They come off when the dogbones are collected, or they can stay on as a marker.
+
+- **Tape on the catch:** tape sliding on a plastic drum has more friction than steel (μ about 0.3 to 0.4). The load still opens the catch, with about 2× margin (5 mm arm against about 2.6 mm of friction arm), and the catch spring helps. Polish the slot, or line it with a strip of PTFE tape.
+- **Webbing edges:** the bend table above still applies. Pad the edges, or wrap main and backup together.
 
 ## 4. Solenoid drive and battery
 
@@ -146,6 +152,6 @@ The boost option fits the arm/fire protocol in [PR 2](https://github.com/calhock
 ## Next steps on the bench
 
 1. Measure the solenoid's pull force at a 5 mm stroke, at 12 V and with a 20 V capacitor dump.
-2. Print the catch, pawl and plate (PETG or nylon is fine for a test; the production parts should be steel or hardened at the notch and the pawl tip). Hang weights from the stirrup and find the stall load, with and without a roller on the pawl tip.
-3. Break-test TESA loops: 2, 3 and 4 turns round the spool and a webbing pair.
+2. Print the catch, pawl and plate (PETG or nylon is fine for a test; the production parts should be steel or hardened at the notch and the pawl tip). Hang weights from a tape loop and find the stall load, with and without a roller on the pawl tip.
+3. Break-test TESA loops with rolled-tape toggles: 2, 3 and 4 turns round a webbing pair. Check that the toggle doesn't crush or pull through the drum slot.
 4. Measure the dogbone load on a real rig, before and after tensioning the mainline.

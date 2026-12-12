@@ -7,54 +7,53 @@ the origin.
 
 import math
 
-# --- Strike: rigid stirrup that the tape loop wraps around -------------------
-BAR_D = 5.0          # steel catch bar the rotary catch grabs (dia)
-SPOOL_D = 12.0       # spool the TESA loop wraps around (dia). Big radius keeps glass filaments below their bend-strain limit
-STIRRUP_PITCH = 26.0 # catch-bar centre to spool centre
-LINK_T = 2.5         # stirrup side link thickness
+# --- Strike: tape only. A TESA loop wound round a toggle of rolled TESA -------
 TAPE_W = 20.0        # TESA 4590/4591 width as used
 TAPE_T = 0.105       # TESA 4590 total thickness (datasheet 105 um; 4591 is 115 um)
+TOGGLE_D = 7.0       # toggle: TESA rolled tight into a 7 mm, 20 mm wide plug inside the loop.
+                     # The catch cradles it across its full width, so it never has to resist bending
+LOOP_TURNS = 3
+STRIKE_D = TOGGLE_D + 2 * LOOP_TURNS * TAPE_T  # toggle + wrapped loop: what the catch grips
+LOOP_DROP = 22.0     # toggle centre to webbing centre
 
 # --- Housing stack (Z) -------------------------------------------------------
-BASE_T = 3.0
-CATCH_T = 5.0
+BASE_T = 2.5
 GAP = 0.5
-COVER_T = 3.0
-Z_CATCH = BASE_T + GAP                     # bottom of catch/pawl layer
-Z_COVER = Z_CATCH + CATCH_T + GAP          # bottom of cover plate
-STACK_T = Z_COVER + COVER_T                # 12 mm
+CATCH_T = TAPE_W + 2.0   # the catch is a drum as wide as the tape, so it cradles the whole loop
+PAWL_T = 5.0             # pawl sits in the first 5 mm next to the base plate
+COVER_T = 2.5
+Z_CATCH = BASE_T + GAP
+Z_COVER = Z_CATCH + CATCH_T + GAP
+STACK_T = Z_COVER + COVER_T
 
 # --- Rotary catch ------------------------------------------------------------
-CATCH_R = 14.0          # catch outer radius = radius of the locking notch (r_c)
+CATCH_R = 13.0          # catch outer radius = radius of the locking notch (r_c)
 CHANNEL_X = -5.0        # entry channel centreline offset from the catch pivot (a)
-BAR_Y_CLOSED = -3.0     # bar centre height when latched
-NOTCH_ANGLE = 20.0      # deg, where the pawl engages the catch rim when latched
+BAR_Y_CLOSED = -5.5     # toggle centre height when latched
+NOTCH_ANGLE = 30.0      # deg, where the pawl engages the catch rim when latched
 NOTCH_DEPTH = 1.8
 
 # --- Pawl ----------------------------------------------------------------------
-PAWL_ARM = 12.0         # pawl pivot to tip contact (r_p)
-PAWL_TAIL = 26.0        # pawl pivot to solenoid pin (r_s)
-PAWL_W = 6.0
-PAWL_LOCK_ANGLE = 3.0  # deg the strut leans past neutral so load pushes the pawl IN (never out)
-PAWL_RELEASE_ROT = 10.5 # deg CCW: tip lifts 12*sin(10.5) = 2.2 mm, notch is 1.8 mm
+PAWL_ARM = 10.0         # pawl pivot to tip contact (r_p)
+PAWL_TAIL = 20.0        # pawl pivot to solenoid pin (r_s)
+PAWL_W = 5.0
+PAWL_LOCK_ANGLE = 3.0   # deg the strut leans past neutral so load pushes the pawl IN (never out)
+PAWL_RELEASE_ROT = 12.7 # deg CCW: tip lifts 10*sin(12.7) = 2.2 mm, notch is 1.8 mm
 
-# --- Solenoid (JF-0530B class open-frame push/pull) ---------------------------
-SOL_BODY = (13.0, 27.0, 14.0)  # x, y, z of frame
+# --- Solenoid (JF-0530B class open-frame push/pull, used as PUSH from below the tail)
+SOL_BODY = (13.0, 20.0, 11.0)  # x, y, z of frame
+SOL_GAP = 5.0                  # tail pin to top of frame
 SOL_PLUNGER_D = 4.5
 
 # --- Plate outline -------------------------------------------------------------
-PLATE_X = (-30.0, 48.0)
-PLATE_Y = (-18.0, 52.0)
-
-# Stirrup links sit outside the housing, spaced to clear the 20 mm tape
-LINK_GAP = TAPE_W + 3.0               # inner spacing between links
-Z_LINK_IN = STACK_T / 2 - LINK_GAP / 2 # inner face of the -Z link
+PLATE_X = (-22.0, 35.0)
+PLATE_Y = (-15.0, 24.0)
 
 
 def catch_open_rot():
     """Catch rotation (deg CCW) from latched to open. The slot is radial, so the
-    catch angle follows the bar as it slides along the entry channel; it is
-    open when the bar reaches the catch rim."""
+    catch angle follows the toggle as it slides along the entry channel; it is
+    open when the toggle reaches the catch rim."""
     th_closed = math.atan2(BAR_Y_CLOSED, CHANNEL_X)
     y_open = -math.sqrt(CATCH_R**2 - CHANNEL_X**2)
     th_open = math.atan2(y_open, CHANNEL_X)

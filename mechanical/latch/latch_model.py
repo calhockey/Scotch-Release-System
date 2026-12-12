@@ -1,9 +1,10 @@
 """Parametric CadQuery model of the Scotch solenoid latch.
 
-A rotary catch held by a spring pawl, tripped by a pull solenoid, modelled on a
-cabinet-style electric lock. The "strike" is a small rigid stirrup: the catch
-grabs its 5 mm steel bar, and a loop of TESA filament tape (20 mm wide) wraps
-its 12 mm spool and the highline webbing.
+A rotary catch held by a spring pawl, tripped by a solenoid, modelled on a
+cabinet-style electric lock. The strike is tape only: a loop of TESA filament
+tape (20 mm wide) wound round the highline webbing and round a 7 mm toggle of
+rolled TESA. The catch is a drum as wide as the tape, so it cradles the loop
+across its full width. Only tape is left on the highline after release.
 
     python3 latch_model.py           # writes STEP/STL to out/ and PNG renders to renders/
 
@@ -70,25 +71,32 @@ def base_plate():
         .rect(x1 - x0, y1 - y0)
         .extrude(p.BASE_T)
         .edges("|Z")
-        .fillet(4)
+        .fillet(3)
     )
-    # entry channel for the catch bar, from the bottom edge up to the latched bar
-    bx, by = p.bar_closed()
-    w = p.BAR_D + 1.0
-    chan = slot2d(cq.Workplane("XY"), (bx, y0 - 5), (bx, by), w).extrude(p.STACK_T + 1)
-    plate = plate.cut(chan)
     # pivots and dogbone hole
     px, py = p.pawl_pivot()
     plate = plate.cut(
         cq.Workplane("XY").pushPoints([(0, 0), (px, py)]).circle(1.6).extrude(p.BASE_T)
     )
-    plate = plate.cut(cq.Workplane("XY").center(14, 44).slot2D(14, 6).extrude(p.BASE_T))
+    plate = plate.cut(cq.Workplane("XY").center(-6.5, 18.5).slot2D(9, 4.5).extrude(p.BASE_T))  # dogbone
     return plate
 
 
 def cover_plate():
-    c = base_plate().translate((0, 0, p.Z_COVER))
-    return c
+    return base_plate().translate((0, 0, p.Z_COVER))
+
+
+def bottom_wall():
+    """Wall along the bottom of the box with a mouth for the toggle."""
+    x0, x1 = p.PLATE_X
+    y0 = p.PLATE_Y[0]
+    bx, _ = p.bar_closed()
+    w = p.STRIKE_D + 1.2
+    wp = cq.Workplane("XY").workplane(offset=p.BASE_T)
+    h = 1.6
+    left = wp.center((x0 + 1 + bx - w / 2) / 2, y0 + h / 2).rect(bx - w / 2 - x0 - 1, h).extrude(p.Z_COVER - p.BASE_T)
+    right = wp.center((bx + w / 2 + x1 - 1) / 2, y0 + h / 2).rect(x1 - 1 - bx - w / 2, h).extrude(p.Z_COVER - p.BASE_T)
+    return left.union(right)
 
 
 def catch():
@@ -96,7 +104,7 @@ def catch():
     bx, by = p.bar_closed()
     r_bar = math.hypot(bx, by)
     th_bar = math.atan2(by, bx)
-    w = p.BAR_D + 0.6
+    w = p.STRIKE_D + 0.6
     wp = cq.Workplane("XY").workplane(offset=p.Z_CATCH)
     body = wp.circle(p.CATCH_R).extrude(p.CATCH_T)
     # radial slot that captures the bar
@@ -119,11 +127,11 @@ def catch():
     lobe_a = math.radians(150)
     lobe = (
         wp.center(p.CATCH_R * math.cos(lobe_a), p.CATCH_R * math.sin(lobe_a))
-        .circle(3.0)
-        .extrude(p.CATCH_T)
+        .circle(2.5)
+        .extrude(p.PAWL_T)
     )
     body = body.union(lobe)
-    body = body.cut(wp.circle(2.0).extrude(p.CATCH_T))  # pivot hole
+    body = body.cut(wp.circle(1.6).extrude(p.CATCH_T))  # 3 mm pivot shaft
     return body
 
 
@@ -135,8 +143,8 @@ def pawl():
     dx, dy = p.notch_force_dir()
     T = p.pawl_tail()
     wp = cq.Workplane("XY").workplane(offset=p.Z_CATCH)
-    arm = slot2d(wp, P, (E[0] + 2.5 * dx, E[1] + 2.5 * dy), p.PAWL_W).extrude(p.CATCH_T)
-    tail = slot2d(wp, P, T, p.PAWL_W).extrude(p.CATCH_T)
+    arm = slot2d(wp, P, (E[0] + 2.5 * dx, E[1] + 2.5 * dy), p.PAWL_W).extrude(p.PAWL_T)
+    tail = slot2d(wp, P, T, p.PAWL_W).extrude(p.PAWL_T)
     body = arm.union(tail)
     # square the tip so it sits flat on the radial notch face
     ang = math.degrees(math.atan2(dy, dx))
@@ -144,67 +152,61 @@ def pawl():
         wp.center(E[0] + 1.2 * dx, E[1] + 1.2 * dy)
         .transformed(rotate=(0, 0, ang))
         .rect(3.0, p.PAWL_W)
-        .extrude(p.CATCH_T)
+        .extrude(p.PAWL_T)
     )
     body = body.union(tipblk)
-    body = body.cut(wp.pushPoints([P, T]).circle(1.6).extrude(p.CATCH_T))
+    body = body.cut(wp.pushPoints([P, T]).circle(1.6).extrude(p.PAWL_T))
     # cut the catch's rim out of the tip so the parts do not overlap
     body = body.cut(cq.Workplane("XY").circle(p.CATCH_R + 0.15).extrude(p.STACK_T))
     return body
 
 
 def solenoid():
-    """JF-0530B-class open-frame pull solenoid above the pawl tail."""
+    """JF-0530B-class open-frame solenoid, standing beside the catch and
+    pushing the pawl tail up from below."""
     T = p.pawl_tail()
     sx, sy, sz = p.SOL_BODY
-    y_bot = T[1] + 7.0
+    y_top = T[1] - p.SOL_GAP
+    yc = y_top - sy / 2
     frame = (
-        cq.Workplane("XY")
-        .workplane(offset=p.BASE_T)
-        .center(T[0], y_bot + sy / 2)
-        .rect(sx, sy)
-        .extrude(sz)
+        cq.Workplane("XY").workplane(offset=p.BASE_T)
+        .center(T[0], yc).rect(sx, sy).extrude(sz)
     )
     win = (
-        cq.Workplane("XY")
-        .workplane(offset=p.BASE_T + 1.2)
-        .center(T[0], y_bot + sy / 2)
-        .rect(sx + 2, sy - 2.4)
-        .extrude(sz - 2.4)
+        cq.Workplane("XY").workplane(offset=p.BASE_T + 1.2)
+        .center(T[0], yc).rect(sx + 2, sy - 2.4).extrude(sz - 2.4)
     )
     frame = frame.cut(win)
     coil = (
-        cq.Workplane("XZ", origin=(0, y_bot + 1.2, 0))
+        cq.Workplane("XZ", origin=(0, y_top - 1.2, 0))
         .center(T[0], p.BASE_T + sz / 2)
-        .circle(5.8)
-        .extrude(-(sy - 2.4))
+        .circle(min(sx, sz) / 2 - 0.6)
+        .extrude(sy - 2.4)
     )
     return frame, coil
 
 
 def plunger(lift=0.0):
     T = p.pawl_tail()
-    zc = p.Z_CATCH + p.CATCH_T / 2
-    y0 = T[1] + lift - 1.0
+    zc = p.BASE_T + p.SOL_BODY[2] / 2
+    y_top = T[1] + lift - 1.5
     rod = (
-        cq.Workplane("XZ", origin=(0, y0, 0))
+        cq.Workplane("XZ", origin=(0, y_top, 0))
         .center(T[0], zc)
         .circle(p.SOL_PLUNGER_D / 2)
-        .extrude(-(16.0))
+        .extrude(p.SOL_GAP + 8.0 - 1.5)
     )
-    pin = cq.Workplane("XY").center(T[0], T[1] + lift).circle(1.5).extrude(p.STACK_T)
-    return rod.union(pin)
+    pad = cq.Workplane("XY").workplane(offset=p.Z_CATCH).center(T[0], T[1] + lift - 3.0).rect(6, 2).extrude(p.PAWL_T)
+    return rod.union(pad)
 
 
 def springs():
     """Torsion springs on the catch and pawl pivots, shown as coils of wire."""
     out = []
     P = p.pawl_pivot()
-    for c, r in [((0, 0), 4.0), (P, 3.2)]:
+    for c, r, z in [((0, 0), 4.0, p.Z_COVER + p.COVER_T + 0.5), (P, 3.0, p.Z_CATCH + p.PAWL_T + 0.6)]:
         for k in range(3):
-            out.append(
-                cq.Solid.makeTorus(r, 0.45, pnt=cq.Vector(c[0], c[1], p.Z_COVER + p.COVER_T + 0.5 + 0.9 * k))
-            )
+            out.append(cq.Solid.makeTorus(r, 0.45, pnt=cq.Vector(c[0], c[1], z + 0.9 * k)))
     return out
 
 
@@ -213,98 +215,61 @@ def pivots():
     return (
         cq.Workplane("XY")
         .pushPoints([(0, 0), P])
-        .circle(1.95)
+        .circle(1.5)
         .extrude(p.STACK_T)
         .union(cq.Workplane("XY").pushPoints([(0, 0), P]).circle(3.0).extrude(-0.8))
     )
 
 
 def microswitch():
+    """Subminiature switch (about 13 x 6 x 6.5 mm) left of the catch, pressed
+    by the catch lobe when latched."""
     a = math.radians(150)
     lx, ly = (p.CATCH_R + 3.0) * math.cos(a), (p.CATCH_R + 3.0) * math.sin(a)
     body = (
-        cq.Workplane("XY")
-        .workplane(offset=p.BASE_T)
-        .center(lx - 4.0, ly + 11.0)
-        .rect(10.0, 19.8)
-        .extrude(6.4)
+        cq.Workplane("XY").workplane(offset=p.BASE_T)
+        .center(lx - 2.0, ly + 8.5).rect(5.8, 12.8).extrude(6.5)
     )
     lever = (
-        cq.Workplane("XY")
-        .workplane(offset=p.Z_CATCH + 1)
-        .center(lx - 0.5, ly + 4)
-        .rect(1.0, 10.0)
-        .extrude(3.0)
+        cq.Workplane("XY").workplane(offset=p.Z_CATCH + 1)
+        .center(lx + 0.3, ly + 3.0).rect(0.8, 6.0).extrude(3.0)
     )
     return body, lever
 
 
-def stirrup():
-    """Rigid strike: 5 mm steel catch bar, two side links, 12 mm spool."""
+def toggle_tape_and_webbing(drop=0.0):
+    """Rolled-TESA toggle, the TESA loop wound round it and both webbings
+    (main + backup), and the webbing."""
     bx, by = p.bar_closed()
-    sx, sy = bx, by - p.STIRRUP_PITCH
-    z_in = p.Z_LINK_IN
-    z_out = p.Z_LINK_IN + p.LINK_GAP
-    bar = (
-        cq.Workplane("XY")
-        .workplane(offset=z_in - p.LINK_T)
-        .center(bx, by)
-        .circle(p.BAR_D / 2)
-        .extrude(p.LINK_GAP + 2 * p.LINK_T)
-    )
-    spool = (
-        cq.Workplane("XY")
-        .workplane(offset=z_in)
-        .center(sx, sy)
-        .circle(p.SPOOL_D / 2)
-        .extrude(p.LINK_GAP)
-    )
-    # flanges keep the tape centred on the spool
-    for z in (z_in, z_out - 1.0):
-        spool = spool.union(
-            cq.Workplane("XY").workplane(offset=z).center(sx, sy).circle(p.SPOOL_D / 2 + 1.5).extrude(1.0)
-        )
-    links = None
-    for z in (z_in - p.LINK_T, z_out):
-        l = slot2d(cq.Workplane("XY").workplane(offset=z), (bx, by), (sx, sy), p.SPOOL_D + 1).extrude(p.LINK_T)
-        links = l if links is None else links.union(l)
-    metal = bar
-    printed = spool.union(links)
-    return metal, printed
-
-
-def tape_and_webbing(drop=0.0, plies=4):
-    """TESA loop wound round the spool and both webbings (main + backup)."""
-    bx, by = p.bar_closed()
-    sx, sy = bx, by - p.STIRRUP_PITCH - drop
+    tx, ty = bx, by - drop
     web_w, web_t, n_web = 25.0, 1.8, 2
-    wy = sy - 55.0  # webbing pack centre
+    wy = ty - p.LOOP_DROP
     pack_h = n_web * web_t + 0.4
-    r = p.SPOOL_D / 2
-    pts = [(sx + r * math.cos(2 * math.pi * i / 48), sy + r * math.sin(2 * math.pi * i / 48)) for i in range(48)]
-    pts += [(sx - web_w / 2, wy - pack_h / 2), (sx + web_w / 2, wy - pack_h / 2),
-            (sx + web_w / 2, wy + pack_h / 2), (sx - web_w / 2, wy + pack_h / 2)]
+    z0 = p.Z_CATCH + (p.CATCH_T - p.TAPE_W) / 2
+    r = p.TOGGLE_D / 2
+    toggle = cq.Workplane("XY").workplane(offset=z0).center(tx, ty).circle(r).circle(0.6).extrude(p.TAPE_W)
+    pts = [(tx + r * math.cos(2 * math.pi * i / 48), ty + r * math.sin(2 * math.pi * i / 48)) for i in range(48)]
+    pts += [(tx - web_w / 2, wy - pack_h / 2), (tx + web_w / 2, wy - pack_h / 2),
+            (tx + web_w / 2, wy + pack_h / 2), (tx - web_w / 2, wy + pack_h / 2)]
     hull = convex_hull([(round(x, 4), round(y, 4)) for x, y in pts])
-    z0 = p.Z_LINK_IN + (p.LINK_GAP - p.TAPE_W) / 2
-    inner = cq.Workplane("XY").workplane(offset=z0).polyline(hull).close()
-    t = plies * p.TAPE_T
-    outer_solid = inner.offset2D(t, "arc").extrude(p.TAPE_W)
-    inner_solid = cq.Workplane("XY").workplane(offset=z0 - 1).polyline(hull).close().extrude(p.TAPE_W + 2)
-    loop = outer_solid.cut(inner_solid)
+    t = p.LOOP_TURNS * p.TAPE_T
+    outer = cq.Workplane("XY").workplane(offset=z0).polyline(hull).close().offset2D(t, "arc").extrude(p.TAPE_W)
+    inner = cq.Workplane("XY").workplane(offset=z0 - 1).polyline(hull).close().extrude(p.TAPE_W + 2)
+    loop = outer.cut(inner)
     webs = None
     for k in range(n_web):
         yk = wy - pack_h / 2 + 0.2 + web_t * (k + 0.5)
         w = (
             cq.Workplane("XY")
-            .workplane(offset=z0 + p.TAPE_W / 2 - 60)
-            .center(sx, yk)
+            .workplane(offset=z0 + p.TAPE_W / 2 - 50)
+            .center(tx, yk)
             .rect(web_w, web_t - 0.1)
-            .extrude(120)
+            .extrude(100)
             .edges("|Z")
             .fillet(0.8)
         )
         webs = w if webs is None else webs.union(w)
-    return loop, webs
+    return toggle, loop, webs
 
 
 # --------------------------------------------------------------------------- assembly
@@ -314,7 +279,7 @@ def build(state="latched", with_cover=False, with_tape=True):
     c_rot = p.catch_open_rot() if released else 0.0
     pw_rot = p.PAWL_RELEASE_ROT if released else 0.0
     lift = p.PAWL_TAIL * math.sin(math.radians(pw_rot))
-    drop = 30.0 if released else 0.0
+    drop = 16.0 if released else 0.0
 
     parts = []
     add = lambda n, s, c, a=1.0: parts.append((n, s.val() if hasattr(s, "val") else s, c, a))
@@ -332,12 +297,11 @@ def build(state="latched", with_cover=False, with_tape=True):
     sw, lever = microswitch()
     add("microswitch", sw, (0.1, 0.1, 0.1))
     add("switch_lever", lever, steel)
-    bar, printed = stirrup()
-    add("stirrup_bar", bar.translate((0, -drop, 0)), steel)
-    add("stirrup_body", printed.translate((0, -drop, 0)), (0.9, 0.9, 0.86))
+    add("bottom_wall", bottom_wall(), (0.16, 0.17, 0.2))
     if with_tape:
-        loop, webs = tape_and_webbing(drop)
-        add("tesa_loop", loop, (0.95, 0.8, 0.25), 0.95)
+        toggle, loop, webs = toggle_tape_and_webbing(drop)
+        add("tesa_toggle", toggle, (0.93, 0.88, 0.62))
+        add("tesa_loop", loop, (0.95, 0.75, 0.2))
         add("webbing", webs, (0.85, 0.15, 0.2))
     if with_cover:
         add("cover_plate", cover_plate(), (0.6, 0.75, 0.9), 0.25)
@@ -354,7 +318,6 @@ def export():
         "catch": catch(),
         "pawl": pawl(),
         "base_plate": base_plate(),
-        "stirrup_body": stirrup()[1],
     }
     for n, s in printable.items():
         cq.exporters.export(s, os.path.join(OUT, f"{n}.stl"))

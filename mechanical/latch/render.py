@@ -127,28 +127,27 @@ def main():
     P = p.pawl_pivot()
     T = p.pawl_tail()
     bx, by = p.bar_closed()
-    zc = p.Z_CATCH + p.CATCH_T
+    zc = p.Z_CATCH + p.PAWL_T
     labels = [
-        ("rotary catch", (-9, 9, zc)),
-        ("pawl", (P[0] + 8, P[1] + 3, zc)),
-        ("solenoid (pull)", (T[0] + 7, T[1] + 22, p.BASE_T + 14)),
-        ("latch switch", (-29, 30, p.BASE_T + 6.4)),
-        ("5 mm steel bar", (bx, by, p.Z_LINK_IN + p.LINK_GAP + p.LINK_T)),
-        ("12 mm spool", (bx + 6, by - p.STIRRUP_PITCH, p.Z_LINK_IN + p.LINK_GAP + p.LINK_T)),
-        ("TESA loop, 20 mm", (bx + 7, by - p.STIRRUP_PITCH - 28, p.Z_LINK_IN + p.LINK_GAP)),
-        ("main + backup webbing", (bx + 13, by - p.STIRRUP_PITCH - 55, p.Z_LINK_IN + p.LINK_GAP + 3)),
+        ("rotary catch (22 mm drum)", (3, -9, p.Z_COVER)),
+        ("pawl", (P[0] + 7, P[1] + 2, zc)),
+        ("solenoid (push)", (T[0] + 6.5, T[1] - 12, p.BASE_T + 11)),
+        ("latch switch", (-16, 21, p.BASE_T + 6.5)),
+        ("rolled-TESA toggle, 7 mm", (bx, by, p.Z_COVER)),
+        ("TESA loop, 20 mm, 3 turns", (bx + 7, by - p.LOOP_DROP / 2, p.Z_COVER)),
+        ("webbing (main + backup)", (bx + 13, by - p.LOOP_DROP, p.Z_COVER)),
     ]
     latched = lm.build("latched")
     released = lm.build("released")
-    frame = np.array([[p.PLATE_X[0] - 4, p.PLATE_Y[1] + 12, 0], [p.PLATE_X[1] + 44, by - p.STIRRUP_PITCH - 92, 25]])
-    render(latched, os.path.join(RENDERS, "front_latched.png"), view=(0, 0), size=(1300, 1500),
+    frame = np.array([[p.PLATE_X[0] - 4, p.PLATE_Y[1] + 8, 0], [p.PLATE_X[1] + 34, by - p.LOOP_DROP - 22, 25]])
+    render(latched, os.path.join(RENDERS, "front_latched.png"), view=(0, 0), size=(1400, 1300),
            title="Latched, cover off. No power needed to hold", labels=labels, frame=frame)
-    render(released, os.path.join(RENDERS, "front_released.png"), view=(0, 0), size=(1300, 1500),
+    render(released, os.path.join(RENDERS, "front_released.png"), view=(0, 0), size=(1400, 1300),
            title="Released. Pawl lifted, catch spun open, loop dropped", frame=frame)
     render(lm.build("latched", with_cover=True), os.path.join(RENDERS, "iso_latched.png"),
            view=(-40, 22), title="Latched, cover translucent: box hangs from the dogbone, loop holds the webbing")
-    render(lm.build("latched", with_tape=False), os.path.join(RENDERS, "iso_mechanism.png"),
-           view=(-28, 30), title="Mechanism detail (cover off)")
+    render([q for q in lm.build("latched") if q[0] not in ("webbing", "tesa_loop")], os.path.join(RENDERS, "iso_mechanism.png"),
+           view=(-28, 30), title="Mechanism (cover off), loop hidden to show the tape toggle in the catch")
 
 
 if __name__ == "__main__":

@@ -150,10 +150,13 @@ def main():
         print(f"{turns} turn(s): {2*turns} plies, raw {raw:.0f} N, after x{KNOCKDOWN} knockdown {kd:.0f} N, "
               f"SF on {DESIGN_RELEASE_N:.0f} N = {kd/DESIGN_RELEASE_N:.1f}")
     print("Bend strain in one ply (break at 4 %):")
-    for label, r in [("12 mm spool", 6.0), ("5 mm catch bar", 2.5), ("webbing edge, ~1 mm", 1.0),
+    for label, r in [("7 mm rolled-tape toggle", p.TOGGLE_D / 2), ("webbing edge, ~1 mm", 1.0),
                      ("main+backup pack edge, ~2 mm", 2.0)]:
         print(f"  {label}: {bend_strain(r)*100:.1f} %")
 
+    # toggle bearing on the catch slot, across the full tape width
+    proj = p.STRIKE_D * p.TAPE_W
+    print(f"Toggle bearing pressure at {DESIGN_RELEASE_N:.0f} N: {DESIGN_RELEASE_N/proj:.1f} MPa, at {DESIGN_HOLD_N:.0f} N: {DESIGN_HOLD_N/proj:.1f} MPa")
     print("\n## 4. Drive\n")
     d = drive_numbers()
     print(f"12 V coil, {CAP_F*1e6:.0f} uF charged to {CAP_V:.0f} V: {d['E']:.2f} J, peak {d['i_peak']:.2f} A, "
