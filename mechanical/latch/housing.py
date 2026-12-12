@@ -27,13 +27,14 @@ W = el.WALL
 INSERT_HOLE = 4.0   # M3 heat-set insert, 4.6 mm OD knurl, 5.7 mm long: 4.0 mm hole, 6.5 mm deep
 BOSS_D = 7.5
 SCREW_CLEAR = 3.4
+MOUTH_W = 20.0      # wide enough for the loop legs as they spread to the webbing
 
 X0, X1, Y0, Y1, Z0 = el.X0, el.X1, el.Y0, el.Y1, el.Z0
 ZF = p.Z_COVER                     # front face of the tub, where the cover sits
 ANT_WALL_X = p.PLATE_X[0] - 0.5    # inner wall that separates the antenna pocket from the latch bay
 
 # front cover screws, placed clear of the antenna, mouth, solenoid and latch switch
-FRONT_SCREWS = [(X1 - 2.5, Y1 - 2.5), (X1 - 2.5, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (-15.0, Y0 + 2.5)]
+FRONT_SCREWS = [(X1 - 2.5, Y1 - 2.5), (12.0, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (-20.0, Y0 + 2.5)]
 BACK_SCREWS = [(X0 + 2.5, Y0 + 2.5), (X1 - 2.5, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X1 - 2.5, Y1 - 2.5)]
 
 
@@ -78,18 +79,37 @@ def tub():
     t = t.cut(usb_port())
     # mouth for the toggle and loop in the floor, latch bay only
     bx, _ = p.bar_closed()
-    w = p.STRIKE_D + 1.5
+    w = MOUTH_W
     t = t.cut(box(bx - w / 2, bx + w / 2, Y0 - W - 1, Y0 + 0.1, p.BASE_T, ZF + 0.1))
     # small drain in the floor of the latch bay at the solenoid side
     t = t.cut(cq.Workplane("XZ", origin=(0, Y0 + 0.1, 0)).center(26.0, (p.BASE_T + ZF) / 2).circle(1.5).extrude(W + 0.2))
-    # dogbone lug on top, centred over the catch pin so the box hangs straight
-    lug = (
-        box(-7.0, 7.0, Y1 + W - 0.1, Y1 + W + 14.0, Z0 + 4.0, ZF - 2.0)
-        .edges("|Z").fillet(4)
-    )
-    hole = cq.Workplane("YZ").center(Y1 + W + 5.5, (Z0 + 4.0 + ZF - 2.0) / 2).slot2D(9.0, 6.0, 90).extrude(16).translate((-8, 0, 0))
-    t = t.union(lug).cut(hole)
+    # dogbone lug on top: a rib the full depth of the tub, with concave root
+    # fillets (no undercut at the junction), centred over the catch pin
+    t = t.union(lug())
     return t
+
+
+LUG_NECK = 14.0
+LUG_ROOT_R = 6.0
+LUG_HOLE_D = 6.0
+
+
+def lug():
+    """Profile in XY, extruded along Z over the tub depth. Cord or dogbone
+    passes front to back through the hole. Ligament above the hole: 4 mm."""
+    y0 = Y1 + W
+    zc0, zc1 = Z0 + 2.0, ZF - 2.0
+    hc = y0 + 8.0
+    wp = cq.Workplane("XY").workplane(offset=zc0)
+    body = wp.center(0, (y0 - 1 + hc) / 2).rect(LUG_NECK, hc - y0 + 1).extrude(zc1 - zc0)
+    body = body.union(wp.center(0, hc).circle(LUG_NECK / 2).extrude(zc1 - zc0))
+    for sgn in (-1, 1):
+        x_in, x_out = sgn * LUG_NECK / 2, sgn * (LUG_NECK / 2 + LUG_ROOT_R)
+        blk = box(min(x_in, x_out), max(x_in, x_out), y0 - 1, y0 + LUG_ROOT_R, zc0, zc1)
+        cut = cq.Workplane("XY").workplane(offset=zc0 - 1).center(x_out, y0 + LUG_ROOT_R).circle(LUG_ROOT_R).extrude(zc1 - zc0 + 2)
+        body = body.union(blk.cut(cut))
+    body = body.cut(cq.Workplane("XY").workplane(offset=zc0 - 1).center(0, hc).circle(LUG_HOLE_D / 2).extrude(zc1 - zc0 + 2))
+    return body
 
 
 def usb_centre():
@@ -115,7 +135,7 @@ def front_cover():
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).pushPoints([(0, 0), P]).circle(1.5).extrude(3.0))
     # leave the mouth open at the bottom edge
     bx, _ = p.bar_closed()
-    w = p.STRIKE_D + 1.5
+    w = MOUTH_W
     c = c.cut(box(bx - w / 2, bx + w / 2, Y0 - W - 1, Y0 + 0.1, ZF - 0.1, ZF + 1.0))
     return c
 

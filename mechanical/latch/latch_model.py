@@ -137,7 +137,7 @@ def catch():
     gap0, gap1 = p.Z_CATCH + p.CATCH_PLATE_T, p.Z_COVER - p.GAP - p.CATCH_PLATE_T
     body = body.cut(cq.Workplane("XY").workplane(offset=gap0).circle(p.CATCH_R + 6).extrude(gap1 - gap0))
     wg = cq.Workplane("XY").workplane(offset=gap0)
-    body = body.union(wg.circle(3.0).circle(1.6).extrude(gap1 - gap0))
+    body = body.union(wg.circle(2.7).circle(1.6).extrude(gap1 - gap0))
     body = body.union(wg.center(0, 9.0).circle(1.5).extrude(gap1 - gap0))
     return body
 
@@ -203,7 +203,7 @@ def plunger(lift=0.0):
         .circle(p.SOL_PLUNGER_D / 2)
         .extrude(p.SOL_GAP + 8.0 - 1.5)
     )
-    pad = cq.Workplane("XY").workplane(offset=p.Z_CATCH).center(T[0], T[1] + lift - 3.0).rect(6, 2).extrude(p.PAWL_T)
+    pad = cq.Workplane("XY").workplane(offset=p.Z_CATCH).center(T[0], T[1] + lift - 3.7).rect(6, 2).extrude(p.PAWL_T)
     return rod.union(pad)
 
 
@@ -254,7 +254,8 @@ def toggle_tape_and_webbing(drop=0.0):
     pack_h = n_web * web_t + 0.4
     z0 = p.Z_CATCH + (p.CATCH_T - p.TAPE_W) / 2
     r = p.TOGGLE_D / 2
-    toggle = cq.Workplane("XY").workplane(offset=z0).center(tx, ty).circle(r).circle(0.6).extrude(p.TAPE_W)
+    zt = p.Z_CATCH + (p.CATCH_T - p.TOGGLE_L) / 2
+    toggle = cq.Workplane("XY").workplane(offset=zt).center(tx, ty).circle(r).circle(0.6).extrude(p.TOGGLE_L)
     pts = [(tx + r * math.cos(2 * math.pi * i / 48), ty + r * math.sin(2 * math.pi * i / 48)) for i in range(48)]
     pts += [(tx - web_w / 2, wy - pack_h / 2), (tx + web_w / 2, wy - pack_h / 2),
             (tx + web_w / 2, wy + pack_h / 2), (tx - web_w / 2, wy + pack_h / 2)]

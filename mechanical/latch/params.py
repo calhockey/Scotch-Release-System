@@ -10,16 +10,17 @@ import math
 # --- Strike: tape only. A TESA loop wound round a toggle of rolled TESA -------
 TAPE_W = 12.0        # TESA 4590/4591 width as used (Cal, 2026-12-12: go down to 12 mm)
 TAPE_T = 0.105       # TESA 4590 total thickness (datasheet 105 um; 4591 is 115 um)
-TOGGLE_D = 7.0       # toggle: TESA rolled tight into a 7 mm plug, as wide as the tape, inside the loop.
+TOGGLE_D = 8.0       # toggle: TESA rolled tight into a 7 mm plug, as wide as the tape, inside the loop.
                      # The catch cradles it across its full width, so it never has to resist bending
 LOOP_TURNS = 5      # 12 mm tape is 300 N per ply: 5 turns = 10 plies = 3 kN raw
-STRIKE_D = TOGGLE_D + 2 * LOOP_TURNS * TAPE_T  # toggle + wrapped loop: what the catch grips
+STRIKE_D = TOGGLE_D   # the catch plates grip the bare toggle ends, outside the tape
+TOGGLE_L = TAPE_W + 0.5 + 2 * 3.0 + 1.0  # tape in the middle, a bare end in each catch plate
 LOOP_DROP = 22.0     # toggle centre to webbing centre
 
 # --- Housing stack (Z) -------------------------------------------------------
 BASE_T = 4.0          # PETG bulkhead: the catch and pawl pins bear in it
 GAP = 0.5
-CATCH_T = TAPE_W + 2.0   # catch spans the tape width so it supports the toggle at both ends
+CATCH_T = TAPE_W + 0.5 + 2 * 3.0   # plates sit OUTSIDE the tape and hold the toggle's bare ends
 CATCH_PLATE_T = 3.0      # twin 3 mm catch plates (cabinet-lock profile, doubled), 14 mm apart outside
 PAWL_T = 3.0             # pawl works on the rear catch plate only
 COVER_T = 4.0         # PETG front cover: other end of the pins

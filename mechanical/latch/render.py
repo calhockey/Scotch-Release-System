@@ -124,7 +124,7 @@ def box_views():
     import electronics as el
     import housing as hs
 
-    skip = ("webbing", "base_plate", "bottom_wall", "cover_plate")
+    skip = ("webbing", "base_plate", "bottom_wall", "cover_plate", "pivots")
     latch = [q for q in lm.build("latched") if q[0] not in skip]
     inside = latch + [(n, s.val(), c, 1.0) for n, s, c in el.parts()]
     inside += [("pins", hs.pins().val(), (0.62, 0.64, 0.68), 1.0), ("inserts", hs.inserts().val(), (0.8, 0.6, 0.25), 1.0)]

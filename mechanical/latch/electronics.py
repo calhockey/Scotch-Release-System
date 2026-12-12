@@ -36,9 +36,9 @@ ANT_D, ANT_L = 6.0, 22.0
 X0, X1 = p.PLATE_X[0] - 9.0, p.PLATE_X[1] + 1.0   # inner box; 9 mm strip on the left for the antenna
 Y0, Y1 = p.PLATE_Y[0], p.PLATE_Y[1] + 0.5
 BOARD = (X0 + 1.5, Y0 + 1.0, -0.5 - BOARD_DIM[2])   # board behind the bulkhead, OLED facing back, USB-C against the left wall
-BATT = (p.PLATE_X[0] + 3.0, Y0 + 2.0, BOARD[2] - 1.0 - BATT_DIM[2])
+BATT = (p.PLATE_X[0] + 1.0, Y0 + 2.0, BOARD[2] - 1.0 - BATT_DIM[2])
 Z0, Z1 = BATT[2] - 0.5, p.STACK_T + 0.5
-ANT = (X0 + 4.5, Y0 + 1.5, p.Z_COVER - 4.5)                    # centre x, bottom y, centre z (kept below the latch switch)
+ANT = (X0 + 3.5, Y0 + 1.5, p.Z_COVER - 4.5)                    # centre x, bottom y, centre z (kept below the latch switch)
 
 
 def parts():

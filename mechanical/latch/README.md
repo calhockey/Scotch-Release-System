@@ -2,11 +2,11 @@
 
 A concept model and first-pass engineering numbers for the Scotch release, based on a cabinet-style electric lock: a spring-loaded rotary catch, held shut by a pawl, tripped by a short solenoid pulse. It holds with no power (fail-secure) and only uses the battery to release.
 
-The strike is **tape only**. A loop of **TESA filament tape, 12 mm wide**, is wound 5 times round the highline webbing. At its top end it wraps a 7 mm toggle of tightly rolled TESA. The catch is two 3 mm plates with the cabinet-lock profile, 14 mm apart outside, joined by a hub round the pin and one spacer pin. They hold the toggle at both ends, through the tape wrapped round it. After release, only tape is left on the highline.
+The strike is **tape only**. A loop of **TESA filament tape, 12 mm wide**, is wound 5 times round the highline webbing. At its top end it wraps an 8 mm toggle of tightly rolled TESA, 20 mm long, so a bare 4 mm end sticks out each side of the tape. The catch is two 3 mm plates with the cabinet-lock profile, joined by a hub round the pin and one spacer pin. The plates sit just outside the tape and grip the toggle's bare ends, so they never touch the tape. After release, only tape is left on the highline.
 
-The mechanism plate is **57 × 39 mm**, and the stack is 23 mm deep including the 4 mm PETG bulkhead and cover. The earlier stirrup version was 78 × 70 mm.
+The mechanism plate is **57 × 39 mm**, and the stack is 27 mm deep including the 4 mm PETG bulkhead and cover. The earlier stirrup version was 78 × 70 mm.
 
-**The whole Scotch box comes out at about 71 × 44 × 45 mm** (about 140 cm³) with the Heltec V4, a 1500 mAh LiPo, a 915 MHz helical antenna, the boost converter and a 1000 µF capacitor (see [Whole box](#whole-box-electronics-antenna-battery)). The previous version, with 20 mm tape, a 69 mm flexible antenna and 3000 mAh, was 72 × 76 × 45 mm (about 245 cm³).
+**The whole Scotch box comes out at about 71 × 44 × 50 mm** (about 155 cm³) plus the dogbone lug with the Heltec V4, a 1500 mAh LiPo, a 915 MHz helical antenna, the boost converter and a 1000 µF capacitor (see [Whole box](#whole-box-electronics-antenna-battery)). The previous version, with 20 mm tape, a 69 mm flexible antenna and 3000 mAh, was 72 × 76 × 45 mm (about 245 cm³).
 
 | Latched | Released |
 |---|---|
@@ -126,14 +126,14 @@ The 0.35 knockdown is an assumption that lumps together bends, creep at the over
 
 | Bent round | Strain | Verdict |
 |---|---|---|
-| 7 mm rolled-tape toggle (R 3.5) | 1.5 % | fine |
+| 8 mm rolled-tape toggle (R 4) | 1.3 % | fine |
 | Edge of one webbing (R ≈ 1) | 5.2 % | **filaments crack while you wrap it** |
 | Edge of main + backup stacked (R ≈ 2) | 2.6 % | marginal |
 | A fold or crease | very large | **filaments snap** |
 
 That leads to these rules:
 
-- **Never let the loop go into the catch as a bare fold.** The toggle keeps the radius at 3.5 mm. Each catch plate presses the tape onto the toggle over a 3 mm band, so the tape is always backed by the toggle and can't fold. Between the plates the toggle spans only 8 mm (11 mm centre to centre), so the bending stress is small (about 12 MPa at 300 N) and a tight roll of the same tape is enough. Bearing on the tape under the plates is about 6 MPa at 300 N. Round the slot edges of the plates.
+- **Never let the loop go into the catch as a bare fold.** The toggle keeps the tape's radius at 4 mm, and the catch plates only touch the toggle's bare ends outside the tape. The toggle spans 15.5 mm between plate centres, so it does have to resist bending: about 23 MPa at 300 N and 77 MPa at 1 kN on an 8 mm roll. Roll it across the tape (short lengths, so the glass filaments run along the toggle) to make it stiff. If a rolled toggle bends on the bench, a 4 mm carbon or glass-fibre rod as the toggle core is the fallback, but that would leave a non-tape part on the line.
 
 Why not a single thin plate like the photo: it grabs a rigid steel bar there. With a soft tape strike, one plate bears on a narrow slice in the middle of the toggle. The toggle bends round the plate edge and the tape folds there.
 - **Wind the loop as a continuous coil**, at least 5 full turns of 12 mm tape round the toggle and the webbing, finishing with a 50 mm overlap. Load is then carried by the filaments, not the adhesive. Adhesive alone creeps under constant load, and it won't stick well to dirty nylon or polyester anyway.
@@ -184,7 +184,7 @@ Layout, with the box hanging from the dogbone:
 - The LiPo lies flat at the back.
 - The antenna stands upright in a 9 mm strip left of the latch, in the front half of the box. Upright matches a remote held upright. 11.5 mm clearance to the board and battery behind it; about 44 mm to the solenoid.
 
-**Result: about 71 × 44 × 45 mm outside, with 2 mm walls (about 140 cm³).** The depth is now the biggest dimension: 20 mm latch, 11 mm Heltec, 8 mm battery, and walls.
+**Result: about 71 × 44 × 50 mm outside, with 2.5 mm walls (about 155 cm³), plus the lug.** The depth is now the biggest dimension: 27 mm latch stack, 11 mm Heltec, 8 mm battery, and walls.
 
 The helical antenna gives up a few dB against the 69 mm flexible one (a typical small helical is around 0 dBi or a little below, against 2.8 dBi peak). A 1 km line-of-sight link has lots to spare: free-space loss at 1 km and 915 MHz is about 92 dB, against a LoRa link budget of around 150 dB. Check it with the range test anyway.
 
@@ -201,7 +201,7 @@ Further ways to shrink it:
 
 | Part | What it does | Fixings |
 |---|---|---|
-| **Tub** | Walls, floor with the mouth for the tape loop, the dogbone lug, the antenna pocket, the USB-C charging port, and the 4 mm **bulkhead** that the latch is built on (it is the latch base plate) | M3 heat-set inserts: 4 for the front cover, 4 for the back lid, 2 for the solenoid |
+| **Tub** | Walls, floor with a 20 mm mouth for the tape loop, the dogbone lug (a full-depth rib with 6 mm root fillets and a 6 mm hole), the antenna pocket, the USB-C charging port, and the 4 mm **bulkhead** that the latch is built on (it is the latch base plate) | M3 heat-set inserts: 4 for the front cover, 4 for the back lid, 2 for the solenoid |
 | **Front cover** (4 mm) | Closes the latch bay and carries the front ends of the catch and pawl pins | 4 × M3 × 10 countersunk |
 | **Back lid** (2.5 mm) | Closes the dry electronics bay; 1.5 mm cord gasket (or printed TPU) in a groove | 4 × M3 × 8 |
 
@@ -237,7 +237,9 @@ PETG yields at about 50 MPa (less after creep and in the sun), so the housing is
 - **A stainless strap:** 1.5 mm stainless, 12 mm wide, on the outside of the front cover. The catch and pawl pins go through it and its top end bolts through the lug. The metal then carries the load and the PETG only locates. It stays with the box, not the line.
 - **4 mm pins in 6 mm thick bosses:** halves the bearing stress, but costs about 4 mm of depth.
 
-Hardware per Scotch: 10 × M3 brass heat-set inserts (5.7 mm long), 4 × M3 × 10 countersunk and 4 × M3 × 8 screws, 2 × 3 mm × 24 mm hardened dowels, one spacer pin for the catch plates, 1.5 mm gasket cord, and 2 small torsion springs.
+The model has been checked for interference between every pair of parts (latch, electronics, housing, pins); the only overlaps left are parts inside their own assembly, like the coil inside the solenoid frame, and the inserts melted into their holes.
+
+Hardware per Scotch: 10 × M3 brass heat-set inserts (5.7 mm long), 4 × M3 × 10 countersunk and 4 × M3 × 8 screws, 2 × 3 mm × 30 mm hardened dowels, one spacer pin for the catch plates, 1.5 mm gasket cord, and 2 small torsion springs.
 
 ## 5. Firmware hooks
 
