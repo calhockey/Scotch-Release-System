@@ -147,12 +147,12 @@ void setup() {
   cfg.fwVersion = FW_VERSION;
 
   board::detectFem();
-  link::Settings ls;
+  radiolink::Settings ls;
   ls.outputDbm = 0;  // bench default; raise for field tests
   ls.rxPath = board::RxPath::Bypass;
   const proto::Key key = {SCOTCH_KIT_KEY};
-  int st = link::begin(ls, SCOTCH_KIT_ID, key);
-  cfg.slotMs = link::airtimeMs() + 50;
+  int st = radiolink::begin(ls, SCOTCH_KIT_ID, key);
+  cfg.slotMs = radiolink::airtimeMs() + 50;
   rx = new logic::ReceiverLogic(cfg, lastSeq);
 
   readBattery();
@@ -166,8 +166,8 @@ void setup() {
 void loop() {
   uint32_t now = millis();
 
-  link::Received in;
-  if (link::poll(in)) {
+  radiolink::Received in;
+  if (radiolink::poll(in)) {
     if (in.error == proto::DecodeError::Ok && !myId) {
       Serial.println("Ignoring command: no ID set");
     } else if (in.error == proto::DecodeError::Ok) {
@@ -189,7 +189,7 @@ void loop() {
   if (rx->tick(millis())) release();
 
   if (queued.valid && logic::reached(millis(), queued.sendAtMs)) {
-    link::send(queued.packet);
+    radiolink::send(queued.packet);
     queued.valid = false;
   }
 

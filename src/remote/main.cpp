@@ -39,6 +39,7 @@ uint32_t seqReservedUpTo = 0;
 bool serialArm = false;  // arm from the console, as if the switch were on
 
 struct Debounced {
+  explicit Debounced(int p) : pin(p) {}
   int pin;
   bool state = false;
   bool raw = false;
@@ -58,7 +59,7 @@ struct Debounced {
     return false;
   }
 };
-Debounced armSw{pins::ARM_SWITCH}, fireBtn{pins::FIRE_BUTTON}, prgBtn{pins::BUTTON_PRG};
+Debounced armSw(pins::ARM_SWITCH), fireBtn(pins::FIRE_BUTTON), prgBtn(pins::BUTTON_PRG);
 
 void reserveSeq() {
   // The counter must never go backwards across a reboot, without a flash
@@ -144,7 +145,7 @@ void handleSerial(uint32_t now) {
     } else if (line == "t") {
       remote->cycleTarget();
     } else if (line.startsWith("w ")) {
-      link::setOutputDbm(line.substring(2).toInt());
+      radiolink::setOutputDbm(line.substring(2).toInt());
     } else if (line == "s") {
       Serial.printf("Phase %s\n", logic::phaseName(remote->phase()));
       printRows();
@@ -166,16 +167,16 @@ void setup() {
   uint32_t firstSeq = prefs.getUInt("seq", 0);
 
   board::detectFem();
-  link::Settings ls;
+  radiolink::Settings ls;
   ls.outputDbm = 0;  // bench default; `w <dBm>` for field tests
   const proto::Key key = {SCOTCH_KIT_KEY};
-  int st = link::begin(ls, SCOTCH_KIT_ID, key);
+  int st = radiolink::begin(ls, SCOTCH_KIT_ID, key);
 
   logic::RemoteConfig cfg;
   cfg.kit = SCOTCH_KIT_ID;
   cfg.receiverCount = sizeof RECEIVER_IDS;
   for (int i = 0; i < cfg.receiverCount; ++i) cfg.receiverIds[i] = RECEIVER_IDS[i];
-  cfg.airtimeMs = link::airtimeMs();
+  cfg.airtimeMs = radiolink::airtimeMs();
   cfg.slotMs = cfg.airtimeMs + 50;
   remote = new logic::RemoteLogic(cfg, firstSeq);
   reserveSeq();
@@ -233,13 +234,13 @@ void loop() {
 
   proto::Packet out;
   if (remote->nextTx(now, out)) {
-    int st = link::send(out);
+    int st = radiolink::send(out);
     Serial.printf("TX %s to %u seq %lu -> %d\n", proto::typeName(out.type), out.dst, (unsigned long)out.seq, st);
     reserveSeq();
   }
 
-  link::Received in;
-  if (link::poll(in)) {
+  radiolink::Received in;
+  if (radiolink::poll(in)) {
     if (in.error == proto::DecodeError::Ok) {
       remote->onPacket(in.packet, in.rssi, in.snr, in.endMs);
       Serial.printf("RX %s from S%u (%d dBm, %.1f dB)\n", proto::typeName(in.packet.type), in.packet.src, in.rssi,

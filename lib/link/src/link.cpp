@@ -4,7 +4,7 @@
 #include <RadioLib.h>
 #include <SPI.h>
 
-namespace link {
+namespace radiolink {
 
 namespace {
 SPIClass g_spi(FSPI);
@@ -93,4 +93,4 @@ uint32_t airtimeMs(size_t payloadLen) {
                           (uint32_t)(g_settings.bwKHz * 1000), g_settings.cr, g_settings.preamble);
 }
 
-}  // namespace link
+}  // namespace radiolink

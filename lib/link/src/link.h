@@ -6,7 +6,7 @@
 #include "board.h"
 #include "packet.h"
 
-namespace link {
+namespace radiolink {
 
 struct Settings {
   float freqMHz = 923.0f;  // placeholder inside AU 915-928 MHz; pick after a local scan
@@ -42,4 +42,4 @@ bool poll(Received &out);
 uint32_t airtimeMs(size_t payloadLen = proto::MAX_PAYLOAD);
 const Settings &settings();
 
-}  // namespace link
+}  // namespace radiolink
