@@ -134,6 +134,10 @@ flowchart TB
     NT --> PROTO
 ```
 
+### Phone dashboard
+
+The Porterhouse also advertises over Bluetooth LE as **SCOTCH Porterhouse**. `dashboard/index.html` is a Web Bluetooth page (Chrome on Android, Bluefy on iPhone) that shows every Scotch unit's online status, battery, state and signal, from the remote's poll table. Status only: arming and firing stay on the switches. See `dashboard/README.md`.
+
 ## Toolchain
 
 PlatformIO (VS Code extension or `pip install platformio`), Arduino framework, RadioLib for the SX1262, U8g2 for the OLED.
@@ -190,3 +194,4 @@ From Heltec's pinout and Meshtastic's `heltec_v4` variant:
 - Bench test the arm/fire flow on three boards, including the synchronised release check (two Scotch outputs on a scope or logic analyser).
 - Light sleep on the Scotch units between packets, then measure listening current.
 - Range test mode on the Porterhouse.
+- Host the phone dashboard somewhere with https.

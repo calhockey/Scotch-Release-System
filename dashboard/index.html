@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1417">
+<title>SCOTCH status</title>
+<style>
+  :root {
+    --bg: #0f1417;
+    --card: #182026;
+    --card-2: #1f2930;
+    --line: #2a363e;
+    --text: #e8eef2;
+    --muted: #8fa1ad;
+    --ok: #3ecf8e;
+    --warn: #f2b84b;
+    --bad: #ff6b6b;
+    --info: #6cb6ff;
+    --armed: #ff9f43;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom));
+    max-width: 720px; margin: 0 auto;
+  }
+  header { display: flex; align-items: center; gap: 10px; margin: 4px 2px 14px; }
+  header h1 { font-size: 20px; margin: 0; letter-spacing: .5px; flex: 1; }
+  header h1 small { color: var(--muted); font-weight: 500; font-size: 13px; margin-left: 6px; }
+  button {
+    font: inherit; font-weight: 600; color: var(--text); background: var(--card-2);
+    border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer;
+  }
+  button.primary { background: var(--info); border-color: var(--info); color: #06121d; }
+  button:disabled { opacity: .45; cursor: default; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .notice { margin-bottom: 12px; color: var(--muted); }
+  .notice b { color: var(--text); }
+  .notice.bad { border-color: var(--bad); }
+  .hidden { display: none !important; }
+
+  .remote { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin-bottom: 12px; }
+  .remote .title { font-weight: 700; font-size: 16px; }
+  .remote .meta { color: var(--muted); font-size: 13px; }
+  .phase { font-weight: 800; font-size: 22px; letter-spacing: .5px; }
+  .phase.idle { color: var(--text); }
+  .phase.armed, .phase.arming { color: var(--armed); }
+  .phase.firing { color: var(--bad); }
+  .phase.done { color: var(--ok); }
+
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+  .stat .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+  .stat .v { font-size: 22px; font-weight: 800; margin-top: 2px; }
+
+  .nodes { display: grid; gap: 10px; }
+  @media (min-width: 560px) { .nodes { grid-template-columns: 1fr 1fr; } }
+  .node { position: relative; }
+  .node.offline { opacity: .75; }
+  .node .top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .node .name { font-weight: 800; font-size: 18px; flex: 1; }
+  .pill { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+  .pill.ok { color: var(--ok); } .pill.warn { color: var(--warn); } .pill.bad { color: var(--bad); }
+  .pill.muted { color: var(--muted); } .pill.armed { color: var(--armed); } .pill.info { color: var(--info); }
+
+  .battery { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bar { flex: 1; height: 10px; background: var(--card-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .bar > i { display: block; height: 100%; background: var(--ok); border-radius: 999px; transition: width .4s; }
+  .bar.warn > i { background: var(--warn); } .bar.bad > i { background: var(--bad); }
+  .battery .num { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 92px; text-align: right; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 13px; }
+  .grid .k { color: var(--muted); }
+  .grid .v { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .bars { display: inline-flex; gap: 2px; align-items: flex-end; height: 12px; vertical-align: -1px; margin-right: 4px; }
+  .bars i { width: 3px; background: var(--line); border-radius: 1px; }
+  .bars i.on { background: currentColor; }
+
+  footer { color: var(--muted); font-size: 12px; margin-top: 18px; text-align: center; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SCOTCH <small>status</small></h1>
+  <button id="connect" class="primary">Connect</button>
+</header>
+
+<div id="unsupported" class="card notice bad hidden">
+  <b>This browser can't use Bluetooth.</b> Open this page in Chrome on Android (or desktop Chrome/Edge).
+  On an iPhone, use the free <b>Bluefy</b> browser. The page also needs https or localhost.
+</div>
+
+<div id="intro" class="card notice">
+  Turn on the <b>Porterhouse</b>, then tap <b>Connect</b> and pick <b>SCOTCH Porterhouse</b>.
+  The remote polls every Scotch unit about every 30 s and passes their status to this page.
+</div>
+
+<section id="remote" class="card remote hidden">
+  <div>
+    <div class="title">Porterhouse</div>
+    <div class="meta" id="remote-meta"></div>
+  </div>
+  <div class="actions"><span id="link" class="pill muted">Not connected</span></div>
+  <div class="phase idle" id="phase">IDLE</div>
+  <div class="actions"><button id="poll" disabled>Poll now</button></div>
+</section>
+
+<section id="summary" class="summary hidden">
+  <div class="stat"><div class="k">Online</div><div class="v" id="s-online">–</div></div>
+  <div class="stat"><div class="k">Lowest battery</div><div class="v" id="s-batt">–</div></div>
+  <div class="stat"><div class="k">Released</div><div class="v" id="s-released">–</div></div>
+</section>
+
+<section id="nodes" class="nodes"></section>
+
+<footer id="footer">Status only. Arming and firing stay on the Porterhouse switches.</footer>
+
+<script>
+'use strict';
+// ---- Protocol (must match lib/logic/src/phone_status.h) --------------------
+const SERVICE_UUID = 'b6575ebb-a001-43f5-8c67-d0c91930dcad';
+const STATUS_UUID  = '7bd17f11-83e4-464f-bb81-c531730aaaed';
+const CONTROL_UUID = '97d2271f-549a-4940-b96c-f3a9acae351f';
+const PHONE_PROTO = 1, RECORD_LEN = 16;
+const REC_SUMMARY = 1, REC_NODE = 2;
+const CMD_SNAPSHOT = 1, CMD_PING = 2;
+const SUMMARY_FIRE_ALLOWED = 0x01, SUMMARY_LOW_BATTERY = 0x02, SUMMARY_ARM_SWITCH_ON = 0x04;
+const NODE_HEARD = 0x01, NODE_LOW_BATTERY = 0x02, NODE_TARGETED = 0x04;
+const AGE_NEVER = 0xFFFF;
+const PHASES = ['IDLE', 'ARMING', 'ARMED', 'FIRING', 'CHECKING', 'DONE', 'DISARMING'];
+const STATES = ['HOLDING', 'ARMED', 'RELEASED'];
+const RESULTS = ['', 'WAITING', 'ARMED', 'FIRED', 'FAILED'];
+const LOW_BATTERY_MV = 3500;
+
+function decodeRecord(dv) {
+  if (dv.byteLength < RECORD_LEN) return null;
+  const type = dv.getUint8(0);
+  if (type === REC_SUMMARY) {
+    const flags = dv.getUint8(13);
+    return {
+      type, proto: dv.getUint8(1), fw: dv.getUint8(2), phase: dv.getUint8(3), target: dv.getUint8(4),
+      count: dv.getUint8(5), batteryMv: dv.getUint16(6, true), uptimeS: dv.getUint32(8, true),
+      armLeftS: dv.getUint8(12), fireAllowed: !!(flags & SUMMARY_FIRE_ALLOWED),
+      lowBattery: !!(flags & SUMMARY_LOW_BATTERY), armSwitchOn: !!(flags & SUMMARY_ARM_SWITCH_ON),
+      pollS: dv.getUint8(14),
+    };
+  }
+  if (type === REC_NODE) {
+    const flags = dv.getUint8(3), age = dv.getUint16(13, true);
+    return {
+      type, index: dv.getUint8(1), id: dv.getUint8(2), heard: !!(flags & NODE_HEARD),
+      lowBattery: !!(flags & NODE_LOW_BATTERY), targeted: !!(flags & NODE_TARGETED),
+      state: dv.getUint8(4), result: dv.getUint8(5), batteryMv: dv.getUint16(6, true),
+      rssiDown: dv.getInt16(8, true), snrDown: dv.getInt8(10) / 4, rssiUp: dv.getInt8(11),
+      snrUp: dv.getInt8(12) / 4, ageS: age === AGE_NEVER ? null : age, attempts: dv.getUint8(15),
+    };
+  }
+  return null;
+}
+
+// ---- State -----------------------------------------------------------------
+let remote = null;          // last summary record + receivedAt
+const nodes = new Map();    // id -> node record + receivedAt
+let device = null, statusChr = null, controlChr = null;
+let linkState = 'idle';     // idle | connecting | connected | lost
+let lastRecordAt = 0;
+let wantConnected = false;
+let wakeLock = null;
+const demo = new URLSearchParams(location.search).has('demo');
+
+function onRecord(dv) {
+  const r = decodeRecord(dv);
+  if (!r) return;
+  r.receivedAt = Date.now();
+  lastRecordAt = r.receivedAt;
+  if (r.type === REC_SUMMARY) {
+    remote = r;
+    // Drop receivers the remote no longer lists.
+    for (const [id, n] of nodes) if (n.index >= r.count) nodes.delete(id);
+  } else {
+    nodes.set(r.id, r);
+  }
+  render();
+}
+
+// ---- Bluetooth -------------------------------------------------------------
+async function connect() {
+  if (!navigator.bluetooth) return;
+  try {
+    if (!device) {
+      device = await navigator.bluetooth.requestDevice({ filters: [{ services: [SERVICE_UUID] }] });
+      device.addEventListener('gattserverdisconnected', onDisconnected);
+    }
+    wantConnected = true;
+    await openGatt();
+  } catch (e) {
+    if (e && e.name === 'NotFoundError') return;  // chooser cancelled
+    console.warn(e);
+    setLink('lost', e.message || String(e));
+    scheduleReconnect();
+  }
+}
+
+async function openGatt() {
+  setLink('connecting');
+  const server = await device.gatt.connect();
+  const svc = await server.getPrimaryService(SERVICE_UUID);
+  statusChr = await svc.getCharacteristic(STATUS_UUID);
+  controlChr = await svc.getCharacteristic(CONTROL_UUID);
+  statusChr.addEventListener('characteristicvaluechanged', e => onRecord(e.target.value));
+  await statusChr.startNotifications();
+  setLink('connected');
+  reconnectDelay = 1000;
+  await send(CMD_SNAPSHOT);
+  keepAwake();
+}
+
+let reconnectDelay = 1000, reconnectTimer = null;
+function onDisconnected() {
+  statusChr = controlChr = null;
+  setLink('lost');
+  scheduleReconnect();
+}
+function scheduleReconnect() {
+  if (!wantConnected || !device || reconnectTimer) return;
+  reconnectTimer = setTimeout(async () => {
+    reconnectTimer = null;
+    try { await openGatt(); } catch (e) { setLink('lost'); scheduleReconnect(); }
+  }, reconnectDelay);
+  reconnectDelay = Math.min(reconnectDelay * 2, 15000);
+}
+
+async function send(cmd) {
+  if (demo) { if (cmd === CMD_PING) demoPing(); return; }
+  if (!controlChr) return;
+  const data = new Uint8Array([cmd]);
+  try {
+    if (controlChr.writeValueWithoutResponse) await controlChr.writeValueWithoutResponse(data);
+    else await controlChr.writeValue(data);
+  } catch (e) { console.warn('write failed', e); }
+}
+
+async function keepAwake() {
+  try {
+    if ('wakeLock' in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    }
+  } catch (e) { /* not allowed right now */ }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && linkState === 'connected') { keepAwake(); send(CMD_SNAPSHOT); }
+});
+
+function setLink(state, detail) {
+  linkState = state;
+  render();
+  if (detail) console.info(detail);
+}
+
+// ---- Rendering -------------------------------------------------------------
+const $ = id => document.getElementById(id);
+
+// Resting 1S LiPo curve, roughly. Good enough for a fuel gauge.
+const LIPO = [[4200,100],[4150,95],[4110,90],[4080,85],[4020,80],[3980,75],[3950,70],[3910,65],[3870,60],
+  [3850,55],[3840,50],[3820,45],[3800,40],[3790,35],[3770,30],[3750,25],[3730,20],[3710,15],[3690,10],[3610,5],[3270,0]];
+function batteryPct(mv) {
+  if (!mv) return null;
+  if (mv >= LIPO[0][0]) return 100;
+  for (let i = 1; i < LIPO.length; i++) {
+    const [v1, p1] = LIPO[i - 1], [v2, p2] = LIPO[i];
+    if (mv >= v2) return Math.round(p2 + (p1 - p2) * (mv - v2) / (v1 - v2));
+  }
+  return 0;
+}
+function battClass(mv, low) {
+  if (!mv) return 'muted';
+  if (low || mv < LOW_BATTERY_MV) return 'bad';
+  return batteryPct(mv) < 35 ? 'warn' : 'ok';
+}
+function volts(mv) { return mv ? (mv / 1000).toFixed(2) + ' V' : '–'; }
+function ago(s) {
+  if (s == null) return 'never';
+  if (s < 60) return s + ' s ago';
+  if (s < 3600) return Math.floor(s / 60) + ' min ago';
+  return Math.floor(s / 3600) + ' h ' + Math.floor((s % 3600) / 60) + ' min ago';
+}
+function signalBars(rssi, snr) {
+  // LoRa at SF9-ish: SNR is the better guide near the floor.
+  let n = 0;
+  if (rssi) n = snr >= 5 ? 4 : snr >= 0 ? 3 : snr >= -7 ? 2 : 1;
+  let s = '<span class="bars">';
+  for (let i = 1; i <= 4; i++) s += `<i class="${i <= n ? 'on' : ''}" style="height:${3 * i}px"></i>`;
+  return s + '</span>';
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); }
+
+function nodeAge(n) {
+  if (n.ageS == null) return null;
+  return n.ageS + Math.floor((Date.now() - n.receivedAt) / 1000);
+}
+function onlineLimitS() { return Math.max(60, Math.round(((remote && remote.pollS) || 30) * 2.5)); }
+function nodeOnline(n) { const a = nodeAge(n); return a != null && a <= onlineLimitS(); }
+
+function render() {
+  const live = linkState === 'connected' || demo;
+  $('intro').classList.toggle('hidden', !!remote);
+  $('remote').classList.toggle('hidden', !remote && !device && !demo);
+  $('summary').classList.toggle('hidden', !remote);
+  $('poll').disabled = !live || !remote || !(remote.phase === 0 || remote.phase === 5);
+
+  const btn = $('connect');
+  btn.classList.toggle('hidden', demo);
+  btn.disabled = linkState === 'connecting';
+  btn.textContent = linkState === 'connected' ? 'Connected' : linkState === 'connecting' ? 'Connecting…' : device ? 'Reconnect' : 'Connect';
+  if (linkState === 'connected') btn.disabled = true;
+
+  const link = $('link');
+  const stale = live && lastRecordAt && Date.now() - lastRecordAt > 8000;
+  if (demo) { link.className = 'pill info'; link.textContent = 'Demo data'; }
+  else if (linkState === 'connected' && !stale) { link.className = 'pill ok'; link.textContent = 'Bluetooth live'; }
+  else if (linkState === 'connected') { link.className = 'pill warn'; link.textContent = 'No updates'; }
+  else if (linkState === 'connecting') { link.className = 'pill warn'; link.textContent = 'Connecting'; }
+  else if (linkState === 'lost') { link.className = 'pill bad'; link.textContent = 'Out of range, retrying'; }
+  else { link.className = 'pill muted'; link.textContent = 'Not connected'; }
+
+  if (!remote) { $('nodes').innerHTML = ''; return; }
+
+  let phase = PHASES[remote.phase] || '?';
+  if (remote.phase === 2 && remote.fireAllowed) phase = 'READY TO FIRE';
+  if (remote.phase === 2 && remote.armLeftS) phase += ` · ${remote.armLeftS}s`;
+  const ph = $('phase');
+  ph.textContent = phase;
+  ph.className = 'phase ' + (['idle','arming','armed','firing','idle','done','arming'][remote.phase] || 'idle');
+  const target = remote.target === 255 ? 'ALL' : 'S' + remote.target;
+  const rb = remote.batteryMv;
+  $('remote-meta').innerHTML = `Target ${target} · battery ${volts(rb)}${rb ? ' (' + batteryPct(rb) + '%)' : ''}` +
+    `${remote.lowBattery ? ' <b style="color:var(--bad)">LOW</b>' : ''} · ARM ${remote.armSwitchOn ? 'on' : 'off'} · fw ${remote.fw}`;
+
+  const list = [...nodes.values()].sort((a, b) => a.index - b.index);
+  const online = list.filter(nodeOnline).length;
+  $('s-online').textContent = `${online}/${remote.count}`;
+  $('s-online').style.color = online === remote.count ? 'var(--ok)' : online ? 'var(--warn)' : 'var(--bad)';
+  const heardMv = list.filter(n => n.heard && n.batteryMv).map(n => n.batteryMv);
+  const minMv = heardMv.length ? Math.min(...heardMv) : 0;
+  $('s-batt').textContent = minMv ? volts(minMv) : '–';
+  $('s-batt').style.color = `var(--${battClass(minMv) === 'muted' ? 'text' : battClass(minMv)})`;
+  $('s-released').textContent = `${list.filter(n => n.state === 2).length}/${remote.count}`;
+
+  $('nodes').innerHTML = list.map(n => {
+    const age = nodeAge(n), on = nodeOnline(n);
+    let status = !n.heard ? ['muted', 'Not heard yet'] : on ? ['ok', 'Online'] : ['bad', 'Offline'];
+    const st = STATES[n.state] || '?';
+    const stCls = n.state === 1 ? 'armed' : n.state === 2 ? 'info' : 'muted';
+    const res = RESULTS[n.result] || '';
+    const resCls = { FIRED: 'ok', ARMED: 'armed', FAILED: 'bad', WAITING: 'warn' }[res] || 'muted';
+    const pct = batteryPct(n.batteryMv), bc = battClass(n.batteryMv, n.lowBattery);
+    return `<article class="card node ${on ? '' : 'offline'}">
+      <div class="top">
+        <div class="name">Scotch ${esc(n.id)}</div>
+        ${res ? `<span class="pill ${resCls}">${res}</span>` : ''}
+        ${n.heard ? `<span class="pill ${stCls}">${st}</span>` : ''}
+        <span class="pill ${status[0]}">${status[1]}</span>
+      </div>
+      <div class="battery">
+        <div class="bar ${bc}"><i style="width:${pct == null ? 0 : Math.max(pct, 3)}%"></i></div>
+        <div class="num" style="color:var(--${bc === 'muted' ? 'muted' : bc === 'ok' ? 'text' : bc})">
+          ${n.batteryMv ? `${volts(n.batteryMv)} · ${pct}%` : '–'}${n.lowBattery ? ' LOW' : ''}</div>
+      </div>
+      <div class="grid">
+        <div class="k">Last heard</div><div class="v">${ago(age)}</div>
+        <div class="k">Remote hears it</div><div class="v">${n.heard ? `${signalBars(n.rssiDown, n.snrDown)}${n.rssiDown} dBm · ${n.snrDown.toFixed(1)} dB` : '–'}</div>
+        <div class="k">It hears remote</div><div class="v">${n.heard ? `${signalBars(n.rssiUp, n.snrUp)}${n.rssiUp} dBm · ${n.snrUp.toFixed(1)} dB` : '–'}</div>
+        ${n.targeted && n.attempts ? `<div class="k">Tries this round</div><div class="v">${n.attempts}</div>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+}
+
+// ---- Demo mode (?demo): fake records through the same decoder ---------------
+function encodeSummary(s) {
+  const b = new DataView(new ArrayBuffer(RECORD_LEN));
+  b.setUint8(0, REC_SUMMARY); b.setUint8(1, PHONE_PROTO); b.setUint8(2, s.fw); b.setUint8(3, s.phase);
+  b.setUint8(4, s.target); b.setUint8(5, s.count); b.setUint16(6, s.batteryMv, true); b.setUint32(8, s.uptimeS, true);
+  b.setUint8(12, s.armLeftS || 0);
+  b.setUint8(13, (s.fireAllowed ? 1 : 0) | (s.lowBattery ? 2 : 0) | (s.armSwitchOn ? 4 : 0)); b.setUint8(14, s.pollS);
+  return b;
+}
+function encodeNode(n) {
+  const b = new DataView(new ArrayBuffer(RECORD_LEN));
+  b.setUint8(0, REC_NODE); b.setUint8(1, n.index); b.setUint8(2, n.id);
+  b.setUint8(3, (n.heard ? 1 : 0) | (n.lowBattery ? 2 : 0) | (n.targeted ? 4 : 0));
+  b.setUint8(4, n.state); b.setUint8(5, n.result); b.setUint16(6, n.batteryMv, true); b.setInt16(8, n.rssiDown, true);
+  b.setInt8(10, Math.round(n.snrDown * 4)); b.setInt8(11, n.rssiUp); b.setInt8(12, Math.round(n.snrUp * 4));
+  b.setUint16(13, n.ageS == null ? AGE_NEVER : n.ageS, true); b.setUint8(15, n.attempts || 0);
+  return b;
+}
+const demoNodes = [
+  { index: 0, id: 1, heard: true, state: 0, result: 0, batteryMv: 4080, rssiDown: -88, snrDown: 9.5, rssiUp: -86, snrUp: 10.25, ageS: 4 },
+  { index: 1, id: 2, heard: true, state: 0, result: 0, batteryMv: 3790, rssiDown: -112, snrDown: -3.25, rssiUp: -110, snrUp: -2, ageS: 21 },
+  { index: 2, id: 3, heard: true, state: 0, result: 0, batteryMv: 3460, lowBattery: true, rssiDown: -104, snrDown: 2.5, rssiUp: -101, snrUp: 3, ageS: 12 },
+  { index: 3, id: 4, heard: true, state: 0, result: 0, batteryMv: 3950, rssiDown: -119, snrDown: -9.75, rssiUp: -121, snrUp: -11, ageS: 140 },
+  { index: 4, id: 5, heard: false, state: 0, result: 0, batteryMv: 0, rssiDown: 0, snrDown: 0, rssiUp: 0, snrUp: 0, ageS: null },
+];
+let demoStart = Date.now();
+function demoTick() {
+  const up = Math.floor((Date.now() - demoStart) / 1000);
+  onRecord(encodeSummary({ fw: 2, phase: 0, target: 255, count: demoNodes.length, batteryMv: 3920, uptimeS: 3600 + up, pollS: 30 }));
+  for (const n of demoNodes) onRecord(encodeNode(n));
+  for (const n of demoNodes) if (n.ageS != null) n.ageS += 2;
+}
+function demoPing() { for (const n of demoNodes) if (n.index < 3) n.ageS = 0; demoTick(); }
+
+// ---- Start -----------------------------------------------------------------
+$('connect').addEventListener('click', connect);
+$('poll').addEventListener('click', () => send(CMD_PING));
+if (demo) {
+  demoTick();
+  setInterval(demoTick, 2000);
+} else if (!navigator.bluetooth) {
+  $('unsupported').classList.remove('hidden');
+  $('connect').disabled = true;
+}
+setInterval(render, 1000);  // tick "last heard" and the stale check between updates
+render();
+</script>
+</body>
+</html>

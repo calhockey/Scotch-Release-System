@@ -6,6 +6,9 @@
 //     target has answered ARMED and the arm window has time left.
 //   PRG: short press cycles the target (ALL, then each Scotch); long press pings.
 // Serial console mirrors these for bench work: h for help.
+// Phone: advertises over Bluetooth LE as "SCOTCH Porterhouse" for the status
+//   dashboard (dashboard/index.html). Read-only status plus a "poll now"; arming
+//   and firing stay on the physical switches.
 
 #include <Arduino.h>
 #include <Preferences.h>
@@ -13,6 +16,8 @@
 
 #include "board.h"
 #include "link.h"
+#include "phone_ble.h"
+#include "phone_status.h"
 #include "remote_logic.h"
 
 #if __has_include("secrets.h")
@@ -23,7 +28,7 @@
 
 namespace {
 
-constexpr uint8_t FW_VERSION = 1;
+constexpr uint8_t FW_VERSION = 2;
 // The Scotch units in this kit. Adding a receiver means adding its ID here.
 constexpr uint8_t RECEIVER_IDS[] = {1, 2};
 constexpr uint32_t FIRE_HOLD_MS = 1000;
@@ -31,12 +36,15 @@ constexpr uint32_t PRG_LONG_MS = 1500;
 constexpr uint32_t POLL_MS = 30000;
 constexpr uint32_t DEBOUNCE_MS = 50;
 constexpr uint32_t SEQ_BLOCK = 100;
+constexpr uint32_t BATTERY_PERIOD_MS = 10000;
+constexpr uint16_t LOW_BATTERY_MV = 3500;
 
 Preferences prefs;
 U8G2_SSD1306_128X64_NONAME_F_HW_I2C oled(U8G2_R0, pins::OLED_RST, pins::OLED_SCL, pins::OLED_SDA);
 logic::RemoteLogic *remote = nullptr;
 uint32_t seqReservedUpTo = 0;
 bool serialArm = false;  // arm from the console, as if the switch were on
+uint16_t ownBatteryMv = 0;
 
 struct Debounced {
   explicit Debounced(int p) : pin(p) {}
@@ -196,6 +204,9 @@ void setup() {
   Serial.printf("\n=== PORTERHOUSE remote fw %u ===\nkit %04X, radio %d, seq from %lu, airtime %lu ms\n", FW_VERSION,
                 SCOTCH_KIT_ID, st, (unsigned long)firstSeq, (unsigned long)cfg.airtimeMs);
   if (armSw.state) Serial.println("ARM switch is on at power-up: switch it off, then on, to arm.");
+  ownBatteryMv = board::batteryMillivolts();
+  phoneble::begin("SCOTCH Porterhouse");
+  Serial.println("Bluetooth: advertising as SCOTCH Porterhouse");
   remote->ping(millis());
 }
 
@@ -250,9 +261,33 @@ void loop() {
     }
   }
 
+  static uint32_t lastBattery = 0;
+  if (now - lastBattery > BATTERY_PERIOD_MS) {
+    lastBattery = now;
+    ownBatteryMv = board::batteryMillivolts();
+  }
+
+  static bool phoneWasConnected = false;
+  if (phoneble::connected() != phoneWasConnected) {
+    phoneWasConnected = phoneble::connected();
+    Serial.printf("Phone %s\n", phoneWasConnected ? "connected" : "disconnected");
+  }
+  if (phoneble::takePingRequest(now)) {
+    Serial.println("Phone asked for a poll");
+    remote->ping(now);
+  }
+  phone::RemoteInfo info;
+  info.fwVersion = FW_VERSION;
+  info.batteryMv = ownBatteryMv;
+  info.lowBattery = ownBatteryMv > 0 && ownBatteryMv < LOW_BATTERY_MV;
+  info.armSwitchOn = armSw.state || serialArm;
+  info.pollPeriodS = POLL_MS / 1000;
+  phoneble::loop(now, *remote, info);
+
   static logic::Phase lastPhase = logic::Phase::Idle;
   if (remote->phase() != lastPhase) {
     lastPhase = remote->phase();
+    phoneble::requestSnapshot();
     Serial.printf("Phase %s\n", logic::phaseName(lastPhase));
     printRows();
   }
