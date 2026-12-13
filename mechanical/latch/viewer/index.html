@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scotch box 3D model</title>
+<meta name="claude:search" content="Interactive 3D model of a small remote-release box: PETG housing, a hook jaw held by a rotary catch with pawl and solenoid, electronics board, battery, antenna, and the soft shackles it grips. Rotate and zoom it, hide groups of parts, cut it open, and play the attach, release and reattach cycle. Looks like an engineering datasheet with a cobalt title strip and a large 3D viewport.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ecff);--zone:light-dark(#eef2ff,#141a33);--line:light-dark(#cfd8ff,#26305a);--cob:#1240e0;--mut:light-dark(#4a5375,#a9b2d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--cob);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+h1{font:600 32px/1.05 "Space Grotesk",Inter,sans-serif;margin:0}
+header p{margin:0;opacity:.9;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;max-width:1400px;margin:0 auto}
+#view{position:relative;height:min(78vh,760px);background:var(--zone);border-inline-end:1px solid var(--line)}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#cap{position:absolute;left:16px;top:14px;right:16px;pointer-events:none}
+#step{font:600 22px/1.2 "Space Grotesk",Inter,sans-serif}
+#what{font-size:15px;color:var(--mut)}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mut)}
+#stat{position:absolute;right:14px;bottom:14px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;display:grid;grid-template-columns:auto auto;gap:2px 14px}
+#stat b{font-weight:600}
+aside{padding:16px 18px;display:flex;flex-direction:column;gap:18px}
+h2{font:600 17px/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 8px}
+label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--cob)}
+input[type=range]{width:100%;accent-color:var(--cob);height:32px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--cob);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--cob);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
+dt{color:var(--mut)}dd{margin:0}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#view{height:62vh;border:0}}
+</style>
+</head>
+<body>
+<header><h1>Scotch box</h1><p id="sub">Whole unit: housing, hook release, electronics, and the soft shackles of a highline joint. Drag to rotate, scroll or pinch to zoom.</p></header>
+<main>
+<div id="view">
+<div id="load">Loading model…</div>
+<div id="cap"><div id="step"></div><div id="what"></div></div>
+<div id="stat"><span>Solenoid</span><b id="s1">off</b><span>Latch switch</span><b id="s2">closed</b><span>Holds load</span><b id="s3">yes</b></div>
+</div>
+<aside>
+<section>
+<h2>Latch cycle</h2>
+<div class="row"><button id="play" class="on">Pause</button><button id="lat">Latched</button><button id="rel">Released</button></div>
+<input id="t" type="range" min="0" max="1000" value="0" aria-label="Cycle position">
+<p class="note">Attach, release, reattach. Poses follow the model's geometry; it is not a physics simulation. The webbing runs along the line, front to back.</p>
+</section>
+<section>
+<h2>Show</h2>
+<div id="groups"></div>
+</section>
+<section>
+<h2>Cut away from the front</h2>
+<input id="cut" type="range" min="0" max="1000" value="0" aria-label="Cut depth">
+</section>
+<section>
+<h2>Views</h2>
+<div class="row"><button data-v="front">Front</button><button data-v="iso">Iso</button><button data-v="back">Back</button><button data-v="side">Side</button></div>
+</section>
+<section>
+<h2>Key numbers</h2>
+<dl id="dl"></dl>
+</section>
+</aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const view = $('view');
+const GROUP_COL = {"Housing":"#3d4552","Front cover":"#d9d9d4","Hook and catch":"#c0601c","Electronics":"#1a7a3a","Shackles and webbing":"#5a5e66","Inserts":"#cc9940"};
+const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.localClippingEnabled = true;
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(30,1,1,2000);
+const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x445066,0.85));
+const sun = new THREE.DirectionalLight(0xffffff,0.75); sun.position.set(-60,90,140); scene.add(sun);
+const sun2 = new THREE.DirectionalLight(0xffffff,0.35); sun2.position.set(80,-30,-120); scene.add(sun2);
+const clip = new THREE.Plane(new THREE.Vector3(0,0,-1), 1000);
+const root = new THREE.Group(); scene.add(root);
+const byName = {}, groups = {};
+let K, centre = new THREE.Vector3(), zmin = 0, zmax = 0;
+
+function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+const ro = new ResizeObserver(size); ro.observe(view);
+
+function setView(v){
+  const d = 250, c = centre;
+  const dirs = {front:[0,0.05,1], iso:[-0.75,0.55,0.9], back:[0.6,0.4,-1], side:[-1,0.25,0.05]};
+  const q = new THREE.Vector3(...dirs[v]).normalize().multiplyScalar(d);
+  cam.position.copy(c).add(q); ctl.target.copy(c); ctl.update();
+}
+
+function wrap(a){return ((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;}
+function rotAbout(pt, c, deg){const a=deg*Math.PI/180, dx=pt[0]-c[0], dy=pt[1]-c[1]; return [c[0]+dx*Math.cos(a)-dy*Math.sin(a), c[1]+dx*Math.sin(a)+dy*Math.cos(a)];}
+function catchFor(phi){const t=rotAbout([K.bx,K.by],K.hook,-Math.min(phi,K.exit)); return wrap(Math.atan2(t[1],t[0])-Math.atan2(K.by,K.bx))*180/Math.PI;}
+const seat = phi => rotAbout(K.seat, K.hook, -phi);
+const onFloor = (phi, d) => rotAbout([K.seat[0]+d*Math.cos(K.rise*Math.PI/180), K.seat[1]+d*Math.sin(K.rise*Math.PI/180)], K.hook, -phi);
+function fallPath(t){const L=K.slide_off; if (t<=0.8){const u=Math.max(0,(t-0.3)/0.5); return onFloor(K.stop*t, L*u*u);} return lerp(onFloor(K.stop*0.8, L), K.far, (t-0.8)/0.2);}
+const ease = t => 0.5-0.5*Math.cos(Math.PI*t);
+const lift = a => K.pawl_tail*Math.sin(a*Math.PI/180);
+const lerp = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+function path(pts,t){const n=pts.length-1, k=Math.min(Math.floor(t*n),n-1); return lerp(pts[k],pts[k+1],t*n-k);}
+const rimOf = c => K.rim_rot*Math.min(1,c);
+function phases(){
+  const R=K.rel_rot, S=K.stop, F=K.far, rim=rimOf(catchFor(S));
+  const s1 = seat(S);
+  return [
+    [0.5,"Open: the hook spring holds the jaw open", t => ({phi:S,pawl:rim,pl:0,coil:false,sh:F})],
+    [0.8,"Offer the shackles into the open jaw", t => ({phi:S,pawl:rim,pl:0,coil:false,sh:path([F,[s1[0]+17,s1[1]-2],s1],t)})],
+    [1.2,"Push up: the shackles swing the hook shut", t => {const phi=S*(1-t); return {phi,pawl:rimOf(catchFor(phi)),pl:0,coil:false,sh:seat(phi)};}],
+    [1.1,"Latched: the catch holds the hook's tail. No power to hold", t => ({phi:0,pawl:0,pl:0,coil:false,sh:K.seat})],
+    [0.5,"FIRE: the solenoid pushes the pawl tail and lifts the tip", t => ({phi:0,pawl:R*t,pl:lift(R*t),coil:true,sh:K.seat})],
+    [1.4,"The line load swings the hook open; the floor tips and the shackles slide off", t => ({phi:S*t,pawl:R,pl:lift(R),coil:true,sh: fallPath(t)})],
+    [0.5,"Pulse ends: the pawl rests on the catch rim, ready to reattach", t => ({phi:S,pawl:R+(rim-R)*t,pl:lift(R)*(1-t),coil:false,sh:F})],
+  ];
+}
+let PH, HALF = 0, ATT = 0;
+function stateAt(u){
+  let t = (u*2*HALF), k = t >= HALF ? 1 : 0; t -= k*HALF;
+  const att = t < ATT, step = k ? (att ? "3  Reattach" : "4  Release") : (att ? "1  Attach" : "2  Release");
+  for (const [d,txt,fn] of PH){ if (t <= d){ const s=fn(ease(t/d)); s.txt=txt; s.step=step; return s;} t -= d; }
+  const s = PH[PH.length-1][2](1); s.txt=PH[PH.length-1][1]; s.step=step; return s;
+}
+let coilMat, coilCol;
+function pose(s){
+  const c = catchFor(s.phi);
+  byName.catch && (byName.catch.rotation.z = c*Math.PI/180);
+  byName.pawl && (byName.pawl.parent.rotation.z = s.pawl*Math.PI/180);
+  byName.plunger && (byName.plunger.position.y = s.pl);
+  for (const n of ["hook","tail_roller"]) byName[n] && (byName[n].parent.rotation.z = -s.phi*Math.PI/180);
+  for (const n of ["shackles","webbing_a","webbing_b"]) byName[n] && byName[n].position.set(s.sh[0]-K.seat[0], s.sh[1]-K.seat[1], 0);
+  if (coilMat) coilMat.color.set(s.coil ? 0xe8402f : coilCol);
+  $('step').textContent = s.step; $('what').textContent = s.txt;
+  $('s1').textContent = s.coil ? "PULSE" : "off";
+  $('s2').textContent = c < 2 ? "closed (latched)" : "open";
+  $('s3').textContent = (s.phi < 0.5 && s.pawl < 1) ? "yes" : "no";
+}
+
+let playing = true, u = 0, last = performance.now();
+$('play').onclick = () => {playing=!playing; $('play').textContent = playing?"Pause":"Play"; $('play').classList.toggle('on',playing);};
+const stop = () => {playing=false; $('play').textContent="Play"; $('play').classList.remove('on');};
+$('t').oninput = e => {stop(); u = e.target.value/1000;};
+$('lat').onclick = () => {stop(); u = (ATT-0.5)/(2*HALF);};
+$('rel').onclick = () => {stop(); u = (HALF-0.01)/(2*HALF);};
+$('cut').oninput = e => {const f=e.target.value/1000; clip.constant = f<=0 ? 1000 : zmax - f*(zmax-zmin);};
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => setView(b.dataset.v));
+
+function loop(now){
+  const dt = Math.min(0.05,(now-last)/1000); last = now;
+  if (K){ if (playing){ u = (u + dt/(2*HALF))%1; $('t').value = Math.round(u*1000);} pose(stateAt(u)); }
+  ctl.update(); renderer.render(scene,cam); requestAnimationFrame(loop);
+}
+
+async function load(){
+  const meta = await fetch('model.json').then(r=>r.json());
+  const raw = atob(meta.bin), buf = new ArrayBuffer(raw.length), u8 = new Uint8Array(buf);
+  for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
+  K = meta.kin; PH = phases(); HALF = PH.reduce((a,p)=>a+p[0],0); ATT = PH.slice(0,4).reduce((a,p)=>a+p[0],0);
+  const P = K.pawl_pivot;
+  for (const m of meta.parts){
+    const pos = new Float32Array(buf, m.v[0], m.v[1]*3), idx = new Uint32Array(buf, m.i[0], m.i[1]);
+    let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setIndex(new THREE.BufferAttribute(idx,1));
+    g = g.toNonIndexed(); g.computeVertexNormals();
+    const glass = m.name === "front_cover";
+    const mat = new THREE.MeshStandardMaterial({color:new THREE.Color(...m.color), metalness:/pins|spring|plunger|frame|lever|usb|module/.test(m.name)?0.55:0.05, roughness:0.55,
+      transparent:glass, opacity:glass?0.28:1, depthWrite:!glass, side:THREE.DoubleSide, clippingPlanes:[clip]});
+    if (m.name==="solenoid_coil"){coilMat=mat; coilCol=mat.color.getHex();}
+    const mesh = new THREE.Mesh(g, mat); mesh.name = m.name;
+    let holder = mesh;
+    const piv = m.name === "pawl" ? P : (m.name === "hook" || m.name === "tail_roller") ? K.hook : null;
+    if (piv){ holder = new THREE.Group(); holder.position.set(piv[0],piv[1],0); mesh.position.set(-piv[0],-piv[1],0); holder.add(mesh); }
+    (groups[m.group] ||= new THREE.Group()).add(holder);
+    byName[m.name] = mesh;
+  }
+  const order = ["Housing","Front cover","Hook and catch","Shackles and webbing","Electronics","Inserts"];
+  for (const n of Object.keys(groups).sort((a,b)=>order.indexOf(a)-order.indexOf(b))){ const g=groups[n]; delete groups[n]; groups[n]=g; root.add(g); }
+  const box = new THREE.Box3().setFromObject(groups["Housing"]||root); box.getCenter(centre); centre.y -= 14; zmin = box.min.z; zmax = box.max.z + 4;
+  $('groups').innerHTML = Object.keys(groups).map((n,i) => `<label><input type="checkbox" data-g="${i}" checked><span class="sw" style="background:${GROUP_COL[n]||'#888'}"></span>${n}</label>`).join('');
+  const names = Object.keys(groups);
+  $('groups').querySelectorAll('input').forEach(cb => cb.onchange = () => groups[names[cb.dataset.g]].visible = cb.checked);
+  const [W,H,D] = K.size;
+  $('dl').innerHTML = [["Box",`${W} × ${H} × ${D} mm + lug`],["Catch turn",`${K.open_rot.toFixed(0)}° to open`],["Grips","2 soft shackles at a highline joint"],["Hook","5 mm stainless, opens ${K.stop}°"],["Release target","300 N line load"],["Drive","12 V solenoid, 20 V cap dump"]]
+    .map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('load').remove(); size(); setView('iso');
+}
+load().catch(e => {$('load').textContent = 'Could not load the model: ' + e.message;});
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
