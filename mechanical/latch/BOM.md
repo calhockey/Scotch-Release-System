@@ -20,7 +20,7 @@ load before you hang a highline on it.
 | `catch_plate_front.stl` | 1 | 26 × 26 × 3 | Flat, 100 % infill |
 | `catch_hub_sleeve.stl` | 1 | Ø5.4 × 12.3 | Spaces the plates on the pivot pin. Print upright, 100 % |
 | `catch_spacer_sleeve.stl` | 1 | Ø4.5 × 12.3 | Spaces the plates on the spacer dowel. Print upright, 100 % |
-| `hook_stainless_5mm.stl` / `.dxf` | 1 | about 41 × 50 × 5 | **Laser-cut from 5 mm 316 stainless** (send the DXF). It carries about 1.4× the line load. A PETG print is fine for a bench test at low load only |
+| `hook_stainless_5mm.stl` / `.dxf` | 1 | about 25 × 48 × 5 | **Laser-cut from 5 mm 316 stainless** (send the DXF). It carries about 1.4× the line load. A PETG print is fine for a bench test at low load only |
 | `pawl.stl` | 1 | 25 × 11.6 × 3 | Flat, 100 % infill. The tip carries the full notch load, so a steel tip or roller is the upgrade |
 
 The two catch plates are joined by two 3 mm dowels (the pivot pin and the
