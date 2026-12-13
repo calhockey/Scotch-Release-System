@@ -1,16 +1,17 @@
-"""Looping animation of the latch: attach, release, reattach, release.
+"""Looping animation of the hook release: attach, release, reattach, release.
 
 Each part is tessellated once and then moved rigidly per frame, so the
-whole loop renders in a few minutes. Writes renders/latch_cycle.gif (and
+whole loop renders in a minute or two. Writes renders/latch_cycle.gif (and
 .mp4 when ffmpeg is installed).
 
 The poses are kinematic, not simulated:
-- the slot in the catch is radial, so the catch angle follows the toggle
-  as it slides along the entry channel (params.catch_open_rot);
+- the hook turns about its pivot; its tail roller sits in the catch's
+  radial slot, so the catch angle follows the roller (params.catch_for_hook)
+  until the roller leaves the catch;
 - while the catch is turned away from latched, the pawl tip rides on the
   catch rim, lifted by the notch depth;
-- on FIRE the plunger lifts the pawl tail by PAWL_RELEASE_ROT, the catch
-  spring turns the catch open and the loop falls out of the mouth.
+- on FIRE the plunger lifts the pawl tail, the line load turns the hook open
+  and the shackles slide off the jaw.
 """
 
 import math
@@ -29,25 +30,14 @@ import render as rd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_GIF = os.path.join(rd.RENDERS, "latch_cycle.gif")
-SIZE = (840, 960)
-FAR = 24.0  # how far below the latched position the toggle starts and ends
-
-BX, BY = p.bar_closed()
-TH_CLOSED = math.atan2(BY, BX)
-Y_OPEN = -math.sqrt(p.HORN_R**2 - p.CHANNEL_X**2)
+SIZE = (900, 960)
+STOP = p.HOOK_STOP
 RIM_ROT = math.degrees(math.asin(p.NOTCH_DEPTH / p.PAWL_ARM)) + 0.3  # tip just on the rim
-
-
-def catch_angle(drop):
-    y = BY - drop
-    if y <= Y_OPEN:
-        return p.catch_open_rot()
-    return math.degrees((math.atan2(y, BX) - TH_CLOSED + math.pi) % (2 * math.pi) - math.pi)
+S0 = lm.shackle_seat(0.0)
+FAR = (lm.shackle_seat(STOP)[0] + 24, lm.shackle_seat(STOP)[1] - 28)  # where the shackles start and end
 
 
 def pawl_on_rim(c):
-    """Pawl rotation while the tip rides the rim; it drops into the notch
-    over the last degree of catch travel."""
     return RIM_ROT * min(1.0, c / 1.0)
 
 
@@ -55,60 +45,76 @@ def ease(t):
     return 0.5 - 0.5 * math.cos(math.pi * t)
 
 
+def lerp(a, b, t):
+    return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+
+def path(pts, t):
+    """Piecewise-linear path through pts, t in 0..1 (equal time per leg)."""
+    n = len(pts) - 1
+    k = min(int(t * n), n - 1)
+    return lerp(pts[k], pts[k + 1], t * n - k)
+
+
+def fall_path(t):
+    """Shackles during release: ride the jaw while it starts to swing, then
+    slide out of its mouth (right) and drop."""
+    k = 0.4
+    if t <= k:
+        return lm.shackle_seat(STOP * t)
+    a = lm.shackle_seat(STOP * k)
+    return path([a, (a[0] + 7, a[1] - 3), (a[0] + 11, a[1] - 16), FAR], (t - k) / (1 - k))
+
+
+def attach_path(t):
+    """Shackles offered from below right, then sideways into the jaw's mouth."""
+    s = lm.shackle_seat(STOP)
+    return path([FAR, (s[0] + 17, s[1] - 2), s], t)
+
+
 def timeline():
-    """List of frame states: dict(drop, pawl, plunger, coil, caption, step)."""
     frames = []
 
     def seg(n, caption, step, fn, hold=False):
         for i in range(n):
             t = 1.0 if hold else (i + 1) / n
-            s = fn(ease(t))
-            s.update(caption=caption, step=step)
-            frames.append(s)
+            st = fn(ease(t))
+            st.update(caption=caption, step=step)
+            frames.append(st)
 
     rel = p.PAWL_RELEASE_ROT
     lift = lambda a: p.PAWL_TAIL * math.sin(math.radians(a))
+    rim = pawl_on_rim(p.catch_for_hook(STOP))
+    open_ = lambda t: dict(phi=STOP, pawl=rim, plunger=0.0, coil=False, sh=FAR)
+    approach = lambda t: dict(phi=STOP, pawl=rim, plunger=0.0, coil=False, sh=attach_path(t))
 
-    def approach(t):
-        d = FAR * (1 - t)
-        c = catch_angle(d)
-        return dict(drop=d, pawl=pawl_on_rim(c), plunger=0.0, coil=False)
+    def close(t):
+        phi = STOP * (1 - t)
+        return dict(phi=phi, pawl=pawl_on_rim(p.catch_for_hook(phi)), plunger=0.0, coil=False, sh=lm.shackle_seat(phi))
 
-    latched = lambda t: dict(drop=0.0, pawl=0.0, plunger=0.0, coil=False)
+    latched = lambda t: dict(phi=0.0, pawl=0.0, plunger=0.0, coil=False, sh=S0)
+    fire = lambda t: dict(phi=0.0, pawl=rel * t, plunger=lift(rel * t), coil=True, sh=S0)
+    fall = lambda t: dict(phi=STOP * t, pawl=rel, plunger=lift(rel), coil=True, sh=fall_path(t))
+    settle = lambda t: dict(phi=STOP, pawl=rel + (rim - rel) * t, plunger=lift(rel) * (1 - t), coil=False, sh=FAR)
 
-    def fire(t):
-        a = rel * t
-        return dict(drop=0.0, pawl=a, plunger=lift(a), coil=True)
-
-    def fall(t):
-        return dict(drop=FAR * t, pawl=rel, plunger=lift(rel), coil=True)
-
-    def settle(t):
-        return dict(drop=FAR, pawl=rel + (RIM_ROT - rel) * t, plunger=lift(rel) * (1 - t), coil=False)
-
-    for k, (att, rel_step) in enumerate([("1  Attach", "2  Release"), ("3  Reattach", "4  Release")]):
-        seg(8, "Open: catch spring holds the slot facing the mouth", att, lambda t: approach(0), hold=True)
-        seg(26, "Push the toggle up the throat: it turns the catch", att, approach)
-        seg(16, "Latched: toggle trapped where throat and slot cross", att, latched, hold=True)
-        seg(7, "FIRE: solenoid pushes the pawl tail and lifts the tip", rel_step, fire)
-        seg(16, "Catch spring and line load spin the catch open: loop drops out", rel_step, fall)
-        seg(7, "Pulse ends: plunger drops, pawl rests on the catch rim", rel_step, settle)
+    for att, rls in [("1  Attach", "2  Release"), ("3  Reattach", "4  Release")]:
+        seg(7, "Open: the hook spring holds the jaw open", att, open_, hold=True)
+        seg(12, "Offer the shackles into the open jaw", att, approach)
+        seg(18, "Push up: the shackles swing the hook shut", att, close)
+        seg(16, "Latched: the catch holds the hook's tail. No power to hold", att, latched, hold=True)
+        seg(7, "FIRE: solenoid pushes the pawl tail and lifts the tip", rls, fire)
+        seg(18, "The line load swings the hook open: the shackles slide off", rls, fall)
+        seg(7, "Pulse ends: pawl rests on the catch rim, ready to reattach", rls, settle)
     return frames
-
-
-MOVING = {"catch", "pawl", "plunger", "tesa_toggle", "tesa_loop", "webbing"}
 
 
 def meshes():
     """Tessellate each part once in its latched pose."""
     out = []
     for name, shape, rgb, alpha in lm.build("latched"):
+        if name.startswith("webbing"):
+            continue  # the webbing runs along the line, end on in this view
         out.append((name, rd.tessellate(shape), rgb, alpha))
-    # display only: a light floor in the throat slot so the fixed throat shows
-    floor = lm.throat(p.BASE_T - p.THROAT_D).faces("<Z").wires().toPending().extrude(0.3)
-    floor = floor.intersect(lm.base_plate().translate((0, 0, 0)).union(lm.throat(p.BASE_T - p.THROAT_D)).intersect(
-        lm.cq.Workplane("XY").center(0, p.PLATE_Y[0] + 50).rect(200, 100).extrude(10)))
-    out.insert(1, ("throat_floor", rd.tessellate(floor.val()), (0.62, 0.66, 0.74), 1.0))
     return out
 
 
@@ -124,7 +130,7 @@ def rotz(v, deg, c=(0.0, 0.0)):
 
 def pose(base, s):
     P = p.pawl_pivot()
-    c = catch_angle(s["drop"])
+    c = p.catch_for_hook(s["phi"])
     parts = []
     for name, (v, t), rgb, alpha in base:
         if name == "catch":
@@ -133,8 +139,10 @@ def pose(base, s):
             v = rotz(v, s["pawl"], P)
         elif name == "plunger":
             v = v + np.array([0, s["plunger"], 0])
-        elif name in ("tesa_toggle", "tesa_loop", "webbing"):
-            v = v + np.array([0, -s["drop"], 0])
+        elif name in ("hook", "tail_roller"):
+            v = rotz(v, -s["phi"], p.HOOK_PIVOT)
+        elif name == "shackles":
+            v = v + np.array([s["sh"][0] - S0[0], s["sh"][1] - S0[1], 0])
         elif name == "solenoid_coil" and s["coil"]:
             rgb = (0.95, 0.25, 0.2)
         parts.append((name, (v, t), rgb, alpha))
@@ -152,7 +160,7 @@ def _init():
 def frame_image(args):
     i, s = args
     parts, c = pose(_BASE, s)
-    frame = np.array([[p.PLATE_X[0] - 4, p.PLATE_Y[1] + 6, 0], [p.PLATE_X[1] + 4, BY - p.LOOP_DROP - FAR - 6, 25]])
+    frame = np.array([[p.PLATE_X[0] - 16, p.PLATE_Y[1] + 6, 0], [p.PLATE_X[1] + 4, FAR[1] - 8, 25]])
     im = rd.render(parts, None, view=(0, 0), size=SIZE, title=None, frame=frame)
     d = ImageDraw.Draw(im)
     big = ImageFont.truetype("DejaVuSans-Bold.ttf", 34)
@@ -161,7 +169,7 @@ def frame_image(args):
     d.text((28, 20), s["step"], fill=(25, 25, 25), font=big)
     d.text((28, 66), s["caption"], fill=(45, 45, 45), font=font)
     # status panel, bottom right
-    latched = c < 2.0 and s["pawl"] < 1.0
+    latched = s["phi"] < 0.5 and s["pawl"] < 1.0
     rows = [
         ("Solenoid", "PULSE" if s["coil"] else "off", (230, 60, 50) if s["coil"] else (150, 150, 150)),
         ("Latch switch", "LATCHED" if c < 2.0 else "open", (0, 170, 130) if c < 2.0 else (150, 150, 150)),
@@ -174,7 +182,7 @@ def frame_image(args):
         d.text((x0, y), lab, fill=(60, 60, 60), font=small)
         d.ellipse([x0 + 165, y + 5, x0 + 179, y + 19], fill=col)
         d.text((x0 + 188, y), val, fill=(30, 30, 30), font=small)
-    d.text((28, SIZE[1] - 40), "Front view, cover off. Scotch latch, 12 mm TESA loop", fill=(110, 110, 110), font=small)
+    d.text((28, SIZE[1] - 40), "Front view, cover off. Hook jaw on the soft shackles of a highline joint", fill=(110, 110, 110), font=small)
     return i, im
 
 

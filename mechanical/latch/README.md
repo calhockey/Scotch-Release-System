@@ -1,4 +1,14 @@
-# Scotch latch: solenoid-tripped rotary catch holding a TESA tape loop
+# Scotch latch: solenoid-tripped hook jaw on the highline's soft shackles
+
+> **Current design (2026-12-13): hook jaw.** Following Cal's sketch, the release no longer uses a TESA tape loop. A 5 mm stainless hook pivots on a 4 mm pin in the box. Its jaw hangs below the box and, with a fixed keeper, closes round the two double-wrapped 3 mm soft shackles that already join two highline sections every 50 to 100 m. The hook's tail carries an 8 mm roller where the tape toggle used to be, and the same rotary catch, pawl and solenoid hold it. Nothing is added to the highline.
+>
+> - **Load path:** the line load sits 6 mm right of the hook pivot and the tail roller is 13 mm out, so the roller pushes on the catch with 0.46× the load. The catch's 8 mm lever and 13 mm pawl radius take that down to **0.28× the line load at the pawl** (0.62× with the tape loop).
+> - **Release:** the line load turns the hook clockwise as soon as the catch lets go. The roller leaves the catch after 45° of hook travel; the hook stops at 46°, and the shackles slide out of the jaw's mouth.
+> - **Attach:** with the jaw open, offer the shackles into its mouth and push up. That swings the hook shut, the roller turns the catch and the pawl clicks in.
+> - **Solenoid margin with the sear (E):** 0.45 N needed at 300 N, 2.0 N available at 12 V (4.4×).
+> - **Box:** about 74 × 44 × 50 mm plus the lug (now over the jaw, so the box hangs plumb) and the jaw. The antenna moved into the dry bay, top right, to free the left of the latch bay for the hook's swing.
+>
+> The sections below on the TESA loop and the throat describe the previous design and are kept for reference. `analysis.py`'s solenoid table uses the hook lever chain.
 
 A concept model and first-pass engineering numbers for the Scotch release, based on a cabinet-style electric lock: a spring-loaded rotary catch, held shut by a pawl, tripped by a short solenoid pulse. It holds with no power (fail-secure) and only uses the battery to release.
 

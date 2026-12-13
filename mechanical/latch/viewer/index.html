@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scotch box 3D model</title>
-<meta name="claude:search" content="Interactive 3D model of a small remote-release box: PETG housing, rotary catch latch with pawl and solenoid, electronics board, battery, antenna and a tape loop. Rotate and zoom it, hide groups of parts, cut it open, and play the attach, release and reattach cycle. Looks like an engineering datasheet with a cobalt title strip and a large 3D viewport.">
+<meta name="claude:search" content="Interactive 3D model of a small remote-release box: PETG housing, a hook jaw held by a rotary catch with pawl and solenoid, electronics board, battery, antenna, and the soft shackles it grips. Rotate and zoom it, hide groups of parts, cut it open, and play the attach, release and reattach cycle. Looks like an engineering datasheet with a cobalt title strip and a large 3D viewport.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ dt{color:var(--mut)}dd{margin:0}
 </style>
 </head>
 <body>
-<header><h1>Scotch box</h1><p id="sub">Whole unit: housing, latch, electronics, tape loop. Drag to rotate, scroll or pinch to zoom.</p></header>
+<header><h1>Scotch box</h1><p id="sub">Whole unit: housing, hook release, electronics, and the soft shackles of a highline joint. Drag to rotate, scroll or pinch to zoom.</p></header>
 <main>
 <div id="view">
 <div id="load">Loading model…</div>
@@ -53,7 +53,7 @@ dt{color:var(--mut)}dd{margin:0}
 <h2>Latch cycle</h2>
 <div class="row"><button id="play" class="on">Pause</button><button id="lat">Latched</button><button id="rel">Released</button></div>
 <input id="t" type="range" min="0" max="1000" value="0" aria-label="Cycle position">
-<p class="note">Attach, release, reattach. Poses follow the model's geometry; it is not a physics simulation.</p>
+<p class="note">Attach, release, reattach. Poses follow the model's geometry; it is not a physics simulation. The webbing runs along the line, front to back.</p>
 </section>
 <section>
 <h2>Show</h2>
@@ -79,7 +79,7 @@ dt{color:var(--mut)}dd{margin:0}
 {
 const $ = id => document.getElementById(id);
 const view = $('view');
-const GROUP_COL = {"Housing":"#3d4552","Front cover":"#d9d9d4","Latch":"#c0601c","Electronics":"#1a7a3a","Tape and webbing":"#e6b830","Inserts":"#cc9940"};
+const GROUP_COL = {"Housing":"#3d4552","Front cover":"#d9d9d4","Hook and catch":"#c0601c","Electronics":"#1a7a3a","Shackles and webbing":"#5a5e66","Inserts":"#cc9940"};
 const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.localClippingEnabled = true;
@@ -100,56 +100,61 @@ function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,
 const ro = new ResizeObserver(size); ro.observe(view);
 
 function setView(v){
-  const d = 210, c = centre;
+  const d = 250, c = centre;
   const dirs = {front:[0,0.05,1], iso:[-0.75,0.55,0.9], back:[0.6,0.4,-1], side:[-1,0.25,0.05]};
   const q = new THREE.Vector3(...dirs[v]).normalize().multiplyScalar(d);
   cam.position.copy(c).add(q); ctl.target.copy(c); ctl.update();
 }
 
 function wrap(a){return ((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;}
-function catchAngle(drop){const y=K.by-drop; if(y<=K.y_open) return K.open_rot; return wrap(Math.atan2(y,K.bx)-K.th_closed)*180/Math.PI;}
+function rotAbout(pt, c, deg){const a=deg*Math.PI/180, dx=pt[0]-c[0], dy=pt[1]-c[1]; return [c[0]+dx*Math.cos(a)-dy*Math.sin(a), c[1]+dx*Math.sin(a)+dy*Math.cos(a)];}
+function catchFor(phi){const t=rotAbout([K.bx,K.by],K.hook,-Math.min(phi,K.exit)); return wrap(Math.atan2(t[1],t[0])-Math.atan2(K.by,K.bx))*180/Math.PI;}
+const seat = phi => rotAbout(K.seat, K.hook, -phi);
 const ease = t => 0.5-0.5*Math.cos(Math.PI*t);
 const lift = a => K.pawl_tail*Math.sin(a*Math.PI/180);
-
-// one half-cycle = attach then release; the loop shows it twice (attach, release, reattach, release)
+const lerp = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+function path(pts,t){const n=pts.length-1, k=Math.min(Math.floor(t*n),n-1); return lerp(pts[k],pts[k+1],t*n-k);}
+const rimOf = c => K.rim_rot*Math.min(1,c);
 function phases(){
-  const R=K.rel_rot, F=K.far;
-  const approach = t => {const d=F*(1-t); const c=catchAngle(d); return {drop:d,pawl:K.rim_rot*Math.min(1,c),pl:0,coil:false};};
+  const R=K.rel_rot, S=K.stop, F=K.far, rim=rimOf(catchFor(S));
+  const s1 = seat(S), a = seat(S*0.4);
   return [
-    [0.6,"Open: the catch spring holds the slot facing the throat",() => approach(0)],
-    [1.8,"Push the loop up: the toggle rides the throat and turns the catch",approach],
-    [1.2,"Latched: the toggle is boxed in by throat, slot and horn. No power to hold",() => ({drop:0,pawl:0,pl:0,coil:false})],
-    [0.5,"FIRE: the solenoid pushes the pawl tail and lifts the tip",t => ({drop:0,pawl:R*t,pl:lift(R*t),coil:true})],
-    [1.0,"The line load spins the catch open and the loop drops out",t => ({drop:F*t,pawl:R,pl:lift(R),coil:true})],
-    [0.5,"Pulse ends: the pawl rests on the catch rim, ready to reattach",t => ({drop:F,pawl:R+(K.rim_rot-R)*t,pl:lift(R)*(1-t),coil:false})],
+    [0.5,"Open: the hook spring holds the jaw open", t => ({phi:S,pawl:rim,pl:0,coil:false,sh:F})],
+    [0.8,"Offer the shackles into the open jaw", t => ({phi:S,pawl:rim,pl:0,coil:false,sh:path([F,[s1[0]+17,s1[1]-2],s1],t)})],
+    [1.2,"Push up: the shackles swing the hook shut", t => {const phi=S*(1-t); return {phi,pawl:rimOf(catchFor(phi)),pl:0,coil:false,sh:seat(phi)};}],
+    [1.1,"Latched: the catch holds the hook's tail. No power to hold", t => ({phi:0,pawl:0,pl:0,coil:false,sh:K.seat})],
+    [0.5,"FIRE: the solenoid pushes the pawl tail and lifts the tip", t => ({phi:0,pawl:R*t,pl:lift(R*t),coil:true,sh:K.seat})],
+    [1.2,"The line load swings the hook open and the shackles slide off", t => ({phi:S*t,pawl:R,pl:lift(R),coil:true,sh: t<=0.4 ? seat(S*t) : path([a,[a[0]+7,a[1]-3],[a[0]+11,a[1]-16],F],(t-0.4)/0.6)})],
+    [0.5,"Pulse ends: the pawl rests on the catch rim, ready to reattach", t => ({phi:S,pawl:R+(rim-R)*t,pl:lift(R)*(1-t),coil:false,sh:F})],
   ];
 }
-let PH, HALF = 0;
-function stateAt(u){ // u in [0,1) over the full loop
+let PH, HALF = 0, ATT = 0;
+function stateAt(u){
   let t = (u*2*HALF), k = t >= HALF ? 1 : 0; t -= k*HALF;
-  const att = t < 0.6+1.8+1.2, step = k ? (att ? "3  Reattach" : "4  Release") : (att ? "1  Attach" : "2  Release");
+  const att = t < ATT, step = k ? (att ? "3  Reattach" : "4  Release") : (att ? "1  Attach" : "2  Release");
   for (const [d,txt,fn] of PH){ if (t <= d){ const s=fn(ease(t/d)); s.txt=txt; s.step=step; return s;} t -= d; }
-  const s = PH[PH.length-1][2](1); s.txt=PH[PH.length-1][1]; s.step = step; return s;
+  const s = PH[PH.length-1][2](1); s.txt=PH[PH.length-1][1]; s.step=step; return s;
 }
 let coilMat, coilCol;
 function pose(s){
-  const c = catchAngle(s.drop);
+  const c = catchFor(s.phi);
   byName.catch && (byName.catch.rotation.z = c*Math.PI/180);
   byName.pawl && (byName.pawl.parent.rotation.z = s.pawl*Math.PI/180);
   byName.plunger && (byName.plunger.position.y = s.pl);
-  for (const n of ["tesa_toggle","tesa_loop","webbing"]) byName[n] && (byName[n].position.y = -s.drop);
+  for (const n of ["hook","tail_roller"]) byName[n] && (byName[n].parent.rotation.z = -s.phi*Math.PI/180);
+  for (const n of ["shackles","webbing_a","webbing_b"]) byName[n] && byName[n].position.set(s.sh[0]-K.seat[0], s.sh[1]-K.seat[1], 0);
   if (coilMat) coilMat.color.set(s.coil ? 0xe8402f : coilCol);
   $('step').textContent = s.step; $('what').textContent = s.txt;
   $('s1').textContent = s.coil ? "PULSE" : "off";
   $('s2').textContent = c < 2 ? "closed (latched)" : "open";
-  $('s3').textContent = (c < 2 && s.pawl < 1) ? "yes" : "no";
+  $('s3').textContent = (s.phi < 0.5 && s.pawl < 1) ? "yes" : "no";
 }
 
 let playing = true, u = 0, last = performance.now();
 $('play').onclick = () => {playing=!playing; $('play').textContent = playing?"Pause":"Play"; $('play').classList.toggle('on',playing);};
 const stop = () => {playing=false; $('play').textContent="Play"; $('play').classList.remove('on');};
 $('t').oninput = e => {stop(); u = e.target.value/1000;};
-$('lat').onclick = () => {stop(); u = (0.6+1.8+0.6)/(2*HALF);};
+$('lat').onclick = () => {stop(); u = (ATT-0.5)/(2*HALF);};
 $('rel').onclick = () => {stop(); u = (HALF-0.01)/(2*HALF);};
 $('cut').oninput = e => {const f=e.target.value/1000; clip.constant = f<=0 ? 1000 : zmax - f*(zmax-zmin);};
 document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => setView(b.dataset.v));
@@ -164,7 +169,7 @@ async function load(){
   const meta = await fetch('model.json').then(r=>r.json());
   const raw = atob(meta.bin), buf = new ArrayBuffer(raw.length), u8 = new Uint8Array(buf);
   for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
-  K = meta.kin; PH = phases(); HALF = PH.reduce((a,p)=>a+p[0],0);
+  K = meta.kin; PH = phases(); HALF = PH.reduce((a,p)=>a+p[0],0); ATT = PH.slice(0,4).reduce((a,p)=>a+p[0],0);
   const P = K.pawl_pivot;
   for (const m of meta.parts){
     const pos = new Float32Array(buf, m.v[0], m.v[1]*3), idx = new Uint32Array(buf, m.i[0], m.i[1]);
@@ -176,18 +181,19 @@ async function load(){
     if (m.name==="solenoid_coil"){coilMat=mat; coilCol=mat.color.getHex();}
     const mesh = new THREE.Mesh(g, mat); mesh.name = m.name;
     let holder = mesh;
-    if (m.name === "pawl"){ holder = new THREE.Group(); holder.position.set(P[0],P[1],0); mesh.position.set(-P[0],-P[1],0); holder.add(mesh); }
+    const piv = m.name === "pawl" ? P : (m.name === "hook" || m.name === "tail_roller") ? K.hook : null;
+    if (piv){ holder = new THREE.Group(); holder.position.set(piv[0],piv[1],0); mesh.position.set(-piv[0],-piv[1],0); holder.add(mesh); }
     (groups[m.group] ||= new THREE.Group()).add(holder);
     byName[m.name] = mesh;
   }
-  const order = ["Housing","Front cover","Latch","Tape and webbing","Electronics","Inserts"];
+  const order = ["Housing","Front cover","Hook and catch","Shackles and webbing","Electronics","Inserts"];
   for (const n of Object.keys(groups).sort((a,b)=>order.indexOf(a)-order.indexOf(b))){ const g=groups[n]; delete groups[n]; groups[n]=g; root.add(g); }
-  const box = new THREE.Box3().setFromObject(groups["Housing"]||root); box.getCenter(centre); zmin = box.min.z; zmax = box.max.z + 4;
+  const box = new THREE.Box3().setFromObject(groups["Housing"]||root); box.getCenter(centre); centre.y -= 14; zmin = box.min.z; zmax = box.max.z + 4;
   $('groups').innerHTML = Object.keys(groups).map((n,i) => `<label><input type="checkbox" data-g="${i}" checked><span class="sw" style="background:${GROUP_COL[n]||'#888'}"></span>${n}</label>`).join('');
   const names = Object.keys(groups);
   $('groups').querySelectorAll('input').forEach(cb => cb.onchange = () => groups[names[cb.dataset.g]].visible = cb.checked);
   const [W,H,D] = K.size;
-  $('dl').innerHTML = [["Box",`${W} × ${H} × ${D} mm + lug`],["Catch turn",`${K.open_rot.toFixed(0)}° to open`],["Toggle","8 mm rolled TESA, 23.5 mm long"],["Loop","12 mm TESA, 5 turns"],["Release target","300 N line load"],["Drive","12 V solenoid, 20 V cap dump"]]
+  $('dl').innerHTML = [["Box",`${W} × ${H} × ${D} mm + lug`],["Catch turn",`${K.open_rot.toFixed(0)}° to open`],["Grips","2 soft shackles at a highline joint"],["Hook","5 mm stainless, opens ${K.stop}°"],["Release target","300 N line load"],["Drive","12 V solenoid, 20 V cap dump"]]
     .map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   $('load').remove(); size(); setView('iso');
 }

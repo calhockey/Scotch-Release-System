@@ -27,14 +27,12 @@ W = el.WALL
 INSERT_HOLE = 4.0   # M3 heat-set insert, 4.6 mm OD knurl, 5.7 mm long: 4.0 mm hole, 6.5 mm deep
 BOSS_D = 7.5
 SCREW_CLEAR = 3.4
-MOUTH_W = 27.0      # wide enough for the loop legs as they spread to the webbing
 
 X0, X1, Y0, Y1, Z0 = el.X0, el.X1, el.Y0, el.Y1, el.Z0
 ZF = p.Z_COVER                     # front face of the tub, where the cover sits
-ANT_WALL_X = p.PLATE_X[0] - 0.5    # inner wall that separates the antenna pocket from the latch bay
 
 # front cover screws, placed clear of the antenna, mouth, solenoid and latch switch
-FRONT_SCREWS = [(X1 - 2.5, Y1 - 2.5), (12.0, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X0 + 3.5, Y0 + 3.25)]  # bottom-left one sits in the antenna pocket, below the antenna
+FRONT_SCREWS = [(X1 - 2.5, Y1 - 2.5), (12.0, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X0 + 2.5, 8.0)]  # left one sits above the hook pivot, clear of the hook's swing
 BACK_SCREWS = [(X0 + 2.5, Y0 + 2.5), (X1 - 2.5, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X1 - 2.5, Y1 - 2.5)]
 
 
@@ -58,16 +56,16 @@ def tub():
     t = outer.cut(box(X0, X1, Y0, Y1, Z0 - 1, ZF + 1))
     # bulkhead = the latch base plate, across the whole inside
     t = t.union(box(X0, X1, Y0, Y1, 0.0, p.BASE_T))
-    # antenna pocket: open to the dry bay through the bulkhead, walled off from the latch bay
-    t = t.cut(box(X0, ANT_WALL_X - 1.5, Y0, Y0 + 32.0, -0.1, p.BASE_T + 0.1))
-    t = t.union(box(ANT_WALL_X - 1.5, ANT_WALL_X, Y0, Y0 + 33.5, p.BASE_T, ZF))
-    t = t.union(box(X0, ANT_WALL_X, Y0 + 32.0, Y0 + 33.5, p.BASE_T, ZF))
     # screw bosses with inserts: front (latch bay) and back (electronics bay)
     t = t.union(bosses(FRONT_SCREWS, p.BASE_T, ZF)).cut(insert_holes(FRONT_SCREWS, ZF, 6.5))
     t = t.union(bosses(BACK_SCREWS, Z0, Z0 + 8.0)).cut(insert_holes(BACK_SCREWS, Z0, 6.5, +1))
     # pin holes in the bulkhead: 3 mm hardened dowels, catch and pawl
     P = p.pawl_pivot()
     t = t.cut(cq.Workplane("XY").pushPoints([(0, 0), P]).circle(1.5).extrude(p.BASE_T))
+    # hook pivot: 4 mm stainless pin, blind hole so the dry bay stays sealed,
+    # with a boss behind the bulkhead for depth
+    t = t.union(cq.Workplane("XY").workplane(offset=-3.0).center(*p.HOOK_PIVOT).circle(4.5).extrude(3.0))
+    t = t.cut(cq.Workplane("XY").workplane(offset=p.BASE_T - 6.0).center(*p.HOOK_PIVOT).circle(2.0).extrude(6.0))
     # solenoid and latch switch mounting: M2/M3 inserts from the front face of the bulkhead
     T = p.pawl_tail()
     sol_pts = [(T[0] - 4.5, T[1] - p.SOL_GAP - 3.0), (T[0] + 4.5, T[1] - p.SOL_GAP - 3.0)]
@@ -77,16 +75,17 @@ def tub():
     # USB-C charging port through the left wall, lined up with the Heltec's connector,
     # with a recess for a silicone dust plug (or a printed TPU plug)
     t = t.cut(usb_port())
-    # mouth for the toggle and loop in the floor, latch bay only
-    bx, _ = p.bar_closed()
-    w = MOUTH_W
-    t = t.cut(box(bx - w / 2, bx + w / 2, Y0 - W - 1, Y0 + 0.1, p.BASE_T, ZF + 0.1))
-    # fixed throat in the bulkhead face: the toggle's rear end rides in it
-    t = t.cut(throat_slot(p.BASE_T - p.THROAT_D))
+    # slot in the floor (and the bottom of the left wall) that the hook's lower
+    # arm swings in, and the fixed keeper below the floor that closes the jaw
+    import latch_model as lm
+    zh = lm.z_hook()
+    t = t.cut(box(X0 - W - 1, lm.HOOK_SLOT_X[1], Y0 - W - 1, Y0 + 0.1, zh - 0.6, zh + p.HOOK_T + 0.6))
+    t = t.cut(box(X0 - W - 1, X0 + 0.1, Y0 - W - 1, Y0 + 4.0, zh - 0.6, zh + p.HOOK_T + 0.6))
+    t = t.union(lm.keeper(Y0))
     # small drain in the floor of the latch bay at the solenoid side
     t = t.cut(cq.Workplane("XZ", origin=(0, Y0 + 0.1, 0)).center(26.0, (p.BASE_T + ZF) / 2).circle(1.5).extrude(W + 0.2))
     # dogbone lug on top: a rib the full depth of the tub, with concave root
-    # fillets (no undercut at the junction), centred over the catch pin
+    # fillets (no undercut at the junction), centred over the jaw
     t = t.union(lug())
     return t
 
@@ -94,6 +93,7 @@ def tub():
 LUG_NECK = 14.0
 LUG_ROOT_R = 6.0
 LUG_HOLE_D = 6.0
+LUG_X = p.JAW_C[0]   # over the jaw, so the box hangs plumb under line load
 
 
 def lug():
@@ -111,7 +111,7 @@ def lug():
         cut = cq.Workplane("XY").workplane(offset=zc0 - 1).center(x_out, y0 + LUG_ROOT_R).circle(LUG_ROOT_R).extrude(zc1 - zc0 + 2)
         body = body.union(blk.cut(cut))
     body = body.cut(cq.Workplane("XY").workplane(offset=zc0 - 1).center(0, hc).circle(LUG_HOLE_D / 2).extrude(zc1 - zc0 + 2))
-    return body
+    return body.translate((LUG_X, 0, 0))
 
 
 def usb_centre():
@@ -142,12 +142,9 @@ def front_cover():
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CSPRING_POCKET_R).extrude(p.CSPRING_POCKET_D))
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(1.5).extrude(5.0))
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.CSPRING_LEG_COVER).circle(0.45).extrude(p.CSPRING_POCKET_D + 1.5))
-    # leave the mouth open at the bottom edge
-    bx, _ = p.bar_closed()
-    w = MOUTH_W
-    c = c.cut(box(bx - w / 2, bx + w / 2, Y0 - W - 1, Y0 + 0.1, ZF - 0.1, ZF + 1.0))
-    # fixed throat in the inner face: the toggle's front end rides in it
-    return c.cut(throat_slot(ZF))
+    # hook pivot pin, 4 mm, front end: blind hole on a 2 mm boss
+    c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).center(*p.HOOK_PIVOT).circle(4.5).extrude(2.0))
+    return c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.HOOK_PIVOT).circle(2.0).extrude(5.0))
 
 
 def throat_slot(z0):
@@ -176,7 +173,8 @@ def pins():
     """3 mm hardened steel dowels: catch and pawl pivots, bulkhead to cover."""
     P = p.pawl_pivot()
     catch_pin = cq.Workplane("XY").circle(1.5).extrude(ZF + 5.0)
-    return catch_pin.union(cq.Workplane("XY").center(*P).circle(1.5).extrude(ZF + 3.0))
+    hook_pin = cq.Workplane("XY").workplane(offset=p.BASE_T - 5.9).center(*p.HOOK_PIVOT).circle(2.0).extrude(ZF + 4.9 - (p.BASE_T - 5.9))
+    return catch_pin.union(cq.Workplane("XY").center(*P).circle(1.5).extrude(ZF + 3.0)).union(hook_pin)
 
 
 def inserts():

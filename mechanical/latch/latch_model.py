@@ -1,10 +1,11 @@
 """Parametric CadQuery model of the Scotch solenoid latch.
 
-A rotary catch held by a spring pawl, tripped by a solenoid, modelled on a
-cabinet-style electric lock. The strike is tape only: a loop of TESA filament
-tape (20 mm wide) wound round the highline webbing and round a 7 mm toggle of
-rolled TESA. The catch is two 3 mm plates (the cabinet-lock profile, doubled)
-spanning the tape width, so the toggle is held at both ends. Only tape is left on the highline after release.
+A cargo-hook style release (Cal, 2026-12-13): a stainless hook jaw hangs below
+the box and, with a fixed keeper, closes round the two soft shackles that join
+two highline sections. The hook's tail carries an 8 mm roller held in a rotary
+catch (two 3 mm plates, cabinet-lock profile doubled), the catch is held by a
+spring pawl, and a solenoid trips the pawl. The line load opens the hook as
+soon as the catch lets go. Nothing is added to the highline.
 
     python3 latch_model.py           # writes STEP/STL to out/ and PNG renders to renders/
 
@@ -78,8 +79,7 @@ def base_plate():
     plate = plate.cut(
         cq.Workplane("XY").pushPoints([(0, 0), (px, py)]).circle(1.6).extrude(p.BASE_T)
     )
-    plate = plate.cut(cq.Workplane("XY").center(-6.5, 18.5).slot2D(9, 4.5).extrude(p.BASE_T))  # dogbone
-    return plate.cut(throat(p.BASE_T - p.THROAT_D))
+    return plate.cut(cq.Workplane("XY").center(*p.HOOK_PIVOT).circle(2.05).extrude(p.BASE_T))
 
 
 def throat(z0):
@@ -103,20 +103,47 @@ def cover_plate():
     px, py = p.pawl_pivot()
     plate = plate.cut(cq.Workplane("XY").pushPoints([(0, 0), (px, py)]).circle(1.6).extrude(p.STACK_T + 1))
     plate = plate.cut(cq.Workplane("XY").workplane(offset=p.Z_COVER).circle(p.CSPRING_POCKET_R).extrude(p.CSPRING_POCKET_D))
-    return plate.cut(throat(p.Z_COVER))
+    return plate.cut(cq.Workplane("XY").center(*p.HOOK_PIVOT).circle(2.05).extrude(p.STACK_T + 1))
+
+
+HOOK_SLOT_X = (-35.0, -9.0)   # floor slot the hook's lower arm swings in
 
 
 def bottom_wall():
-    """Wall along the bottom of the box with a mouth for the toggle."""
+    """Wall along the bottom of the box (render stand-in for the tub floor),
+    with the slot the hook swings in, plus the keeper."""
     x0, x1 = p.PLATE_X
     y0 = p.PLATE_Y[0]
-    bx, _ = p.bar_closed()
-    w = 27.0  # housing.MOUTH_W: room for the loop legs
     wp = cq.Workplane("XY").workplane(offset=p.BASE_T)
     h = 1.6
-    left = wp.center((x0 + 1 + bx - w / 2) / 2, y0 + h / 2).rect(bx - w / 2 - x0 - 1, h).extrude(p.Z_COVER - p.BASE_T)
-    right = wp.center((bx + w / 2 + x1 - 1) / 2, y0 + h / 2).rect(x1 - 1 - bx - w / 2, h).extrude(p.Z_COVER - p.BASE_T)
-    return left.union(right)
+    a, b = HOOK_SLOT_X
+    right = wp.center((b + x1 - 1) / 2, y0 + h / 2).rect(x1 - 1 - b, h).extrude(p.Z_COVER - p.BASE_T)
+    return right.union(keeper(y0))
+
+
+def z_hook():
+    return p.Z_CATCH + p.CATCH_T / 2 - p.HOOK_T / 2
+
+
+def keeper(y_floor):
+    """Fixed keeper under the floor: a roof over the jaw and a finger down its
+    open side, as two cheeks either side of the hook plate (the hook passes
+    between them). With the hook shut it closes the jaw into an eye."""
+    jx, jy = p.JAW_C
+    x_in = jx + p.JAW_RI + 0.8          # finger's inner face, just outside the jaw's inside
+    roof_y = jy + p.JAW_RI + 0.3
+    pts = [(jx - 1.0, y_floor), (x_in + 5.0, y_floor), (x_in + 5.0, jy - 0.5), (x_in, jy - 0.5), (x_in, roof_y), (jx - 1.0, roof_y)]
+    prof = lambda z: cq.Workplane("XY").workplane(offset=z).polyline(pts).close()
+    _unused = (
+        cq.Workplane("XY")
+        .moveTo(jx - 1.0, y_floor).lineTo(x_in + 5.0, y_floor).lineTo(x_in + 5.0, jy - 0.5)
+        .lineTo(x_in, jy - 0.5).lineTo(x_in, roof_y).lineTo(jx - 1.0, roof_y).close()
+    )
+    z0 = z_hook()
+    cheek = 3.5
+    a = prof(z0 - 0.4 - cheek).extrude(cheek)
+    b = prof(z0 + p.HOOK_T + 0.4).extrude(cheek)
+    return a.union(b).edges("|Z").fillet(1.0)
 
 
 def catch():
@@ -240,6 +267,8 @@ def springs():
     P = p.pawl_pivot()
     for k in range(3):  # pawl spring, above the pawl
         out.append(cq.Solid.makeTorus(3.0, 0.45, pnt=cq.Vector(P[0], P[1], p.Z_CATCH + p.PAWL_T + 0.6 + 0.9 * k)))
+    for k in range(3):  # hook spring (opens the hook), in front of the hook plate
+        out.append(cq.Solid.makeTorus(3.6, 0.45, pnt=cq.Vector(*p.HOOK_PIVOT, z_hook() + p.HOOK_T + 0.8 + 0.9 * k)))
     w = p.CSPRING_WIRE
     for k in range(p.CSPRING_TURNS):  # catch spring, in the pocket in the front cover
         out.append(cq.Solid.makeTorus(p.CSPRING_R, w / 2, pnt=cq.Vector(0, 0, p.Z_COVER + w / 2 + 0.05 + w * k)))
@@ -253,6 +282,7 @@ def pivots():
         .pushPoints([(0, 0), P])
         .circle(1.5)
         .extrude(p.STACK_T)
+        .union(cq.Workplane("XY").center(*p.HOOK_PIVOT).circle(2.0).extrude(p.STACK_T))
         .union(cq.Workplane("XY").pushPoints([(0, 0), P]).circle(3.0).extrude(-0.8))
     )
 
@@ -273,50 +303,77 @@ def microswitch():
     return body, lever
 
 
-def toggle_tape_and_webbing(drop=0.0):
-    """Rolled-TESA toggle, the TESA loop wound round it and both webbings
-    (main + backup), and the webbing."""
+def hook(phi=0.0):
+    """Stainless hook in its latched pose, then turned phi deg clockwise
+    (open) about its pivot. One 5 mm plate: boss on the 4 mm pivot pin, tail
+    arm to the catch, lower arm down through the floor to the jaw ring."""
+    H = p.HOOK_PIVOT
+    B = p.bar_closed()
+    jx, jy = p.JAW_C
+    rm = p.JAW_RI + p.JAW_W / 2
+    a0, a1 = (math.radians(a) for a in p.JAW_ARC)
+    A = (jx + rm * math.cos(a0), jy + rm * math.sin(a0))
+    wp = cq.Workplane("XY").workplane(offset=z_hook())
+    body = wp.center(*H).circle(5.5).extrude(p.HOOK_T)
+    body = body.union(slot2d(wp, H, B, p.HOOK_W).extrude(p.HOOK_T))
+    body = body.union(slot2d(wp, H, A, 7.0).extrude(p.HOOK_T))
+    n = 40
+    outer = [(jx + (p.JAW_RI + p.JAW_W) * math.cos(a0 + (a1 - a0) * i / n), jy + (p.JAW_RI + p.JAW_W) * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+    inner = [(jx + p.JAW_RI * math.cos(a1 - (a1 - a0) * i / n), jy + p.JAW_RI * math.sin(a1 - (a1 - a0) * i / n)) for i in range(n + 1)]
+    ring = wp.polyline(outer + inner).close().extrude(p.HOOK_T)
+    tip = (jx + rm * math.cos(a1), jy + rm * math.sin(a1))
+    ring = ring.union(wp.center(*tip).circle(p.JAW_W / 2).extrude(p.HOOK_T))
+    body = body.union(ring)
+    body = body.cut(wp.pushPoints([H]).circle(2.05).extrude(p.HOOK_T))   # 4 mm pivot pin
+    body = body.cut(wp.pushPoints([B]).circle(2.05).extrude(p.HOOK_T))   # 4 mm tail pin
+    return rot_z(body, -phi, H)
+
+
+def tail_roller(phi=0.0):
+    """8 mm stainless roller on the hook's 4 mm tail pin, as long as the catch
+    is wide: its ends sit in the slots of both catch plates."""
     bx, by = p.bar_closed()
-    tx, ty = bx, by - drop
-    web_w, web_t, n_web = 25.0, 1.8, 2
-    wy = ty - p.LOOP_DROP
-    pack_h = n_web * web_t + 0.4
-    z0 = p.Z_CATCH + (p.CATCH_T - p.TAPE_W) / 2
-    r = p.TOGGLE_D / 2
-    zt = p.Z_CATCH + (p.CATCH_T - p.TOGGLE_L) / 2
-    toggle = cq.Workplane("XY").workplane(offset=zt).center(tx, ty).circle(r).circle(0.6).extrude(p.TOGGLE_L)
-    pts = [(tx + r * math.cos(2 * math.pi * i / 48), ty + r * math.sin(2 * math.pi * i / 48)) for i in range(48)]
-    pts += [(tx - web_w / 2, wy - pack_h / 2), (tx + web_w / 2, wy - pack_h / 2),
-            (tx + web_w / 2, wy + pack_h / 2), (tx - web_w / 2, wy + pack_h / 2)]
-    hull = convex_hull([(round(x, 4), round(y, 4)) for x, y in pts])
-    t = p.LOOP_TURNS * p.TAPE_T
-    outer = cq.Workplane("XY").workplane(offset=z0).polyline(hull).close().offset2D(t, "arc").extrude(p.TAPE_W)
-    inner = cq.Workplane("XY").workplane(offset=z0 - 1).polyline(hull).close().extrude(p.TAPE_W + 2)
-    loop = outer.cut(inner)
-    webs = None
-    for k in range(n_web):
-        yk = wy - pack_h / 2 + 0.2 + web_t * (k + 0.5)
-        w = (
-            cq.Workplane("XY")
-            .workplane(offset=z0 + p.TAPE_W / 2 - 50)
-            .center(tx, yk)
-            .rect(web_w, web_t - 0.1)
-            .extrude(100)
-            .edges("|Z")
-            .fillet(0.8)
-        )
-        webs = w if webs is None else webs.union(w)
-    return toggle, loop, webs
+    wp = cq.Workplane("XY").workplane(offset=p.Z_CATCH)
+    r = wp.center(bx, by).circle(p.STRIKE_D / 2).circle(2.0).extrude(p.CATCH_T)
+    r = r.cut(cq.Workplane("XY").workplane(offset=z_hook() - 0.2).center(bx, by).circle(p.STRIKE_D / 2 + 1).extrude(p.HOOK_T + 0.4))
+    pin = wp.center(bx, by).circle(2.0).extrude(p.CATCH_T)
+    return rot_z(r.union(pin), -phi, p.HOOK_PIVOT)
+
+
+def shackle_seat(phi=0.0):
+    """Where the shackle bundle sits in the jaw: resting on the bottom of the
+    jaw's inside, turned with the hook."""
+    jx, jy = p.JAW_C
+    sx, sy = jx, jy - p.JAW_RI + p.SHACKLE_BUNDLE[1] / 2 + 0.2
+    hx, hy = p.HOOK_PIVOT
+    a = -math.radians(phi)
+    dx, dy = sx - hx, sy - hy
+    return (hx + dx * math.cos(a) - dy * math.sin(a), hy + dx * math.sin(a) + dy * math.cos(a))
+
+
+def shackles_and_webbing(centre=None):
+    """The highline joint: two soft shackles (shown as one 12 x 8 mm bundle)
+    running along the line (Z) through the jaw, joining the end loops of two
+    webbing sections."""
+    cx, cy = centre if centre is not None else shackle_seat(0.0)
+    w, h = p.SHACKLE_BUNDLE
+    zc = z_hook() + p.HOOK_T / 2
+    L = 26.0
+    bundle = cq.Workplane("XY").workplane(offset=zc - L / 2).center(cx, cy).slot2D(w, h).extrude(L)
+    web_w, web_t = 25.0, 2.0
+    a = cq.Workplane("XY").workplane(offset=zc - L / 2 - 45).center(cx, cy).rect(web_w, web_t).extrude(45 + 4)
+    b = cq.Workplane("XY").workplane(offset=zc + L / 2 - 4).center(cx, cy).rect(web_w, web_t).extrude(45 + 4)
+    return bundle, a.edges("|Z").fillet(0.8), b.edges("|Z").fillet(0.8)
 
 
 # --------------------------------------------------------------------------- assembly
 def build(state="latched", with_cover=False, with_tape=True):
     """Return a list of (name, cq.Shape, rgb, alpha)."""
     released = state == "released"
-    c_rot = p.catch_open_rot() if released else 0.0
+    phi = p.HOOK_STOP if released else 0.0
+    c_rot = p.catch_for_hook(phi)
     pw_rot = p.PAWL_RELEASE_ROT if released else 0.0
     lift = p.PAWL_TAIL * math.sin(math.radians(pw_rot))
-    drop = 16.0 if released else 0.0
 
     parts = []
     add = lambda n, s, c, a=1.0: parts.append((n, s.val() if hasattr(s, "val") else s, c, a))
@@ -335,11 +392,15 @@ def build(state="latched", with_cover=False, with_tape=True):
     add("microswitch", sw, (0.1, 0.1, 0.1))
     add("switch_lever", lever, steel)
     add("bottom_wall", bottom_wall(), (0.16, 0.17, 0.2))
+    add("hook", hook(phi), (0.55, 0.58, 0.64))
+    add("tail_roller", tail_roller(phi), (0.75, 0.76, 0.8))
     if with_tape:
-        toggle, loop, webs = toggle_tape_and_webbing(drop)
-        add("tesa_toggle", toggle, (0.93, 0.88, 0.62))
-        add("tesa_loop", loop, (0.95, 0.75, 0.2))
-        add("webbing", webs, (0.85, 0.15, 0.2))
+        s0 = shackle_seat(0.0)
+        centre = (s0[0] + 14, s0[1] - 30) if released else s0
+        bundle, web_a, web_b = shackles_and_webbing(centre)
+        add("shackles", bundle, (0.35, 0.37, 0.4))
+        add("webbing_a", web_a, (0.93, 0.95, 0.97))
+        add("webbing_b", web_b, (0.85, 0.15, 0.2))
     if with_cover:
         add("cover_plate", cover_plate(), (0.6, 0.75, 0.9), 0.25)
     return parts
@@ -374,7 +435,9 @@ def printable_parts():
 
     rear, front, hub, spacer = catch_plates()
     pw = pawl().translate((0, 0, -p.Z_CATCH))
+    hk = hook().translate((0, 0, -z_hook()))
     return {
+        "hook_stainless_5mm": hk,
         "catch_plate_rear": rear,
         "catch_plate_front": front,
         "catch_hub_sleeve": hub,
@@ -395,6 +458,8 @@ def export():
     for old in ("catch.stl", "base_plate.stl"):
         if os.path.exists(os.path.join(OUT, old)):
             os.remove(os.path.join(OUT, old))
+    hk = hook().translate((0, 0, -z_hook()))
+    cq.exporters.export(hk.section(p.HOOK_T / 2), os.path.join(OUT, "hook_stainless_5mm.dxf"))
     for n, s in printable_parts().items():
         bb = s.val().BoundingBox()
         print(f"{n:22s} {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:5.1f} mm  vol {s.val().Volume()/1000:5.2f} cm3")

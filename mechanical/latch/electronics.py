@@ -10,11 +10,11 @@ Parts (envelopes only):
 - MOSFET, diode and latch-switch parts on the boost board
 
 Layout (box hangs from the dogbone, Y up):
-- latch at the front, the tape loop exits through the floor
+- latch at the front; the hook jaw hangs out through a slot in the floor
 - Heltec flat behind the latch base plate, the cap and boost beside it in the same layer
 - battery flat behind the Heltec
-- antenna upright (vertical polarisation) in a strip left of the latch, in the
-  front half of the box, about 10 mm from the board and the latch switch
+- antenna lying along X in the dry bay, in the same layer as the cap and boost,
+  top right (the left strip of the latch bay is now the hook's swing room)
 """
 
 import cadquery as cq
@@ -33,12 +33,12 @@ BOARD_DIM = (51.7, 25.4, 10.7)
 BATT_DIM = (50.0, 34.0, 8.0)
 ANT_D, ANT_L = 6.0, 22.0
 
-X0, X1 = p.PLATE_X[0] - 9.0, p.PLATE_X[1] + 1.0   # inner box; 9 mm strip on the left for the antenna
+X0, X1 = p.PLATE_X[0] - 3.0, p.PLATE_X[1] + 1.0   # inner box
 Y0, Y1 = p.PLATE_Y[0], p.PLATE_Y[1] + 0.5
 BOARD = (X0 + 1.5, Y0 + 1.0, -0.5 - BOARD_DIM[2])   # board behind the bulkhead, OLED facing back, USB-C against the left wall
-BATT = (p.PLATE_X[0] + 1.0, Y0 + 2.0, BOARD[2] - 1.0 - BATT_DIM[2])
+BATT = (-21.0, Y0 + 2.0, BOARD[2] - 1.0 - BATT_DIM[2])
 Z0, Z1 = BATT[2] - 0.5, p.STACK_T + 0.5
-ANT = (X0 + 3.5, Y0 + 7.5, p.Z_COVER - 4.5)                    # centre x, bottom y, centre z (kept below the latch switch)
+ANT = (X1 - 2.0 - ANT_L, Y1 - 5.0, BOARD[2] + BOARD_DIM[2] / 2)  # start x, centre y, centre z: lying along +X in the dry bay
 
 
 def parts():
@@ -55,8 +55,8 @@ def parts():
     w, h, t = BATT_DIM
     out.append(("lipo_1500mAh", box(x, x + w, y, y + h, z, z + t).edges("|Z").fillet(2), (0.75, 0.78, 0.82)))
     ax, ay, az = ANT
-    coil = cq.Workplane("XZ", origin=(0, ay, 0)).center(ax, az).circle(ANT_D / 2).circle(ANT_D / 2 - 0.8).extrude(-ANT_L)
-    base = cq.Workplane("XZ", origin=(0, ay, 0)).center(ax, az).circle(ANT_D / 2 + 0.5).extrude(-2.0)
+    coil = cq.Workplane("YZ", origin=(ax, 0, 0)).center(ay, az).circle(ANT_D / 2).circle(ANT_D / 2 - 0.8).extrude(ANT_L)
+    base = cq.Workplane("YZ", origin=(ax, 0, 0)).center(ay, az).circle(ANT_D / 2 + 0.5).extrude(2.0)
     out.append(("helical_antenna_915", coil.union(base), (0.85, 0.55, 0.1)))
     # cap and boost board in the strip above the Heltec, same layer
     ly = BOARD[1] + BOARD_DIM[1] + 1.0
@@ -92,10 +92,9 @@ def clearances():
     ax, ay, az = ANT
     r = ANT_D / 2
     return {
-        "board / battery (behind)": round(az - r - (BOARD[2] + BOARD_DIM[2]), 1),
-        "base plate edge (beside, plastic)": round(p.PLATE_X[0] - (ax + r), 1),
-        "solenoid (across the box)": round(p.pawl_tail()[0] - p.SOL_BODY[0] / 2 - (ax + r), 1),
-        "antenna top y": round(ay + ANT_L, 1),
+        "to the Heltec board edge (below)": round(ay - r - (BOARD[1] + BOARD_DIM[1]), 1),
+        "to the boost board (left)": round(ax - (BOARD[0] + 37), 1),
+        "to the right wall": round(X1 - (ax + ANT_L), 1),
     }
 
 

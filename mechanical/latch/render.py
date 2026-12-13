@@ -130,7 +130,7 @@ def box_views():
     import housing as hs
 
     skip = ("webbing", "base_plate", "bottom_wall", "cover_plate", "pivots")
-    latch = [q for q in lm.build("latched") if q[0] not in skip]
+    latch = [q for q in lm.build("latched") if not q[0].startswith(skip)]
     inside = latch + [(n, s.val(), c, 1.0) for n, s, c in el.parts()]
     inside += [("pins", hs.pins().val(), (0.62, 0.64, 0.68), 1.0), ("inserts", hs.inserts().val(), (0.8, 0.6, 0.25), 1.0)]
     tub = ("tub", hs.tub().val(), (0.2, 0.22, 0.26), 1.0)
@@ -195,26 +195,31 @@ def main():
     T = p.pawl_tail()
     bx, by = p.bar_closed()
     zc = p.Z_CATCH + p.PAWL_T
+    H = p.HOOK_PIVOT
+    jx, jy = p.JAW_C
+    zf = p.Z_COVER
     labels = [
-        ("twin catch plates", (3, -9, p.Z_COVER)),
+        ("twin catch plates", (3, -9, zf)),
         ("pawl", (P[0] + 7, P[1] + 2, zc)),
         ("solenoid (push)", (T[0] + 6.5, T[1] - 12, p.BASE_T + 11)),
         ("latch switch", (-16, 21, p.BASE_T + 6.5)),
-        ("rolled-TESA toggle, 7 mm", (bx, by, p.Z_COVER)),
-        ("TESA loop, 20 mm, 3 turns", (bx + 7, by - p.LOOP_DROP / 2, p.Z_COVER)),
-        ("webbing (main + backup)", (bx + 13, by - p.LOOP_DROP, p.Z_COVER)),
+        ("hook pivot (4 mm pin)", (H[0], H[1] + 3, zf)),
+        ("tail roller in the catch", (bx, by, zf)),
+        ("stainless hook jaw", (jx - 12, jy - 2, zf)),
+        ("keeper", (jx + 10, jy + 3, zf)),
+        ("2 soft shackles (end on)", (jx + 9, jy - 7, zf)),
     ]
-    latched = lm.build("latched")
-    released = lm.build("released")
-    frame = np.array([[p.PLATE_X[0] - 4, p.PLATE_Y[1] + 8, 0], [p.PLATE_X[1] + 34, by - p.LOOP_DROP - 22, 25]])
+    latched = [q for q in lm.build("latched") if not q[0].startswith("webbing")]
+    released = [q for q in lm.build("released") if not q[0].startswith("webbing")]
+    frame = np.array([[p.PLATE_X[0] - 16, p.PLATE_Y[1] + 6, 0], [p.PLATE_X[1] + 34, jy - 32, 25]])
     render(latched, os.path.join(RENDERS, "front_latched.png"), view=(0, 0), size=(1400, 1300),
-           title="Latched, cover off. No power needed to hold", labels=labels, frame=frame)
+           title="Latched, cover off. The catch holds the hook's tail; no power needed", labels=labels, frame=frame)
     render(released, os.path.join(RENDERS, "front_released.png"), view=(0, 0), size=(1400, 1300),
-           title="Released. Pawl lifted, catch spun open, loop dropped", frame=frame)
+           title="Released. Pawl lifted, catch turned, hook swung open, shackles dropped", frame=frame)
     render(lm.build("latched", with_cover=True), os.path.join(RENDERS, "iso_latched.png"),
-           view=(-40, 22), title="Latched, cover translucent: box hangs from the dogbone, loop holds the webbing")
-    render([q for q in lm.build("latched") if q[0] not in ("webbing", "tesa_loop")], os.path.join(RENDERS, "iso_mechanism.png"),
-           view=(-28, 30), title="Mechanism (cover off), loop hidden to show the tape toggle in the catch")
+           view=(-40, 22), title="Latched, cover translucent: the jaw holds the shackles at a highline joint")
+    render([q for q in lm.build("latched") if not q[0].startswith(("webbing", "shackles"))], os.path.join(RENDERS, "iso_mechanism.png"),
+           view=(-28, 30), title="Mechanism (cover off): hook, tail roller, catch, pawl, solenoid")
     box_views()
 
 

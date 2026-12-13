@@ -63,25 +63,66 @@ SOL_GAP = 5.0                  # tail pin to top of frame
 SOL_PLUNGER_D = 4.5
 
 # --- Plate outline -------------------------------------------------------------
-PLATE_X = (-22.0, 35.0)
+PLATE_X = (-31.0, 35.0)   # left part is the hook pivot and its swing room
 PLATE_Y = (-15.0, 24.0)
 
 
+# --- Hook jaw (Cal, 2026-12-13): grips the two soft shackles at a highline joint
+# A stainless hook pivots at HOOK_PIVOT. Its tail carries an 8 mm roller where the
+# toggle used to be, held in the rotary catch. Its jaw hangs below the box and,
+# with a fixed keeper, closes round the shackle bundle. The line load sits right
+# of the pivot, so it turns the hook clockwise (open) as soon as the catch lets go.
+HOOK_PIVOT = (-21.0, 0.0)
+HOOK_T = 5.0            # stainless plate, laser cut
+HOOK_W = 8.0            # arm width
+JAW_C = (-15.0, -29.0)  # centre of the jaw's inside, latched
+JAW_RI = 7.0            # inside radius: room for a ~12 mm shackle bundle
+JAW_W = 6.0             # ring width
+JAW_ARC = (100.0, 340.0)  # deg of the jaw ring that is metal; the rest is the mouth
+HOOK_STOP = 46.0        # deg the hook swings open, to a stop
+SHACKLE_BUNDLE = (12.0, 8.0)  # two double-wrapped 3 mm soft shackles, across x and y
+
+
+def tail_pos(phi):
+    """Tail roller centre when the hook has turned phi deg clockwise (open)."""
+    hx, hy = HOOK_PIVOT
+    bx, by = bar_closed()
+    a = -math.radians(phi)
+    dx, dy = bx - hx, by - hy
+    return (hx + dx * math.cos(a) - dy * math.sin(a), hy + dx * math.sin(a) + dy * math.cos(a))
+
+
+def _wrap(a):
+    return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+def hook_exit():
+    """Hook angle at which the tail roller leaves the catch (reaches the horn)."""
+    lo, hi = 0.0, 90.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        x, y = tail_pos(m)
+        lo, hi = (m, hi) if math.hypot(x, y) < HORN_R else (lo, m)
+    return lo
+
+
+def catch_for_hook(phi):
+    """Catch rotation (deg CCW) that follows the tail roller in its radial slot,
+    until the roller leaves the catch; then the catch spring holds it open."""
+    phi = min(phi, hook_exit())
+    x, y = tail_pos(phi)
+    return math.degrees(_wrap(math.atan2(y, x) - math.atan2(BAR_Y_CLOSED, CHANNEL_X)))
+
+
 def catch_open_rot():
-    """Catch rotation (deg CCW) from latched to open. The slot is radial, so the
-    catch angle follows the toggle as it slides along the entry channel; it is
-    open when the toggle reaches the catch rim."""
-    th_closed = math.atan2(BAR_Y_CLOSED, CHANNEL_X)
-    y_open = -math.sqrt(HORN_R**2 - CHANNEL_X**2)
-    th_open = math.atan2(y_open, CHANNEL_X)
-    return math.degrees((th_open - th_closed + math.pi) % (2 * math.pi) - math.pi)
+    return catch_for_hook(hook_exit())
 
 
 def bar_closed():
     return (CHANNEL_X, BAR_Y_CLOSED)
 
 
-def lever_a():
+def lever_a_catch():
     """Effective moment arm of the line load about the catch pivot.
 
     The toggle is trapped where the fixed vertical throat (x = CHANNEL_X)
@@ -91,6 +132,15 @@ def lever_a():
     walls take the rest of the load sideways."""
     bx, by = bar_closed()
     return (bx**2 + by**2) / abs(bx)
+
+
+def lever_a():
+    """Line load to catch torque, through the hook: the load acts JAW_C.x - H.x
+    from the hook pivot and the tail roller is |b - H| out, so the roller pushes
+    on the catch with W * a1 / b1, on the catch lever above."""
+    a1 = JAW_C[0] - HOOK_PIVOT[0]
+    b1 = math.hypot(bar_closed()[0] - HOOK_PIVOT[0], bar_closed()[1] - HOOK_PIVOT[1])
+    return a1 / b1 * lever_a_catch()
 
 
 def notch_point():
