@@ -29,6 +29,12 @@ constexpr float VBAT_DIVIDER = 4.9f * 1.045f;  // Meshtastic's calibrated multip
 constexpr int LED = 35;
 constexpr int BUTTON_PRG = 0;  // active LOW
 
+// Project I/O on the header. GPIO4 and GPIO6 are plain ADC1 pins: not
+// strapping pins and not used by anything on the board.
+constexpr int RELEASE_OUT = 6;  // Scotch: MOSFET gate, HIGH = release. Needs a pull-down on the gate.
+constexpr int ARM_SWITCH = 4;   // Porterhouse: toggle to GND, closed (LOW) = armed
+constexpr int FIRE_BUTTON = 6;  // Porterhouse: push button to GND, pressed = LOW
+
 // OLED (SSD1315, SSD1306-compatible, 128x64)
 constexpr int OLED_SDA = 17;
 constexpr int OLED_SCL = 18;

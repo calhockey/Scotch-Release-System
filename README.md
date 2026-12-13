@@ -12,7 +12,7 @@ One handheld remote (the **Porterhouse**) talks over LoRa to the receivers (the 
 
 ```mermaid
 flowchart LR
-    OP(["Operator"]) --> PH["Porterhouse<br/>handheld remote<br/>OLED + PRG button"]
+    OP(["Operator"]) --> PH["Porterhouse<br/>handheld remote<br/>OLED, ARM switch, FIRE button"]
     PH <-. "LoRa 915-928 MHz<br/>signed commands + acks" .-> S1
     PH <-. " " .-> S2
     PH <-. " " .-> SN
@@ -27,7 +27,9 @@ flowchart LR
 
 ### Releasing: arm, then fire
 
-The operator picks a target (ALL, or one receiver for testing and retries), arms it, then fires inside a 30 s window. Firing ALL is blocked unless every targeted receiver confirmed armed, so the highline can never be left half held. Every command is signed with the kit key and carries a sequence number, so stray packets, other people's kit and replayed recordings are ignored.
+The Porterhouse has two controls: an **ARM switch** and a **FIRE button**. The operator picks a target with PRG (ALL, or one receiver for testing and retries), flips ARM on, then holds FIRE for 1 s inside the 30 s arm window. FIRE is refused unless every targeted receiver confirmed armed.
+
+All receivers release at the same instant. FIRE carries a countdown: the Porterhouse picks a release moment about 3 s ahead and repeats FIRE until then, each copy carrying the time left, so a Scotch that missed the first copy still releases with the others (within about 1 ms). A Scotch that hears no copy does not fire and shows as FAILED. Every command is signed with the kit key and carries a sequence number, so stray packets, other people's kit and replayed recordings are ignored.
 
 ```mermaid
 sequenceDiagram
@@ -35,20 +37,25 @@ sequenceDiagram
     participant PH as Porterhouse (remote)
     participant S1 as Scotch 1
     participant S2 as Scotch 2
-    Op->>PH: short press: select target (ALL / R1 / R2 ...)
-    Op->>PH: long press: ARM
+    Op->>PH: PRG: select target (ALL / S1 / S2 ...)
+    Op->>PH: ARM switch on
     PH->>S1: ARM
     PH->>S2: ARM
     S1-->>PH: STATUS armed + battery mV (own time slot)
     S2-->>PH: STATUS armed + battery mV (own time slot)
-    Note over PH: every target armed, screen shows HOLD TO FIRE
-    Op->>PH: long press again: FIRE (within 30 s)
-    PH->>S1: FIRE
-    PH->>S2: FIRE
-    Note over S1,S2: release output pulses for 200 ms
-    S1-->>PH: FIRED + battery during pulse
-    S2-->>PH: FIRED + battery during pulse
-    Note over PH: no answer: retry up to 5 times, then show FAILED
+    Note over PH: no answer: retry up to 5 times, then FAILED (fire stays blocked)
+    Note over PH: every target armed, screen shows HOLD FIRE
+    Op->>PH: hold FIRE button 1 s (within 30 s)
+    Note over PH: release instant set 3 s ahead
+    loop until just before the release instant
+        PH->>S1: FIRE (id, ms left)
+        PH->>S2: FIRE (id, ms left)
+    end
+    Note over S1,S2: both release at the same instant, output pulses 200 ms
+    S1-->>PH: FIRED + battery during pulse (own time slot)
+    S2-->>PH: FIRED + battery during pulse (own time slot)
+    Note over PH: missing FIRED: PING asks for state, then FIRED or FAILED
+    Op->>PH: ARM switch off (disarms if not fired)
 ```
 
 Each receiver only ever does one of three things:
@@ -78,7 +85,7 @@ flowchart LR
         RADIO["SX1262 LoRa radio<br/>TCXO 1.8 V on DIO3"]
         FEM["KCT8103L front end<br/>PA + LNA"]
         OLED["0.96 in OLED<br/>SSD1315, I2C"]
-        UI["PRG button GPIO0<br/>LED GPIO35"]
+        UI["PRG button GPIO0, LED GPIO35<br/>Porterhouse: ARM switch GPIO4, FIRE button GPIO6<br/>Scotch: release output GPIO6"]
         MCU -- "SPI: NSS 8, SCK 9, MOSI 10, MISO 11<br/>RST 12, BUSY 13, DIO1 14 IRQ" --> RADIO
         RADIO -- "RF + DIO2 to CPS (TX/RX switch)" --> FEM
         MCU -- "VFEM_Ctrl 7, CSD 2, CTX 5" --> FEM
@@ -96,33 +103,35 @@ Receivers listen with the front-end LNA bypassed (about 5.8 mA instead of about 
 
 ### Firmware layout
 
-One PlatformIO project, one shared board library, one build per role. Dashed boxes are planned and not written yet.
+One PlatformIO project, shared libraries, one build per role. The arm/fire logic lives in `lib/logic` with no hardware code, so the native tests run it, including a simulated radio channel with dropped packets.
 
 ```mermaid
 flowchart TB
     subgraph ENVS["PlatformIO environments (platformio.ini)"]
         BU["bringup<br/>src/bringup<br/>board check + ping-pong link test"]
-        RM["remote<br/>src/remote<br/>Porterhouse (stub)"]
-        RX["receiver<br/>src/receiver<br/>Scotch (stub)"]
-        NT["native<br/>test/<br/>unit tests on the laptop"]
+        RM["remote<br/>src/remote<br/>Porterhouse: switches, screen"]
+        RX["receiver<br/>src/receiver<br/>Scotch: release output, screen"]
+        NT["native<br/>test/<br/>unit + simulated-channel tests"]
     end
     subgraph LIBS["lib/"]
         BOARD["board<br/>pins, front-end modes,<br/>battery, Vext, LED, button"]
-        PROTO["proto (planned)<br/>packet format, HMAC tag,<br/>replay protection"]
-        LINK["link (planned)<br/>retries, slot-timed replies"]
+        LOGIC["logic<br/>Scotch and Porterhouse<br/>state machines, countdown"]
+        PROTO["proto<br/>packet format, HMAC tag,<br/>replay protection, airtime"]
+        LINK["link<br/>radio setup, signed send,<br/>receive with RX-done time"]
     end
     EXT["RadioLib (SX1262)<br/>U8g2 (OLED)"]
     BU --> BOARD
-    RM --> BOARD
-    RX --> BOARD
-    RM -.-> LINK
-    RX -.-> LINK
-    LINK -.-> PROTO
-    LINK -.-> EXT
+    RM --> LOGIC
+    RX --> LOGIC
+    RM --> LINK
+    RX --> LINK
+    LOGIC --> PROTO
+    LINK --> PROTO
+    LINK --> BOARD
+    LINK --> EXT
     BU --> EXT
-    NT -.-> PROTO
-    classDef planned stroke-dasharray: 5 5
-    class PROTO,LINK planned
+    NT --> LOGIC
+    NT --> PROTO
 ```
 
 ## Toolchain
@@ -142,8 +151,8 @@ If upload can't find the board, hold PRG, tap RST, release PRG to enter the boot
 | Env | What it is |
 |---|---|
 | `bringup` | Board check and link test. Same build on every board. |
-| `remote` | Porterhouse, the handheld remote (not written yet) |
-| `receiver` | Scotch, the release receiver on the curtain rod (not written yet) |
+| `remote` | Porterhouse, the handheld remote |
+| `receiver` | Scotch, the release receiver on the curtain rod |
 | `native` | Unit tests on the laptop |
 
 ## Bring-up checklist (per board)
@@ -156,6 +165,15 @@ If upload can't find the board, hold PRG, tap RST, release PRG to enter the boot
 
 Bench output defaults to about 0 dBm at the antenna. `w <dBm>` changes it; the code caps it at 28 dBm (LIPD limit with the stock ~2 dBi antenna). Always have antennas fitted before transmitting.
 
+## Setting up a kit
+
+1. Generate the kit key once: `python3 tools/gen_secrets.py`. It writes `include/secrets.h` (gitignored). Every board in the kit must be flashed from the same file.
+2. Flash `receiver` to each Scotch, open the monitor and type `id 1`, `id 2`, ... (one ID per unit, stored in flash).
+3. List the IDs in `RECEIVER_IDS` in `src/remote/main.cpp` and flash `remote` to the Porterhouse.
+4. Wiring: Porterhouse ARM toggle between GPIO4 and GND, FIRE push button between GPIO6 and GND. Scotch release output GPIO6 drives the MOSFET gate, with a pull-down resistor (10 kOhm to GND) so it stays off during reset. For the proof of concept the MOSFET drives an LED and resistor.
+
+Console commands: Porterhouse `arm`, `disarm`, `fire`, `ping`, `t` (target), `w <dBm>`, `s`; Scotch `id <n>`, `s`.
+
 ## Pin notes (V4.3.1)
 
 From Heltec's pinout and Meshtastic's `heltec_v4` variant:
@@ -165,10 +183,10 @@ From Heltec's pinout and Meshtastic's `heltec_v4` variant:
 - OLED: SDA 17, SCL 18, RST 21, powered by Vext (GPIO36, LOW = on).
 - Battery: ADC_Ctrl GPIO37 HIGH, read GPIO1.
 - LED GPIO35, PRG button GPIO0.
+- Project I/O: GPIO4 (Porterhouse ARM switch) and GPIO6 (Porterhouse FIRE button, Scotch release output). Both are plain ADC1 pins on the header, not strapping pins.
 
 ## Next
 
-- `lib/proto`: packet format, HMAC tag, replay protection, with native tests.
-- `lib/link`: send with retries and slot-timed replies.
-- Remote and receiver state machines.
-- Pick the receiver's release output GPIO (needs a pull-down on the MOSFET gate).
+- Bench test the arm/fire flow on three boards, including the synchronised release check (two Scotch outputs on a scope or logic analyser).
+- Light sleep on the Scotch units between packets, then measure listening current.
+- Range test mode on the Porterhouse.

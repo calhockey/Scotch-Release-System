@@ -1,5 +1,5 @@
 .pio/
 .vscode/
-secrets.h
+include/secrets.h
 *.log
 .DS_Store

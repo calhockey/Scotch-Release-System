@@ -1,0 +1,142 @@
+#include "receiver_logic.h"
+
+namespace logic {
+
+using proto::Packet;
+using proto::RxState;
+using proto::Type;
+
+uint32_t ReceiverLogic::replyTime(const Packet &req, uint32_t nowMs) const {
+  // Broadcasts get one slot per receiver ID so replies don't collide.
+  return req.dst == proto::ADDR_ALL ? nowMs + cfg_.id * cfg_.slotMs : nowMs + 20;
+}
+
+uint8_t ReceiverLogic::armSecondsLeft(uint32_t nowMs) const {
+  if (state_ != RxState::Armed || reached(nowMs, armUntilMs_)) return 0;
+  return (uint8_t)((armUntilMs_ - nowMs + 999) / 1000);
+}
+
+Reply ReceiverLogic::status(const Packet &req, const RxInfo &rx) {
+  Reply r;
+  r.valid = true;
+  r.packet.type = Type::Status;
+  r.packet.kit = cfg_.kit;
+  r.packet.src = cfg_.id;
+  r.packet.dst = proto::ADDR_REMOTE;
+  r.packet.seq = ++mySeq_;
+  proto::StatusPayload s{};
+  s.state = state_;
+  s.batteryMv = rx.batteryMv;
+  s.rssi = (int8_t)(rx.rssi < -128 ? -128 : rx.rssi > 127 ? 127 : rx.rssi);
+  s.snrQuarterDb = (int8_t)(rx.snr * 4);
+  s.flags = rx.batteryMv < 3500 ? proto::STATUS_FLAG_LOW_BATTERY : 0;
+  s.fwVersion = cfg_.fwVersion;
+  s.armSecondsLeft = armSecondsLeft(rx.endMs);
+  proto::put(r.packet, s);
+  r.sendAtMs = replyTime(req, rx.endMs);
+  return r;
+}
+
+Reply ReceiverLogic::onPacket(const Packet &p, const RxInfo &rx) {
+  Reply none;
+  if (p.kit != cfg_.kit || p.src != proto::ADDR_REMOTE) return none;
+  bool forMe = p.dst == cfg_.id || p.dst == proto::ADDR_ALL;
+  if (!forMe) return none;
+  if (p.type == Type::Reset && p.dst != cfg_.id) return none;  // RESET is never broadcast
+  if (!replay_.accept(p.seq)) return none;
+
+  tick(rx.endMs);  // expire the arm window first
+
+  switch (p.type) {
+    case Type::Ping:
+      return status(p, rx);
+
+    case Type::Arm:
+      if (state_ != RxState::Released && !scheduled_) {
+        state_ = RxState::Armed;
+        armUntilMs_ = rx.endMs + cfg_.armWindowMs;
+        persist_ = true;
+      }
+      return status(p, rx);
+
+    case Type::Disarm:
+      if (state_ == RxState::Armed && !scheduled_) state_ = RxState::Holding;
+      return status(p, rx);
+
+    case Type::Fire: {
+      persist_ = true;
+      proto::FirePayload f;
+      if (!proto::get(p, f)) return none;
+      if (scheduled_) return none;  // already counting down: stay quiet until after the release
+      if (state_ == RxState::Released) {
+        // A copy of the fire we already carried out: repeat FIRED, never pulse again.
+        if (firedOnce_ && f.fireId == fireId_) {
+          Reply r = fired(rx.endMs, 0, 0);
+          r.sendAtMs = replyTime(p, rx.endMs);
+          return r;
+        }
+        return none;
+      }
+      // Not armed: stay silent so the channel is clear for the remote's FIRE
+      // copies. The remote finds out from the missing FIRED and a follow-up PING.
+      if (state_ != RxState::Armed) return none;
+      if (f.countdownMs > cfg_.maxCountdownMs) return none;
+      scheduled_ = true;
+      fireId_ = f.fireId;
+      releaseAtMs_ = rx.endMs + f.countdownMs;
+      return none;  // FIRED goes out after the release
+    }
+
+    case Type::Reset:
+      if (state_ == RxState::Released) {
+        state_ = RxState::Holding;
+        firedOnce_ = false;
+      }
+      persist_ = true;
+      return status(p, rx);
+
+    default:
+      return none;
+  }
+}
+
+bool ReceiverLogic::tick(uint32_t nowMs) {
+  if (scheduled_) {
+    if (reached(nowMs, releaseAtMs_)) {
+      scheduled_ = false;
+      state_ = RxState::Released;
+      firedOnce_ = true;
+      return true;
+    }
+    return false;  // an accepted FIRE keeps the receiver armed until the release
+  }
+  if (state_ == RxState::Armed && reached(nowMs, armUntilMs_)) state_ = RxState::Holding;
+  return false;
+}
+
+Reply ReceiverLogic::fired(uint32_t nowMs, uint16_t batteryBeforeMv, uint16_t batteryMinMv) {
+  Reply r;
+  r.valid = true;
+  r.packet.type = Type::Fired;
+  r.packet.kit = cfg_.kit;
+  r.packet.src = cfg_.id;
+  r.packet.dst = proto::ADDR_REMOTE;
+  r.packet.seq = ++mySeq_;
+  if (batteryBeforeMv) {
+    lastBefore_ = batteryBeforeMv;
+    lastMin_ = batteryMinMv;
+  }
+  proto::FiredPayload f{fireId_, lastBefore_, lastMin_};
+  proto::put(r.packet, f);
+  r.sendAtMs = nowMs + cfg_.id * cfg_.slotMs;
+  return r;
+}
+
+void ReceiverLogic::localReset() {
+  if (state_ == RxState::Released) {
+    state_ = RxState::Holding;
+    firedOnce_ = false;
+  }
+}
+
+}  // namespace logic
