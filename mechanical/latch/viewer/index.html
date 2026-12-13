@@ -110,6 +110,8 @@ function wrap(a){return ((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
 function rotAbout(pt, c, deg){const a=deg*Math.PI/180, dx=pt[0]-c[0], dy=pt[1]-c[1]; return [c[0]+dx*Math.cos(a)-dy*Math.sin(a), c[1]+dx*Math.sin(a)+dy*Math.cos(a)];}
 function catchFor(phi){const t=rotAbout([K.bx,K.by],K.hook,-Math.min(phi,K.exit)); return wrap(Math.atan2(t[1],t[0])-Math.atan2(K.by,K.bx))*180/Math.PI;}
 const seat = phi => rotAbout(K.seat, K.hook, -phi);
+const onFloor = (phi, d) => rotAbout([K.seat[0]+d*Math.cos(K.rise*Math.PI/180), K.seat[1]+d*Math.sin(K.rise*Math.PI/180)], K.hook, -phi);
+function fallPath(t){const L=K.slide_off; if (t<=0.8){const u=Math.max(0,(t-0.3)/0.5); return onFloor(K.stop*t, L*u*u);} return lerp(onFloor(K.stop*0.8, L), K.far, (t-0.8)/0.2);}
 const ease = t => 0.5-0.5*Math.cos(Math.PI*t);
 const lift = a => K.pawl_tail*Math.sin(a*Math.PI/180);
 const lerp = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
@@ -117,14 +119,14 @@ function path(pts,t){const n=pts.length-1, k=Math.min(Math.floor(t*n),n-1); retu
 const rimOf = c => K.rim_rot*Math.min(1,c);
 function phases(){
   const R=K.rel_rot, S=K.stop, F=K.far, rim=rimOf(catchFor(S));
-  const s1 = seat(S), a = seat(S*0.4);
+  const s1 = seat(S);
   return [
     [0.5,"Open: the hook spring holds the jaw open", t => ({phi:S,pawl:rim,pl:0,coil:false,sh:F})],
     [0.8,"Offer the shackles into the open jaw", t => ({phi:S,pawl:rim,pl:0,coil:false,sh:path([F,[s1[0]+17,s1[1]-2],s1],t)})],
     [1.2,"Push up: the shackles swing the hook shut", t => {const phi=S*(1-t); return {phi,pawl:rimOf(catchFor(phi)),pl:0,coil:false,sh:seat(phi)};}],
     [1.1,"Latched: the catch holds the hook's tail. No power to hold", t => ({phi:0,pawl:0,pl:0,coil:false,sh:K.seat})],
     [0.5,"FIRE: the solenoid pushes the pawl tail and lifts the tip", t => ({phi:0,pawl:R*t,pl:lift(R*t),coil:true,sh:K.seat})],
-    [1.2,"The line load swings the hook open and the shackles slide off", t => ({phi:S*t,pawl:R,pl:lift(R),coil:true,sh: t<=0.4 ? seat(S*t) : path([a,[a[0]+7,a[1]-3],[a[0]+11,a[1]-16],F],(t-0.4)/0.6)})],
+    [1.4,"The line load swings the hook open; the floor tips and the shackles slide off", t => ({phi:S*t,pawl:R,pl:lift(R),coil:true,sh: fallPath(t)})],
     [0.5,"Pulse ends: the pawl rests on the catch rim, ready to reattach", t => ({phi:S,pawl:R+(rim-R)*t,pl:lift(R)*(1-t),coil:false,sh:F})],
   ];
 }

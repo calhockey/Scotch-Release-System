@@ -60,7 +60,7 @@ def main():
     bx, by = p.bar_closed()
     kin = dict(bx=bx, by=by, hook=list(p.HOOK_PIVOT), stop=p.HOOK_STOP, exit=p.hook_exit(), rim_rot=anim.RIM_ROT,
                rel_rot=p.PAWL_RELEASE_ROT, pawl_tail=p.PAWL_TAIL, pawl_pivot=list(p.pawl_pivot()),
-               seat=list(anim.S0), far=list(anim.FAR), open_rot=p.catch_open_rot(), size=[round(x, 1) for x in hs.outer_size()])
+               seat=list(anim.S0), far=list(anim.FAR), rise=p.JAW_FLOOR_RISE, slide_off=lm.slide_off(), open_rot=p.catch_open_rot(), size=[round(x, 1) for x in hs.outer_size()])
     with open(os.path.join(OUT, "model.json"), "w") as f:
         json.dump(dict(parts=meta, kin=kin, bin=data), f)
     print("wrote", OUT, off // 1024, "KB")

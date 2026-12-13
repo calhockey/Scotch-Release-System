@@ -79,6 +79,14 @@ JAW_C = (-15.0, -29.0)  # centre of the jaw's inside, latched
 JAW_RI = 7.0            # inside radius: room for a ~12 mm shackle bundle
 JAW_W = 6.0             # ring width
 JAW_ARC = (100.0, 340.0)  # deg of the jaw ring that is metal; the rest is the mouth
+# angular jaw (Cal, 2026-12-13): flat floor that rises 8 deg toward the mouth
+# when latched (so the shackles settle at the back), and so tips 38 deg the
+# other way once the hook has swung open: nothing to cup the shackles
+JAW_BACK_X = -21.5      # inside face of the jaw's back wall
+JAW_FLOOR_Y = -35.0     # floor top at the back wall
+JAW_FLOOR_RISE = 8.0    # deg the floor rises toward the mouth, latched
+JAW_END_X = -3.0        # square end of the floor, under the keeper
+JAW_TOP = (-24.0, -19.0)  # y range of the top bar from the arm to the back wall
 HOOK_STOP = 46.0        # deg the hook swings open, to a stop
 SHACKLE_BUNDLE = (12.0, 8.0)  # two double-wrapped 3 mm soft shackles, across x and y
 

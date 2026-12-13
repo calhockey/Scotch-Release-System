@@ -312,18 +312,25 @@ def hook(phi=0.0):
     jx, jy = p.JAW_C
     rm = p.JAW_RI + p.JAW_W / 2
     a0, a1 = (math.radians(a) for a in p.JAW_ARC)
-    A = (jx + rm * math.cos(a0), jy + rm * math.sin(a0))
+    A = (jx + rm * math.cos(a0), jy + rm * math.sin(a0))   # where the lower arm meets the jaw
     wp = cq.Workplane("XY").workplane(offset=z_hook())
     body = wp.center(*H).circle(5.5).extrude(p.HOOK_T)
     body = body.union(slot2d(wp, H, B, p.HOOK_W).extrude(p.HOOK_T))
     body = body.union(slot2d(wp, H, A, 7.0).extrude(p.HOOK_T))
-    n = 40
-    outer = [(jx + (p.JAW_RI + p.JAW_W) * math.cos(a0 + (a1 - a0) * i / n), jy + (p.JAW_RI + p.JAW_W) * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
-    inner = [(jx + p.JAW_RI * math.cos(a1 - (a1 - a0) * i / n), jy + p.JAW_RI * math.sin(a1 - (a1 - a0) * i / n)) for i in range(n + 1)]
-    ring = wp.polyline(outer + inner).close().extrude(p.HOOK_T)
-    tip = (jx + rm * math.cos(a1), jy + rm * math.sin(a1))
-    ring = ring.union(wp.center(*tip).circle(p.JAW_W / 2).extrude(p.HOOK_T))
-    body = body.union(ring)
+    # angular jaw: top bar, back wall, sloped flat floor with a square end
+    t = p.JAW_W
+    bxi, fy = p.JAW_BACK_X, p.JAW_FLOOR_Y
+    k = math.tan(math.radians(p.JAW_FLOOR_RISE))
+    fy_end = fy + (p.JAW_END_X - bxi) * k
+    y0, y1 = p.JAW_TOP
+    jaw = [
+        (A[0] + 3.0, y1), (bxi - t + 3.5, y1), (bxi - t, y1 - 3.5),        # top bar, chamfered outer corner
+        (bxi - t, fy - t + 3.0), (bxi - t + 3.0, fy - t - (3.0) * k * 0),  # back wall, chamfered foot
+        (p.JAW_END_X - 1.5, fy_end - t), (p.JAW_END_X, fy_end - t + 1.5),  # floor underside, chamfered end
+        (p.JAW_END_X, fy_end), (bxi + 2.5, fy + 2.5 * k),                  # floor top (the ramp)
+        (bxi, fy + 2.5), (bxi, y0), (A[0] + 3.0, y0),                      # back face and top bar underside
+    ]
+    body = body.union(wp.polyline(jaw).close().extrude(p.HOOK_T).edges("|Z").fillet(0.8))  # no sharp edges on the Dyneema
     body = body.cut(wp.pushPoints([H]).circle(2.05).extrude(p.HOOK_T))   # 4 mm pivot pin
     body = body.cut(wp.pushPoints([B]).circle(2.05).extrude(p.HOOK_T))   # 4 mm tail pin
     return rot_z(body, -phi, H)
@@ -340,15 +347,36 @@ def tail_roller(phi=0.0):
     return rot_z(r.union(pin), -phi, p.HOOK_PIVOT)
 
 
-def shackle_seat(phi=0.0):
-    """Where the shackle bundle sits in the jaw: resting on the bottom of the
-    jaw's inside, turned with the hook."""
-    jx, jy = p.JAW_C
-    sx, sy = jx, jy - p.JAW_RI + p.SHACKLE_BUNDLE[1] / 2 + 0.2
+def shackle_on_floor(phi, slide):
+    """Shackle bundle slid 'slide' mm along the jaw floor toward the mouth,
+    with the hook turned phi deg open."""
+    k = math.radians(p.JAW_FLOOR_RISE)
+    sx, sy = shackle_seat(0.0)
+    sx, sy = sx + slide * math.cos(k), sy + slide * math.sin(k)
     hx, hy = p.HOOK_PIVOT
     a = -math.radians(phi)
     dx, dy = sx - hx, sy - hy
     return (hx + dx * math.cos(a) - dy * math.sin(a), hy + dx * math.sin(a) + dy * math.cos(a))
+
+
+SLIDE_OFF = None  # set below: slide distance at which the bundle leaves the floor end
+
+
+def shackle_seat(phi=0.0):
+    """Where the shackle bundle sits in the jaw: resting on the bottom of the
+    jaw's inside, turned with the hook."""
+    w, h = p.SHACKLE_BUNDLE
+    k = math.tan(math.radians(p.JAW_FLOOR_RISE))
+    sx = p.JAW_BACK_X + w / 2 + 0.3
+    sy = p.JAW_FLOOR_Y + (sx - p.JAW_BACK_X) * k + h / 2 + 0.3
+    hx, hy = p.HOOK_PIVOT
+    a = -math.radians(phi)
+    dx, dy = sx - hx, sy - hy
+    return (hx + dx * math.cos(a) - dy * math.sin(a), hy + dx * math.sin(a) + dy * math.cos(a))
+
+
+def slide_off():
+    return p.JAW_END_X - shackle_seat(0.0)[0] + p.SHACKLE_BUNDLE[0] / 2
 
 
 def shackles_and_webbing(centre=None):

@@ -56,14 +56,18 @@ def path(pts, t):
     return lerp(pts[k], pts[k + 1], t * n - k)
 
 
+T0, T1 = 0.3, 0.8   # slide starts once the floor tips past ~6 deg; off the end by T1
+
+
 def fall_path(t):
-    """Shackles during release: ride the jaw while it starts to swing, then
-    slide out of its mouth (right) and drop."""
-    k = 0.4
-    if t <= k:
-        return lm.shackle_seat(STOP * t)
-    a = lm.shackle_seat(STOP * k)
-    return path([a, (a[0] + 7, a[1] - 3), (a[0] + 11, a[1] - 16), FAR], (t - k) / (1 - k))
+    """Shackles during release: ride the jaw while it starts to swing, slide
+    down the tipped floor and off its end, then drop."""
+    L = lm.slide_off()
+    if t <= T1:
+        u = max(0.0, (t - T0) / (T1 - T0))
+        return lm.shackle_on_floor(STOP * t, L * u * u)
+    a = lm.shackle_on_floor(STOP * T1, L)
+    return lerp(a, FAR, (t - T1) / (1 - T1))
 
 
 def attach_path(t):
@@ -103,7 +107,7 @@ def timeline():
         seg(18, "Push up: the shackles swing the hook shut", att, close)
         seg(16, "Latched: the catch holds the hook's tail. No power to hold", att, latched, hold=True)
         seg(7, "FIRE: solenoid pushes the pawl tail and lifts the tip", rls, fire)
-        seg(18, "The line load swings the hook open: the shackles slide off", rls, fall)
+        seg(18, "The hook swings open, the floor tips and the shackles slide off", rls, fall)
         seg(7, "Pulse ends: pawl rests on the catch rim, ready to reattach", rls, settle)
     return frames
 
