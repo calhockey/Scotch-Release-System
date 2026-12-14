@@ -1,0 +1,88 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 660' width='900' height='660'>
+<title>One Scotch unit hanging from the curtain line, armed and fired from the Porterhouse</title>
+<style>@keyframes wavesArm { 0%, 10.00% { opacity: 0; stroke-dashoffset: 0 } 10.83% { opacity: 1 } 20.00% { opacity: 1; stroke-dashoffset: -120 } 20.83%, 100% { opacity: 0 } }
+@keyframes wavesFire { 0%, 31.67% { opacity: 0; stroke-dashoffset: 0 } 32.50% { opacity: 1 } 41.67% { opacity: 1; stroke-dashoffset: -120 } 42.50%, 100% { opacity: 0 } }
+@keyframes led { 0%, 20.83% { fill: #16a34a } 21.25%, 42.50% { fill: #f59e0b } 42.92%, 95.00% { fill: #dc2626 } 95.83%, 100% { fill: #16a34a } }
+@keyframes hook { 0%, 42.50% { transform: rotate(0deg) } 45.42%, 93.33% { transform: rotate(-46deg) } 96.67%, 100% { transform: rotate(0deg) } }
+@keyframes drop { 0%, 44.17% { transform: translateY(0); opacity: 1 } 55.00% { transform: translateY(150px); opacity: 0 } 95.00% { transform: translateY(0); opacity: 0 } 99.17%, 100% { transform: translateY(0); opacity: 1 } }
+@keyframes sway { 0%, 44.17% { transform: rotate(0deg) } 49.17% { transform: rotate(4deg) } 55.00% { transform: rotate(-2.5deg) } 60.83% { transform: rotate(1deg) } 66.67%, 100% { transform: rotate(0deg) } }
+@keyframes fireBtn { 0%, 28.33% { fill: #fff } 29.17%, 36.67% { fill: #dc2626 } 37.50%, 100% { fill: #fff } }
+@keyframes armSw { 0%, 8.33% { transform: rotate(0deg) } 9.58%, 95.00% { transform: rotate(40deg) } 95.83%, 100% { transform: rotate(0deg) } }
+.wArm { animation: wavesArm 12.0s linear infinite; opacity: 0 }
+.wFire { animation: wavesFire 12.0s linear infinite; opacity: 0 }
+.led { animation: led 12.0s steps(1) infinite }
+.hook { transform-box: view-box; transform-origin: 480px 380px; animation: hook 12.0s ease-in-out infinite }
+.hl { animation: drop 12.0s ease-in infinite }
+.unit { transform-box: view-box; transform-origin: 470px 83.05555555555556px; animation: sway 12.0s ease-in-out infinite }
+.fireBtn { animation: fireBtn 12.0s steps(1) infinite }
+.armSw { transform-box: view-box; transform-origin: 108px 522px; animation: armSw 12.0s ease-out infinite }
+@keyframes c0 { 0%, 0.00% { opacity: 0 } 0.00%, 8.33% { opacity: 1 } 9.58%, 100% { opacity: 0 } }
+.c0 { animation: c0 12.0s linear infinite; opacity: 0 }
+@keyframes c1 { 0%, 8.75% { opacity: 0 } 10.00%, 29.17% { opacity: 1 } 30.42%, 100% { opacity: 0 } }
+.c1 { animation: c1 12.0s linear infinite; opacity: 0 }
+@keyframes c2 { 0%, 30.42% { opacity: 0 } 31.67%, 43.33% { opacity: 1 } 44.58%, 100% { opacity: 0 } }
+.c2 { animation: c2 12.0s linear infinite; opacity: 0 }
+@keyframes c3 { 0%, 43.75% { opacity: 0 } 45.00%, 75.00% { opacity: 1 } 76.25%, 100% { opacity: 0 } }
+.c3 { animation: c3 12.0s linear infinite; opacity: 0 }
+@keyframes c4 { 0%, 75.42% { opacity: 0 } 76.67%, 95.00% { opacity: 1 } 96.25%, 100% { opacity: 0 } }
+.c4 { animation: c4 12.0s linear infinite; opacity: 0 }</style>
+<rect x='0' y='0' width='900' height='660' rx='16' fill='#fbfaf7' stroke='#e5e1d8'/>
+<line x1='0' y1='70.0' x2='900' y2='95.0' stroke='#2563eb' stroke-width='4'/>
+<text x='660' y='70.33333333333333' font-family='Helvetica, Arial, sans-serif' font-size='16' fill='#2563eb'>4 mm HMPE curtain line</text>
+<g class='unit'>
+<ellipse cx='470' cy='105.05555555555556' rx='17' ry='30' fill='none' stroke='#1f2933' stroke-width='4'/>
+<circle cx='470' cy='86.05555555555556' r='9' fill='#cbd5e1' stroke='#1f2933' stroke-width='2.5'/>
+<circle cx='470' cy='86.05555555555556' r='2.5' fill='#1f2933'/>
+<ellipse cx='470' cy='141.05555555555554' rx='6' ry='10' fill='none' stroke='#7c3aed' stroke-width='3'/>
+<line x1='470' y1='151.05555555555554' x2='470' y2='278' stroke='#7c3aed' stroke-width='4'/>
+<ellipse cx='470' cy='288' rx='6' ry='10' fill='none' stroke='#7c3aed' stroke-width='3'/>
+<rect x='462' y='292' width='16' height='10' rx='3' fill='#1f2933'/>
+<rect x='415' y='300' width='110' height='80' rx='10' fill='#fff' stroke='#1f2933' stroke-width='3'/>
+<text x='430' y='330' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#1f2933'>SCOTCH</text>
+<text x='430' y='350' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#6b7785'>Heltec V4, LiPo</text>
+<text x='430' y='364' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#6b7785'>solenoid latch</text>
+<circle class='led' cx='508' cy='318' r='7' fill='#16a34a' stroke='#1f2933' stroke-width='1.5'/>
+<line x1='512' y1='300' x2='512' y2='274' stroke='#1f2933' stroke-width='4' stroke-linecap='round'/>
+<g class='hook'>
+<path d='M 480 380 L 480 422 Q 480 432 468 432 L 454 432 L 454 418' fill='none' stroke='#475569' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/>
+</g>
+<circle cx='480' cy='380' r='4' fill='#1f2933'/>
+</g>
+<g class='hl'>
+<path d='M -10 480 Q 200 417 466 424 Q 700 417 910 480' fill='none' stroke='#d97706' stroke-width='7' stroke-linecap='round'/>
+<rect x='455' y='416' width='22' height='16' rx='6' fill='#fde68a' stroke='#d97706' stroke-width='2'/>
+</g>
+<line x1='560' y1='150' x2='488' y2='105.05555555555556' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text x='566' y='155' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Roller biner</text>
+<line x1='560' y1='210' x2='474' y2='213.05555555555554' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text x='566' y='215' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Spliced dogbone (~400 mm)</text>
+<line x1='560' y1='270' x2='478' y2='296' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text x='566' y='275' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Attachment point (lug)</text>
+<line x1='330' y1='300' x2='415' y2='340' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text x='324' y='305' text-anchor='end' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Magic box: Scotch receiver</text>
+<line x1='560' y1='470' x2='472' y2='430' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
+<text x='566' y='475' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Hook jaw on the highline's fibre joint</text>
+<text x='190' y='415' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#d97706'>Highline</text>
+<g stroke='#1f2933' stroke-width='3' fill='none' stroke-linecap='round'>
+<circle cx='70' cy='500' r='12'/>
+<line x1='70' y1='512' x2='70' y2='550'/>
+<line x1='70' y1='550' x2='56' y2='580'/>
+<line x1='70' y1='550' x2='84' y2='580'/>
+<line x1='70' y1='522' x2='100' y2='530'/>
+</g>
+<rect x='98' y='510' width='34' height='44' rx='5' fill='#fff' stroke='#1f2933' stroke-width='2.5'/>
+<line class='armSw' x1='108' y1='522' x2='108' y2='512' stroke='#f59e0b' stroke-width='4' stroke-linecap='round'/>
+<circle class='fireBtn' cx='115' cy='540' r='6' fill='#fff' stroke='#dc2626' stroke-width='2.5'/>
+<line x1='125' y1='510' x2='125' y2='494' stroke='#1f2933' stroke-width='3' stroke-linecap='round'/>
+<text x='30' y='605' font-family='Helvetica, Arial, sans-serif' font-size='14' fill='#1f2933'>Operator + Porterhouse remote</text>
+<text x='30' y='622' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#6b7785'>(far away, 200 to 1000 m)</text>
+<path d='M 125 490 Q 250 300 512 270' fill='none' stroke='#cbd5e1' stroke-width='1.5' stroke-dasharray='2 8'/>
+<text x='190' y='360' font-family='Helvetica, Arial, sans-serif' font-size='14' fill='#6b7785'>LoRa 915 MHz</text>
+<path class='wArm' d='M 125 490 Q 250 300 512 270' fill='none' stroke='#f59e0b' stroke-width='5' stroke-dasharray='14 16' stroke-linecap='round'/>
+<path class='wFire' d='M 125 490 Q 250 300 512 270' fill='none' stroke='#dc2626' stroke-width='5' stroke-dasharray='14 16' stroke-linecap='round'/>
+<text class='c0' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>Holding: the Scotch box carries the highline, no power used</text>
+<text class='c1' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>ARM: the Porterhouse wakes every Scotch, each replies armed</text>
+<text class='c2' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>FIRE (hold 1 s): all units get the same countdown</text>
+<text class='c3' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>Released: the hook swings open, the highline drops free</text>
+<text class='c4' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>Nothing is left on the highline; the box stays on the curtain line</text>
+</svg>
