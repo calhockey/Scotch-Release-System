@@ -1,88 +1,108 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 660' width='900' height='660'>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 680' width='900' height='680'>
 <title>One Scotch unit hanging from the curtain line, armed and fired from the Porterhouse</title>
 <style>@keyframes wavesArm { 0%, 10.00% { opacity: 0; stroke-dashoffset: 0 } 10.83% { opacity: 1 } 20.00% { opacity: 1; stroke-dashoffset: -120 } 20.83%, 100% { opacity: 0 } }
 @keyframes wavesFire { 0%, 31.67% { opacity: 0; stroke-dashoffset: 0 } 32.50% { opacity: 1 } 41.67% { opacity: 1; stroke-dashoffset: -120 } 42.50%, 100% { opacity: 0 } }
 @keyframes led { 0%, 20.83% { fill: #16a34a } 21.25%, 42.50% { fill: #f59e0b } 42.92%, 95.00% { fill: #dc2626 } 95.83%, 100% { fill: #16a34a } }
 @keyframes hook { 0%, 42.50% { transform: rotate(0deg) } 45.42%, 93.33% { transform: rotate(-46deg) } 96.67%, 100% { transform: rotate(0deg) } }
-@keyframes drop { 0%, 44.17% { transform: translateY(0); opacity: 1 } 55.00% { transform: translateY(150px); opacity: 0 } 95.00% { transform: translateY(0); opacity: 0 } 99.17%, 100% { transform: translateY(0); opacity: 1 } }
+@keyframes drop { 0%, 44.17% { transform: translateY(0); opacity: 1 } 56.67% { transform: translateY(170px); opacity: 0 } 95.00% { transform: translateY(0); opacity: 0 } 99.17%, 100% { transform: translateY(0); opacity: 1 } }
 @keyframes sway { 0%, 44.17% { transform: rotate(0deg) } 49.17% { transform: rotate(4deg) } 55.00% { transform: rotate(-2.5deg) } 60.83% { transform: rotate(1deg) } 66.67%, 100% { transform: rotate(0deg) } }
 @keyframes fireBtn { 0%, 28.33% { fill: #fff } 29.17%, 36.67% { fill: #dc2626 } 37.50%, 100% { fill: #fff } }
 @keyframes armSw { 0%, 8.33% { transform: rotate(0deg) } 9.58%, 95.00% { transform: rotate(40deg) } 95.83%, 100% { transform: rotate(0deg) } }
 .wArm { animation: wavesArm 12.0s linear infinite; opacity: 0 }
 .wFire { animation: wavesFire 12.0s linear infinite; opacity: 0 }
 .led { animation: led 12.0s steps(1) infinite }
-.hook { transform-box: view-box; transform-origin: 480px 380px; animation: hook 12.0s ease-in-out infinite }
+.hook { animation: hook 12.0s ease-in-out infinite }
 .hl { animation: drop 12.0s ease-in infinite }
-.unit { transform-box: view-box; transform-origin: 470px 83.05555555555556px; animation: sway 12.0s ease-in-out infinite }
+.sway { animation: sway 12.0s ease-in-out infinite }
 .fireBtn { animation: fireBtn 12.0s steps(1) infinite }
-.armSw { transform-box: view-box; transform-origin: 108px 522px; animation: armSw 12.0s ease-out infinite }
+.armSw { animation: armSw 12.0s ease-out infinite }
 @keyframes c0 { 0%, 0.00% { opacity: 0 } 0.00%, 8.33% { opacity: 1 } 9.58%, 100% { opacity: 0 } }
 .c0 { animation: c0 12.0s linear infinite; opacity: 0 }
 @keyframes c1 { 0%, 8.75% { opacity: 0 } 10.00%, 29.17% { opacity: 1 } 30.42%, 100% { opacity: 0 } }
 .c1 { animation: c1 12.0s linear infinite; opacity: 0 }
 @keyframes c2 { 0%, 30.42% { opacity: 0 } 31.67%, 43.33% { opacity: 1 } 44.58%, 100% { opacity: 0 } }
 .c2 { animation: c2 12.0s linear infinite; opacity: 0 }
-@keyframes c3 { 0%, 43.75% { opacity: 0 } 45.00%, 75.00% { opacity: 1 } 76.25%, 100% { opacity: 0 } }
+@keyframes c3 { 0%, 44.17% { opacity: 0 } 45.42%, 75.00% { opacity: 1 } 76.25%, 100% { opacity: 0 } }
 .c3 { animation: c3 12.0s linear infinite; opacity: 0 }
 @keyframes c4 { 0%, 75.42% { opacity: 0 } 76.67%, 95.00% { opacity: 1 } 96.25%, 100% { opacity: 0 } }
 .c4 { animation: c4 12.0s linear infinite; opacity: 0 }</style>
-<rect x='0' y='0' width='900' height='660' rx='16' fill='#fbfaf7' stroke='#e5e1d8'/>
-<line x1='0' y1='70.0' x2='900' y2='95.0' stroke='#2563eb' stroke-width='4'/>
-<text x='660' y='70.33333333333333' font-family='Helvetica, Arial, sans-serif' font-size='16' fill='#2563eb'>4 mm HMPE curtain line</text>
-<g class='unit'>
-<ellipse cx='470' cy='105.05555555555556' rx='17' ry='30' fill='none' stroke='#1f2933' stroke-width='4'/>
-<circle cx='470' cy='86.05555555555556' r='9' fill='#cbd5e1' stroke='#1f2933' stroke-width='2.5'/>
-<circle cx='470' cy='86.05555555555556' r='2.5' fill='#1f2933'/>
-<ellipse cx='470' cy='141.05555555555554' rx='6' ry='10' fill='none' stroke='#7c3aed' stroke-width='3'/>
-<line x1='470' y1='151.05555555555554' x2='470' y2='278' stroke='#7c3aed' stroke-width='4'/>
-<ellipse cx='470' cy='288' rx='6' ry='10' fill='none' stroke='#7c3aed' stroke-width='3'/>
-<rect x='462' y='292' width='16' height='10' rx='3' fill='#1f2933'/>
-<rect x='415' y='300' width='110' height='80' rx='10' fill='#fff' stroke='#1f2933' stroke-width='3'/>
-<text x='430' y='330' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#1f2933'>SCOTCH</text>
-<text x='430' y='350' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#6b7785'>Heltec V4, LiPo</text>
-<text x='430' y='364' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#6b7785'>solenoid latch</text>
-<circle class='led' cx='508' cy='318' r='7' fill='#16a34a' stroke='#1f2933' stroke-width='1.5'/>
-<line x1='512' y1='300' x2='512' y2='274' stroke='#1f2933' stroke-width='4' stroke-linecap='round'/>
-<g class='hook'>
-<path d='M 480 380 L 480 422 Q 480 432 468 432 L 454 432 L 454 418' fill='none' stroke='#475569' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/>
-</g>
-<circle cx='480' cy='380' r='4' fill='#1f2933'/>
-</g>
+<defs>
+<linearGradient id='alu' x1='0' x2='1'><stop offset='0' stop-color='#eef1f5'/><stop offset='0.5' stop-color='#b8c0cb'/><stop offset='1' stop-color='#8e98a6'/></linearGradient>
+<linearGradient id='petg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#f4f7fb'/><stop offset='1' stop-color='#d5dde7'/></linearGradient>
+<linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#f3f7fc'/><stop offset='1' stop-color='#fbfaf7'/></linearGradient>
+<linearGradient id='rock' x1='0' x2='1'><stop offset='0' stop-color='#a8a29e'/><stop offset='1' stop-color='#78716c'/></linearGradient>
+<radialGradient id='ledglow'><stop offset='0' stop-color='#fff' stop-opacity='0.9'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient>
+</defs>
+<rect x='0' y='0' width='900' height='680' rx='16' fill='url(#sky)' stroke='#e5e1d8'/>
+<path d='M 0 600 C 150 560 260 590 380 570 S 640 540 900 585 L 900 680 L 0 680 Z' fill='#e7ece3'/>
+<path d='M 0 630 C 180 600 300 625 450 610 S 720 590 900 620 L 900 680 L 0 680 Z' fill='#d9e2d3'/>
+<line x1='0' y1='70.0' x2='900' y2='95.0' stroke='#1e3a8a' stroke-width='5' stroke-linecap='round'/><line x1='0' y1='70.0' x2='900' y2='95.0' stroke='#2563eb' stroke-width='3.2' stroke-dasharray='5 3' stroke-linecap='round'/>
+<text x='660' y='72.33333333333333' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#2563eb'>4 mm HMPE curtain line</text>
 <g class='hl'>
-<path d='M -10 480 Q 200 417 466 424 Q 700 417 910 480' fill='none' stroke='#d97706' stroke-width='7' stroke-linecap='round'/>
-<rect x='455' y='416' width='22' height='16' rx='6' fill='#fde68a' stroke='#d97706' stroke-width='2'/>
+<path d='M -30.0 473.5 Q 1.1 491.4 32.2 491.4 M 32.2 491.4 Q 63.4 506.3 94.5 503.3 M 94.5 503.3 Q 125.6 515.2 156.8 509.1 M 156.8 509.1 Q 187.9 518.1 219.0 509.0 M 219.0 509.0 Q 250.1 515.0 281.2 502.9 M 281.2 502.9 Q 312.4 505.9 343.5 490.8 M 343.5 490.8 Q 374.6 490.7 405.8 472.7 M 405.8 472.7 Q 436.9 469.6 468.0 448.6 M 468.0 448.6 Q 496.9 469.6 525.8 472.7 M 525.8 472.7 Q 554.6 490.7 583.5 490.8 M 583.5 490.8 Q 612.4 505.9 641.2 502.9 M 641.2 502.9 Q 670.1 515.0 699.0 509.0 M 699.0 509.0 Q 727.9 518.1 756.8 509.1 M 756.8 509.1 Q 785.6 515.2 814.5 503.3 M 814.5 503.3 Q 843.4 506.3 872.2 491.4 M 872.2 491.4 Q 901.1 491.4 930.0 473.5' fill='none' stroke='#0f766e' stroke-width='4.0' stroke-linecap='round'/>
+<path d='M -30.0 470.0 Q 219.0 553.5 468.0 445.1 Q 699.0 553.5 930.0 470.0' fill='none' stroke='#b45309' stroke-width='9.0' stroke-linecap='round'/>
+<path d='M -30.0 470.0 Q 219.0 553.5 468.0 445.1 Q 699.0 553.5 930.0 470.0' fill='none' stroke='#f59e0b' stroke-width='6.0' stroke-linecap='round'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(-30.0 470.0) rotate(18.5)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(32.2 487.9) rotate(13.4)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(94.5 499.8) rotate(8.1)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(156.8 505.6) rotate(2.7)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(219.0 505.5) rotate(-2.9)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(281.2 499.4) rotate(-8.3)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(343.5 487.3) rotate(-13.7)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(405.8 469.2) rotate(-18.7)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(468.0 445.1) rotate(-23.5)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(468.0 445.1) rotate(25.2)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(525.8 469.2) rotate(20.1)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(583.5 487.3) rotate(14.7)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(641.2 499.4) rotate(9.0)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(699.0 505.5) rotate(3.1)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(756.8 505.6) rotate(-2.9)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(814.5 499.8) rotate(-8.7)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(872.2 487.9) rotate(-14.5)'/>
+<rect x='-2.0' y='-6.0' width='4.0' height='14.0' rx='1' fill='#f8fafc' stroke='#94a3b8' stroke-width='0.8' transform='translate(930.0 470.0) rotate(-19.9)'/>
+<g transform='translate(468.0 445.1) scale(1.0)'><ellipse cx='-7' cy='0' rx='8' ry='5' fill='none' stroke='#b45309' stroke-width='3'/><ellipse cx='7' cy='0' rx='8' ry='5' fill='none' stroke='#b45309' stroke-width='3'/><ellipse cx='0' cy='0' rx='4.5' ry='8' fill='none' stroke='#334155' stroke-width='3.2'/><ellipse cx='1.5' cy='0' rx='4.5' ry='8' fill='none' stroke='#64748b' stroke-width='2'/><circle cx='0' cy='-9' r='2.6' fill='#334155'/></g>
 </g>
-<line x1='560' y1='150' x2='488' y2='105.05555555555556' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
-<text x='566' y='155' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Roller biner</text>
-<line x1='560' y1='210' x2='474' y2='213.05555555555554' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
-<text x='566' y='215' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Spliced dogbone (~400 mm)</text>
-<line x1='560' y1='270' x2='478' y2='296' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
-<text x='566' y='275' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Attachment point (lug)</text>
-<line x1='330' y1='300' x2='415' y2='340' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
-<text x='324' y='305' text-anchor='end' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Magic box: Scotch receiver</text>
-<line x1='560' y1='470' x2='472' y2='430' stroke='#6b7785' stroke-width='1.5' stroke-dasharray='4 3'/>
-<text x='566' y='475' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Hook jaw on the highline's fibre joint</text>
-<text x='190' y='415' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#d97706'>Highline</text>
-<g stroke='#1f2933' stroke-width='3' fill='none' stroke-linecap='round'>
-<circle cx='70' cy='500' r='12'/>
-<line x1='70' y1='512' x2='70' y2='550'/>
-<line x1='70' y1='550' x2='56' y2='580'/>
-<line x1='70' y1='550' x2='84' y2='580'/>
-<line x1='70' y1='522' x2='100' y2='530'/>
-</g>
-<rect x='98' y='510' width='34' height='44' rx='5' fill='#fff' stroke='#1f2933' stroke-width='2.5'/>
-<line class='armSw' x1='108' y1='522' x2='108' y2='512' stroke='#f59e0b' stroke-width='4' stroke-linecap='round'/>
-<circle class='fireBtn' cx='115' cy='540' r='6' fill='#fff' stroke='#dc2626' stroke-width='2.5'/>
-<line x1='125' y1='510' x2='125' y2='494' stroke='#1f2933' stroke-width='3' stroke-linecap='round'/>
-<text x='30' y='605' font-family='Helvetica, Arial, sans-serif' font-size='14' fill='#1f2933'>Operator + Porterhouse remote</text>
-<text x='30' y='622' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#6b7785'>(far away, 200 to 1000 m)</text>
-<path d='M 125 490 Q 250 300 512 270' fill='none' stroke='#cbd5e1' stroke-width='1.5' stroke-dasharray='2 8'/>
-<text x='190' y='360' font-family='Helvetica, Arial, sans-serif' font-size='14' fill='#6b7785'>LoRa 915 MHz</text>
-<path class='wArm' d='M 125 490 Q 250 300 512 270' fill='none' stroke='#f59e0b' stroke-width='5' stroke-dasharray='14 16' stroke-linecap='round'/>
-<path class='wFire' d='M 125 490 Q 250 300 512 270' fill='none' stroke='#dc2626' stroke-width='5' stroke-dasharray='14 16' stroke-linecap='round'/>
-<text class='c0' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>Holding: the Scotch box carries the highline, no power used</text>
-<text class='c1' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>ARM: the Porterhouse wakes every Scotch, each replies armed</text>
-<text class='c2' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>FIRE (hold 1 s): all units get the same countdown</text>
-<text class='c3' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>Released: the hook swings open, the highline drops free</text>
-<text class='c4' x='450.0' y='640' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>Nothing is left on the highline; the box stays on the curtain line</text>
+<g class=''><g transform='translate(470 83.05555555555556) scale(1.0)'><g class='sway'><ellipse cx='0' cy='57' rx='7' ry='11' fill='none' stroke='#7c3aed' stroke-width='3.5'/><path d='M -2.5 67 L -1.5 93 L 1.5 93 L 2.5 67 Z' fill='#7c3aed'/><line x1='0' y1='68' x2='0' y2='224' stroke='#7c3aed' stroke-width='3.5'/><line x1='0' y1='70' x2='0' y2='222' stroke='#c4b5fd' stroke-width='1' stroke-dasharray='3 4'/><path d='M -2.5 225 L -1.5 199 L 1.5 199 L 2.5 225 Z' fill='#7c3aed'/><ellipse cx='0' cy='235' rx='7' ry='11' fill='none' stroke='#7c3aed' stroke-width='3.5'/><path d='M -9 -4 A 11 11 0 0 1 11 -4 L 21 42 A 21 21 0 0 1 -21 42 Z' fill='none' stroke='#475569' stroke-width='8.5' stroke-linejoin='round'/><path d='M -9 -4 A 11 11 0 0 1 11 -4 L 21 42 A 21 21 0 0 1 -21 42 Z' fill='none' stroke='url(#alu)' stroke-width='5.5' stroke-linejoin='round'/><line x1='12.5' y1='3' x2='21' y2='40' stroke='#f8fafc' stroke-width='3'/><line x1='12' y1='3' x2='20.5' y2='40' stroke='#64748b' stroke-width='1.2'/><rect x='14.5' y='20' width='7' height='13' rx='2' fill='#0ea5e9' stroke='#0c4a6e' stroke-width='1' transform='rotate(-12 18 26)'/><circle cx='0' cy='6' r='6.5' fill='#cbd5e1' stroke='#334155' stroke-width='2'/><circle cx='0' cy='6' r='4.2' fill='none' stroke='#94a3b8' stroke-width='0.8'/><circle cx='0' cy='6' r='2.2' fill='#334155'/><g transform='translate(0 250)'><path d='M -11 2 L -11 -9 A 11 11 0 0 1 11 -9 L 11 2 Z' fill='#cbd5e1' stroke='#1f2933' stroke-width='2'/>
+<circle cx='0' cy='-9' r='4.5' fill='#fbfaf7' stroke='#1f2933' stroke-width='1.5'/>
+<rect x='35.0' y='-24' width='8' height='24' rx='3' fill='#334155'/>
+<path d='M 35.0 -20 l 8 3 M 35.0 -14 l 8 3 M 35.0 -8 l 8 3' stroke='#94a3b8' stroke-width='1'/>
+<rect x='-55.0' y='0' width='110' height='80' rx='10' fill='url(#petg)' stroke='#1f2933' stroke-width='2.5'/>
+<line x1='-51.0' y1='66' x2='51.0' y2='66' stroke='#94a3b8' stroke-width='1'/>
+<circle cx='-47.0' cy='8' r='2.2' fill='#94a3b8' stroke='#475569' stroke-width='0.8'/>
+<circle cx='-47.0' cy='73' r='2.2' fill='#94a3b8' stroke='#475569' stroke-width='0.8'/>
+<circle cx='47.0' cy='8' r='2.2' fill='#94a3b8' stroke='#475569' stroke-width='0.8'/>
+<circle cx='47.0' cy='73' r='2.2' fill='#94a3b8' stroke='#475569' stroke-width='0.8'/>
+<text x='-39.0' y='27' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#1f2933'>SCOTCH</text>
+<text x='-39.0' y='44' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#6b7785'>Heltec V4 · LiPo</text>
+<text x='-39.0' y='57' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#6b7785'>solenoid latch</text>
+<rect x='-57.0' y='30' width='4' height='12' rx='1.5' fill='#334155'/>
+<circle cx='35.0' cy='16' r='9' fill='url(#ledglow)'/>
+<circle class='led' cx='35.0' cy='16' r='5.5' fill='#16a34a' stroke='#1f2933' stroke-width='1.2'/><g transform='translate(12 80)'><g class='hook'><path d='M 0 0 L 0 30 Q 0 40 -10 40 L -30 38 L -30 28' fill='none' stroke='#334155' stroke-width='8' stroke-linejoin='round' stroke-linecap='round'/><path d='M 0 0 L 0 30 Q 0 40 -10 40 L -30 38 L -30 28' fill='none' stroke='#cbd5e1' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/></g><circle cx='0' cy='0' r='4.5' fill='#94a3b8' stroke='#1f2933' stroke-width='1.5'/><path d='M -22 -2 L -22 8 L -38 8' fill='none' stroke='#475569' stroke-width='3' stroke-linecap='round'/></g></g></g></g></g>
+<line x1='560' y1='117.05555555555556' x2='492' y2='103.05555555555556' stroke='#6b7785' stroke-width='1.2' stroke-dasharray='4 3'/>
+<text x='566' y='122.05555555555556' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Roller biner</text>
+<text x='566' y='139.05555555555554' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#6b7785'>curtain line runs over a bearing sheave in its narrow end</text>
+<line x1='560' y1='233.05555555555554' x2='474' y2='233.05555555555554' stroke='#6b7785' stroke-width='1.2' stroke-dasharray='4 3'/>
+<text x='566' y='238.05555555555554' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Spliced Dyneema dogbone (~400 mm)</text>
+<line x1='590' y1='313.05555555555554' x2='480' y2='325.05555555555554' stroke='#6b7785' stroke-width='1.2' stroke-dasharray='4 3'/>
+<text x='596' y='318.05555555555554' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Attachment point (lug)</text>
+<line x1='330' y1='343.05555555555554' x2='415' y2='373.05555555555554' stroke='#6b7785' stroke-width='1.2' stroke-dasharray='4 3'/>
+<text x='324' y='348.05555555555554' text-anchor='end' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Magic box: Scotch receiver</text>
+<line x1='590' y1='417.05555555555554' x2='474.0' y2='451.05555555555554' stroke='#6b7785' stroke-width='1.2' stroke-dasharray='4 3'/>
+<text x='596' y='422.05555555555554' text-anchor='start' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#1f2933'>Hook jaw on the soft-shackle joint</text>
+<text x='30' y='431.05555555555554' font-family='Helvetica, Arial, sans-serif' font-size='15' fill='#b45309'>Highline: main webbing</text>
+<text x='30' y='449.05555555555554' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#0f766e'>+ backup, taped every ~1 m</text>
+<path d='M 0 602 L 160 602 L 178 620 L 0 620 Z' fill='url(#rock)'/>
+<g stroke='#1f2933' stroke-width='3' fill='none' stroke-linecap='round'><circle cx='70' cy='520' r='11'/><line x1='70' y1='531' x2='70' y2='570'/><line x1='70' y1='570' x2='57' y2='601'/><line x1='70' y1='570' x2='83' y2='601'/><line x1='70' y1='542' x2='100' y2='550'/></g>
+<g transform='translate(98 528)'><rect x='0' y='0' width='34' height='46' rx='6' fill='#1f2937' stroke='#1f2933' stroke-width='2'/><rect x='4' y='4' width='26' height='12' rx='2' fill='#0b3b5a'/><g transform='translate(10 30)'><line class='armSw' x1='0' y1='0' x2='0' y2='-9' stroke='#f59e0b' stroke-width='4' stroke-linecap='round'/></g><circle class='fireBtn' cx='24' cy='32' r='6' fill='#fff' stroke='#dc2626' stroke-width='2.5'/><line x1='28' y1='0' x2='28' y2='-16' stroke='#1f2933' stroke-width='3' stroke-linecap='round'/></g>
+<text x='190' y='560' font-family='Helvetica, Arial, sans-serif' font-size='14' fill='#1f2933'>Operator + Porterhouse remote</text>
+<text x='190' y='578' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#6b7785'>(far away, 200 to 1000 m; not to scale)</text>
+<path d='M 126 508 Q 260 330 509 303.05555555555554' fill='none' stroke='#cbd5e1' stroke-width='1.5' stroke-dasharray='2 8'/>
+<text x='118' y='300' font-family='Helvetica, Arial, sans-serif' font-size='14' fill='#6b7785'>LoRa 915 MHz</text>
+<path class='wArm' d='M 126 508 Q 260 330 509 303.05555555555554' fill='none' stroke='#f59e0b' stroke-width='5' stroke-dasharray='14 16' stroke-linecap='round'/>
+<path class='wFire' d='M 126 508 Q 260 330 509 303.05555555555554' fill='none' stroke='#dc2626' stroke-width='5' stroke-dasharray='14 16' stroke-linecap='round'/>
+<text class='c0' x='450.0' y='662' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>Holding: the Scotch box carries the highline, no power used</text>
+<text class='c1' x='450.0' y='662' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>ARM: the Porterhouse wakes every Scotch, each replies armed</text>
+<text class='c2' x='450.0' y='662' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>FIRE (hold 1 s): all units get the same countdown</text>
+<text class='c3' x='450.0' y='662' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>Released: the hook swings open, the highline drops free</text>
+<text class='c4' x='450.0' y='662' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='600' fill='#1f2933'>Only webbing and soft shackles fall; the box stays on the curtain line</text>
 </svg>
