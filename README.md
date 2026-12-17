@@ -4,11 +4,44 @@ SCOTCH: firmware for the curtain rod highline remote release proof of concept, o
 
 The receivers are **Scotch** units and the remote is the **Porterhouse**, because the scotch always beats the porterhouse. Design: `2026-12-09-comms-poc-design.md` in the project files.
 
+## The whole system
+
+SCOTCH lets a highline rigger drop a long highline off its curtain line from a distance, without anyone rolling out along the line to unclip it. It has three parts:
+
+1. **The rigging.** A 4 mm HMPE curtain line runs above the highline. Every 50 to 100 m a roller biner rides on it, and a spliced dogbone (about 400 mm) hangs from the biner down to a receiver box.
+2. **The Scotch receivers** (the "magic box"). Each one hangs from its dogbone by the attachment point on top and holds the highline in a hook jaw underneath, round the fibre joint (soft shackles) that already links two highline sections. Inside: a Heltec WiFi LoRa 32 V4 board, a LiPo cell and a solenoid-tripped latch. The proof of concept has two, the real system 5 or more.
+3. **The Porterhouse remote.** The operator, 200 to 1000 m away, holds a remote with an ARM switch and a FIRE button. It talks to every Scotch over LoRa.
+
+### How a release goes
+
+1. **Holding.** The latch is spring-loaded and held shut by a pawl, so a Scotch holds the highline with no power. Receivers only listen; they never transmit on their own.
+2. **Arm.** The operator flips ARM. The Porterhouse sends ARM to every Scotch and waits until each one answers "armed" with its battery voltage. If any unit stays silent, FIRE is blocked.
+3. **Fire.** The operator holds FIRE for 1 s within the 30 s arm window. The Porterhouse sends a countdown to a release instant about 3 s ahead and repeats it, so every unit fires at the same moment (within about 1 ms) even if it missed a packet.
+4. **Release.** Each Scotch pulses its solenoid, which trips the pawl. The line load swings the hook open and the highline falls clear. Only the highline's own fibre joint goes with it; nothing of the box is left on the highline. Each unit reports FIRED back.
+5. **Retrieve.** The boxes stay on the curtain line. A stopper is fixed at the far end of that line, so hauling it in from the near end drags the stopper along, and it collects the boxes one by one until they all stack up at the near end.
+
+### Design rules
+
+- Fail-secure: losing power or a flat battery never drops the highline. Only a signed, armed FIRE does.
+- Nothing metal stays on the highline, and the release must not damage either line (no burn wire). The latch is reset by hand after each release.
+- Every command is signed with a per-kit key and carries a sequence number, so other kits, stray packets and replayed recordings are ignored.
+- Target of at least a week per charge on a receiver; every reply carries its battery voltage.
+- Keep the box as small as possible (currently about 74 × 44 × 50 mm).
+
+### Where each part lives
+
+| Part | Where |
+|---|---|
+| Radio protocol, arm/fire logic, both firmwares | This README (below), `lib/`, `src/` |
+| Latch, housing, parts list, STEP and STL files | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
+
+The retrieval scheme is still open. The stopper and haul-in described above are the current plan; hauling could be by hand or a drill-driven reel.
+
 ## How the system works
 
 ### The big picture
 
-One handheld remote (the **Porterhouse**) talks over LoRa to the receivers (the **Scotch** units). Each receiver clamps onto the 4 mm curtain rod line and holds one attachment point of the highline. On command it fires its release so the webbing drops free; the receiver stays on the curtain rod and nothing is left on the highline. The proof of concept is 1 remote and 2 receivers; the real system has 5 or more, 200 to 1000 m from the remote.
+One handheld remote (the **Porterhouse**) talks over LoRa to the receivers (the **Scotch** units). Each receiver hangs from the 4 mm curtain line on a dogbone and roller biner, and holds one attachment point of the highline. On command it fires its release so the webbing drops free; the receiver stays on the curtain rod and nothing is left on the highline. The proof of concept is 1 remote and 2 receivers; the real system has 5 or more, 200 to 1000 m from the remote.
 
 ```mermaid
 flowchart LR
