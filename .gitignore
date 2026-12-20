@@ -3,3 +3,13 @@
 include/secrets.h
 *.log
 .DS_Store
+
+# KiCad local/generated files
+*.kicad_prl
+*-backups/
+fp-info-cache
+~*.lck
+*.bak
+hardware/**/.history/
+# Datasheets live in hardware/Scotch/reference/ locally (not committed)
+hardware/Scotch/reference/
