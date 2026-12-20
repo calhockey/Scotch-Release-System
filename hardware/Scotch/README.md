@@ -86,8 +86,8 @@ Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E2
 | LORA_DIO1 | IO14 | 22 | IRQ; RTC GPIO, so it can wake the ESP32 from deep sleep |
 | LORA_RXEN | IO7 | 7 | Firmware drives it high while listening |
 | LORA_TXEN | – | – | Tied to the E22's DIO2 on the module side (Ebyte §4.1) |
-| LED_GREEN | IO21 | 23 | 330 Ω (assumes Vf about 2.6 V at 2 mA; recheck once the LED is chosen) |
-| LED_RED | IO38 | 31 | 680 Ω (Vf about 1.9 V at 2 mA). GPIO drives high to light, Hayes Fig 6.16 / eq 6.2 p45 |
+| LED_GREEN | IO21 | 23 | 680 Ω, Kingbright APT1608SGC (GaP 568 nm, Vf about 2 V at 2 mA) |
+| LED_RED | IO38 | 31 | 680 Ω, Kingbright APT1608SURCK (Vf about 1.9 V at 2 mA). GPIO drives high to light, Hayes Fig 6.16 / eq 6.2 p45 |
 
 **Receiver only**
 
