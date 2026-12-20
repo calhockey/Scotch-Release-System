@@ -13,12 +13,15 @@ Two separate projects. **This project is the transmitter.** The receiver will be
 of it, with the solenoid driver and latch input in place of the e-paper and ARM/FIRE.
 
 ## Done in the schematic (transmitter, 2026-12-21)
-Sheet is now A3. ERC: 0 errors, 2 warnings (Q1 and Q2 "doesn't match library", see below).
+Sheet is now A3. ERC: see the latest run in PR 9.
 - ESP32-S3-WROOM-1: 3V3 with 22 uF + 100 nF, EN RC 10k/1 uF + RESET button, BOOT button on IO0 (10k pull-up). Unused GPIOs have no-connect flags.
 - E22-900M22S on SPI (NSS IO8 with 10k pull-up, SCK IO9, MOSI IO10, MISO IO11, RST IO12, BUSY IO13, DIO1 IO14, RXEN IO7); DIO2 tied to TXEN; ANT no-connect (IPX antenna). Pin types set from the Ebyte manual pin table.
 - SPI nets renamed SPI_SCK / SPI_MOSI / SPI_MISO because the e-paper shares SCK and MOSI.
 - USB-C (16P USB2.0): CC1/CC2 each 5.1k to GND, SBU no-connect, USBLC6-2SC6 (U5) on USB_D+/USB_D-/VBUS.
-- TPS63802 buck-boost 3V3 from V_SYS; MCP73831 charger; load-sharing power path (unchanged).
+- TPS63802 buck-boost 3V3 from V_SYS; MCP73831 charger; load-sharing power path.
+- Power path fix (2026-12-21 review): Q1 DMG2305UX was drawn with S on V_BATT and D on V_SYS, so with USB in, V_SYS (~4.7 V) charged the cell through the body diode and bypassed the MCP73831. Now S = V_SYS, D = V_BATT, G = VBUS (symbol mirrored top to bottom). Pinout 1 = G, 2 = S, 3 = D per Diodes DMG2305UX datasheet.
+- Battery connector J5 (added 2026-12-21, was missing): JST-PH 2-pin B2B-PH-K, pin 1 = V_BATT, pin 2 = GND. 1S LiPo with its own protection PCB; there is no reverse-polarity protection, so check the lead order.
+- Power switch SW3 (added 2026-12-21): C&K PCM12SMTR SPDT slide switch on the TPS63802 EN (net PWR_EN). ON = V_SYS, OFF = GND, R23 1M pull-down. Off draws about 2-4 uA from the cell (battery divider plus MCP73831 leakage). USB charging works in both positions.
 - BATT_ADC on IO1: R12/R13 1M 1% divider from V_BATT, C12 100 nF.
 - Status LEDs: IO38 -> 680R -> red APT1608SURCK, IO21 -> 680R -> green APT1608SGC, about 2 mA (Hayes Fig 6.16, eq 6.2 p45).
 - ARM (IO4) / FIRE (IO6): J3 JST-PH 3-pin (ARM_SW, FIRE_SW, GND). Each input has a 10k pull-up, BAV99 clamp to the rails at the connector, 1k series and 10 nF at the pin (Hayes Ch 5 Fig 5.6, p33).
@@ -32,7 +35,20 @@ Every part now has a footprint, a datasheet link and Manufacturer/MPN fields. Re
 3D models: stock footprints use KiCad's own models. Scotch library footprints got models: E22 (EasyEDA STEP in lib/3d), SOT-23 for DMG2305UX, SOT-23-5 for TLV755. Stand-ins (check fit in the 3D viewer): EVQPNF05M uses SW_SPST_EVQPE1, DFE201612E uses DFE201610P, TPS63802 VSON-HR-10 uses WSON-10 2x3 mm, Jushuo AFC07 FPC uses Hirose FH12-24S (offset 0.25 mm), NR3015 uses APV ANR3015. KiCad has no models for those parts.
 Datasheet links not fetched from here (proxy): Murata, Yageo, Kingbright, Taiyo Yuden, JST, Wurth, Panasonic.
 
+## Power budget (2026-12-21, datasheet typicals)
+| State | Draw | Source |
+|---|---|---|
+| Awake, radio listening | 25-45 mA | ESP32-S3 modem-sleep 80 MHz 22-47 mA (WROOM-1 DS v1.8 Table 6-7), E22 RX 6.8 mA |
+| LoRa transmit burst | about 120 mA extra | E22 TX 119 mA at 22 dBm (Ebyte manual) |
+| E-paper refresh | about 1 mA for 1-3 s | SSD1681 VCI operating current; deep sleep about 1 uA, image held with no power |
+| Deep sleep | about 25 uA | ESP32 7-8 uA, E22 sleep 2 uA, TPS63802 Iq 11 uA, divider 2 uA, charger leakage up to 2 uA |
+| Switched off (SW3) | about 2-4 uA | divider + MCP73831 leakage; TPS63802 shutdown 45 nA |
+The screen is not the big load; the ESP32 awake time is. Four hours awake is roughly 140-180 mAh.
+Recommended cell: 1000-2000 mAh 1S LiPo with a protection PCB (margin for multi-day use and cold, where LiPo capacity drops). Charge at 450 mA (PROG 2.2k) takes about 2.5 h for 1000 mAh and 5 h for 2000 mAh. MCP73831 has no thermistor input: do not charge below 0 C.
+
 ## Still to do
+- Mounting holes for the enclosure (add at layout).
+- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, SW3 and R23 and the Q1 net change.
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
 - Optional: test pads on TXD0/RXD0.
 - Layout (see reminders below).
