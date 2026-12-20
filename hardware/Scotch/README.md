@@ -108,7 +108,7 @@ Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E2
 | EPD_BUSY | IO18 | 11 | |
 | EPD_SCLK / EPD_SDI | IO9 / IO10 | 17 / 18 | SPI_SCK / SPI_MOSI, shared with the E22 |
 
-**Avoid:** IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). **Spare:** IO2, IO39 to IO42, IO43/IO44 (UART0, keep for debug), IO47/IO48.
+**Avoid:** IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). **Spare (transmitter):** IO2, IO39, IO40, IO41, IO42 and IO47 are brought out to J4, a 1×8 2.54 mm header (3V3, the six GPIOs, GND) for later use. They have no ESD protection, so keep them for internal wiring. IO39 to IO42 are the JTAG pins, which are free because debugging uses USB-JTAG. Still unused: IO5, IO43/IO44 (UART0, keep for debug), IO48.
 
 IO6 differs between the roles. Either one schematic with both variants populated as needed, or two boards; still to decide.
 

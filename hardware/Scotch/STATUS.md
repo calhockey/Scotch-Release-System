@@ -25,6 +25,7 @@ Sheet is now A3. ERC: 0 errors, 2 warnings (Q1 and Q2 "doesn't match library", s
 - E-paper J1 (GDEM0154D67WT, Jushuo AFC07-S24FCA-00 FPC): CS IO15 (R20 10k pull-up), DC IO16, RST IO17, BUSY IO18, BS1 to GND (4-wire SPI), VCI/VDDIO on 3V3. Caps C15-C21 1uF/25V per Good Display spec section 9.
 - E-paper boost per Good Display spec section 9: L2 47 uH (NR3015), Q2 Si1308EDL, R21 1M gate pull-down, R22 2.2R sense, D7 to PREVGH (C22 1uF), C24 4.7uF pump with D8/D9 to PREVGL, C23 4.7uF input. Pinouts checked: Si1308EDL 1=G 2=S 3=D (Vishay p1), BAV99 1=A 2=K 3=common (onsemi), USBLC6 (ST).
 - PWR_FLAGs on VBUS, V_SYS and GND.
+- Spare GPIO header J4 (1x8 2.54 mm): 3V3, IO2, IO39, IO40, IO41, IO42, IO47, GND (nets SPARE_IOx). No ESD, internal use.
 
 ## Still to do
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
