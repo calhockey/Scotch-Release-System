@@ -54,6 +54,13 @@ Recommended cell: 1000-2000 mAh 1S LiPo with a protection PCB (margin for multi-
 - Layout (see reminders below).
 - Receiver project: copy this one, swap the e-paper/ARM/FIRE for the solenoid driver on IO6 (+ flyback, bulk) and latch switch on IO5.
 
+## Enclosure notes for the e-paper (2026-12-21)
+The transmitter is used outdoors. Good Display rates the GDEM0154D67WT -25 to +50 C operating, -25 to +70 C storage (spec p9, reliability tests p28), but warns that high temperature, humidity, sunlight or fluorescent light degrade the **unprotected** panel (p36).
+- UV-blocking window in front of the panel (polycarbonate or UV-filter acrylic, or UV-cut film inside). Clear PETG/PLA passes UV.
+- Gasket or clear silicone bead round the window, small desiccant pack inside. Do not coat the panel.
+- Light-coloured shell or a sliding/flip cover over the screen, so it stays under 50 C in full sun.
+- Cold: refresh slows below about 0 C; the SSD1681 internal temperature sensor picks the waveform.
+
 ## Layout reminders
 - TPS63802: tight VIN cap/inductor/VOUT cap loop; AGND+FB divider joined to power GND at one point near the IC.
 - No traces under the E22; solid ground there.
