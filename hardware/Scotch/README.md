@@ -1,0 +1,131 @@
+# Scotch custom board: design notes
+
+One PCB for both units: the **receiver** (on the curtain line, holds the highline and fires the latch solenoid) and the **transmitter** (the handheld remote with ARM, FIRE and an e-paper screen). It replaces the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
+
+- KiCad 10 project: `Scotch.kicad_pro` / `.kicad_sch` / `.kicad_pcb`
+- Project libraries: `lib/Scotch.kicad_sym` and `lib/Scotch.pretty`, loaded through `${KIPRJMOD}` so the project opens on any clone
+- Progress and the to-do list: [`STATUS.md`](STATUS.md)
+- Power path sketch: [`docs/power_path.png`](docs/power_path.png)
+- Datasheets and the ENCE461 notes: `reference/` (kept locally, not committed)
+
+Design advice here cites Dr Michael P. Hayes, *ENCE461 Embedded Systems II: High-Speed Digital Design* (v62), as "Hayes Ch n, p".
+
+## Requirements
+
+| Requirement | Where it comes from |
+|---|---|
+| LoRa link good for about 5 km line of sight | Lines of 1 km+ expected; the farthest receiver is about one line length from the transmitter |
+| Receiver lasts at least a week per charge while listening | Comms design goal 3 |
+| Fail-secure: no release on boot, brownout or flat battery | Comms design anti-goals |
+| Flash, serial monitor and charge over one USB-C port | Cal, 2026-12-19 |
+| Serial monitor over USB works with no battery fitted | Cal, 2026-12-19 |
+| Fits in a small 3D-printed ASA box | Enclosure decision below |
+| Same firmware radio code as the Heltec | Keeps `lib/link` unchanged |
+
+## Architecture
+
+```
+USB-C ──USBLC6── VBUS ──┬── MCP73831 charger ── V_BATT (1S LiPo)
+                        │                          │
+                        └── Schottky ──┬───────────┘ P-FET (on when USB is out)
+                                       │
+                                     V_SYS ── TPS63802 buck-boost ── 3V3
+                                                                      ├── ESP32-S3-WROOM-1
+                                                                      ├── E22-900M22S (SX1262)
+                                                                      └── LEDs, e-paper (transmitter)
+```
+
+## Decisions and why
+
+| Block | Choice | Why | Decided |
+|---|---|---|---|
+| MCU | ESP32-S3-WROOM-1 (PCB antenna) | Cal used it on the FYP board; same chip family as the Heltec; native USB. MINI-1 is smaller but WROOM is familiar. WROOM-2 rejected (octal PSRAM takes GPIOs) | 2026-12-19 |
+| Radio | Ebyte E22-900M22S | SX1262 like the Heltec, 22 dBm, cheap, on LCSC. Antenna through the module's IPX connector so no 50 Ω trace is needed on a 2-layer board; ANT pin 21 is soldered but unrouted (a trace would be a stub, Hayes Ch 15 p123) | 2026-12-19 |
+| 3.3 V supply | TI TPS63802 buck-boost, fed from V_SYS | Holds 3.3 V to a nearly flat cell (an LDO such as the TLV775 drops out below about 3.6 V at 500 mA) and gives about 2 A of headroom for radio and Wi-Fi peaks. Cal chose it over the LDO | 2026-12-19 |
+| Charger | Microchip MCP73831T-2ACI/OT, PROG 2.2 k (about 450 mA) | Single-cell, SOT-23-5, stock KiCad part. 2.2 k rather than 2.0 k keeps the SOT-23 out of thermal foldback. Charge LED from VBUS (on while charging) | 2026-12-19 |
+| Power path | VBUS through a 1 A Schottky to V_SYS; DMG2305UX P-FET from V_BATT to V_SYS, gate on VBUS with 100 k to GND | Board runs from USB with no battery, and the charger is not loaded by the system while charging | 2026-12-19 |
+| USB | USB-C 16P (GCT USB4105), CC1 and CC2 each 5.1 k to GND, SBU no-connect, USBLC6-2SC6 at the connector | Native USB on IO19/IO20 for flashing and serial. Separate CC resistors so C-to-C chargers supply 5 V. TVS at the connector for an external cable (Hayes Ch 5 Fig 5.7, p33) | 2026-12-19 |
+| Boot / reset | BOOT button on IO0 with 10 k pull-up; RESET on EN with 10 k / 1 µF | Carried over from the FYP (Hayes Ch 1, p7) | 2026-12-19 |
+| Battery sense | 1 M / 1 M divider from V_BATT to IO1 (ADC1_CH0), 100 nF at the pin | About 2 µA drain. IO1 matches the Heltec firmware. PG on the TPS63802 is not a charge indicator and is left unconnected | 2026-12-19 |
+| Indicators | Green LED IO21, red LED IO38, about 2 mA each (Hayes eq 6.2, p45) | Instant daylight feedback on both units. Red only ever means live (armed or firing) | 2026-12-19 |
+| Transmitter screen | Good Display GDEM0154D67WT, 1.54" 200 × 200 e-paper, SSD1681 driver | −25 to 50 °C (the standard panel stops at 0 °C), about US$5.40, holds its image with no power, 0.3 s partial refresh. Needs Good Display's small boost circuit (47 µH, Si1308EDL, 3 × MBR0530, 25 V caps) | 2026-12-19 |
+| Receiver screen | None | Cal, 2026-12-19 | 2026-12-19 |
+| Off-board switches | ARM, FIRE and the latch microswitch each get a 1 k series resistor plus a clamp at the connector | Hayes Ch 5 Fig 5.6, p33 | 2026-12-19 |
+
+### Enclosure and antennas
+
+The boxes are 3D printed in **ASA or a similar high-temperature, high-impact filament**, not metal and not carbon-filled (carbon fill is conductive and detunes antennas). A printed shell is cheap to reprint after an impact. Because the plastic is RF-transparent, receivers can keep an internal 915 MHz antenna on the E22's IPX pigtail. The transmitter may get an external SMA antenna for extra margin at long range.
+
+### Link budget
+
+915 MHz free-space loss is about 106 dB at 5 km. With 22 dBm out, roughly 2 dBi antennas at each end and about −129 dBm sensitivity at SF9 / 125 kHz, that leaves around 40 to 50 dB of margin on a clear line of sight before terrain and fading. The E22's 22 dBm stays under the LIPD 28 dBm conducted limit.
+
+## Pin map
+
+Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E22 manual §3.
+
+**Both units**
+
+| Signal | GPIO | Module pin | Notes |
+|---|---|---|---|
+| 3V3 | – | 2 | 22 µF + 100 nF at the pin (Hayes Ch 10, p85) |
+| GND | – | 1, 40, 41 | 41 is the EPAD; several vias to the plane |
+| EN (reset) | EN | 3 | 10 k / 1 µF + RESET button |
+| BOOT | IO0 | 27 | Strapping pin, button to GND, 10 k pull-up |
+| USB D− / D+ | IO19 / IO20 | 13 / 14 | Via USBLC6-2SC6 |
+| BATT_ADC | IO1 | 39 | 1 M / 1 M divider + 100 nF |
+| LORA_NSS | IO8 | 12 | 10 k pull-up so the radio ignores the bus during boot |
+| LORA_SCK | IO9 | 17 | Shared with the e-paper on the transmitter |
+| LORA_MOSI | IO10 | 18 | Shared with the e-paper on the transmitter |
+| LORA_MISO | IO11 | 19 | |
+| LORA_RST | IO12 | 20 | |
+| LORA_BUSY | IO13 | 21 | |
+| LORA_DIO1 | IO14 | 22 | IRQ; RTC GPIO, so it can wake the ESP32 from deep sleep |
+| LORA_RXEN | IO7 | 7 | Firmware drives it high while listening |
+| LORA_TXEN | – | – | Tied to the E22's DIO2 on the module side (Ebyte §4.1) |
+| LED_GREEN | IO21 | 23 | |
+| LED_RED | IO38 | 31 | 680 Ω |
+
+**Receiver only**
+
+| Signal | GPIO | Module pin | Notes |
+|---|---|---|---|
+| REL_DRV | IO6 | 6 | Solenoid MOSFET gate, pull-down so it stays off in reset |
+| LATCH_SW | IO5 | 5 | Latch microswitch; RTC GPIO |
+
+**Transmitter only**
+
+| Signal | GPIO | Module pin | Notes |
+|---|---|---|---|
+| ARM_SW | IO4 | 4 | Toggle to GND |
+| FIRE_SW | IO6 | 6 | Push button to GND |
+| EPD_CS | IO15 | 8 | 10 k pull-up |
+| EPD_DC | IO16 | 9 | |
+| EPD_RST | IO17 | 10 | |
+| EPD_BUSY | IO18 | 11 | |
+
+**Avoid:** IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). **Spare:** IO2, IO39 to IO42, IO43/IO44 (UART0, keep for debug), IO47/IO48.
+
+IO6 differs between the roles. Either one schematic with both variants populated as needed, or two boards; still to decide.
+
+## Firmware notes for the new board
+
+- SPI clock at or below 10 MHz (E22 manual §2.3); RadioLib's default 2 MHz is fine.
+- `setDio2AsRfSwitch(true)` as on the Heltec, plus `setRfSwitchPins(LORA_RXEN, RADIOLIB_NC)` for RXEN.
+- TCXO at 1.8 V on DIO3. The Ebyte manual does not state it; change it if `begin()` reports a TCXO error.
+- The TPS63802 keeps running down to about 1.25 V input, far below a safe LiPo cutoff. Firmware must stop transmitting and deep-sleep at about 3.2 to 3.3 V on BATT_ADC; buy cells with a protection board as a backstop.
+- The MCP73831 has no temperature input, so it will charge below 0 °C. Firmware should warn against charging on a cold anchor.
+- Keep the E22 permanently powered and use its sleep mode rather than switching its supply, to avoid back-driving it through the SPI pins (Hayes Ch 5 §5.4, p33).
+
+## Cost and sourcing
+
+Rough parts cost for one transmitter board is US$18 to 23 (ESP32 module about $3.50 to 5, E22 about $5 to 8, e-paper about $5.40, the rest a few dollars). A finished transmitter with PCB, cell, antenna, switches and enclosure is about $30 to 40; a receiver is similar, trading the screen for the solenoid and driver. These are estimates from 2026-12-19 listings, not quotes.
+
+Buy the ICs and modules (ESP32, E22, TPS63802, MCP73831, inductor) from LCSC or through JLCPCB assembly, because AliExpress listings for these are often fake or relabelled. Connectors, diodes, LEDs and passives are fine from AliExpress.
+
+## Open questions
+
+- Solenoid supply on the receiver: a boost to about 12 V with a reservoir capacitor, or a 5 V coil straight off the cell once the latch has its sear stage (see `mechanical/latch/README.md`).
+- One schematic or two boards.
+- Confirm the DMG2305UX gate rating and pinout, and the Si1308EDL pinout, against their datasheets.
+- E-paper FPC connector contact side against the way the panel tail folds in the box.
