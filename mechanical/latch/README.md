@@ -1,7 +1,5 @@
 # Scotch latch: solenoid-tripped hook jaw on the highline's soft shackles
 
-> **Changes since this model (2026-12-20).** The enclosure will be printed in **ASA** or a similar high-temperature, high-impact filament instead of PETG (not carbon-filled, so the antenna still works). The PETG strength figures below are a conservative stand-in until they are redone for ASA. The electronics are moving from the Heltec V4 to a custom board (ESP32-S3-WROOM-1 + E22-900M22S, see [`hardware/Scotch/`](../../hardware/Scotch/README.md)), which saves some depth; the box envelope below still assumes the Heltec. During development the Scotch unit is called the **receiver**.
->
 > **Current design (2026-12-13): hook jaw.** Following Cal's sketch, the release no longer uses a TESA tape loop. A 5 mm stainless hook pivots on a 4 mm pin in the box. Its jaw hangs below the box and, with a fixed keeper, closes round the two double-wrapped 3 mm soft shackles that already join two highline sections every 50 to 100 m. The hook's tail carries an 8 mm roller where the tape toggle used to be, and the same rotary catch, pawl and solenoid hold it. Nothing is added to the highline.
 >
 > - **Load path:** the line load sits 6 mm right of the hook pivot and the tail roller is 13 mm out, so the roller pushes on the catch with 0.46× the load. The catch's 8 mm lever and 13 mm pawl radius take that down to **0.28× the line load at the pawl** (0.62× with the tape loop).

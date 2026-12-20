@@ -1,12 +1,12 @@
 # Phone status dashboard
 
-`index.html` is a single page with no dependencies. It connects to the transmitter over Bluetooth LE and shows every receiver: online or offline, battery, state (holding, armed, released), the last arm/fire round result, and signal strength both ways.
+`index.html` is a single page with no dependencies. It connects to the Porterhouse over Bluetooth LE and shows every Scotch unit: online or offline, battery, state (holding, armed, released), the last arm/fire round result, and signal strength both ways.
 
 It is status only. The phone can ask the remote to poll the receivers now, but arming and firing stay on the physical switches.
 
 ## How it gets the data
 
-The receivers don't change: the transmitter already polls them about every 30 s and keeps each one's last STATUS. The transmitter advertises as **SCOTCH Porterhouse** and sends that table to the phone every 2 s while it is connected. Bluetooth stays off on the receivers, so their battery life is unchanged.
+The Scotch units don't change: the Porterhouse already polls them about every 30 s and keeps each one's last STATUS. The remote advertises as **SCOTCH Porterhouse** and sends that table to the phone every 2 s while it is connected. Bluetooth stays off on the receivers, so their battery life is unchanged.
 
 A unit counts as **online** if the remote heard it within 2.5 poll periods (75 s). Battery percent is a rough resting 1S LiPo curve; low battery (below 3.5 V) comes from the receiver itself.
 

@@ -5,8 +5,7 @@ During development the units are called **receiver** (on the highline, fires the
 solenoid) and **transmitter** (the remote: ARM/FIRE + e-paper).
 
 Project libraries: `lib/Scotch.kicad_sym`, `lib/Scotch.pretty` (via `${KIPRJMOD}`).
-Datasheets are in `reference/`.
-Design notes, part choices and the full pin map: [`README.md`](README.md).
+Datasheets are kept locally in `reference/` (not committed).
 
 ## Done in the schematic (2026-12-20)
 - ESP32-S3-WROOM-1: 3V3 with 22 uF + 100 nF, EN RC 10k/1 uF + RESET button, BOOT button on IO0 (10k pull-up).
