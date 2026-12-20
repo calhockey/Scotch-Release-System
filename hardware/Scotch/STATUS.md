@@ -8,23 +8,31 @@ Project libraries: `lib/Scotch.kicad_sym`, `lib/Scotch.pretty` (via `${KIPRJMOD}
 Datasheets are in `reference/`.
 Design notes, part choices and the full pin map: [`README.md`](README.md).
 
-## Done in the schematic (2026-12-20)
-- ESP32-S3-WROOM-1: 3V3 with 22 uF + 100 nF, EN RC 10k/1 uF + RESET button, BOOT button on IO0 (10k pull-up).
-- E22-900M22S on SPI (NSS IO8 with 10k pull-up, SCK IO9, MOSI IO10, MISO IO11, RST IO12, BUSY IO13, DIO1 IO14, RXEN IO7); DIO2 tied to TXEN; ANT unrouted (IPX antenna); 22 uF + 100 nF on VCC.
-- USB-C (16P USB2.0): CC1/CC2 each 5.1k to GND, D+/D- pairs joined (USB_D+/USB_D- to IO20/IO19), SBU no-connect.
-- TPS63802 buck-boost 3V3 from V_SYS (TI SLVSEU9D Fig 10-1: 0.47 uH DFE201612E-R47M, 10 uF in, 22 uF out, 511k/91k FB, MODE low, PG NC).
-- MCP73831 charger: VBUS in, V_BATT out, 4.7 uF each side, PROG 2.2k (~450 mA), charge LED VBUS-470R-LED-STAT.
-- Load-sharing power path (`docs/power_path.png`): VBUS -> Schottky -> V_SYS; DMG2305UX P-FET (S=V_SYS, D=V_BATT, G=VBUS, 100k to GND). Board runs from USB with no battery.
+## Board split (Cal, 2026-12-21)
+Two separate projects. **This project is the transmitter.** The receiver will be a copy
+of it, with the solenoid driver and latch input in place of the e-paper and ARM/FIRE.
 
-## Still to add
-- USBLC6-2SC6 ESD on USB_D+/USB_D-/VBUS.
-- BATT_ADC on IO1: 1M/1M divider from V_BATT + 100 nF.
-- Green LED IO21, red LED IO38 (~2 mA, Hayes eq 6.2).
-- Receiver: solenoid low-side driver on IO6 (+ flyback, bulk), latch switch IO5 (1k series + clamp, Hayes Fig 5.6).
-- Transmitter: ARM IO4, FIRE IO6 (protected as above), e-paper GDEM0154D67WT on CS IO15 (10k pull-up), DC IO16, RST IO17, BUSY IO18 + Good Display boost circuit.
-- Decide: one schematic with both variants or two boards (IO6 differs).
-- Optional: test pads on TXD0/RXD0. Pick D2 part (B5819W/SS14, 1 A). Verify DMG2305UX datasheet.
-- Run ERC, then layout (see layout reminders below).
+## Done in the schematic (transmitter, 2026-12-21)
+Sheet is now A3. ERC: 0 errors, 2 warnings (Q1 and Q2 "doesn't match library", see below).
+- ESP32-S3-WROOM-1: 3V3 with 22 uF + 100 nF, EN RC 10k/1 uF + RESET button, BOOT button on IO0 (10k pull-up). Unused GPIOs have no-connect flags.
+- E22-900M22S on SPI (NSS IO8 with 10k pull-up, SCK IO9, MOSI IO10, MISO IO11, RST IO12, BUSY IO13, DIO1 IO14, RXEN IO7); DIO2 tied to TXEN; ANT no-connect (IPX antenna). Pin types set from the Ebyte manual pin table.
+- SPI nets renamed SPI_SCK / SPI_MOSI / SPI_MISO because the e-paper shares SCK and MOSI.
+- USB-C (16P USB2.0): CC1/CC2 each 5.1k to GND, SBU no-connect, USBLC6-2SC6 (U5) on USB_D+/USB_D-/VBUS.
+- TPS63802 buck-boost 3V3 from V_SYS; MCP73831 charger; load-sharing power path (unchanged).
+- BATT_ADC on IO1: R12/R13 1M 1% divider from V_BATT, C12 100 nF.
+- Status LEDs: IO38 -> 680R -> red, IO21 -> 330R -> green, about 2 mA (Hayes Fig 6.16, eq 6.2 p45). Recheck the green resistor once the LED part is chosen.
+- ARM (IO4) / FIRE (IO6): J3 JST-PH 3-pin (ARM_SW, FIRE_SW, GND). Each input has a 10k pull-up, BAV99 clamp to the rails at the connector, 1k series and 10 nF at the pin (Hayes Ch 5 Fig 5.6, p33).
+- E-paper J1 (GDEM0154D67WT, Jushuo AFC07-S24FCA-00 FPC): CS IO15 (R20 10k pull-up), DC IO16, RST IO17, BUSY IO18, BS1 to GND (4-wire SPI), VCI/VDDIO on 3V3. Caps C15-C21 1uF/25V per Good Display spec section 9.
+- E-paper boost per Good Display spec section 9: L2 47 uH (NR3015), Q2 Si1308EDL, R21 1M gate pull-down, R22 2.2R sense, D7 to PREVGH (C22 1uF), C24 4.7uF pump with D8/D9 to PREVGL, C23 4.7uF input. Pinouts checked: Si1308EDL 1=G 2=S 3=D (Vishay p1), BAV99 1=A 2=K 3=common (onsemi), USBLC6 (ST).
+- PWR_FLAGs on VBUS, V_SYS and GND.
+
+## Still to do
+- Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
+- Assign footprints to the older passives (C1-C11, R1-R11, D1, D2, L1 have none yet). New parts are 0603.
+- Pick D2 part (B5819W/SS14, 1 A). Choose the LEDs and recheck R14/R15.
+- Optional: test pads on TXD0/RXD0.
+- Layout (see reminders below).
+- Receiver project: copy this one, swap the e-paper/ARM/FIRE for the solenoid driver on IO6 (+ flyback, bulk) and latch switch on IO5.
 
 ## Layout reminders
 - TPS63802: tight VIN cap/inductor/VOUT cap loop; AGND+FB divider joined to power GND at one point near the IC.

@@ -1,6 +1,6 @@
 # Scotch custom board: design notes
 
-One PCB for both units: the **receiver** (on the curtain line, holds the highline and fires the latch solenoid) and the **transmitter** (the handheld remote with ARM, FIRE and an e-paper screen). It replaces the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
+Two boards, two KiCad projects (Cal, 2026-12-21): this project is the **transmitter** (the handheld remote with ARM, FIRE and an e-paper screen). The **receiver** (on the curtain line, holds the highline and fires the latch solenoid) will be a copy of this project with the solenoid driver in place of the screen and switches. Both share the same core (ESP32-S3, E22, power, USB). It replaces the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
 
 - KiCad 10 project: `Scotch.kicad_pro` / `.kicad_sch` / `.kicad_pcb`
 - Project libraries: `lib/Scotch.kicad_sym` and `lib/Scotch.pretty`, loaded through `${KIPRJMOD}` so the project opens on any clone
@@ -78,16 +78,16 @@ Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E2
 | CC1 / CC2 | – | – | Each 5.1 k to GND |
 | BATT_ADC | IO1 | 39 | 1 M / 1 M divider + 100 nF |
 | LORA_NSS | IO8 | 12 | 10 k pull-up so the radio ignores the bus during boot |
-| LORA_SCK | IO9 | 17 | |
-| LORA_MOSI | IO10 | 18 | |
-| LORA_MISO | IO11 | 19 | |
+| SPI_SCK | IO9 | 17 | Shared by the E22 and the e-paper |
+| SPI_MOSI | IO10 | 18 | Shared by the E22 and the e-paper |
+| SPI_MISO | IO11 | 19 | E22 only (the e-paper is write-only) |
 | LORA_RST | IO12 | 20 | |
 | LORA_BUSY | IO13 | 21 | |
 | LORA_DIO1 | IO14 | 22 | IRQ; RTC GPIO, so it can wake the ESP32 from deep sleep |
 | LORA_RXEN | IO7 | 7 | Firmware drives it high while listening |
 | LORA_TXEN | – | – | Tied to the E22's DIO2 on the module side (Ebyte §4.1) |
-| LED_GREEN | IO21 | 23 | |
-| LED_RED | IO38 | 31 | 680 Ω |
+| LED_GREEN | IO21 | 23 | 330 Ω (assumes Vf about 2.6 V at 2 mA; recheck once the LED is chosen) |
+| LED_RED | IO38 | 31 | 680 Ω (Vf about 1.9 V at 2 mA). GPIO drives high to light, Hayes Fig 6.16 / eq 6.2 p45 |
 
 **Receiver only**
 
@@ -100,13 +100,13 @@ Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E2
 
 | Signal | GPIO | Module pin | Notes |
 |---|---|---|---|
-| ARM_SW | IO4 | 4 | Toggle to GND |
-| FIRE_SW | IO6 | 6 | Push button to GND |
+| ARM | IO4 | 4 | Toggle to GND on J3 pin 1 (net ARM_SW): 10 k pull-up, BAV99 clamp, 1 k series, 10 nF at the pin (Hayes Fig 5.6 p33) |
+| FIRE | IO6 | 6 | Push button to GND on J3 pin 2 (net FIRE_SW), same protection as ARM |
 | EPD_CS | IO15 | 8 | 10 k pull-up |
 | EPD_DC | IO16 | 9 | |
 | EPD_RST | IO17 | 10 | |
 | EPD_BUSY | IO18 | 11 | |
-| EPD_SCLK / EPD_SDI | IO9 / IO10 | 17 / 18 | Shares the LoRa SCK and MOSI lines |
+| EPD_SCLK / EPD_SDI | IO9 / IO10 | 17 / 18 | SPI_SCK / SPI_MOSI, shared with the E22 |
 
 **Avoid:** IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). **Spare:** IO2, IO39 to IO42, IO43/IO44 (UART0, keep for debug), IO47/IO48.
 

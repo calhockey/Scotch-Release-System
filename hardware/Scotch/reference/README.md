@@ -17,6 +17,7 @@ Datasheets for the parts on the Scotch custom board, plus the course notes the d
 | `1N5819HW_Diodes_Schottky_datasheet.pdf` | Diodes Inc 1N5819HW (1 A, 40 V, SOD-123) | VBUS Schottky; an equivalent of the B5819W / SS14 in the schematic notes |
 | `Si1308EDL_Vishay_N-FET_datasheet.pdf` | Vishay Si1308EDL (SC-70) | E-paper boost MOSFET. Rated 30 V V_DS, ±12 V V_GS |
 | `MBR0530_onsemi_Schottky_datasheet.pdf` | onsemi MBR0530 | E-paper boost Schottky diodes |
+| `BAV99_onsemi_dual_diode_datasheet.pdf` | onsemi BAV99L (SOT-23) | ARM/FIRE input clamps (Hayes Fig 5.6). Pin 1 anode, 2 cathode, 3 common |
 | `TLV775_TI_LDO_datasheet.pdf` | TI TLV775 LDO | Compared against the TPS63802; not on the board |
 
 ## Still to add
@@ -28,4 +29,4 @@ Datasheets for the parts on the Scotch custom board, plus the course notes the d
 | EVQPNF05M | Panasonic | RESET and BOOT buttons | industrial.panasonic.com did not answer |
 | Red and green 0603 LEDs | not chosen yet | Indicators | |
 
-Before layout, check the pin order of the DMG2305UX (SOT-23) and Si1308EDL (SC-70) footprints against the package drawings in their datasheets.
+Before layout, check the pin order of the DMG2305UX (SOT-23) footprint (Si1308EDL symbol checked 2026-12-21: 1=G 2=S 3=D) against the package drawings in their datasheets.
