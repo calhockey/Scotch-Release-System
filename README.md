@@ -181,6 +181,56 @@ What it changes from the Heltec:
 - **Transmitter screen:** a Good Display GDEM0154D67WT 1.54" e-paper panel, the −25 °C wide-temperature version, sharing SCK and MOSI with the radio. It holds its last screen with no power and is readable in sun; 0.3 s partial refresh is quick enough for the FIRE countdown.
 - **Receivers** have no screen. They add the solenoid driver and the latch microswitch input.
 
+### Custom board pin map
+
+ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. The same table, with design notes, is in [`hardware/Scotch/README.md`](hardware/Scotch/README.md#pin-map).
+
+**Both units**
+
+| Block | Signal | GPIO | Module pin | Notes |
+|---|---|---|---|---|
+| Power | 3V3 | – | 2 | From the TPS63802 |
+| Power | GND | – | 1, 40, 41 | 41 is the exposed pad |
+| Reset | EN | EN | 3 | 10 k / 1 µF + RESET button |
+| Boot | BOOT | IO0 | 27 | Strapping pin, button to GND |
+| USB-C | USB_D− | IO19 | 13 | Through the USBLC6-2SC6 at the connector |
+| USB-C | USB_D+ | IO20 | 14 | Through the USBLC6-2SC6 at the connector |
+| USB-C | VBUS | – | – | To the MCP73831 charger and, through the Schottky, to V_SYS. Not to an MCU pin |
+| USB-C | CC1 / CC2 | – | – | Each 5.1 k to GND |
+| Battery | BATT_ADC | IO1 | 39 | 1 M / 1 M divider + 100 nF |
+| LoRa (E22) | LORA_NSS | IO8 | 12 | 10 k pull-up |
+| LoRa (E22) | LORA_SCK | IO9 | 17 | |
+| LoRa (E22) | LORA_MOSI | IO10 | 18 | |
+| LoRa (E22) | LORA_MISO | IO11 | 19 | |
+| LoRa (E22) | LORA_RST | IO12 | 20 | |
+| LoRa (E22) | LORA_BUSY | IO13 | 21 | |
+| LoRa (E22) | LORA_DIO1 | IO14 | 22 | IRQ, can wake from deep sleep |
+| LoRa (E22) | LORA_RXEN | IO7 | 7 | |
+| LoRa (E22) | LORA_TXEN | – | – | Tied to the E22's own DIO2 |
+| LEDs | LED_GREEN | IO21 | 23 | |
+| LEDs | LED_RED | IO38 | 31 | |
+
+**Receiver only**
+
+| Block | Signal | GPIO | Module pin | Notes |
+|---|---|---|---|---|
+| Release | REL_DRV | IO6 | 6 | Solenoid MOSFET gate, pull-down |
+| Release | LATCH_SW | IO5 | 5 | Latch microswitch, 1 k + clamp |
+
+**Transmitter only**
+
+| Block | Signal | GPIO | Module pin | Notes |
+|---|---|---|---|---|
+| Switches | ARM_SW | IO4 | 4 | Toggle to GND, 1 k + clamp |
+| Switches | FIRE_SW | IO6 | 6 | Push button to GND, 1 k + clamp |
+| E-paper display | EPD_CS | IO15 | 8 | 10 k pull-up |
+| E-paper display | EPD_DC | IO16 | 9 | |
+| E-paper display | EPD_RST | IO17 | 10 | |
+| E-paper display | EPD_BUSY | IO18 | 11 | |
+| E-paper display | EPD_SCLK / EPD_SDI | IO9 / IO10 | 17 / 18 | Shares the LoRa SCK and MOSI lines |
+
+Avoid IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). Spare: IO2, IO39 to IO42, IO43/IO44 (UART0, keep for debug), IO47/IO48.
+
 The firmware will need a board definition for the new pins (LEDs, e-paper, latch switch, no KCT8103L front end) before it runs on this board.
 
 ## Firmware
@@ -277,7 +327,7 @@ The custom board keeps the SX1262 pins, BATT on IO1 and the GPIO4/GPIO6 roles, b
 
 ## Reference material
 
-Datasheets and Dr Michael P. Hayes' ENCE461 *High-Speed Digital Design* lecture notes, which the PCB design cites throughout, are kept in `hardware/Scotch/reference/` on the development Mac and in the project files. They are not committed.
+Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-Speed Digital Design* lecture notes, which the PCB design cites throughout, are in [`hardware/Scotch/reference/`](hardware/Scotch/reference/README.md). Its README lists which part each file covers.
 
 ## Next
 

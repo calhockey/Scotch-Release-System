@@ -6,7 +6,7 @@ One PCB for both units: the **receiver** (on the curtain line, holds the highlin
 - Project libraries: `lib/Scotch.kicad_sym` and `lib/Scotch.pretty`, loaded through `${KIPRJMOD}` so the project opens on any clone
 - Progress and the to-do list: [`STATUS.md`](STATUS.md)
 - Power path sketch: [`docs/power_path.png`](docs/power_path.png)
-- Datasheets and the ENCE461 notes: `reference/` (kept locally, not committed)
+- Datasheets and the ENCE461 notes: [`reference/`](reference/README.md)
 
 Design advice here cites Dr Michael P. Hayes, *ENCE461 Embedded Systems II: High-Speed Digital Design* (v62), as "Hayes Ch n, p".
 
@@ -72,11 +72,14 @@ Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E2
 | GND | – | 1, 40, 41 | 41 is the EPAD; several vias to the plane |
 | EN (reset) | EN | 3 | 10 k / 1 µF + RESET button |
 | BOOT | IO0 | 27 | Strapping pin, button to GND, 10 k pull-up |
-| USB D− / D+ | IO19 / IO20 | 13 / 14 | Via USBLC6-2SC6 |
+| USB_D− | IO19 | 13 | Via USBLC6-2SC6 at the connector |
+| USB_D+ | IO20 | 14 | Via USBLC6-2SC6 at the connector |
+| VBUS | – | – | To the charger and the Schottky to V_SYS, not to an MCU pin |
+| CC1 / CC2 | – | – | Each 5.1 k to GND |
 | BATT_ADC | IO1 | 39 | 1 M / 1 M divider + 100 nF |
 | LORA_NSS | IO8 | 12 | 10 k pull-up so the radio ignores the bus during boot |
-| LORA_SCK | IO9 | 17 | Shared with the e-paper on the transmitter |
-| LORA_MOSI | IO10 | 18 | Shared with the e-paper on the transmitter |
+| LORA_SCK | IO9 | 17 | |
+| LORA_MOSI | IO10 | 18 | |
 | LORA_MISO | IO11 | 19 | |
 | LORA_RST | IO12 | 20 | |
 | LORA_BUSY | IO13 | 21 | |
@@ -103,6 +106,7 @@ Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E2
 | EPD_DC | IO16 | 9 | |
 | EPD_RST | IO17 | 10 | |
 | EPD_BUSY | IO18 | 11 | |
+| EPD_SCLK / EPD_SDI | IO9 / IO10 | 17 / 18 | Shares the LoRa SCK and MOSI lines |
 
 **Avoid:** IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). **Spare:** IO2, IO39 to IO42, IO43/IO44 (UART0, keep for debug), IO47/IO48.
 
