@@ -11,21 +11,21 @@ Datasheets for the parts on the Scotch custom board, plus the course notes the d
 | `MCP73831_Microchip_LiPo_charger_datasheet.pdf` | Microchip MCP73831 (DS20001984H) | LiPo charger, PROG resistor, STAT |
 | `GDEM0154D67WT_GoodDisplay_spec.pdf` | Good Display GDEM0154D67WT 1.54" e-paper | Transmitter display, FPC pinout, boost circuit (Sec 9) |
 | `SSD1681_Solomon_driver_IC.pdf` | Solomon Systech SSD1681 | E-paper driver command set (firmware) |
+| `USBLC6-2_ST_USB_ESD_datasheet.pdf` | ST USBLC6-2SC6 | USB ESD protection at the connector |
+| `USB4105_GCT_USB-C_receptacle_drawing.pdf` | GCT USB4105-GF-A | USB-C receptacle footprint and drawing |
+| `DMG2305UX_Diodes_P-FET_datasheet.pdf` | Diodes Inc DMG2305UX | Power-path P-FET. Rated −20 V V_DS, ±8 V V_GS, so fine on a 1S cell and 5 V VBUS |
+| `1N5819HW_Diodes_Schottky_datasheet.pdf` | Diodes Inc 1N5819HW (1 A, 40 V, SOD-123) | VBUS Schottky; an equivalent of the B5819W / SS14 in the schematic notes |
+| `Si1308EDL_Vishay_N-FET_datasheet.pdf` | Vishay Si1308EDL (SC-70) | E-paper boost MOSFET. Rated 30 V V_DS, ±12 V V_GS |
+| `MBR0530_onsemi_Schottky_datasheet.pdf` | onsemi MBR0530 | E-paper boost Schottky diodes |
 | `TLV775_TI_LDO_datasheet.pdf` | TI TLV775 LDO | Compared against the TPS63802; not on the board |
 
 ## Still to add
 
-These parts are in the schematic or planned for it, but their datasheets are not here yet:
+| Part | Maker | Role | Why it is missing |
+|---|---|---|---|
+| SX1262 | Semtech | Radio chip inside the E22 (register and IRQ details) | Semtech serves it through a page that needs a browser |
+| DFE201612E-R47M | Murata | TPS63802 inductor | Murata's download goes through pim.murata.com |
+| EVQPNF05M | Panasonic | RESET and BOOT buttons | industrial.panasonic.com did not answer |
+| Red and green 0603 LEDs | not chosen yet | Indicators | |
 
-| Part | Maker | Role |
-|---|---|---|
-| USBLC6-2SC6 | ST | USB ESD protection |
-| USB4105-GF-A | GCT | USB-C receptacle |
-| DMG2305UX-7 | Diodes Inc | Power-path P-FET (gate rating and pinout to confirm) |
-| B5819W or SS14 | various | VBUS Schottky |
-| SX1262 | Semtech | Radio chip inside the E22 (register and IRQ details) |
-| Si1308EDL | Vishay | E-paper boost MOSFET (pinout to confirm) |
-| MBR0530 | onsemi | E-paper boost Schottky diodes |
-| DFE201612E-R47M | Murata | TPS63802 inductor |
-| EVQPNF05M | Panasonic | RESET and BOOT buttons |
-| Red and green 0603 LEDs | not chosen | Indicators |
+Before layout, check the pin order of the DMG2305UX (SOT-23) and Si1308EDL (SC-70) footprints against the package drawings in their datasheets.
