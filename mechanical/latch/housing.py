@@ -1,4 +1,4 @@
-"""Printable PETG housing for the Scotch.
+"""Printable ASA housing for the Scotch.
 
 Three printed parts, held with M3 screws into brass heat-set inserts:
 
@@ -29,6 +29,14 @@ BOSS_D = 7.5
 SCREW_CLEAR = 3.4
 
 X0, X1, Y0, Y1, Z0 = el.X0, el.X1, el.Y0, el.Y1, el.Z0
+HOOK_PIN_Z0 = 0.5                  # bottom of the hook pin's blind hole (bulkhead is 0..BASE_T)
+
+
+def lm_z_hook():
+    import latch_model
+    return latch_model.z_hook()
+
+
 ZF = p.Z_COVER                     # front face of the tub, where the cover sits
 
 # front cover screws, placed clear of the antenna, mouth, solenoid and latch switch
@@ -62,10 +70,12 @@ def tub():
     # pin holes in the bulkhead: 3 mm hardened dowels, catch and pawl
     P = p.pawl_pivot()
     t = t.cut(cq.Workplane("XY").pushPoints([(0, 0), P]).circle(1.5).extrude(p.BASE_T))
-    # hook pivot: 4 mm stainless pin, blind hole so the dry bay stays sealed,
-    # with a boss behind the bulkhead for depth
-    t = t.union(cq.Workplane("XY").workplane(offset=-3.0).center(*p.HOOK_PIVOT).circle(4.5).extrude(3.0))
-    t = t.cut(cq.Workplane("XY").workplane(offset=p.BASE_T - 6.0).center(*p.HOOK_PIVOT).circle(2.0).extrude(6.0))
+    # hook pivot: 4 mm stainless pin in a blind hole so the dry bay stays
+    # sealed. The boss stands on the FRONT of the bulkhead, up to 0.5 mm behind
+    # the hook plate (a rear boss hit the board in the dry bay).
+    zb = lm_z_hook() - 0.5
+    t = t.union(cq.Workplane("XY").workplane(offset=p.BASE_T).center(*p.HOOK_PIVOT).circle(4.5).extrude(zb - p.BASE_T))
+    t = t.cut(cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*p.HOOK_PIVOT).circle(2.0).extrude(zb - HOOK_PIN_Z0 + 0.1))
     # solenoid and latch switch mounting: M2/M3 inserts from the front face of the bulkhead
     T = p.pawl_tail()
     sol_pts = [(T[0] - 4.5, T[1] - p.SOL_GAP - 3.0), (T[0] + 4.5, T[1] - p.SOL_GAP - 3.0)]
@@ -173,7 +183,7 @@ def pins():
     """3 mm hardened steel dowels: catch and pawl pivots, bulkhead to cover."""
     P = p.pawl_pivot()
     catch_pin = cq.Workplane("XY").circle(1.5).extrude(ZF + 5.0)
-    hook_pin = cq.Workplane("XY").workplane(offset=p.BASE_T - 5.9).center(*p.HOOK_PIVOT).circle(2.0).extrude(ZF + 4.9 - (p.BASE_T - 5.9))
+    hook_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0 + 0.1).center(*p.HOOK_PIVOT).circle(2.0).extrude(ZF + 4.9 - (HOOK_PIN_Z0 + 0.1))
     return catch_pin.union(cq.Workplane("XY").center(*P).circle(1.5).extrude(ZF + 3.0)).union(hook_pin)
 
 

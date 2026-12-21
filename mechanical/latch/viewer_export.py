@@ -36,8 +36,8 @@ def collect():
 
     parts += [(n, s.val(), c) for n, s, c in el.parts()]
     parts += [("pins", hs.pins().val(), (0.62, 0.64, 0.68)), ("inserts", hs.inserts().val(), (0.8, 0.6, 0.25))]
-    petg = (0.93, 0.93, 0.9)
-    parts += [("tub", hs.tub().val(), (0.24, 0.27, 0.32)), ("front_cover", hs.front_cover().val(), petg),
+    asa_light = (0.93, 0.93, 0.9)
+    parts += [("tub", hs.tub().val(), (0.24, 0.27, 0.32)), ("front_cover", hs.front_cover().val(), asa_light),
               ("back_lid", hs.back_lid().val(), (0.24, 0.27, 0.32))]
     return parts
 

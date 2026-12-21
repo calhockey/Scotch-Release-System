@@ -38,17 +38,34 @@ The mechanism plate is **57 × 39 mm**, and the stack is 27 mm deep including th
 | File | What it is |
 |---|---|
 | `params.py` | Every dimension, in one place |
+| `step_export.py` | Editable STEP of the whole receiver: `out/step/scotch_receiver_assembly.step` (nested assembly, every part a named solid) and `out/step/parts/*.step` (each made part on its own, in assembly coordinates). See "Editing in CAD" below |
 | `latch_model.py` | CadQuery model. `python3 latch_model.py` writes `out/` (STEP assembly and print-ready STLs of every printed part: catch plates and sleeves, pawl, housing) and the renders |
 | `BOM.md` | Parts list for one unit: printed parts with print settings, hardware, electronics, tape |
 | `anim.py` | Looping animation of attach, release, reattach (`renders/latch_cycle.gif` and `.mp4`) |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
-| `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, gasket groove, mouth and lug. `python3 housing.py` exports their STLs |
+| `housing.py` | The ASA tub, front cover and back lid, with insert holes, pins, gasket groove, mouth and lug. `python3 housing.py` exports their STLs |
 | `electronics.py` | Envelopes of the board, battery, antenna, boost and capacitor, and the enclosure. `python3 electronics.py` prints the box size and antenna clearances |
 | `analysis.py` | Loads, release force, tape strength and drive energy. `python3 analysis.py` prints the tables below and draws the charts |
 
 Setup: `pip install cadquery matplotlib numpy pillow`.
 
 This is a concept model to check proportions and kinematics, not a manufacturing drawing. Clearances, spring seats, the cover fixings and the box are left out.
+
+## Editing in CAD (STEP)
+
+`python3 step_export.py` writes:
+
+- **`out/step/scotch_receiver_assembly.step`**: the whole receiver, latched, as a nested assembly. Fusion, SolidWorks, Onshape and FreeCAD open it as components:
+  - `housing`: tub, front_cover, back_lid (ASA)
+  - `latch`: hook, hook_tail_roller, catch_plate_rear, catch_plate_front, catch_hub_sleeve, catch_spacer_sleeve, pawl, solenoid (frame, coil, plunger), microswitch and lever, the three torsion springs
+  - `fasteners`: pin_catch_3x28, pin_pawl_3x26, pin_hook_4x28, eight M3 heat-set inserts
+  - `electronics`: envelopes for the Heltec V4, LiPo, antenna, boost board and capacitor (the custom board will replace these)
+  - `highline_reference`: the two soft shackles and webbing, for fit only
+- **`out/step/parts/<name>.step`**: each part you make (housing, hook, roller, catch plates and sleeves, pawl) on its own, in the same coordinates as the assembly. A part edited in CAD drops straight back into place.
+
+Coordinates are mm, origin on the catch pivot, +X right, +Y up (lug at the top, highline below), +Z out of the front cover. The pose is latched: hook closed, catch at 0°.
+
+STEP carries solids only, not CadQuery's feature history. In CAD, edit by direct modelling (push/pull faces, Fusion's "Press Pull", SolidWorks "Move Face") or rebuild a part over the imported body. To change a dimension at its source, edit `params.py` and run `python3 step_export.py` again.
 
 ## How it works
 

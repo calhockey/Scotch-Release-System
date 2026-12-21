@@ -13,14 +13,14 @@ load before you hang a highline on it.
 
 | File | Qty | Size (mm) | Print notes |
 |---|---|---|---|
-| `housing_tub.stl` | 1 | 74 × 71 × 44 (incl. lug and keeper) | PETG. Stand it on its back opening, so the lug and the walls print upright and the bulkhead bridges. Supports under the USB-C recess and the keeper's roof. 4 perimeters, 40 % gyroid |
-| `housing_front_cover.stl` | 1 | 74 × 43.5 × 6 (incl. pin bosses) | PETG, flat, outside face down. Countersinks face up |
-| `housing_back_lid.stl` | 1 | 74 × 43.5 × 2 | PETG, flat, gasket groove up |
-| `catch_plate_rear.stl` | 1 | 27 × 26 × 3 | The plate with the switch lobe. Print flat, 100 % infill. PETG for the bench; nylon (PA12/PA-CF) or steel later |
+| `housing_tub.stl` | 1 | 74 × 71 × 44 (incl. lug and keeper) | ASA. Stand it on its back opening, so the lug and the walls print upright and the bulkhead bridges. Supports under the USB-C recess and the keeper's roof. 4 perimeters, 40 % gyroid |
+| `housing_front_cover.stl` | 1 | 74 × 43.5 × 6 (incl. pin bosses) | ASA, flat, outside face down. Countersinks face up |
+| `housing_back_lid.stl` | 1 | 74 × 43.5 × 2 | ASA, flat, gasket groove up |
+| `catch_plate_rear.stl` | 1 | 27 × 26 × 3 | The plate with the switch lobe. Print flat, 100 % infill. ASA for the bench; nylon (PA12/PA-CF) or steel later |
 | `catch_plate_front.stl` | 1 | 26 × 26 × 3 | Flat, 100 % infill |
 | `catch_hub_sleeve.stl` | 1 | Ø5.4 × 12.3 | Spaces the plates on the pivot pin. Print upright, 100 % |
 | `catch_spacer_sleeve.stl` | 1 | Ø4.5 × 12.3 | Spaces the plates on the spacer dowel. Print upright, 100 % |
-| `hook_stainless_5mm.stl` / `.dxf` | 1 | about 25 × 47 × 5 | **Laser-cut from 5 mm 316 stainless** (send the DXF). It carries about 1.4× the line load. A PETG print is fine for a bench test at low load only |
+| `hook_stainless_5mm.stl` / `.dxf` | 1 | about 25 × 47 × 5 | **Laser-cut from 5 mm 316 stainless** (send the DXF). It carries about 1.4× the line load. A ASA print is fine for a bench test at low load only |
 | `pawl.stl` | 1 | 25 × 11.6 × 3 | Flat, 100 % infill. The tip carries the full notch load, so a steel tip or roller is the upgrade |
 
 The two catch plates are joined by two 3 mm dowels (the pivot pin and the
@@ -43,7 +43,7 @@ press fit.
 | 3 mm × 28 mm hardened dowel pin | 1 | Catch pivot (bulkhead to the 5 mm blind hole in the front cover boss) |
 | 3 mm × 26 mm hardened dowel pin | 1 | Pawl pivot (bulkhead to front cover) |
 | 3 mm × 18 mm dowel pin | 1 | Catch spacer dowel (through both plates) |
-| 4 mm × 30 mm stainless or hardened dowel pin | 1 | Hook pivot (blind holes in the bulkhead boss and the front cover boss) |
+| 4 mm × 28 mm stainless or hardened dowel pin | 1 | Hook pivot (blind holes in the boss on the front of the bulkhead and in the front cover boss) |
 | 4 mm × 18 mm stainless pin | 1 | Hook tail pin |
 | 8 mm OD × 4 mm ID stainless or bronze bushing, about 15 mm | 1 | Tail roller: cut into two 6.5 mm lengths, one each side of the hook plate on the tail pin. Their ends sit in the catch plates' slots |
 | Torsion spring, about 7 mm OD, 0.6 mm wire, 3 turns | 1 | Hook spring: holds the jaw open when there's no load. Round the hook pivot, in front of the hook plate |

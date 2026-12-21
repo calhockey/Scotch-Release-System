@@ -20,12 +20,12 @@ TOGGLE_L = TAPE_W + 0.5 + 2 * 3.0 + 2 * (0.5 + THROAT_D - 0.2)  # tape in the mi
 LOOP_DROP = 22.0     # toggle centre to webbing centre
 
 # --- Housing stack (Z) -------------------------------------------------------
-BASE_T = 4.0          # PETG bulkhead: the catch and pawl pins bear in it
+BASE_T = 4.0          # ASA bulkhead: the catch and pawl pins bear in it
 GAP = 0.5
 CATCH_T = TAPE_W + 0.5 + 2 * 3.0   # plates sit OUTSIDE the tape and hold the toggle's bare ends
 CATCH_PLATE_T = 3.0      # twin 3 mm catch plates (cabinet-lock profile, doubled), 14 mm apart outside
 PAWL_T = 3.0             # pawl works on the rear catch plate only
-COVER_T = 4.0         # PETG front cover: other end of the pins
+COVER_T = 4.0         # ASA front cover: other end of the pins
 Z_CATCH = BASE_T + GAP
 Z_COVER = Z_CATCH + CATCH_T + GAP
 STACK_T = Z_COVER + COVER_T
