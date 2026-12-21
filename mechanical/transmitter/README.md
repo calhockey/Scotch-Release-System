@@ -109,6 +109,7 @@ The ASA shell is RF-transparent. Don't use a carbon-filled filament: carbon cond
 | `pcb_envelope.py` / `pcb_envelope.json` | Reads the `.kicad_pcb` and stores each footprint's courtyard and an assumed height. Re-run it after a layout change: `python3 pcb_envelope.py ../../hardware/Scotch/Scotch.kicad_pcb` |
 | `export.py` | Writes `out/transmitter_housing_assembly.step` (editable, every part a named solid in groups housing / fasteners / electronics), `out/parts/*.step`, `out/stl/*.stl`, `out/window_pc_1.5mm.dxf` |
 | `render.py`, `raster.py` | PNG renders in `renders/` |
+| `viewer_export.py`, `viewer/` | Browser 3D viewer (three.js): `viewer/model.json` + `index.html`. Serve the folder (`python3 -m http.server`) and open it |
 
 The STEP files are B-rep solids with no feature history. They open as components in Fusion, Onshape, SolidWorks and FreeCAD. For history, edit `params.py` and run `python3 export.py && python3 render.py` (needs `pip install cadquery`).
 
