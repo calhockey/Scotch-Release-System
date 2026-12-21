@@ -8,23 +8,92 @@ Project libraries: `lib/Scotch.kicad_sym`, `lib/Scotch.pretty` (via `${KIPRJMOD}
 Datasheets are in `reference/`.
 Design notes, part choices and the full pin map: [`README.md`](README.md).
 
-## Done in the schematic (2026-12-20)
-- ESP32-S3-WROOM-1: 3V3 with 22 uF + 100 nF, EN RC 10k/1 uF + RESET button, BOOT button on IO0 (10k pull-up).
-- E22-900M22S on SPI (NSS IO8 with 10k pull-up, SCK IO9, MOSI IO10, MISO IO11, RST IO12, BUSY IO13, DIO1 IO14, RXEN IO7); DIO2 tied to TXEN; ANT unrouted (IPX antenna); 22 uF + 100 nF on VCC.
-- USB-C (16P USB2.0): CC1/CC2 each 5.1k to GND, D+/D- pairs joined (USB_D+/USB_D- to IO20/IO19), SBU no-connect.
-- TPS63802 buck-boost 3V3 from V_SYS (TI SLVSEU9D Fig 10-1: 0.47 uH DFE201612E-R47M, 10 uF in, 22 uF out, 511k/91k FB, MODE low, PG NC).
-- MCP73831 charger: VBUS in, V_BATT out, 4.7 uF each side, PROG 2.2k (~450 mA), charge LED VBUS-470R-LED-STAT.
-- Load-sharing power path (`docs/power_path.png`): VBUS -> Schottky -> V_SYS; DMG2305UX P-FET (S=V_SYS, D=V_BATT, G=VBUS, 100k to GND). Board runs from USB with no battery.
+## Board split (Cal, 2026-12-21)
+Two separate projects. **This project is the transmitter.** The receiver will be a copy
+of it, with the solenoid driver and latch input in place of the e-paper and ARM/FIRE.
 
-## Still to add
-- USBLC6-2SC6 ESD on USB_D+/USB_D-/VBUS.
-- BATT_ADC on IO1: 1M/1M divider from V_BATT + 100 nF.
-- Green LED IO21, red LED IO38 (~2 mA, Hayes eq 6.2).
-- Receiver: solenoid low-side driver on IO6 (+ flyback, bulk), latch switch IO5 (1k series + clamp, Hayes Fig 5.6).
-- Transmitter: ARM IO4, FIRE IO6 (protected as above), e-paper GDEM0154D67WT on CS IO15 (10k pull-up), DC IO16, RST IO17, BUSY IO18 + Good Display boost circuit.
-- Decide: one schematic with both variants or two boards (IO6 differs).
-- Optional: test pads on TXD0/RXD0. Pick D2 part (B5819W/SS14, 1 A). Verify DMG2305UX datasheet.
-- Run ERC, then layout (see layout reminders below).
+## Done in the schematic (transmitter, 2026-12-21)
+Sheet is now A3. ERC: see the latest run in PR 9.
+- ESP32-S3-WROOM-1: 3V3 with 22 uF + 100 nF, EN RC 10k/1 uF + RESET button, BOOT button on IO0 (10k pull-up). Unused GPIOs have no-connect flags.
+- E22-900M22S on SPI (NSS IO8 with 10k pull-up, SCK IO9, MOSI IO10, MISO IO11, RST IO12, BUSY IO13, DIO1 IO14, RXEN IO7); DIO2 tied to TXEN; ANT no-connect (IPX antenna). Pin types set from the Ebyte manual pin table.
+- SPI nets renamed SPI_SCK / SPI_MOSI / SPI_MISO because the e-paper shares SCK and MOSI.
+- USB-C (16P USB2.0): CC1/CC2 each 5.1k to GND, SBU no-connect, USBLC6-2SC6 (U5) on USB_D+/USB_D-/VBUS.
+- TPS63802 buck-boost 3V3 from V_SYS; MCP73831 charger; load-sharing power path.
+- Power path fix (2026-12-21 review): Q1 DMG2305UX was drawn with S on V_BATT and D on V_SYS, so with USB in, V_SYS (~4.7 V) charged the cell through the body diode and bypassed the MCP73831. Now S = V_SYS, D = V_BATT, G = VBUS (symbol mirrored top to bottom). Pinout 1 = G, 2 = S, 3 = D per Diodes DMG2305UX datasheet.
+- Battery connector J5 (added 2026-12-21, was missing): JST-PH 2-pin B2B-PH-K, pin 1 = V_BATT, pin 2 = GND. 1S LiPo with its own protection PCB; there is no reverse-polarity protection, so check the lead order.
+- Power switch (Cal chose 2026-12-21: sealed panel switch, replaces the on-board PCM12 SW3): J6 JST-ZH 2-pin (B2B-ZR, deliberately not PH so it can't be swapped with the J5 battery lead) to a sealed SPST toggle/rocker in the housing. V_SYS -> R24 1M -> J6.1; J6.2 -> net PWR_SW -> R25 1k -> PWR_EN (TPS63802 EN); R23 499k pull-down and C25 10 nF at EN (low-battery cutoff 3.0 V off / 3.3 V on). Closed = on (about 2.5 uA through the divider), open = off (about 2-4 uA from the cell: battery divider plus MCP73831 leakage). R24 limits current if the harness shorts; R25 + C25 per Hayes Fig 5.6 p33. USB charging works when off.
+- BATT_ADC on IO1: R12/R13 1M 1% divider from V_BATT, C12 100 nF.
+- Status LEDs: IO38 -> 680R -> red APT1608SURCK, IO21 -> 680R -> green APT1608SGC, about 2 mA (Hayes Fig 6.16, eq 6.2 p45).
+- ARM (IO4) / FIRE (IO6): J3 JST-PH 3-pin (ARM_SW, FIRE_SW, GND). Each input has a 10k pull-up, BAV99 clamp to the rails at the connector, 1k series and 10 nF at the pin (Hayes Ch 5 Fig 5.6, p33).
+- E-paper J1 (GDEM0154D67WT, Jushuo AFC07-S24FCA-00 FPC): CS IO15 (R20 10k pull-up), DC IO16, RST IO17, BUSY IO18, BS1 to GND (4-wire SPI), VCI/VDDIO on 3V3. Caps C15-C21 1uF/25V per Good Display spec section 9.
+- E-paper boost per Good Display spec section 9: L2 47 uH (NR3015), Q2 Si1308EDL, R21 1M gate pull-down, R22 2.2R sense, D7 to PREVGH (C22 1uF), C24 4.7uF pump with D8/D9 to PREVGL, C23 4.7uF input. Pinouts checked: Si1308EDL 1=G 2=S 3=D (Vishay p1), BAV99 1=A 2=K 3=common (onsemi), USBLC6 (ST).
+- PWR_FLAGs on VBUS, V_SYS and GND.
+- Spare GPIO header J4 (1x8 2.54 mm): 3V3, IO2, IO39, IO40, IO41, IO42, IO47, GND (nets SPARE_IOx). No ESD, internal use.
+
+## Parts, footprints and 3D models (2026-12-21)
+Every part now has a footprint, a datasheet link and Manufacturer/MPN fields. Resistors are Yageo RC0603FR-07 (0603, 1%). Caps are Murata GRM: 0603 for up to 4.7 uF/25 V on the charger, 0805 for 10 uF, 22 uF and the 4.7 uF/25 V e-paper boost caps (DC bias). D2 is STPS1H100A (SMA, 1 A, low leakage; was 1N5819HW-7, see audit below).
+3D models: stock footprints use KiCad's own models. Scotch library footprints got models: E22 (EasyEDA STEP in lib/3d), SOT-23 for DMG2305UX, SOT-23-5 for TLV755. Stand-ins (check fit in the 3D viewer): EVQPNF05M uses SW_SPST_EVQPE1, DFE201612E uses DFE201610P, TPS63802 VSON-HR-10 uses WSON-10 2x3 mm, Jushuo AFC07 FPC uses Hirose FH12-24S (offset 0.25 mm), NR3015 uses APV ANR3015. KiCad has no models for those parts.
+Datasheet links not fetched from here (proxy): Murata, Yageo, Kingbright, Taiyo Yuden, JST, Wurth, Panasonic.
+
+## Power budget (2026-12-21, datasheet typicals)
+| State | Draw | Source |
+|---|---|---|
+| Awake, radio listening | 25-45 mA | ESP32-S3 modem-sleep 80 MHz 22-47 mA (WROOM-1 DS v1.8 Table 6-7), E22 RX 6.8 mA |
+| LoRa transmit burst | about 120 mA extra | E22 TX 119 mA at 22 dBm (Ebyte manual) |
+| E-paper refresh | about 1 mA for 1-3 s | SSD1681 VCI operating current; deep sleep about 1 uA, image held with no power |
+| Deep sleep | about 25 uA | ESP32 7-8 uA, E22 sleep 2 uA, TPS63802 Iq 11 uA, divider 2 uA, charger leakage up to 2 uA |
+| Switched off (SW3) | about 2-4 uA | divider + MCP73831 leakage; TPS63802 shutdown 45 nA |
+The screen is not the big load; the ESP32 awake time is. Four hours awake is roughly 140-180 mAh.
+Cell (Cal, 2026-12-21): 1500 mAh 3.7 V 1S LiPo with protection PCB, same as the receivers. About 22-30 h always awake after 20% cold/ageing derating; days with firmware deep sleep on idle (wake on ARM/FIRE, RTC pins IO4/IO6). Charge at 450 mA (PROG 2.2k) takes about 3.5-4 h. MCP73831 has no thermistor input: do not charge below 0 C.
+
+## Audit 2026-12-21 (ERC 0 errors, 1 warning: Q2 library mismatch only)
+Checked every pinout and value against the datasheets in reference/ (ESP32-S3-WROOM-1, E22, TPS63802, MCP73831, USBLC6, DMG2305UX, Si1308EDL, BAV99, MBR0530, GDEM0154D67WT spec section 9, SSD1681). Strapping pins IO0 (pull-up), IO3/IO45/IO46 (floating) are fine; nothing above 3.3 V reaches a GPIO. Changes made:
+- D2 1N5819HW -> STPS1H100A. The 1N5819HW leaks 10 uA typ / 50 uA max at 4 V, 25 C and about 1 mA at 100 C (Diodes datasheet). With USB out that current flows from V_SYS back into VBUS and R8, draining the cell and lifting the Q1 gate when warm. STPS1H100A: IR max 4 uA even at 100 V. Costs about 0.2 V more forward drop from USB, which the buck-boost doesn't mind.
+- Low-battery cutoff: R24 10k -> 1M, R23 1M -> 499k. TPS63802 EN has a precise threshold (1.1 V rising, 1.0 V falling, SLVSEU9 9.3.2), so 3V3 now turns off below 3.0 V and back on above 3.3 V instead of running the cell down to the protection PCB.
+- C20 / C22 (VGL / VGH, about -20 V / +20 V) -> 1 uF 50 V X7R 0805, because a 25 V 0603 X5R keeps only a fraction of its capacitance at 20 V.
+- Yageo datasheet link (404) replaced with Mouser's copy.
+Charger heat left as is: 455 mA from 5 V is about 0.6-0.9 W in SOT-23-5, so the MCP73831 thermal regulation folds the current back when hot; safe, just slower. PROG 3.3k would give 300 mA.
+
+## Review against Hayes, further reading and datasheets (2026-12-21, Cal asked)
+Added:
+- Q3 DMG2305UX reverse-polarity P-FET between J5 (net BATT_IN) and V_BATT, gate to GND (the PMOS reverse protection from Cal's FYP). Correct cell: body diode then channel on, conducts both ways so charging works. Reversed cell: off. Limitation: USB with a reversed cell turns Q3 on from the charger side (MCP73831 limits it to 455 mA).
+- R28 / R29 33 R source termination on SPI_SCK / SPI_MOSI at the ESP32 (nets SPI_SCK_U1 / SPI_MOSI_U1). Shared clock to two loads; R about Z0 - Ro (Hayes Ch16 p139), and slower edges near the radio (Hayes Ch12 p105; TI SCBA004D caveat is fine because SX1262 and SSD1681 have Schmitt/CMOS inputs at a few ns).
+- R26 / R27 0 R on USB D+ / D- at the ESP32 (nets USB_D+_U1 / USB_D-_U1), as in Espressif WROOM-1 datasheet Fig 9-1, for EMI tuning later.
+- TP1 UART0_TX, TP2 UART0_RX, TP3 GND test pads (Espressif Fig 9-1 brings UART0 out for download/recovery).
+Checked, no change needed:
+- Ch1 reset/power: EN 10k / 1 uF matches Espressif's recommendation; IO0 pull-up, IO3/IO45/IO46 floating as allowed (IO45 must not be pulled high on N8).
+- Ch4 p28 / Ch5: no input driven above 3.3 V; ARM/FIRE get 1k + BAV99 clamp + 10 nF (Fig 5.6 p33); J6 switch line 1k + 10 nF with 1M feed; USB has USBLC6. E22 and e-paper share the 3V3 rail with the ESP32, so no back-powering through I/O (Ch5 exercises).
+- Ch6 eq 6.2: LEDs about 2 mA at 680R; charge LED about 6 mA from VBUS (MCP73831 STAT sinks 25 mA max).
+- Ch10/11: 100 nF + bulk at every IC (U1 C2/C3, U2 C9/C8, U3 C4/C5 per TI, U4 C7/C6, e-paper per Good Display section 9). VBUS hot-plug capacitance about 10 uF effective (C7 + C4 through D2), at the USB limit; no ferrite bead needed.
+- Ch12/13/17: layout items (ground plane under E22, short USB pair, no slots) are in the layout reminders.
+- Good Display section 9: every booster part matches; TSCL/TSDA/VPP left open as in the reference circuit and SSD1681 pin table.
+Firmware notes from the review: before deep sleep, hold or pull the SPI, EPD and RXEN pins (gpio_hold_en / rtc pulls) so the E22 and SSD1681 inputs do not float near the switching voltage (Hayes Ch4 p28 crowbar current). Put the E22 and SSD1681 into their sleep modes first.
+Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) stays no-connect; use an IPEX-to-bulkhead-SMA pigtail through the housing (Ebyte manual: antenna outside any metal case).
+
+## Multimeter-friendly extras (2026-12-21, Cal chose)
+- Test pads TP4-TP11 (1.5 mm) on VBUS, V_SYS, V_BATT, 3V3, PWR_EN, EN, BOOT and GND, in a row at the top of the sheet.
+- 0R links (0805) to measure each block's current with a multimeter: R32 feeds the E22 (net 3V3_RF, C8/C9 on the module side), R33 feeds the e-paper (net 3V3_EPD: J1 VDDIO/VCI, C16, boost input L2/C23, EPD_CS pull-up R20). Lift the link and put the meter (mA range) across its pads.
+- C26 22 uF 10 V X5R 0805 bulk on V_BATT (Hayes Ch11 p92).
+- Not added: the Q4 fix for a reversed cell plus USB. With a protected cell it would hold Q3 off whenever the cell's protection has tripped (pack shows about 0 V), so the charger could never wake an over-discharged cell. Check the lead polarity with a multimeter once before first plug-in instead.
+
+## Battery and USB detect (2026-12-21)
+- Cell: 803450 3.7 V 1500 mAh LiPo with its own protection PCB (Cal confirmed), so no protection IC on the board. Standard 4.2 V chemistry matches the MCP73831-2 (4.20 V); the cell's protection trips above that (about 4.25-4.3 V).
+- USB detect added: VBUS - R30 100 k - USB_DET (IO5) - R31 150 k - GND. 4.5-5.5 V VBUS gives 2.7-3.3 V, above the ESP32 VIH of 0.75 x VDD. Testable with a multimeter: about 3.0 V at R31 with USB in, 0 V without. Adds 20 uA load on VBUS only.
+
+## Still to do
+- Mounting holes for the enclosure (add at layout).
+- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29, TP1-TP3, R30/R31 (USB detect), TP4-TP11, R32/R33 and C26.
+- Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
+- Layout (see reminders below).
+- Receiver project: copy this one, swap the e-paper/ARM/FIRE for the solenoid driver on IO6 (+ flyback, bulk) and latch switch on IO5 (move USB_DET to IO48 or IO2 on the receiver).
+
+## Enclosure notes for the e-paper (2026-12-21)
+**Decided (Cal, 2026-12-21): keep the e-paper. The transmitter housing must have a protective window over the screen.** Alternatives looked at: Sharp memory LCD, 2.42" SSD1309 OLED as on the LineScale 3 (which sits behind a 1.5-2 mm polycarbonate window).
+The transmitter is used outdoors. Good Display rates the GDEM0154D67WT -25 to +50 C operating, -25 to +70 C storage (spec p9, reliability tests p28), but warns that high temperature, humidity, sunlight or fluorescent light degrade the **unprotected** panel (p36).
+- UV-blocking window in front of the panel (polycarbonate or UV-filter acrylic, or UV-cut film inside). Clear PETG/PLA passes UV.
+- Gasket or clear silicone bead round the window, small desiccant pack inside. Do not coat the panel.
+- Light-coloured shell or a sliding/flip cover over the screen, so it stays under 50 C in full sun.
+- Cold: refresh slows below about 0 C; the SSD1681 internal temperature sensor picks the waveform.
 
 ## Layout reminders
 - TPS63802: tight VIN cap/inductor/VOUT cap loop; AGND+FB divider joined to power GND at one point near the IC.

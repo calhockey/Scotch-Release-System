@@ -57,4 +57,9 @@
 	(fp_line (start 7 -10.5) (end 7 9.5) (layer F.Fab) (width 0.1))
 	(fp_line (start 7 9.5) (end -7 9.5) (layer F.Fab) (width 0.1))
 	(fp_line (start -7 9.5) (end -7 -10.5) (layer F.Fab) (width 0.1))
+  (model "${KIPRJMOD}/lib/3d/E22-900M22S.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )

@@ -72,4 +72,9 @@
     (thermal_bridge_angle 45) (tstamp b9b99994-e562-4acc-b8a3-129ed3757284))
   (pad "2" smd rect (at -2.2 0) (size 3 1.6) (layers "F.Cu" "F.Paste" "F.Mask")
     (thermal_bridge_angle 45) (tstamp 23d86a99-4a85-4a39-8ccb-73ba3321c901))
+  (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/CP_Elec_5x5.4.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )

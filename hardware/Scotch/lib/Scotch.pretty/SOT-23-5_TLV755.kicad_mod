@@ -44,4 +44,9 @@
     (thermal_bridge_angle 45) (tstamp 114b987a-d4ba-4e8a-b2b6-615337e1b08c))
   (pad "5" smd roundrect (at 1.255 -0.95) (size 1.21 0.59) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25)
     (thermal_bridge_angle 45) (tstamp 7489364d-0808-40b5-9b88-426ce9701fc5))
+  (model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )
