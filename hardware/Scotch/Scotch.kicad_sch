@@ -6774,9 +6774,9 @@
 		)
 		(uuid "4b430127-d730-4a61-abb0-8ff4d40a71ff")
 	)
-	(text "J6 goes to a sealed SPST panel switch in the housing (IP67 toggle or rocker, any rating: it carries only uA).\nClosed: on above 3.3 V, off below 3.0 V (EN divider R24+R25 / R23). Open: R23 pulls EN low, off (about 2-4 uA from the cell). USB charging works when off."
+	(text "J6 goes to a sealed SPST panel switch in the housing\n(IP67 toggle or rocker, any rating: it carries only uA).\nClosed: on above 3.3 V, off below 3.0 V\n(EN divider R24+R25 / R23).\nOpen: R23 pulls EN low, off (about 2-4 uA from the cell).\nUSB charging works when off."
 		(exclude_from_sim yes)
-		(at 167.64 243.84 0)
+		(at 167.64 248.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6886,7 +6886,7 @@
 	)
 	(text "Power switch (panel mount)"
 		(exclude_from_sim yes)
-		(at 152.4 212.09 0)
+		(at 152.4 205.74 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -8220,7 +8220,7 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 140.97) (xy 30.48 140.97)
+			(xy 34.29 140.97) (xy 33.02 140.97)
 		)
 		(stroke
 			(width 0)
@@ -9889,7 +9889,7 @@
 		(uuid "1fc90455-f7a8-49a1-8125-dce1aef051d2")
 	)
 	(label "PWR_EN"
-		(at 30.48 140.97 180)
+		(at 33.02 140.97 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11374,7 +11374,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 363.474 140.716 90)
+			(at 363.47 139.45 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17350,7 +17350,7 @@
 		(dnp no)
 		(uuid "65677107-c901-4f3c-a050-a793b57aaaf2")
 		(property "Reference" "D6"
-			(at 238.76 172.72 90)
+			(at 228.6 172.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17361,7 +17361,7 @@
 			)
 		)
 		(property "Value" "BAV99"
-			(at 238.76 175.26 90)
+			(at 228.6 175.26 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19040,7 +19040,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 363.474 163.83 90)
+			(at 363.47 162.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20958,7 +20958,7 @@
 		(dnp no)
 		(uuid "a84886e1-bc66-472f-92a4-8e2c2baf610b")
 		(property "Reference" "D5"
-			(at 243.84 128.27 90)
+			(at 233.68 128.27 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20969,7 +20969,7 @@
 			)
 		)
 		(property "Value" "BAV99"
-			(at 243.84 130.81 90)
+			(at 233.68 130.81 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24496,7 +24496,7 @@
 	)
 	(text "Series resistors"
 		(exclude_from_sim yes)
-		(at 276.86 233.68 0)
+		(at 215.9 233.68 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -24506,7 +24506,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 299.72 243.84 90)
+		(at 238.76 243.84 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24516,7 +24516,7 @@
 		(dnp no)
 		(uuid "8d94e98c-ef60-42c4-a149-e0bbe5b443f9")
 		(property "Reference" "R26"
-			(at 299.72 240.03 0)
+			(at 238.76 240.03 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24526,7 +24526,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 299.72 247.65 0)
+			(at 238.76 247.65 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24536,7 +24536,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 299.72 243.84 0)
+			(at 238.76 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24547,7 +24547,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 299.72 243.84 0)
+			(at 238.76 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24558,7 +24558,7 @@
 			)
 		)
 		(property "Description" "USB D+ series link, 0R by default. Footprint for EMI tuning (Espressif WROOM-1 DS Fig 9-1)"
-			(at 299.72 243.84 0)
+			(at 238.76 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24569,7 +24569,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 299.72 243.84 0)
+			(at 238.76 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24580,7 +24580,7 @@
 			)
 		)
 		(property "MPN" "RC0603JR-070RL"
-			(at 299.72 243.84 0)
+			(at 238.76 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24607,7 +24607,7 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 243.84) (xy 289.56 243.84)
+			(xy 236.22 243.84) (xy 228.6 243.84)
 		)
 		(stroke
 			(width 0)
@@ -24616,7 +24616,7 @@
 		(uuid "f067005d-2d36-46e8-ab46-22eb79daf39e")
 	)
 	(label "USB_D+_U1"
-		(at 289.56 243.84 180)
+		(at 228.6 243.84 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24627,7 +24627,7 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 243.84) (xy 309.88 243.84)
+			(xy 241.3 243.84) (xy 248.92 243.84)
 		)
 		(stroke
 			(width 0)
@@ -24636,7 +24636,7 @@
 		(uuid "035a063e-fcf5-4821-ae44-00b6d2511eda")
 	)
 	(label "USB_D+"
-		(at 309.88 243.84 0)
+		(at 248.92 243.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24647,7 +24647,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 299.72 254.0 90)
+		(at 238.76 254 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24657,7 +24657,7 @@
 		(dnp no)
 		(uuid "f7dc8cd1-a130-4c89-86ed-5cf7f1d0f966")
 		(property "Reference" "R27"
-			(at 299.72 250.19 0)
+			(at 238.76 250.19 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24667,7 +24667,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 299.72 257.81 0)
+			(at 238.76 257.81 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24677,7 +24677,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 299.72 254.0 0)
+			(at 238.76 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24688,7 +24688,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 299.72 254.0 0)
+			(at 238.76 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24699,7 +24699,7 @@
 			)
 		)
 		(property "Description" "USB D- series link, 0R by default. Footprint for EMI tuning (Espressif WROOM-1 DS Fig 9-1)"
-			(at 299.72 254.0 0)
+			(at 238.76 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24710,7 +24710,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 299.72 254.0 0)
+			(at 238.76 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24721,7 +24721,7 @@
 			)
 		)
 		(property "MPN" "RC0603JR-070RL"
-			(at 299.72 254.0 0)
+			(at 238.76 254 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24748,7 +24748,7 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 254.0) (xy 289.56 254.0)
+			(xy 236.22 254) (xy 228.6 254)
 		)
 		(stroke
 			(width 0)
@@ -24757,7 +24757,7 @@
 		(uuid "f8cb5847-749c-4c87-8c1d-6f2efe55af86")
 	)
 	(label "USB_D-_U1"
-		(at 289.56 254.0 180)
+		(at 228.6 254 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24768,7 +24768,7 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 254.0) (xy 309.88 254.0)
+			(xy 241.3 254) (xy 248.92 254)
 		)
 		(stroke
 			(width 0)
@@ -24777,7 +24777,7 @@
 		(uuid "3464e05a-9692-476a-be4a-f87b38969e70")
 	)
 	(label "USB_D-"
-		(at 309.88 254.0 0)
+		(at 248.92 254 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24788,7 +24788,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 299.72 264.16 90)
+		(at 238.76 264.16 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24798,7 +24798,7 @@
 		(dnp no)
 		(uuid "76dbff0a-36a9-4857-ae62-a3d5af67973e")
 		(property "Reference" "R28"
-			(at 299.72 260.35 0)
+			(at 238.76 260.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24808,7 +24808,7 @@
 			)
 		)
 		(property "Value" "33"
-			(at 299.72 267.97 0)
+			(at 238.76 267.97 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24818,7 +24818,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 299.72 264.16 0)
+			(at 238.76 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24829,7 +24829,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 299.72 264.16 0)
+			(at 238.76 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24840,7 +24840,7 @@
 			)
 		)
 		(property "Description" "Source termination at the ESP32 for the shared SPI clock: R about Z0 - Ro (Hayes Ch16 p139); also slows edges near the radio (Hayes Ch12 p105)"
-			(at 299.72 264.16 0)
+			(at 238.76 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24851,7 +24851,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 299.72 264.16 0)
+			(at 238.76 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24862,7 +24862,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-0733RL"
-			(at 299.72 264.16 0)
+			(at 238.76 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24889,7 +24889,7 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 264.16) (xy 289.56 264.16)
+			(xy 236.22 264.16) (xy 228.6 264.16)
 		)
 		(stroke
 			(width 0)
@@ -24898,7 +24898,7 @@
 		(uuid "9b7550b4-2023-4d13-baca-a4a4c089421a")
 	)
 	(label "SPI_SCK_U1"
-		(at 289.56 264.16 180)
+		(at 228.6 264.16 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24909,7 +24909,7 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 264.16) (xy 309.88 264.16)
+			(xy 241.3 264.16) (xy 248.92 264.16)
 		)
 		(stroke
 			(width 0)
@@ -24918,7 +24918,7 @@
 		(uuid "d1291c26-5971-4099-8644-dcdaadafa762")
 	)
 	(label "SPI_SCK"
-		(at 309.88 264.16 0)
+		(at 248.92 264.16 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -24929,7 +24929,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 299.72 274.32 90)
+		(at 238.76 274.32 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24939,7 +24939,7 @@
 		(dnp no)
 		(uuid "c60a353a-73d8-459b-99d3-6ac8e8c5e626")
 		(property "Reference" "R29"
-			(at 299.72 270.51 0)
+			(at 238.76 270.51 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24949,7 +24949,7 @@
 			)
 		)
 		(property "Value" "33"
-			(at 299.72 278.13 0)
+			(at 238.76 278.13 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24959,7 +24959,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 299.72 274.32 0)
+			(at 238.76 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24970,7 +24970,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 299.72 274.32 0)
+			(at 238.76 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24981,7 +24981,7 @@
 			)
 		)
 		(property "Description" "Source termination at the ESP32 for the shared SPI data line (Hayes Ch16 p139, Ch12 p105)"
-			(at 299.72 274.32 0)
+			(at 238.76 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24992,7 +24992,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 299.72 274.32 0)
+			(at 238.76 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25003,7 +25003,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-0733RL"
-			(at 299.72 274.32 0)
+			(at 238.76 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25030,7 +25030,7 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 274.32) (xy 289.56 274.32)
+			(xy 236.22 274.32) (xy 228.6 274.32)
 		)
 		(stroke
 			(width 0)
@@ -25039,7 +25039,7 @@
 		(uuid "9e324a55-67cd-4a2a-8f2a-c7da01312d3f")
 	)
 	(label "SPI_MOSI_U1"
-		(at 289.56 274.32 180)
+		(at 228.6 274.32 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -25050,7 +25050,7 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 274.32) (xy 309.88 274.32)
+			(xy 241.3 274.32) (xy 248.92 274.32)
 		)
 		(stroke
 			(width 0)
@@ -25059,7 +25059,7 @@
 		(uuid "7288a31e-26f4-44db-ac9f-08da23fb2392")
 	)
 	(label "SPI_MOSI"
-		(at 309.88 274.32 0)
+		(at 248.92 274.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -25070,7 +25070,7 @@
 	)
 	(text "Place R26-R29 right at the ESP32 pins."
 		(exclude_from_sim yes)
-		(at 299.72 283.21 0)
+		(at 238.76 283.21 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -25120,7 +25120,7 @@
 	)
 	(text "UART0 test pads"
 		(exclude_from_sim yes)
-		(at 350.52 233.68 0)
+		(at 350.52 210.82 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -25130,7 +25130,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 355.6 248.92 0)
+		(at 355.6 226.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25140,7 +25140,7 @@
 		(dnp no)
 		(uuid "64b1833c-b6e2-4b51-8039-c0fd8416bf8f")
 		(property "Reference" "TP1"
-			(at 356.87 243.84 0)
+			(at 356.87 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25151,7 +25151,7 @@
 			)
 		)
 		(property "Value" "UART0_TX"
-			(at 356.87 246.38 0)
+			(at 356.87 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25162,7 +25162,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 355.6 248.92 0)
+			(at 355.6 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25173,7 +25173,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 355.6 248.92 0)
+			(at 355.6 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25184,7 +25184,7 @@
 			)
 		)
 		(property "Description" "Recovery/debug pad for UART0 (ESP32 ROM log and serial download if native USB fails)"
-			(at 355.6 248.92 0)
+			(at 355.6 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25208,7 +25208,7 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 248.92) (xy 355.6 254.0)
+			(xy 355.6 226.06) (xy 355.6 231.14)
 		)
 		(stroke
 			(width 0)
@@ -25217,7 +25217,7 @@
 		(uuid "faef8627-af28-4c2b-9b68-b2f8458ff432")
 	)
 	(label "UART0_TX"
-		(at 355.6 254.0 270)
+		(at 355.6 231.14 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -25228,7 +25228,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 368.3 248.92 0)
+		(at 368.3 226.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25238,7 +25238,7 @@
 		(dnp no)
 		(uuid "62077468-cb73-44ab-b723-a7f970d9ed0d")
 		(property "Reference" "TP2"
-			(at 369.57 243.84 0)
+			(at 369.57 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25249,7 +25249,7 @@
 			)
 		)
 		(property "Value" "UART0_RX"
-			(at 369.57 246.38 0)
+			(at 369.57 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25260,7 +25260,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 368.3 248.92 0)
+			(at 368.3 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25271,7 +25271,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 368.3 248.92 0)
+			(at 368.3 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25282,7 +25282,7 @@
 			)
 		)
 		(property "Description" "Recovery/debug pad for UART0 (ESP32 ROM log and serial download if native USB fails)"
-			(at 368.3 248.92 0)
+			(at 368.3 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25306,7 +25306,7 @@
 	)
 	(wire
 		(pts
-			(xy 368.3 248.92) (xy 368.3 254.0)
+			(xy 368.3 226.06) (xy 368.3 231.14)
 		)
 		(stroke
 			(width 0)
@@ -25315,7 +25315,7 @@
 		(uuid "c81a6d10-3b9f-4754-81a4-756f902ddb03")
 	)
 	(label "UART0_RX"
-		(at 368.3 254.0 270)
+		(at 368.3 231.14 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -25326,7 +25326,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 381.0 248.92 0)
+		(at 381 226.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25336,7 +25336,7 @@
 		(dnp no)
 		(uuid "a360380a-b293-4dfe-a60d-54293f5898fa")
 		(property "Reference" "TP3"
-			(at 382.27 243.84 0)
+			(at 382.27 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25347,7 +25347,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 382.27 246.38 0)
+			(at 382.27 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25358,7 +25358,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 381.0 248.92 0)
+			(at 381 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25369,7 +25369,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 381.0 248.92 0)
+			(at 381 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25380,7 +25380,7 @@
 			)
 		)
 		(property "Description" "Recovery/debug pad for UART0 (ESP32 ROM log and serial download if native USB fails)"
-			(at 381.0 248.92 0)
+			(at 381 226.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25404,7 +25404,7 @@
 	)
 	(wire
 		(pts
-			(xy 381.0 248.92) (xy 381.0 254.0)
+			(xy 381 226.06) (xy 381 231.14)
 		)
 		(stroke
 			(width 0)
@@ -25414,7 +25414,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 381.0 254.0 0)
+		(at 381 231.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25424,7 +25424,7 @@
 		(dnp no)
 		(uuid "e055e2ae-d26d-4470-994a-7c5fbdce6184")
 		(property "Reference" "#PWR074"
-			(at 381.0 254.0 0)
+			(at 381 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25435,7 +25435,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 381.0 259.08 0)
+			(at 381 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25445,7 +25445,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 381.0 254.0 0)
+			(at 381 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25456,7 +25456,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 381.0 254.0 0)
+			(at 381 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25467,7 +25467,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 381.0 254.0 0)
+			(at 381 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25491,7 +25491,7 @@
 	)
 	(text "3V3 UART adapter: TP1 to its RX, TP2 to its TX, TP3 to GND."
 		(exclude_from_sim yes)
-		(at 368.3 264.16 0)
+		(at 368.3 241.3 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -25501,7 +25501,7 @@
 	)
 	(text "Reverse-polarity protection"
 		(exclude_from_sim yes)
-		(at 76.2 210.82 0)
+		(at 95.25 210.82 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -25521,7 +25521,7 @@
 		(dnp no)
 		(uuid "dd1c5f70-74f2-4476-beb9-c47b9cae7bd5")
 		(property "Reference" "Q3"
-			(at 92.71 218.44 0)
+			(at 93.98 227.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25532,7 +25532,7 @@
 			)
 		)
 		(property "Value" "DMG2305UX-7"
-			(at 92.71 220.98 0)
+			(at 93.98 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25742,9 +25742,9 @@
 			)
 		)
 	)
-	(text "A reversed cell is blocked. Do not plug in USB with a reversed cell: the charger output would turn Q3 on."
+	(text "Q3 blocks a reversed cell. Do not plug in USB\nwith a reversed cell: the charger output\nwould turn Q3 on."
 		(exclude_from_sim yes)
-		(at 88.9 240.03 0)
+		(at 88.9 242.57 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -25760,7 +25760,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9f0f8e53-35c1-41a0-bdc6-47fad606c543")
+		(uuid "639f38af-c4d8-431d-ab06-73f4ff747904")
 	)
 	(label "USB_DET"
 		(at 43.18 68.58 180)
@@ -25770,21 +25770,21 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a0c996a3-b2ab-43a4-96c4-f87aac6441ae")
+		(uuid "20365d9a-a26c-4ba8-835a-edd7919053a1")
 	)
 	(text "USB detect"
 		(exclude_from_sim yes)
-		(at 259.08 66.04 0)
+		(at 250.19 60.96 0)
 		(effects
 			(font
 				(size 2.54 2.54)
 			)
 		)
-		(uuid "c9af603f-7dff-48f2-afe3-dcd0a407d944")
+		(uuid "3ac9dd78-b8af-4003-9d01-b8396c240dd7")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 266.7 78.74 0)
+		(at 266.7 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25792,9 +25792,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d432d150-38a7-4f0e-8a61-46c38d641445")
+		(uuid "0bcc43e1-08db-4019-a1b3-99c2807182ac")
 		(property "Reference" "R30"
-			(at 269.24 77.47 0)
+			(at 269.24 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25805,7 +25805,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 269.24 80.01 0)
+			(at 269.24 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25816,7 +25816,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 266.7 78.74 0)
+			(at 266.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25827,7 +25827,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 266.7 78.74 0)
+			(at 266.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25838,7 +25838,7 @@
 			)
 		)
 		(property "Description" "USB detect divider top: VBUS 5 V to about 3.0 V at IO5. Also limits current into IO5 when 3V3 is off (max about 50 uA, Hayes Ch5 p33)"
-			(at 266.7 78.74 0)
+			(at 266.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25849,7 +25849,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 266.7 78.74 0)
+			(at 266.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25860,7 +25860,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-07100KL"
-			(at 266.7 78.74 0)
+			(at 266.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25871,10 +25871,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "a5f235fe-9760-4739-a229-b61d4b959730")
+			(uuid "03c32304-e63c-4d73-acee-c8e8c49ff899")
 		)
 		(pin "2"
-			(uuid "10cdfc36-3a4b-42a1-80a2-afc497d64305")
+			(uuid "dbb375d1-c3b4-43f2-83dc-794056381a3b")
 		)
 		(instances
 			(project "Scotch"
@@ -25887,27 +25887,27 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 76.2) (xy 266.7 73.66)
+			(xy 266.7 72.39) (xy 266.7 69.85)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "91dea604-7547-41ea-b62f-ea75bf3dbd07")
+		(uuid "524f93fc-a7ea-4583-8f27-e5c542b70bc6")
 	)
 	(label "VBUS"
-		(at 266.7 73.66 90)
+		(at 266.7 69.85 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "4b55dc2d-ca21-4045-90e0-e1d3d9507bae")
+		(uuid "c9f33850-d2e2-4f4a-9751-ad2f70e385be")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 266.7 91.44 0)
+		(at 266.7 85.09 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25915,9 +25915,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a0fa18cc-4ad7-4d39-9184-3cf6d052c479")
+		(uuid "ee9ccfd5-4edd-43d5-a2ce-6c5fe42c5bf3")
 		(property "Reference" "R31"
-			(at 269.24 90.17 0)
+			(at 269.24 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25928,7 +25928,7 @@
 			)
 		)
 		(property "Value" "150k"
-			(at 269.24 92.71 0)
+			(at 269.24 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25939,7 +25939,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 266.7 91.44 0)
+			(at 266.7 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25950,7 +25950,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 266.7 91.44 0)
+			(at 266.7 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25961,7 +25961,7 @@
 			)
 		)
 		(property "Description" "USB detect divider bottom. 4.5-5.5 V VBUS gives 2.7-3.3 V, above ESP32 VIH 0.75 x VDD"
-			(at 266.7 91.44 0)
+			(at 266.7 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25972,7 +25972,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 266.7 91.44 0)
+			(at 266.7 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25983,7 +25983,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-07150KL"
-			(at 266.7 91.44 0)
+			(at 266.7 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25994,10 +25994,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3da98044-57c6-43cc-96ad-08328ce8923f")
+			(uuid "38a4d004-1aa6-420a-9300-afa67313674c")
 		)
 		(pin "2"
-			(uuid "0666f3ef-102d-4f8d-babc-753ac2abc4bf")
+			(uuid "65a52fd8-749b-4722-8191-bc92fc599cfe")
 		)
 		(instances
 			(project "Scotch"
@@ -26010,17 +26010,17 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 93.98) (xy 266.7 96.52)
+			(xy 266.7 87.63) (xy 266.7 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ebdf0dee-f928-4fec-a787-920678e13466")
+		(uuid "2dec98d4-0600-453a-a43b-486276f9a25f")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 266.7 96.52 0)
+		(at 266.7 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26028,9 +26028,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "becddca9-41e4-4bf1-9c98-a6d196a6fabe")
+		(uuid "d13fa0cd-722d-40e8-b9cc-5828f763377b")
 		(property "Reference" "#PWR076"
-			(at 266.7 96.52 0)
+			(at 266.7 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26041,7 +26041,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 266.7 101.6 0)
+			(at 266.7 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26051,7 +26051,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 266.7 96.52 0)
+			(at 266.7 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26062,7 +26062,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 96.52 0)
+			(at 266.7 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26073,7 +26073,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 266.7 96.52 0)
+			(at 266.7 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26084,7 +26084,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c21b73c0-e351-49a5-9a22-d3264bdb5bb4")
+			(uuid "11272b03-3792-4289-a34d-bdd105f8619d")
 		)
 		(instances
 			(project "Scotch"
@@ -26097,33 +26097,34 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 81.28) (xy 266.7 88.9)
+			(xy 266.7 77.47) (xy 266.7 82.55)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5304de65-6f66-47c0-ba37-565d2fe8e8ba")
+		(uuid "e3aebce6-ca72-49ff-8587-5e07e81707e9")
 	)
 	(label "USB_DET"
-		(at 266.7 85.09 0)
+		(at 266.7 80.01 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "3242bab0-f98d-48b9-8149-269878af2b22")
+		(uuid "138a182e-7163-4be2-912c-84e6403470f8")
 	)
-	(text "IO5 reads HIGH when USB is plugged in (RTC pin, can wake from deep sleep)."
+	(text "IO5 is HIGH when USB is in.\nRTC pin, so it can wake\nthe chip from deep sleep."
 		(exclude_from_sim yes)
-		(at 259.08 104.14 0)
+		(at 276.86 77.47 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left top)
 		)
-		(uuid "bac2b88e-1dae-4e94-b8b0-d909f98252f2")
+		(uuid "bc963eea-2a98-4385-b570-ebbb9d5757ba")
 	)
 	(sheet_instances
 		(path "/"
