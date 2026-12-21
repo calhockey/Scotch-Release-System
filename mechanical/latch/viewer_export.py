@@ -22,7 +22,9 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path
 GROUPS = {
     "Housing": ["tub", "back_lid"],
     "Front cover": ["front_cover"],
-    "Hook and catch": ["hook", "tail_roller", "catch", "pawl", "solenoid_frame", "solenoid_coil", "plunger", "microswitch", "switch_lever", "pins"],
+    "Hook and catch": ["hook", "tail_roller", "catch", "pawl", "solenoid_frame", "solenoid_coil", "plunger", "microswitch", "switch_lever", "pins",
+                       "pawl_spring", "pawl_spring_leg", "hook_spring", "hook_spring_leg", "catch_spring", "catch_spring_leg"],
+    "Manual release": ["manual_lever", "drive_pin", "lever_magnet"],
     "Electronics": ["heltec_pcb", "heltec_module", "heltec_oled", "usb_c", "lipo_1500mAh", "helical_antenna_915", "cap_1000uF", "boost_driver_board"],
     "Shackles and webbing": ["shackles", "webbing_a", "webbing_b"],
     "Inserts": ["inserts"],
@@ -32,7 +34,24 @@ GROUPS = {
 def collect():
     skip = ("base_plate", "bottom_wall", "cover_plate", "pivots")
     import cadquery as cq
-    parts = [(n, s, c) for n, s, c, a in lm.build("latched") if n not in skip]
+    # springs split into the part that stays put (coil + fixed leg) and the leg
+    # that rides on the moving part, so the viewer can turn the leg with it
+    moving = {"pawl_spring": [p.PSPRING_TURNS], "hook_spring": [p.HSPRING_TURNS, p.HSPRING_TURNS + 1],
+              "catch_spring": [p.CSPRING_TURNS, p.CSPRING_TURNS + 1]}
+    springs = lm.springs()
+    parts = []
+    for n, s, c, a in lm.build("latched"):
+        if n in skip:
+            continue
+        if n in moving:
+            sol = springs[n]
+            parts.append((n, cq.Compound.makeCompound([x for k, x in enumerate(sol) if k not in moving[n]]), c))
+            parts.append((n + "_leg", cq.Compound.makeCompound([x for k, x in enumerate(sol) if k in moving[n]]), c))
+            continue
+        parts.append((n, s, c))
+    mx, my = hs.manual_magnet_xy()
+    z = hs.ZF + p.COVER_T - p.MAN_POCKET_D - p.MAN_MAG_T
+    parts.append(("lever_magnet", cq.Workplane("XY").workplane(offset=z).center(mx, my).circle(p.MAN_MAG_D / 2).extrude(p.MAN_MAG_T).val(), (0.5, 0.5, 0.55)))
 
     parts += [(n, s.val(), c) for n, s, c in el.parts()]
     parts += [("pins", hs.pins().val(), (0.62, 0.64, 0.68)), ("inserts", hs.inserts().val(), (0.8, 0.6, 0.25))]
@@ -59,7 +78,7 @@ def main():
     data = base64.b64encode(b"".join(blobs)).decode()
     bx, by = p.bar_closed()
     kin = dict(bx=bx, by=by, hook=list(p.HOOK_PIVOT), stop=p.HOOK_STOP, exit=p.hook_exit(), rim_rot=anim.RIM_ROT,
-               rel_rot=p.PAWL_RELEASE_ROT, pawl_tail=p.PAWL_TAIL, pawl_pivot=list(p.pawl_pivot()),
+               rel_rot=p.PAWL_RELEASE_ROT, man_travel=p.MAN_TRAVEL, pawl_tail=p.PAWL_TAIL, pawl_pivot=list(p.pawl_pivot()),
                seat=list(anim.S0), far=list(anim.FAR), rise=p.JAW_FLOOR_RISE, slide_off=lm.slide_off(), open_rot=p.catch_open_rot(), size=[round(x, 1) for x in hs.outer_size()])
     with open(os.path.join(OUT, "model.json"), "w") as f:
         json.dump(dict(parts=meta, kin=kin, bin=data), f)
