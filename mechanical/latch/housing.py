@@ -39,8 +39,12 @@ def lm_z_hook():
 
 ZF = p.Z_COVER                     # front face of the tub, where the cover sits
 
-# front cover screws, placed clear of the antenna, mouth, solenoid and latch switch
-FRONT_SCREWS = [(X1 - 2.5, Y1 - 2.5), (12.0, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X0 + 2.5, 8.0)]  # left one sits above the hook pivot, clear of the hook's swing
+# front cover screws, placed clear of the antenna, mouth, solenoid and latch switch.
+# The right one moved down from the top corner (2026-12-21) to make room for the sear's swing
+FRONT_SCREWS = [(X1 - 2.5, 1.0), (12.0, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X0 + 2.5, 8.0)]  # left one sits above the hook pivot, clear of the hook's swing
+SEAR_STOP_BOX = (32.8, X1, 10.0, 13.0)   # x0, x1, y0, y1 of the sear stop block on the right wall
+SEAR_STOP_Z1 = 14.0                      # the sear's ear stops under it, the sear spring's leg rests on top
+SOL_WIRE_XY = (31.0, -10.0)              # solenoid and switch wires through the bulkhead
 BACK_SCREWS = [(X0 + 2.5, Y0 + 2.5), (X1 - 2.5, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X1 - 2.5, Y1 - 2.5)]
 
 
@@ -81,12 +85,18 @@ def tub():
     import latch_model as lm
     t = t.union(cq.Workplane("XY").workplane(offset=p.BASE_T).center(*lm.pspring_post_xy()).circle(p.PSPRING_POST_R)
                 .extrude(p.Z_CATCH + p.PAWL_T + 0.3 + p.PSPRING_WIRE * p.PSPRING_TURNS + 1.0 - p.BASE_T))
+    # sear pin: blind hole in a boss that also sets the sear's height
+    S = p.SEAR_S
+    t = t.union(cq.Workplane("XY").workplane(offset=p.BASE_T).center(*S).circle(3.0).extrude(lm.z_sear() - 0.2 - p.BASE_T))
+    t = t.cut(cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*S).circle(1.5).extrude(lm.z_sear() - 0.2 - HOOK_PIN_Z0))
+    # sear stop block on the right wall
+    x0, x1, y0, y1 = SEAR_STOP_BOX
+    t = t.union(box(x0, x1 + 0.1, y0, y1, p.BASE_T - 0.1, SEAR_STOP_Z1).edges("|Z and <X").fillet(0.8))
     # solenoid and latch switch mounting: M2/M3 inserts from the front face of the bulkhead
-    T = p.pawl_tail()
-    sol_pts = [(T[0] - 4.5, T[1] - p.SOL_GAP - 3.0), (T[0] + 4.5, T[1] - p.SOL_GAP - 3.0)]
+    sol_pts = [(p.SOL_X - 4.5, p.SOL_TOP_Y - 3.0), (p.SOL_X + 4.5, p.SOL_TOP_Y - 3.0)]
     t = t.cut(insert_holes(sol_pts, p.BASE_T, 3.5))
     # wire pass-through for solenoid and switch (seal with silicone)
-    t = t.cut(cq.Workplane("XY").center(T[0], T[1] - p.SOL_GAP - p.SOL_BODY[1] - 2.0).circle(1.5).extrude(p.BASE_T))
+    t = t.cut(cq.Workplane("XY").center(*SOL_WIRE_XY).circle(1.5).extrude(p.BASE_T))
     # USB-C charging port through the left wall, lined up with the Heltec's connector,
     # with a recess for a silicone dust plug (or a printed TPU plug)
     t = t.cut(usb_port())
@@ -98,7 +108,7 @@ def tub():
     t = t.cut(box(X0 - W - 1, X0 + 0.1, Y0 - W - 1, Y0 + 4.0, zh - 0.6, zh + p.HOOK_T + 0.6))
     t = t.union(lm.keeper(Y0))
     # small drain in the floor of the latch bay at the solenoid side
-    t = t.cut(cq.Workplane("XZ", origin=(0, Y0 + 0.1, 0)).center(26.0, (p.BASE_T + ZF) / 2).circle(1.5).extrude(W + 0.2))
+    t = t.cut(cq.Workplane("XZ", origin=(0, Y0 + 0.1, 0)).center(32.5, (p.BASE_T + ZF) / 2).circle(1.5).extrude(W + 0.2))
     # dogbone lug on top: a rib the full depth of the tub, with concave root
     # fillets (no undercut at the junction), centred over the jaw
     t = t.union(lug())
@@ -151,6 +161,12 @@ def front_cover():
     P = p.pawl_pivot()
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*P).circle(1.6).extrude(p.COVER_T))  # pawl pin runs through: it carries the manual lever
     c = c.cut(manual_pocket())
+    # sear pin: a pillar down to just in front of the sear spring, blind hole up into the cover
+    import latch_model as lm
+    S = p.SEAR_S
+    zp = lm.z_sear() + p.SEAR_T + 0.3 + p.SSPRING_WIRE * p.SSPRING_TURNS + 0.2
+    c = c.union(cq.Workplane("XY").workplane(offset=zp).center(*S).circle(2.8).extrude(ZF - zp + 0.5))
+    c = c.cut(cq.Workplane("XY").workplane(offset=zp).center(*S).circle(1.5).extrude(ZF + 3.0 - zp))
     # catch return spring: pocket round the catch pin, clear of the throat, with
     # a hole for the spring's fixed leg. A 2 mm boss on the outside gives the
     # catch pin back the depth the pocket takes: 5 mm blind hole
@@ -185,30 +201,33 @@ def catch_spring_slot():
 def manual_pocket():
     """Pocket for the manual release lever (flush, so webbing can't snag it),
     swept over its travel, with a finger scoop under the tab, plus the arc
-    slot for the drive pin right through the cover."""
+    slot for the trip pin right through the cover."""
     import math
     import latch_model as lm
     P = p.pawl_pivot()
+    tp = lm.trip_pin_xy()
     z0 = ZF + p.COVER_T - p.MAN_POCKET_D
+    wp = lambda: cq.Workplane("XY").workplane(offset=z0)
+    h = p.MAN_POCKET_D + 0.1
     sweep = None
-    for a in [k * p.MAN_TRAVEL / 8 for k in range(9)]:
-        hull = lm.slot2d(cq.Workplane("XY").workplane(offset=z0), (P[0] - p.MAN_L, P[1]), lm.drive_xy(), p.MAN_W + 0.8)
-        h = hull.extrude(p.MAN_POCKET_D + 0.1).union(
-            cq.Workplane("XY").workplane(offset=z0).pushPoints([P]).circle(4.4).extrude(p.MAN_POCKET_D + 0.1)).union(
-            cq.Workplane("XY").workplane(offset=z0).center(P[0] - p.MAN_L, P[1]).circle(4.9).extrude(p.MAN_POCKET_D + 0.1))
-        h = h.rotate((P[0], P[1], 0), (P[0], P[1], 1), a)
-        sweep = h if sweep is None else sweep.union(h)
+    for a in [k * p.MAN_TRAVEL / 4 for k in range(5)]:
+        o = lm.slot2d(wp(), (P[0] - p.MAN_L, P[1]), P, p.MAN_W + 0.8).extrude(h)
+        o = o.union(lm.slot2d(wp(), P, tp, 5.2 + 0.8).extrude(h))
+        o = o.union(wp().center(*P).circle(4.4).extrude(h)).union(wp().center(P[0] - p.MAN_L, P[1]).circle(4.9).extrude(h))
+        o = o.rotate((P[0], P[1], 0), (P[0], P[1], 1), a)
+        sweep = o if sweep is None else sweep.union(o)
     # finger scoop below the tab
-    t = (P[0] - p.MAN_L, P[1])
     tr = math.radians(p.MAN_TRAVEL)
     tip_low = (P[0] - p.MAN_L * math.cos(tr), P[1] - p.MAN_L * math.sin(tr))
-    scoop = cq.Workplane("XY").workplane(offset=z0).center(tip_low[0], tip_low[1] - 1.8).ellipse(5.5, 2.0).extrude(p.MAN_POCKET_D + 0.1)
+    scoop = wp().center(tip_low[0], tip_low[1] - 2.8).ellipse(5.5, 2.5).extrude(h)
     sweep = sweep.union(scoop)
-    # arc slot for the drive pin
+    # arc slot for the trip pin
+    r = math.hypot(tp[0] - P[0], tp[1] - P[1])
+    a0 = math.atan2(tp[1] - P[1], tp[0] - P[0])
     slot = None
-    for k in range(9):
-        a = math.radians(-2.0 + k * (p.MAN_TRAVEL + 2.0) / 8)
-        d = cq.Workplane("XY").workplane(offset=ZF - 0.1).center(P[0] + p.MAN_DRIVE_R * math.cos(a), P[1] + p.MAN_DRIVE_R * math.sin(a)).circle(1.8).extrude(p.COVER_T + 0.2)
+    for k in range(7):
+        a = a0 + math.radians(-2.0 + k * (p.MAN_TRAVEL + 4.0) / 6)
+        d = cq.Workplane("XY").workplane(offset=ZF - 0.1).center(P[0] + r * math.cos(a), P[1] + r * math.sin(a)).circle(1.8).extrude(p.COVER_T + 0.2)
         slot = d if slot is None else slot.union(d)
     # push-fit magnet under the lever: holds the (magnetic, 420 stainless) lever
     # flush, so a brush from the webbing can't flick it when the line is slack
@@ -250,7 +269,9 @@ def pins():
     hook_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0 + 0.1).center(*p.HOOK_PIVOT).circle(2.0).extrude(ZF + 4.9 - (HOOK_PIN_Z0 + 0.1))
     # pawl pin runs right through the cover and the manual lever; e-clip outside
     pawl_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*P).circle(1.5).extrude(ZF + p.COVER_T + 1.0 - HOOK_PIN_Z0)
-    return catch_pin.union(pawl_pin).union(hook_pin)
+    # sear pin: bulkhead to the cover's pillar, blind both ends
+    sear_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0 + 0.1).center(*p.SEAR_S).circle(1.5).extrude(ZF + 2.9 - HOOK_PIN_Z0 - 0.1)
+    return catch_pin.union(pawl_pin).union(hook_pin).union(sear_pin)
 
 
 def inserts():

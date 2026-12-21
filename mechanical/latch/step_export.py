@@ -63,13 +63,17 @@ def latch_parts():
         ("microswitch", built["microswitch"]),
         ("microswitch_lever", built["switch_lever"]),
     ]
-    out += [("manual_release_lever", built["manual_lever"]), ("manual_drive_pin_3x23", built["drive_pin"])]
-    out += [(n, built[n]) for n in ("pawl_spring", "hook_spring", "catch_spring")]
+    out += [("pawl_coupling_dowel_3x18.5", built["coupling_dowel"]),
+            ("sear", built["sear"]), ("sear_roller_bearing_681X_1.5x4x2", built["sear_roller"]), ("sear_roller_pin_1.5x6", built["sear_roller_pin"]),
+            ("sear_roller_spacer_2x1.5x1.3", built["sear_roller_spacer"]),
+            ("sear_dowel_3x11", built["sear_dowel"]),
+            ("manual_release_lever", built["manual_lever"]), ("manual_trip_pin_3x11", built["trip_pin"])]
+    out += [(n, built[n]) for n in ("pawl_spring", "hook_spring", "catch_spring", "sear_spring")]
     return [(n, _solid(s), c) for n, (s, c) in out]
 
 
 def fasteners():
-    by_x = {0.0: "pin_catch_3x28", p.pawl_pivot()[0]: "pin_pawl_3x28_eclip", p.HOOK_PIVOT[0]: "pin_hook_4x28"}
+    by_x = {0.0: "pin_catch_3x28", p.pawl_pivot()[0]: "pin_pawl_3x28_eclip", p.HOOK_PIVOT[0]: "pin_hook_4x28", p.SEAR_S[0]: "pin_sear_3x26"}
     out = [(by_x[min(by_x, key=lambda k: abs(k - s.Center().x))], s, STEEL) for s in hs.pins().val().Solids()]
     mx, my = hs.manual_magnet_xy()
     z = hs.ZF + p.COVER_T - p.MAN_POCKET_D - p.MAN_MAG_T
@@ -92,7 +96,7 @@ def groups():
 
 # Parts you make. Everything else is bought (or is reference geometry).
 MADE = ["tub", "front_cover", "back_lid", "hook", "hook_tail_roller", "catch_plate_rear", "catch_plate_front",
-        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "pawl_front", "manual_release_lever"]
+        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "pawl_front", "sear", "manual_release_lever"]
 
 
 def main():

@@ -9,9 +9,13 @@ The poses are kinematic, not simulated:
   radial slot, so the catch angle follows the roller (params.catch_for_hook)
   until the roller leaves the catch;
 - while the catch is turned away from latched, the pawl tip rides on the
-  catch rim, lifted by the notch depth;
-- on FIRE the plunger lifts the pawl tail, the line load turns the hook open
-  and the shackles slide off the jaw.
+  catch rim, lifted by the notch depth, and the sear's roller rides on the
+  pawl tail (latch_model.sear_rest);
+- on FIRE the plunger lifts the sear's trip arm; once the roller is over the
+  corner of the tail ledge the line load opens the pawl, the tail cams the
+  sear aside, the hook turns open and the shackles slide off the jaw;
+- the second release is the manual one: the lever's trip pin lifts the
+  sear's standing dowel instead of the plunger.
 """
 
 import math
@@ -30,7 +34,11 @@ import render as rd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_GIF = os.path.join(rd.RENDERS, "latch_cycle.gif")
-SIZE = (900, 960)
+SIZE = (1340, 960)   # main view 900 wide on the left, sear close-up and status on the right
+MAIN = (900, 960)
+ZOOM = (420, 430)
+ZOOM_HIDE = ("pawl_front", "manual_lever", "hook", "tail_roller", "shackles", "hook_spring", "hook_spring_leg",
+             "catch_spring", "catch_spring_leg", "switch_lever", "microswitch")
 STOP = p.HOOK_STOP
 RIM_ROT = p.PAWL_RELEASE_ROT - 0.4  # tip resting on the rim (the tip is trimmed to clear the rim at the release angle)
 S0 = lm.shackle_seat(0.0)
@@ -76,6 +84,9 @@ def attach_path(t):
     return path([FAR, (s[0] + 17, s[1] - 2), s], t)
 
 
+HOME = -0.6  # unloaded, the pawl spring pushes the pawl this far past its loaded seat (the sear clicks over)
+
+
 def timeline():
     frames = []
 
@@ -87,28 +98,67 @@ def timeline():
             frames.append(st)
 
     rel = p.PAWL_RELEASE_ROT
-    lift = lambda a: p.PAWL_TAIL * math.sin(math.radians(a))
+    trip = p.sear_trip_rot()
     rim = pawl_on_rim(p.catch_for_hook(STOP))
-    open_ = lambda t: dict(phi=STOP, pawl=rim, plunger=0.0, coil=False, sh=FAR)
-    approach = lambda t: dict(phi=STOP, pawl=rim, plunger=0.0, coil=False, sh=attach_path(t))
+    base = dict(plunger=0.0, coil=False, lever=0.0)
+    st = lambda **k: {**base, **k}
+    open_ = lambda t: st(phi=STOP, pawl=rim, sear=lm.sear_rest(rim), sh=FAR)
+    approach = lambda t: st(phi=STOP, pawl=rim, sear=lm.sear_rest(rim), sh=attach_path(t))
 
     def close(t):
         phi = STOP * (1 - t)
-        return dict(phi=phi, pawl=pawl_on_rim(p.catch_for_hook(phi)), plunger=0.0, coil=False, sh=lm.shackle_seat(phi))
+        pw = pawl_on_rim(p.catch_for_hook(phi)) if t < 0.97 else HOME
+        return st(phi=phi, pawl=pw, sear=lm.sear_rest(pw), sh=lm.shackle_seat(phi))
 
-    latched = lambda t: dict(phi=0.0, pawl=0.0, plunger=0.0, coil=False, sh=S0)
-    fire = lambda t: dict(phi=0.0, pawl=rel * t, plunger=lift(rel * t), coil=True, sh=S0)
-    fall = lambda t: dict(phi=STOP * t, pawl=rel, plunger=lift(rel), coil=True, sh=fall_path(t))
-    settle = lambda t: dict(phi=STOP, pawl=rel + (rim - rel) * t, plunger=lift(rel) * (1 - t), coil=False, sh=FAR)
+    latched = lambda t: st(phi=0.0, pawl=0.0, sear=0.0, sh=S0)
 
-    for att, rls in [("1  Attach", "2  Release"), ("3  Reattach", "4  Release")]:
+    # FIRE: the plunger travels to its stop; the sear trips at sear_trip_travel(),
+    # then the load opens the pawl and the tail pushes the sear the rest of the way
+    t_trip = p.sear_trip_travel() / p.SOL_STOP * 0.5
+
+    def fire(t):
+        lift = p.SOL_STOP * min(1.0, t / 0.5)
+        pw = rel * max(0.0, (t - t_trip) / (1 - t_trip)) ** 1.5
+        sr = max(lm.sear_from_plunger(lift), lm.sear_rest(pw) if pw > 0 else 0.0)
+        return st(phi=0.0, pawl=pw, sear=sr, plunger=lift, coil=True, sh=S0)
+
+    fall = lambda t: st(phi=STOP * t, pawl=rel, sear=lm.sear_rest(rel), plunger=p.SOL_STOP, coil=True, sh=fall_path(t))
+
+    def settle(t):
+        pw = rel + (rim - rel) * t
+        return st(phi=STOP, pawl=pw, sear=lm.sear_rest(pw), plunger=p.SOL_STOP * (1 - t), sh=FAR)
+
+    # manual release: the lever pulls MAN_TRAVEL; the sear trips at lever_trip_travel()
+    lam_trip = lm.lever_trip_travel()
+    l_trip = lam_trip / p.MAN_TRAVEL * 0.5
+
+    def pull(t):
+        lam = p.MAN_TRAVEL * min(1.0, t / 0.5)
+        pw = rel * max(0.0, (t - l_trip) / (1 - l_trip)) ** 1.5
+        sr = max(lm.sear_from_lever(lam), lm.sear_rest(pw) if pw > 0 else 0.0)
+        return st(phi=0.0, pawl=pw, sear=sr, lever=lam, sh=S0, show_lever=True)
+
+    mfall = lambda t: st(phi=STOP * t, pawl=rel, sear=max(lm.sear_rest(rel), lm.sear_from_lever(p.MAN_TRAVEL)),
+                         lever=p.MAN_TRAVEL, sh=fall_path(t), show_lever=True)
+
+    def mlet(t):
+        pw = rel + (rim - rel) * t
+        lam = p.MAN_TRAVEL * (1 - t)
+        return st(phi=STOP, pawl=pw, sear=max(lm.sear_rest(pw), lm.sear_from_lever(lam)), lever=lam, sh=FAR, show_lever=True)
+
+    for att, rls in [("1  Attach", "2  Release (radio)"), ("3  Reattach", "4  Release (manual lever)")]:
         seg(7, "Open: the hook spring holds the jaw open", att, open_, hold=True)
         seg(12, "Offer the shackles into the open jaw", att, approach)
-        seg(18, "Push up: the shackles swing the hook shut", att, close)
-        seg(16, "Latched: the catch holds the hook's tail. No power to hold", att, latched, hold=True)
-        seg(7, "FIRE: solenoid pushes the pawl tail and lifts the tip", rls, fire)
-        seg(18, "The hook swings open, the floor tips and the shackles slide off", rls, fall)
-        seg(7, "Pulse ends: pawl rests on the catch rim, ready to reattach", rls, settle)
+        seg(18, "Push up: the hook shuts, the pawl drops in, the sear clicks over", att, close)
+        seg(16, "Latched: the sear holds the pawl, the pawl holds the catch", att, latched, hold=True)
+        if rls.startswith("2"):
+            seg(12, "FIRE: the plunger lifts the sear; the load opens the pawl", rls, fire)
+            seg(18, "The hook swings open, the floor tips and the shackles slide off", rls, fall)
+            seg(7, "Pulse ends: pawl and sear rest on the rim, ready to reattach", rls, settle)
+        else:
+            seg(14, "Pull the lever tab down: its pin lifts the sear; the load opens the pawl", rls, pull)
+            seg(18, "The hook swings open, the floor tips and the shackles slide off", rls, mfall)
+            seg(7, "Let go: the sear spring pushes the lever home", rls, mlet)
     return frames
 
 
@@ -117,11 +167,13 @@ def meshes():
     out = []
     import cadquery as cq
     moving = {"pawl_spring": [p.PSPRING_TURNS, p.PSPRING_TURNS + 1], "hook_spring": [p.HSPRING_TURNS, p.HSPRING_TURNS + 1],
-              "catch_spring": [p.CSPRING_TURNS, p.CSPRING_TURNS + 1]}
+              "catch_spring": [p.CSPRING_TURNS, p.CSPRING_TURNS + 1], "sear_spring": [p.SSPRING_TURNS, p.SSPRING_TURNS + 1]}
     springs = lm.springs()
     for name, shape, rgb, alpha in lm.build("latched"):
-        if name.startswith("webbing") or name == "manual_lever":
-            continue  # webbing runs end on in this view; the lever is outside the (hidden) cover
+        if name.startswith("webbing"):
+            continue  # webbing runs end on in this view
+        if name == "manual_lever":
+            alpha = 0.28  # outside the (hidden) cover: see-through so the pawl and sear show
         if name in moving:
             sol = springs[name]
             fixed = cq.Compound.makeCompound([s for k, s in enumerate(sol) if k not in moving[name]])
@@ -150,8 +202,12 @@ def pose(base, s):
     for name, (v, t), rgb, alpha in base:
         if name == "catch":
             v = rotz(v, c)
-        elif name in ("pawl", "pawl_front", "drive_pin", "pawl_spring_leg"):
+        elif name in ("pawl", "pawl_front", "coupling_dowel", "pawl_spring_leg"):
             v = rotz(v, s["pawl"], P)
+        elif name in ("sear", "sear_roller", "sear_roller_pin", "sear_roller_spacer", "sear_dowel", "sear_spring_leg"):
+            v = rotz(v, -s["sear"], p.SEAR_S)
+        elif name in ("manual_lever", "trip_pin"):
+            v = rotz(v, s["lever"], P)
         elif name == "catch_spring_leg":
             v = rotz(v, c)
         elif name == "plunger":
@@ -177,23 +233,36 @@ def _init():
 def frame_image(args):
     i, s = args
     parts, c = pose(_BASE, s)
+    main_parts = [q for q in parts if q[0] != "manual_lever" or s.get("show_lever")]
     frame = np.array([[p.PLATE_X[0] - 16, p.PLATE_Y[1] + 6, 0], [p.PLATE_X[1] + 4, FAR[1] - 8, 25]])
-    im = rd.render(parts, None, view=(0, 0), size=SIZE, title=None, frame=frame)
+    im = Image.new("RGB", SIZE, (247, 247, 245))
+    im.paste(rd.render(main_parts, None, view=(0, 0), size=MAIN, title=None, frame=frame), (0, 0))
+    # close-up of the sear, pawl tail and plunger, with the front pawl hidden
+    zf = np.array([[p.SEAR_ARM_X0 - 4.5, p.SOL_TOP_Y - 1.5, 0], [p.SEAR_S[0] + 7.5, p.tail_corner()[1] + 6.5, 25]])
+    zparts = [(n, m, rgb, 0.45 if n == "sear" else a) for n, m, rgb, a in parts if n not in ZOOM_HIDE]  # see the roller on the ledge
+    zoom = rd.render(zparts, None, view=(0, 0), size=ZOOM, frame=zf)
+    zx, zy = MAIN[0] - 10, 150
+    im.paste(zoom, (zx, zy))
     d = ImageDraw.Draw(im)
+    d.rectangle([zx, zy, zx + ZOOM[0] - 1, zy + ZOOM[1] - 1], outline=(190, 190, 190))
+    d.text((zx + 4, zy - 32), "Close-up: sear see-through, front pawl hidden", fill=(70, 70, 70),
+           font=ImageFont.truetype("DejaVuSans.ttf", 19))
     big = ImageFont.truetype("DejaVuSans-Bold.ttf", 34)
     font = ImageFont.truetype("DejaVuSans.ttf", 23)
     small = ImageFont.truetype("DejaVuSans.ttf", 21)
     d.text((28, 20), s["step"], fill=(25, 25, 25), font=big)
     d.text((28, 66), s["caption"], fill=(45, 45, 45), font=font)
     # status panel, bottom right
-    latched = s["phi"] < 0.5 and s["pawl"] < 1.0
+    latched = s["phi"] < 0.5 and s["pawl"] < 1.0 and s["sear"] < p.sear_trip_rot()
+    grey = (150, 150, 150)
     rows = [
-        ("Solenoid", "PULSE" if s["coil"] else "off", (230, 60, 50) if s["coil"] else (150, 150, 150)),
-        ("Latch switch", "LATCHED" if c < 2.0 else "open", (0, 170, 130) if c < 2.0 else (150, 150, 150)),
-        ("Holds load", "yes" if latched else "no", (0, 170, 130) if latched else (150, 150, 150)),
+        ("Solenoid", "PULSE" if s["coil"] else "off", (230, 60, 50) if s["coil"] else grey),
+        ("Sear", "set" if s["sear"] < p.sear_trip_rot() else "tripped", (0, 170, 130) if s["sear"] < p.sear_trip_rot() else grey),
+        ("Latch switch", "LATCHED" if c < 2.0 else "open", (0, 170, 130) if c < 2.0 else grey),
+        ("Holds load", "yes" if latched else "no", (0, 170, 130) if latched else grey),
     ]
-    x0, y0 = SIZE[0] - 320, SIZE[1] - 175
-    d.rounded_rectangle([x0 - 16, y0 - 14, SIZE[0] - 24, y0 + 3 * 34 + 2], 10, fill=(255, 255, 255), outline=(190, 190, 190))
+    x0, y0 = SIZE[0] - 330, SIZE[1] - 230
+    d.rounded_rectangle([x0 - 16, y0 - 14, SIZE[0] - 24, y0 + 4 * 34 + 2], 10, fill=(255, 255, 255), outline=(190, 190, 190))
     for k, (lab, val, col) in enumerate(rows):
         y = y0 + 34 * k
         d.text((x0, y), lab, fill=(60, 60, 60), font=small)

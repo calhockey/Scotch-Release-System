@@ -3,6 +3,7 @@
 
 import math
 import os
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -181,6 +182,82 @@ def box_views():
                    ("12 mm tape loop", (-5, -24, p_stack() - 6))])
 
 
+def _panels(images, captions, path, head=None):
+    """Lay rendered panels side by side with a caption over each."""
+    font = ImageFont.truetype("DejaVuSans.ttf", 24)
+    big = ImageFont.truetype("DejaVuSans-Bold.ttf", 28)
+    top = 60 if head else 0
+    W = sum(im.size[0] for im in images)
+    H = max(im.size[1] for im in images) + 54 + top
+    out = Image.new("RGB", (W, H), (247, 247, 245))
+    d = ImageDraw.Draw(out)
+    if head:
+        d.text((24, 16), head, fill=(25, 25, 25), font=big)
+    x = 0
+    for im, cap in zip(images, captions):
+        out.paste(im, (x, 54 + top))
+        d.text((x + 24, top + 14), cap, fill=(40, 40, 40), font=font)
+        x += im.size[0]
+    out.save(path)
+    print("wrote", path)
+
+
+def detail_views():
+    """Close-ups of the sear stage (2026-12-21), the manual release and the
+    spring anchors."""
+    import anim
+    import housing as hs
+    import params as p
+
+    base = anim.meshes()
+
+    def posed(**k):
+        st = dict(phi=0.0, pawl=0.0, sear=0.0, lever=0.0, plunger=0.0, coil=False, sh=anim.S0)
+        st.update(k)
+        return anim.pose(base, st)[0]
+
+    S, P, Q = p.SEAR_S, p.pawl_pivot(), p.sear_geometry()[4]
+    cx, cy = p.tail_corner()
+    zf = np.array([[p.SEAR_ARM_X0 - 8, p.SOL_TOP_Y - 3, 0], [S[0] + 8, cy + 7, 25]])
+    see = lambda parts: [(n, m, c, 0.45 if n == "sear" else a) for n, m, c, a in parts if n not in anim.ZOOM_HIDE]
+    trip = p.sear_trip_travel()
+    poses = [("Latched: the roller sits on the tail's ledge", dict(), True),
+             (f"FIRE: plunger up {trip:.1f} mm, the roller tips over the corner", dict(plunger=trip, sear=lm.sear_from_plunger(trip), coil=True), False),
+             ("The load opens the pawl and pushes the sear aside", dict(plunger=p.SOL_STOP, pawl=8.0, sear=lm.sear_rest(8.0), coil=True), False)]
+    ul = p.sear_geometry()[1]
+    labels = [("bearing roller", (Q[0] + 1.2, Q[1] + 1.2, 25)), ("ledge", (cx - 1.6 * ul[0], cy - 1.6 * ul[1] - 0.3, 25)),
+              ("sear pivot", (S[0] - 1.0, S[1] - 1.0, 25)), ("nub", (p.SOL_X, p.SEAR_NUB_Y + 0.3, 25)),
+              ("plunger", (p.SOL_X + 1.0, p.SOL_TOP_Y - 1.5, 25)), ("rear pawl", (P[0] + 10, P[1] + 1.2, 25)),
+              ("sear dowel", (p.SOL_X, p.SEAR_DOWEL_Y, 25))]
+    ims = [render(see(posed(**k)), None, view=(0, 0), size=(820, 700), frame=zf, labels=labels if lab else None) for _, k, lab in poses]
+    _panels(ims, [c for c, _, _ in poses], os.path.join(RENDERS, "sear_stage.png"),
+            head="Sear stage, front view: front pawl hidden, sear see-through (green)")
+
+    # manual release: cover translucent, lever at rest and pulled
+    cover = ("front_cover", hs.front_cover().val(), (0.9, 0.9, 0.86), 0.35)
+    frame = np.array([[p.PLATE_X[0] - 16, p.PLATE_Y[1] + 6, 0], [p.PLATE_X[1] + 6, p.PLATE_Y[0] - 4, 25]])
+    solid = lambda parts: [(n, m, c, 1.0 if n == "manual_lever" else a) for n, m, c, a in parts if not n.startswith("shackles")]
+    rest = solid(posed()) + [cover]
+    lam = p.MAN_TRAVEL
+    pulled = posed(lever=lam, pawl=p.PAWL_RELEASE_ROT, sear=max(lm.sear_rest(p.PAWL_RELEASE_ROT), lm.sear_from_lever(lam)))
+    pulled = solid(pulled) + [cover]
+    tp = lm.trip_pin_xy()
+    labs = [("pull the tab DOWN", (P[0] - p.MAN_L, P[1] - 4.0, 30)), ("trip pin", (tp[0], tp[1], 30)),
+            ("pivot: pawl pin", (P[0], P[1], 30))]
+    ims = [render(rest, None, view=(0, 0), size=(900, 640), frame=frame, labels=labs),
+           render(pulled, None, view=(0, 0), size=(900, 640), frame=frame)]
+    _panels(ims, ["At rest: flush in its pocket on the front cover", f"Pulled {lam:.0f} deg: the pin lifts the sear, the load opens the pawl"],
+            os.path.join(RENDERS, "manual_release_front.png"), head="Manual release (red lever) works through the sear")
+
+    # spring anchors
+    H = p.HOOK_PIVOT
+    labs = [("pawl spring", (P[0] - 2.2, P[1] + 2.2, 30)), ("hook spring", (H[0] - 2.6, H[1] + 2.6, 30)),
+            ("catch spring", (0.0, -2.75, 30)), ("sear spring", (S[0] - 1.7, S[1] - 1.7, 30))]
+    sp = [q for q in posed() if not q[0].startswith(("shackles", "manual_lever"))]
+    render(sp, os.path.join(RENDERS, "springs_anchors.png"), view=(0, 0), size=(1300, 900), frame=frame, labels=labs,
+           title="The four torsion springs (fixed legs on the tub or cover)")
+
+
 def p_stack():
     import params as p
 
@@ -221,7 +298,11 @@ def main():
     render([q for q in lm.build("latched") if not q[0].startswith(("webbing", "shackles"))], os.path.join(RENDERS, "iso_mechanism.png"),
            view=(-28, 30), title="Mechanism (cover off): hook, tail roller, catch, pawl, solenoid")
     box_views()
+    detail_views()
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["details"]:
+        detail_views()
+    else:
+        main()

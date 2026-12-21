@@ -163,18 +163,11 @@ def catch():
     far = (math.cos(th_bar) * (p.CATCH_R + 6), math.sin(th_bar) * (p.CATCH_R + 6))
     near = (math.cos(th_bar) * r_bar, math.sin(th_bar) * r_bar)
     body = body.cut(slot2d(wp, near, far, w).extrude(p.CATCH_T))
-    # locking notch: rim cut back by NOTCH_DEPTH from NOTCH_ANGLE to +45 deg,
-    # leaving a radial face at NOTCH_ANGLE for the pawl tip to bear on
-    a0 = math.radians(p.NOTCH_ANGLE)
-    a1 = math.radians(p.NOTCH_ANGLE + 45)
-    R = p.CATCH_R + 1
-    pts = [(0, 0)] + [
-        (R * math.cos(a0 + (a1 - a0) * i / 12), R * math.sin(a0 + (a1 - a0) * i / 12))
-        for i in range(13)
-    ]
-    wedge = wp.polyline(pts).close().extrude(p.CATCH_T)
-    keep = wp.circle(p.CATCH_R - p.NOTCH_DEPTH).extrude(p.CATCH_T)
-    body = body.cut(wedge.cut(keep))
+    # locking notch: rim cut back by NOTCH_DEPTH from the locking face round to
+    # NOTCH_ANGLE + 45. Since the sear stage (2026-12-21) the face is turned
+    # back NOTCH_FACE_TILT from radial, so the line load pushes the pawl tip OUT
+    # and the sear holds the pawl
+    body = body.cut(notch_cut(p.Z_CATCH, p.CATCH_T, 0.0))
     # lobe that presses the latch microswitch when latched
     lobe_a = math.radians(150)
     lobe = (
@@ -195,22 +188,50 @@ def catch():
     return body
 
 
+def notch_cut(z0, h, c):
+    """Solid of the notch, from z0 for h: the region between the locking face
+    (moved c mm into the notch) and NOTCH_ANGLE + 45 deg, outside the notch
+    floor (radius CATCH_R - NOTCH_DEPTH + c)."""
+    fin, uf, L, nf = p.notch_face()
+    a = (fin[0] + c * nf[0], fin[1] + c * nf[1])
+    near = (a[0] - 10 * uf[0], a[1] - 10 * uf[1])
+    far = (a[0] + (L + 4) * uf[0], a[1] + (L + 4) * uf[1])
+    R = math.hypot(*far)
+    a0, a1 = math.atan2(far[1], far[0]), math.radians(p.NOTCH_ANGLE + 45)
+    pts = [near, far] + [(R * math.cos(a0 + (a1 - a0) * i / 12), R * math.sin(a0 + (a1 - a0) * i / 12)) for i in range(1, 13)] + [(0, 0)]
+    wp = cq.Workplane("XY").workplane(offset=z0)
+    wedge = wp.polyline(pts).close().extrude(h)
+    return wedge.cut(wp.circle(p.CATCH_R - p.NOTCH_DEPTH + c).extrude(h))
+
+
 def catch_clearance():
     """The latched catch's outline grown by 0.15 mm, as a solid to cut from the
     pawls: the full rim except in the notch, where only the notch floor is kept,
-    so the pawl tip fills the notch and bears on its radial face. (Before
+    so the pawl tip fills the notch and bears on its locking face. (Before
     2026-12-21 the pawls were cut by the whole rim circle, which left the tip
     sitting ON the rim with no engagement at all; Cal spotted it.)"""
     c = 0.15
-    a0 = p.NOTCH_ANGLE + math.degrees(c / (p.CATCH_R - p.NOTCH_DEPTH))
-    a1 = p.NOTCH_ANGLE + 45
-    R = p.CATCH_R + 2
-    wp = cq.Workplane("XY")
-    pts = [(0, 0)] + [(R * math.cos(math.radians(a0 + (a1 - a0) * i / 12)), R * math.sin(math.radians(a0 + (a1 - a0) * i / 12))) for i in range(13)]
-    rim = wp.circle(p.CATCH_R + c).extrude(p.STACK_T)
-    notch = wp.polyline(pts).close().extrude(p.STACK_T)
-    floor = wp.circle(p.CATCH_R - p.NOTCH_DEPTH + c).extrude(p.STACK_T)
-    return rim.cut(notch).union(floor)
+    rim = cq.Workplane("XY").circle(p.CATCH_R + c).extrude(p.STACK_T)
+    return rim.cut(notch_cut(0.0, p.STACK_T, c))
+
+
+def nose_relief():
+    """Thin wedge cut from the pawl tip inboard of the nose point, opening at
+    NOSE_RELIEF deg, so the tip bears on the face at the nose and nowhere else."""
+    fin, uf, L, nf = p.notch_face()
+    nx, ny = p.nose_point()
+    n = (nx + 0.15 * nf[0], ny + 0.15 * nf[1])
+    back = p._rot((-uf[0], -uf[1]), -p.NOSE_RELIEF)
+    pts = [n, (n[0] - 6 * uf[0], n[1] - 6 * uf[1]), (n[0] + 6 * back[0], n[1] + 6 * back[1])]
+    return cq.Workplane("XY").polyline(pts).close().extrude(p.STACK_T)
+
+
+def tip_block(wp):
+    """Pawl tip: covers the notch corner; the clearances trim it to shape."""
+    E = p.notch_point()
+    dx, dy = p.notch_force_dir()
+    ang = math.degrees(math.atan2(dy, dx))
+    return wp.center(E[0] + 0.6 * dx, E[1] + 0.6 * dy).transformed(rotate=(0, 0, ang)).rect(4.2, p.PAWL_W).extrude(p.PAWL_T)
 
 
 def lift_clearance():
@@ -222,37 +243,35 @@ def lift_clearance():
 
 
 def pawl():
-    """Pawl in its latched pose: a strut from its pivot to the notch, plus a
-    tail out to the solenoid."""
+    """Rear pawl in its latched pose: a strut from its pivot to the notch, plus a
+    tail with a square end. The sear's roller sits on a ledge cut into the top
+    of that end."""
     P = p.pawl_pivot()
     E = p.notch_point()
     dx, dy = p.notch_force_dir()
     T = p.pawl_tail()
+    cx, cy = p.tail_corner()
     wp = cq.Workplane("XY").workplane(offset=p.Z_CATCH)
     arm = slot2d(wp, P, (E[0] + 2.5 * dx, E[1] + 2.5 * dy), p.PAWL_W).extrude(p.PAWL_T)
     tail = slot2d(wp, P, T, p.PAWL_W).extrude(p.PAWL_T)
-    body = arm.union(tail)
-    # square the tip so it sits flat on the radial notch face
-    ang = math.degrees(math.atan2(dy, dx))
-    tipblk = (
-        wp.center(E[0] + 1.2 * dx, E[1] + 1.2 * dy)
-        .transformed(rotate=(0, 0, ang))
-        .rect(3.0, p.PAWL_W)
-        .extrude(p.PAWL_T)
-    )
-    body = body.union(tipblk)
+    tail = tail.union(wp.center((T[0] + cx) / 2, T[1]).rect(cx - T[0], p.PAWL_W).extrude(p.PAWL_T))
+    body = arm.union(tail).union(tip_block(wp))
     D = drive_xy()
-    body = body.union(wp.center(*D).circle(3.75).extrude(p.PAWL_T))  # boss round the manual-release drive pin
-    body = body.cut(wp.pushPoints([P, T, D]).circle(1.6).extrude(p.PAWL_T))
+    body = body.union(wp.center(*D).circle(3.75).extrude(p.PAWL_T))  # boss round the dowel that couples the twin pawls
+    body = body.cut(wp.pushPoints([P, D]).circle(1.6).extrude(p.PAWL_T))
+    # ledge for the sear roller: from the corner down and in at the ledge angle
+    phi, ul, _, _, _ = p.sear_geometry()
+    b = (cx - p.LEDGE_L * ul[0], cy - p.LEDGE_L * ul[1])
+    ledge = wp.polyline([(cx + 0.5 * ul[0], cy + 0.5 * ul[1]), b, (b[0], cy + 2), (cx + 1, cy + 2)]).close().extrude(p.PAWL_T)
+    body = body.cut(ledge)
     # clear the catch by 0.15 mm everywhere, but let the tip drop INTO the notch
-    return body.cut(catch_clearance()).cut(lift_clearance())
+    return body.cut(catch_clearance()).cut(lift_clearance()).cut(nose_relief())
 
 
 def pawl_front():
     """Second pawl, on the front catch plate, so both plates are held at the
-    notch. Same arm as the rear pawl, no tail: it turns with the rear pawl
-    because both sit on the pawl pin and the manual drive pin passes through
-    both. 3 mm stainless, latched pose."""
+    notch. Same arm as the rear pawl, no tail: a 3 mm dowel through both pawls
+    makes them turn together. 3 mm hardened stainless, latched pose."""
     P = p.pawl_pivot()
     E = p.notch_point()
     dx, dy = p.notch_force_dir()
@@ -262,60 +281,130 @@ def pawl_front():
     body = slot2d(wp, P, (E[0] + 2.5 * dx, E[1] + 2.5 * dy), p.PAWL_W).extrude(p.PAWL_T)
     body = body.union(slot2d(wp, P, D, p.PAWL_W).extrude(p.PAWL_T))
     body = body.union(wp.center(*D).circle(3.75).extrude(p.PAWL_T))
-    ang = math.degrees(math.atan2(dy, dx))
-    tipblk = wp.center(E[0] + 1.2 * dx, E[1] + 1.2 * dy).transformed(rotate=(0, 0, ang)).rect(3.0, p.PAWL_W).extrude(p.PAWL_T)
-    body = body.union(tipblk)
+    body = body.union(tip_block(wp))
     body = body.cut(wp.pushPoints([P, D]).circle(1.6).extrude(p.PAWL_T))
-    return body.cut(catch_clearance()).cut(lift_clearance())
+    return body.cut(catch_clearance()).cut(lift_clearance()).cut(nose_relief())
 
 
 def drive_xy():
+    """The dowel that couples the twin pawls."""
     px, py = p.pawl_pivot()
     return (px + p.MAN_DRIVE_R, py)
 
 
+def coupling_dowel():
+    """3 x 18.5 mm dowel through both pawls (3.2 mm holes), so they turn as one;
+    trapped between the bulkhead and the cover."""
+    z1 = p.Z_COVER - p.GAP
+    return cq.Workplane("XY").workplane(offset=p.Z_CATCH).center(*drive_xy()).circle(1.5).extrude(z1 - p.Z_CATCH)
+
+
+def sear_dowel_xy():
+    return (p.SOL_X, p.SEAR_DOWEL_Y)
+
+
+def trip_pin_xy():
+    """The manual lever's trip pin, just under the sear's standing dowel."""
+    return (p.SOL_X, p.SEAR_DOWEL_Y - 1.5 - 0.3 - 1.5)
+
+
 def manual_lever():
-    """Manual release lever, latched pose: 2 mm stainless, flush in the pocket
-    on the front cover. Turns on the pawl pin; a 3 mm pin through the arc slot
-    in the cover drives the pawl. Finger tab at the left end, pull down."""
+    """Manual release lever, at rest: 2 mm 420 stainless, flush in the pocket on
+    the front cover, turning on the pawl pin. Pull the finger tab (left) DOWN:
+    the trip pin on the right arm lifts the sear's standing dowel and trips the
+    sear, as the solenoid would. The line load then opens the pawl."""
     import housing as hs
     P = p.pawl_pivot()
     z0 = hs.ZF + p.COVER_T - p.MAN_POCKET_D
     wp = cq.Workplane("XY").workplane(offset=z0)
     tip = (P[0] - p.MAN_L, P[1])
-    body = slot2d(wp, tip, drive_xy(), p.MAN_W).extrude(p.MAN_T)
+    tp = trip_pin_xy()
+    body = slot2d(wp, tip, P, p.MAN_W).extrude(p.MAN_T)
+    body = body.union(slot2d(wp, P, tp, 5.2).extrude(p.MAN_T))
     body = body.union(wp.center(*P).circle(4.0).extrude(p.MAN_T))
     body = body.union(wp.center(*tip).circle(4.5).extrude(p.MAN_T))  # finger tab
-    body = body.cut(wp.pushPoints([P, drive_xy()]).circle(1.55).extrude(p.MAN_T))
+    body = body.cut(wp.pushPoints([P, tp]).circle(1.55).extrude(p.MAN_T))
     return body.cut(wp.center(*tip).circle(1.6).extrude(p.MAN_T))  # hole for an optional pull cord
 
 
-def drive_pin():
-    """3 x 23 mm dowel: pressed in the lever, a sliding fit in the pawl."""
+def trip_pin():
+    """3 x 11 mm dowel pressed in the lever, down through the arc slot in the
+    cover to just in front of the solenoid."""
     import housing as hs
     top = hs.ZF + p.COVER_T - p.MAN_POCKET_D + p.MAN_T
-    return cq.Workplane("XY").workplane(offset=p.Z_CATCH).center(*drive_xy()).circle(1.5).extrude(top - p.Z_CATCH)
+    z0 = p.BASE_T + p.SOL_BODY[2] + 1.0
+    return cq.Workplane("XY").workplane(offset=z0).center(*trip_pin_xy()).circle(1.5).extrude(top - z0)
+
+
+def z_sear():
+    return p.Z_CATCH + p.PAWL_T + 0.5
+
+
+def sear():
+    """Sear, latched: 3 mm hardened stainless in front of the rear pawl. Pivot
+    below the tail; upper arm over the tail end carries the roller pin; trip arm
+    to the left is pushed up by the plunger; ear to the right rests up against
+    the stop block (the load and the sear spring both turn it anticlockwise)."""
+    S = p.SEAR_S
+    _, _, _, _, Q = p.sear_geometry()
+    wp = cq.Workplane("XY").workplane(offset=z_sear())
+    y0, y1 = p.SEAR_ARM_Y
+    body = wp.center(*S).circle(3.2).extrude(p.SEAR_T)
+    body = body.union(slot2d(wp, S, Q, 5.0).extrude(p.SEAR_T))
+    body = body.union(wp.center(*Q).circle(2.8).extrude(p.SEAR_T))
+    body = body.union(wp.center((p.SEAR_ARM_X0 + S[0]) / 2, (y0 + y1) / 2).rect(S[0] - p.SEAR_ARM_X0, y1 - y0).extrude(p.SEAR_T).edges("|Z").fillet(1.0))
+    body = body.union(wp.center(S[0] + 2.55, y0 + 1.45).rect(5.1, 2.9).extrude(p.SEAR_T).edges("|Z").fillet(0.8))  # stop ear
+    body = body.union(wp.center(p.SOL_X, p.SEAR_NUB_Y + 1.0).circle(1.0).extrude(p.SEAR_T))  # nub the plunger pushes: keeps the push on its axis
+    body = body.cut(wp.center(*S).circle(1.6).extrude(p.SEAR_T))
+    body = body.cut(wp.center(*Q).circle(p.SEAR_ROLLER_PIN / 2 - 0.02).extrude(p.SEAR_T))
+    body = body.cut(wp.center(*sear_dowel_xy()).circle(1.48).extrude(p.SEAR_T))
+    return body.cut(wp.center(*sspring_hole_xy()).circle(0.5).extrude(p.SEAR_T))  # sear spring leg
+
+
+def sspring_hole_xy():
+    return (p.SEAR_S[0] - 3.6, 10.0)
+
+
+def sear_roller():
+    """Roller: a 681X-2Z stainless ball bearing (1.5 bore x 4 OD x 2 wide) on a
+    1.5 mm pin pressed into the sear, in the rear pawl's plane, with a 2 mm OD
+    spacer tube between it and the sear. The bulkhead under it keeps it on the
+    pin. Returns (bearing, pin, spacer)."""
+    _, _, _, _, Q = p.sear_geometry()
+    z0 = p.Z_CATCH + 0.1
+    zs = z_sear()
+    roller = cq.Workplane("XY").workplane(offset=z0).center(*Q).circle(p.SEAR_ROLLER_D / 2).circle(p.SEAR_ROLLER_PIN / 2 + 0.02).extrude(p.SEAR_ROLLER_W)
+    pin = cq.Workplane("XY").workplane(offset=z0).center(*Q).circle(p.SEAR_ROLLER_PIN / 2).extrude(zs + p.SEAR_T - z0)
+    zt = z0 + p.SEAR_ROLLER_W + 0.05
+    spacer = cq.Workplane("XY").workplane(offset=zt).center(*Q).circle(1.0).circle(p.SEAR_ROLLER_PIN / 2 + 0.03).extrude(zs - 0.05 - zt)
+    return roller, pin, spacer
+
+
+def sear_dowel():
+    """3 x 11 mm dowel pressed in the sear's trip arm, standing forward: the
+    manual lever's trip pin lifts it."""
+    z0 = z_sear()
+    return cq.Workplane("XY").workplane(offset=z0).center(*sear_dowel_xy()).circle(1.5).extrude(p.SEAR_DOWEL_TOP - z0)
 
 
 def solenoid():
-    """JF-0530B-class open-frame solenoid, standing beside the catch and
-    pushing the pawl tail up from below."""
-    T = p.pawl_tail()
+    """JF-0530B-class open-frame solenoid, standing on the floor of the latch
+    bay under the sear's trip arm, pushing up."""
     sx, sy, sz = p.SOL_BODY
-    y_top = T[1] - p.SOL_GAP
+    y_top = p.SOL_TOP_Y
     yc = y_top - sy / 2
     frame = (
         cq.Workplane("XY").workplane(offset=p.BASE_T)
-        .center(T[0], yc).rect(sx, sy).extrude(sz)
+        .center(p.SOL_X, yc).rect(sx, sy).extrude(sz)
     )
     win = (
         cq.Workplane("XY").workplane(offset=p.BASE_T + 1.2)
-        .center(T[0], yc).rect(sx + 2, sy - 2.4).extrude(sz - 2.4)
+        .center(p.SOL_X, yc).rect(sx + 2, sy - 2.4).extrude(sz - 2.4)
     )
     frame = frame.cut(win)
     coil = (
         cq.Workplane("XZ", origin=(0, y_top - 1.2, 0))
-        .center(T[0], p.BASE_T + sz / 2)
+        .center(p.SOL_X, p.BASE_T + sz / 2)
         .circle(min(sx, sz) / 2 - 0.6)
         .extrude(sy - 2.4)
     )
@@ -323,18 +412,16 @@ def solenoid():
 
 
 def plunger(lift=0.0):
-    T = p.pawl_tail()
+    """Push rod, lifted `lift` mm from rest. At rest its tip is SOL_PREGAP under
+    the sear's trip arm; a collar stops it at SOL_STOP."""
     zc = p.BASE_T + p.SOL_BODY[2] / 2
-    y_top = T[1] + lift - p.PAWL_W / 2 - 2.0
-    rod = (
-        cq.Workplane("XZ", origin=(0, y_top, 0))
-        .center(T[0], zc)
+    y_tip = p.SEAR_NUB_Y - p.SOL_PREGAP + lift
+    return (
+        cq.Workplane("XZ", origin=(0, y_tip, 0))
+        .center(p.SOL_X, zc)
         .circle(p.SOL_PLUNGER_D / 2)
-        .extrude(p.SOL_GAP + 8.0 - 1.5)
+        .extrude(y_tip - (p.SOL_TOP_Y - 8.0))
     )
-    # round nose (a 3 mm cross pin) so the pawl tail can roll across it as it swings
-    pad = cq.Workplane("XY").workplane(offset=p.Z_CATCH - 0.5).center(T[0], T[1] + lift - p.PAWL_W / 2 - 1.6).circle(1.5).extrude(p.PAWL_T + 1.0)
-    return rod.union(pad)
 
 
 def _wire(a, b, d):
@@ -394,6 +481,26 @@ def springs():
     s.append(w((0, R, zt), (cx, cy, zt)))
     s.append(w((cx, cy, zt), (cx, cy, hs.ZF + p.COVER_T + 2.0 + 1.0)))
     out["catch_spring"] = s
+    # sear spring: on the sear pin in front of the sear, turns the sear shut
+    # (anticlockwise). Moving leg into a hole in the trip arm; fixed leg bent
+    # up and over, resting on top of the stop block on the right wall
+    d, R, n = p.SSPRING_WIRE, p.SSPRING_R, p.SSPRING_TURNS
+    S = p.SEAR_S
+    z0 = z_sear() + p.SEAR_T + 0.3
+    zt = z0 + d * n - d / 2
+    s = _coil(S, R, d, z0, n)
+    w = lambda a, b: _wire(a, b, d)
+    hx, hy = sspring_hole_xy()
+    a = math.atan2(hy - S[1], hx - S[0])
+    s.append(w((S[0] + R * math.cos(a), S[1] + R * math.sin(a), z0 + d / 2), (hx, hy, z0 + d / 2)))
+    s.append(w((hx, hy, z0 + d / 2), (hx, hy, z_sear() + 1.0)))
+    import housing as hs
+    yb = hs.SEAR_STOP_BOX[3] + d / 2 + 0.02
+    a = math.radians(60)
+    k = (S[0] + R * math.cos(a), S[1] + R * math.sin(a), zt)
+    s.append(w(k, (k[0] + (yb - k[1]) * 0.75, yb, zt)))
+    s.append(w((k[0] + (yb - k[1]) * 0.75, yb, zt), (hs.X1 - 0.6, yb, zt)))
+    out["sear_spring"] = s
     return out
 
 
@@ -425,7 +532,7 @@ def pivots():
     P = p.pawl_pivot()
     return (
         cq.Workplane("XY")
-        .pushPoints([(0, 0), P])
+        .pushPoints([(0, 0), P, p.SEAR_S])
         .circle(1.5)
         .extrude(p.STACK_T)
         .union(cq.Workplane("XY").center(*p.HOOK_PIVOT).circle(2.0).extrude(p.STACK_T))
@@ -540,6 +647,82 @@ def shackles_and_webbing(centre=None):
     return bundle, a.edges("|Z").fillet(0.8), b.edges("|Z").fillet(0.8)
 
 
+def sear_follow(pawl_rot, margin=0.3, floor=None):
+    """Sear angle (deg clockwise) when its roller rides on the square end of a
+    pawl tail turned pawl_rot deg open: the smallest angle that keeps the
+    roller clear of the tail (plus margin), never less than floor (default:
+    the trip angle). Worked out in 2D on the tail outline."""
+    import numpy as np
+    P = p.pawl_pivot()
+    T = p.pawl_tail()
+    cx, cy = p.tail_corner()
+    _, ul, _, _, Q = p.sear_geometry()
+    S = p.SEAR_S
+    r = p.SEAR_ROLLER_D / 2 + margin
+    b = (cx - p.LEDGE_L * ul[0], cy - p.LEDGE_L * ul[1])
+    poly = [(T[0] - 4, P[1] - p.PAWL_W / 2), (cx, P[1] - p.PAWL_W / 2), (cx, cy), b, (b[0], cy), (T[0] - 4, cy)]
+
+    def rot(pt, deg, c):
+        a = math.radians(deg)
+        x, y = pt[0] - c[0], pt[1] - c[1]
+        return (c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a))
+
+    def seg_dist(q, a, b):
+        a, b, q = np.array(a), np.array(b), np.array(q)
+        t = np.clip(np.dot(q - a, b - a) / np.dot(b - a, b - a), 0, 1)
+        return np.linalg.norm(q - (a + t * (b - a)))
+
+    pts = [rot(v, pawl_rot, P) for v in poly]
+    th = p.sear_trip_rot() if floor is None else floor
+    while th < 40:
+        q = rot(Q, -th, S)
+        if min(seg_dist(q, pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))) >= r:
+            return th
+        th += 0.05
+    return th
+
+
+def sear_rest(pawl_rot):
+    """Where the sear spring leaves the sear for a pawl turned pawl_rot deg:
+    back on the ledge (0) when the pawl is home, else riding on the tail end.
+    This is the re-arm: as the catch comes home the pawl drops into the notch
+    and the sear clicks back over the tail."""
+    return sear_follow(pawl_rot, margin=-0.02, floor=0.0)
+
+
+def sear_from_plunger(lift):
+    """Sear angle for a plunger lifted lift mm from rest (pushing the nub)."""
+    u = (lift - p.SOL_PREGAP) / (p.SEAR_S[0] - p.SOL_X)
+    return math.degrees(math.asin(min(1.0, u))) if u > 0 else 0.0
+
+
+def sear_from_lever(lam):
+    """Sear angle when the manual lever is pulled lam deg: the sear's standing
+    dowel resting on the lever's trip pin."""
+    P, S = p.pawl_pivot(), p.SEAR_S
+
+    def rot(pt, a, c):
+        a = math.radians(a)
+        x, y = pt[0] - c[0], pt[1] - c[1]
+        return (c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a))
+
+    t, th = rot(trip_pin_xy(), lam, P), 0.0
+    while th < 40:
+        d = rot(sear_dowel_xy(), -th, S)
+        if math.hypot(d[0] - t[0], d[1] - t[1]) >= 3.0 or d[1] < t[1]:
+            break
+        th += 0.05
+    return th
+
+
+def lever_trip_travel():
+    """Lever pull (deg) at which the sear trips."""
+    lam = 0.0
+    while sear_from_lever(lam) < p.sear_trip_rot() and lam < 30:
+        lam += 0.05
+    return lam
+
+
 # --------------------------------------------------------------------------- assembly
 def build(state="latched", with_cover=False, with_tape=True):
     """Return a list of (name, cq.Shape, rgb, alpha)."""
@@ -547,7 +730,7 @@ def build(state="latched", with_cover=False, with_tape=True):
     phi = p.HOOK_STOP if released else 0.0
     c_rot = p.catch_for_hook(phi)
     pw_rot = p.PAWL_RELEASE_ROT if released else 0.0
-    lift = p.PAWL_TAIL * math.sin(math.radians(pw_rot))
+    sr_rot = sear_follow(pw_rot) if released else 0.0
 
     parts = []
     add = lambda n, s, c, a=1.0: parts.append((n, s.val() if hasattr(s, "val") else s, c, a))
@@ -556,13 +739,22 @@ def build(state="latched", with_cover=False, with_tape=True):
     add("catch", rot_z(catch(), c_rot), (0.85, 0.42, 0.12))
     add("pawl", rot_z(pawl(), pw_rot, p.pawl_pivot()), (0.18, 0.45, 0.8))
     add("pawl_front", rot_z(pawl_front(), pw_rot, p.pawl_pivot()), (0.18, 0.45, 0.8))
-    add("manual_lever", rot_z(manual_lever(), pw_rot, p.pawl_pivot()), (0.85, 0.12, 0.12))
-    add("drive_pin", rot_z(drive_pin(), pw_rot, p.pawl_pivot()), steel)
+    add("coupling_dowel", rot_z(coupling_dowel(), pw_rot, p.pawl_pivot()), steel)
+    add("manual_lever", manual_lever(), (0.85, 0.12, 0.12))
+    add("trip_pin", trip_pin(), steel)
+    S = p.SEAR_S
+    add("sear", rot_z(sear(), -sr_rot, S), (0.2, 0.62, 0.45))
+    roller, rpin, rsp = sear_roller()
+    add("sear_roller", rot_z(roller, -sr_rot, S), (0.75, 0.76, 0.8))
+    add("sear_roller_pin", rot_z(rpin, -sr_rot, S), steel)
+    add("sear_roller_spacer", rot_z(rsp, -sr_rot, S), (0.8, 0.65, 0.3))
+    add("sear_dowel", rot_z(sear_dowel(), -sr_rot, S), steel)
     add("pivots", pivots(), steel)
     # the leg on the moving part turns with it
     moving = {"pawl_spring": (p.pawl_pivot(), pw_rot, [p.PSPRING_TURNS, p.PSPRING_TURNS + 1]),
               "hook_spring": (p.HOOK_PIVOT, -phi, [p.HSPRING_TURNS, p.HSPRING_TURNS + 1]),
-              "catch_spring": ((0, 0), c_rot, [p.CSPRING_TURNS, p.CSPRING_TURNS + 1])}
+              "catch_spring": ((0, 0), c_rot, [p.CSPRING_TURNS, p.CSPRING_TURNS + 1]),
+              "sear_spring": (S, -sr_rot, [p.SSPRING_TURNS, p.SSPRING_TURNS + 1])}
     for name, sol in springs().items():
         c, ang, idx = moving[name]
         sol = [s.rotate(cq.Vector(c[0], c[1], 0), cq.Vector(c[0], c[1], 1), ang) if k in idx and ang else s for k, s in enumerate(sol)]
@@ -570,7 +762,7 @@ def build(state="latched", with_cover=False, with_tape=True):
     frame, coil = solenoid()
     add("solenoid_frame", frame, steel)
     add("solenoid_coil", coil, (0.15, 0.3, 0.85))
-    add("plunger", plunger(lift), (0.75, 0.76, 0.78))
+    add("plunger", plunger(0.0), (0.75, 0.76, 0.78))
     sw, lever = microswitch()
     add("microswitch", sw, (0.1, 0.1, 0.1))
     add("switch_lever", lever, steel)
@@ -627,10 +819,20 @@ def printable_parts():
         "catch_spacer_sleeve": spacer,
         "pawl": pw,
         "pawl_front": pawl_front().translate((0, 0, -(p.Z_COVER - p.GAP - p.CATCH_PLATE_T))),
+        "sear": sear().translate((0, 0, -z_sear())),
         "housing_tub": housing.tub(),
         "housing_front_cover": housing.front_cover(),
         "housing_back_lid": housing.back_lid(),
     }
+
+
+def flat(part, t):
+    """Mid-thickness outline of a flat part lying on z = 0..t, for a laser-cut
+    DXF. (Workplane.section() cuts relative to the part's own workplane, which
+    for most parts here is offset, so slice on a fresh XY workplane.)"""
+    out = cq.Workplane("XY").add(part.val()).section(t / 2)
+    assert out.edges().size() > 0, "empty DXF section"
+    return out
 
 
 def export():
@@ -643,16 +845,21 @@ def export():
         if os.path.exists(os.path.join(OUT, old)):
             os.remove(os.path.join(OUT, old))
     hk = hook().translate((0, 0, -z_hook()))
-    cq.exporters.export(hk.section(p.HOOK_T / 2), os.path.join(OUT, "hook_stainless_5mm.dxf"))
+    cq.exporters.export(flat(hk, p.HOOK_T), os.path.join(OUT, "hook_stainless_5mm.dxf"))
     lv = manual_lever()
     z = lv.val().BoundingBox().zmin
-    cq.exporters.export(lv.translate((0, 0, -z)).section(p.MAN_T / 2), os.path.join(OUT, "manual_lever_420ss_2mm.dxf"))
-    # load-path parts laser-cut from 3 mm stainless (Cal 2026-12-21: more engagement)
+    cq.exporters.export(flat(lv.translate((0, 0, -z)), p.MAN_T), os.path.join(OUT, "manual_lever_420ss_2mm.dxf"))
+    # load-path parts laser-cut from 3 mm hardened stainless (Cal 2026-12-21: more
+    # engagement; sear stage 2026-12-21: hard, dry-film lubed contact faces)
+    for old in ("catch_plate_rear_316_3mm", "catch_plate_front_316_3mm", "pawl_rear_316_3mm", "pawl_front_316_3mm"):
+        if os.path.exists(os.path.join(OUT, old + ".dxf")):
+            os.remove(os.path.join(OUT, old + ".dxf"))
     rear, front, _, _ = catch_plates()
-    for name, part, t in (("catch_plate_rear_316_3mm", rear, p.CATCH_PLATE_T), ("catch_plate_front_316_3mm", front, p.CATCH_PLATE_T),
-                          ("pawl_rear_316_3mm", pawl().translate((0, 0, -p.Z_CATCH)), p.PAWL_T),
-                          ("pawl_front_316_3mm", pawl_front().translate((0, 0, -(p.Z_COVER - p.GAP - p.CATCH_PLATE_T))), p.PAWL_T)):
-        cq.exporters.export(part.section(t / 2), os.path.join(OUT, f"{name}.dxf"))
+    for name, part, t in (("catch_plate_rear_ss_3mm", rear, p.CATCH_PLATE_T), ("catch_plate_front_ss_3mm", front, p.CATCH_PLATE_T),
+                          ("pawl_rear_ss_3mm", pawl().translate((0, 0, -p.Z_CATCH)), p.PAWL_T),
+                          ("pawl_front_ss_3mm", pawl_front().translate((0, 0, -(p.Z_COVER - p.GAP - p.CATCH_PLATE_T))), p.PAWL_T),
+                          ("sear_ss_3mm", sear().translate((0, 0, -z_sear())), p.SEAR_T)):
+        cq.exporters.export(flat(part, t), os.path.join(OUT, f"{name}.dxf"))
     for n, s in printable_parts().items():
         bb = s.val().BoundingBox()
         print(f"{n:22s} {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:5.1f} mm  vol {s.val().Volume()/1000:5.2f} cm3")

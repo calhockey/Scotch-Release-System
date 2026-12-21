@@ -1,5 +1,7 @@
 # Scotch latch: solenoid-tripped hook jaw on the highline's soft shackles
 
+> **Sear stage (2026-12-21).** The solenoid no longer drives the pawl. It trips a small **sear** that holds the pawl's tail on a 4 mm ball-bearing roller, and the line load then opens the pawl. The catch's notch face is tilted 22° to make that happen. The manual lever trips the same sear. At 300 N the solenoid needs **1.7 N over a 1.7 mm stroke** (2.0 N if the sear pin runs dry). The receiver board's 19.7 V dump gives about 5.6 N, a 2.8 to 3.3× margin. The box size is unchanged. See [Sear stage](#sear-stage-2026-12-21).
+>
 > **Changes since this model (2026-12-20).** The enclosure will be printed in **ASA** or a similar high-temperature, high-impact filament instead of PETG (not carbon-filled, so the antenna still works). The PETG strength figures below are a conservative stand-in until they are redone for ASA. The electronics are moving from the Heltec V4 to a custom board (ESP32-S3-WROOM-1 + E22-900M22S, see [`hardware/Scotch/`](../../hardware/Scotch/README.md)), which saves some depth; the box envelope below still assumes the Heltec. During development the Scotch unit is called the **receiver**.
 >
 > **Current design (2026-12-13): hook jaw.** Following Cal's sketch, the release no longer uses a TESA tape loop. A 5 mm stainless hook pivots on a 4 mm pin in the box. Its jaw hangs below the box and, with a fixed keeper, closes round the two double-wrapped 3 mm soft shackles that already join two highline sections every 50 to 100 m. The hook's tail carries an 8 mm roller where the tape toggle used to be, and the same rotary catch, pawl and solenoid hold it. Nothing is added to the highline.
@@ -8,7 +10,7 @@
 > - **Release:** the line load turns the hook clockwise as soon as the catch lets go. The roller leaves the catch after 45° of hook travel and the hook stops at 46°.
 > - **Angular jaw (no cup):** the jaw is a top bar, a back wall and a flat floor with a square end. Latched, the floor rises 8° toward the mouth so the shackles settle against the back wall (6 mm from the pivot). Open, it tips 38° the other way, so there is no hollow for the shackles to stay in. Dyneema slides on stainless at well under 15°, so they leave once the hook has swung about 20°. Edges are rounded 0.8 mm.
 > - **Attach:** with the jaw open, offer the shackles into its mouth and push up. That swings the hook shut, the roller turns the catch and the pawl clicks in.
-> - **Solenoid margin with the sear (E):** 0.45 N needed at 300 N, 2.0 N available at 12 V (4.4×).
+> - **Solenoid margin with the sear (E):** see the sear stage section. The 0.45 N figure quoted here earlier was wrong.
 > - **Box:** about 74 × 44 × 50 mm plus the lug (now over the jaw, so the box hangs plumb) and the jaw. The antenna moved into the dry bay, top right, to free the left of the latch bay for the hook's swing.
 >
 > The sections below on the TESA loop and the throat describe the previous design and are kept for reference. `analysis.py`'s solenoid table uses the hook lever chain.
@@ -51,24 +53,63 @@ Setup: `pip install cadquery matplotlib numpy pillow`.
 
 This is a concept model to check proportions and kinematics, not a manufacturing drawing. Clearances, spring seats, the cover fixings and the box are left out.
 
+## Sear stage (2026-12-21)
+
+![sear stage](renders/sear_stage.png)
+
+Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather than fit a bigger one.
+
+**Why the earlier "0.46 N" was wrong.** A sear only cuts the solenoid's work if the line load opens the pawl by itself once the sear lets go. In v3 the pawl leaned 3° the other way: the load pressed it *into* the notch. A sear on that pawl would still have had to lift it against the load, so the solenoid would have needed several newtons anyway. The old figure multiplied two lock-friction terms and missed this.
+
+**What changed:**
+
+- **Notch face tilted 22°.** The face on each catch plate now leans so the load pushes the pawl out of the notch (the pawl leans 15.7° the opening way at the contact). The pawl's tip bears at a defined nose, three quarters of the way up the face, with 3° of relief behind it. Without the nose, the contact point would wander along the face with tolerance and the lean would change by about 14°.
+- **The sear.** A 3 mm stainless lever on its own 3 mm pin, right of the pawl tail. A 4 mm stainless ball bearing on its upper arm sits on a ledge cut into the square end of the pawl tail. The ledge leans 2° past neutral, so the load presses the sear onto its stop (a small block on the tub). It holds on its own, and vibration can't walk it off.
+- **Fire.** The plunger pushes a nub under the sear's trip arm, 6.7 mm from the sear pivot. After 0.3 mm of free travel it lifts the arm. At 1.1 mm the sear has turned 6.8°, and the roller rolls over the corner of the ledge. The load then opens the pawl, the tail pushes the sear aside (to about 19°), and the hook opens as before.
+- **Solenoid** moved under the sear's trip arm. Its stroke is cut to 1.7 mm by a spacer on the plunger, so it works where it is strong.
+- **Re-arm.** Push the hook shut and the pawl drops into the notch. With no load, the pawl spring takes the pawl about 0.6° past its loaded seat. That drops the ledge 0.2 mm under the roller, so the sear spring clicks the sear back over the tail.
+- **Twin pawls** are now coupled by a 3 mm dowel (the old drive pin is gone), and the **top-right front-cover screw** moved to the bottom right to make room for the sear's swing. The sear pin's front end sits in a pillar inside the cover.
+
+| At 300 N line load | |
+|---|---|
+| Pawl contact at the notch (both pawls) | 94 N |
+| Load on the sear roller | 14 N |
+| Trip moment on the sear | 11 N·mm (13 N·mm if the pawl tip bears at the rim edge, the worst case) |
+| **Solenoid force needed**, at the first push (1.4 mm gap) | **1.7 N** with the sear pin greased, 2.0 N dry. 4.1 N if the bearing is swapped for a plain roller |
+| Available from the JF-0530B at 12 V | 2.1 N: not enough margin on its own |
+| **Available on the receiver board's 19.7 V, 1000 µF dump** | **5.6 N: 3.3× (2.8× dry)** |
+| Highest line load it can release on the dump | about 1.1 kN (0.9 kN dry) |
+| Solenoid stroke | 1.7 mm rest gap: 0.3 mm free, the sear trips at 1.1 mm, stop at 1.7 mm |
+| Manual lever pull at the tab | about 2 N, including the magnet. The sear trips after 3.9° of the lever's 8° |
+| Box | unchanged, 74 × 44 × 50 mm plus the lug |
+
+**Trade-offs, and what to watch on the bench:**
+
+- **The load opens the pawl, not the solenoid or the lever.** After the trip, the pawl opens only while friction at the notch face stays under about 0.26, and the line load is above about 9 N (16 N at friction 0.2) against the light 3 N·mm pawl spring. Cargo hooks work the same way. With hard stainless and a dry-film lube (PTFE or MoS2), friction should sit around 0.1 to 0.15. Bare 316 on 316 can gall well above 0.26, so don't skip the lube (see the BOM's note on steel).
+- **No positive drive any more.** In v3, the solenoid and the lever pushed the pawl out. Now, if ice or grit jammed the pawl, neither would force it. That's accepted for the margin it buys, as on cargo hooks. The last resort is still to cut the soft shackles.
+- **Check the re-arm.** If the sear doesn't click back over the tail (grit, a weak spring), the pawl opens as soon as load comes on. The latch switch reads the catch, so it can't see this. Until there's a sensor on the sear, check the sear is set before loading. A Hall sensor on the sear is the better choice for the custom board.
+- **If the bench margin comes out short:** grease the sear pin, lengthen the trip arm (move the solenoid left, which costs stroke), or fit a solenoid with more force at 1.5 mm. Raising the dump voltage is limited by the 25 V capacitor.
+
 ## Manual release (backup if the solenoid can't fire)
 
 ![manual release](renders/manual_release_front.png)
 
-If the solenoid, board or battery fails, someone rolls out to the receiver and pulls the red lever on the front cover **down**. That turns the pawl out of the notch exactly as the solenoid would, and the line load opens the hook.
+If the solenoid, board or battery fails, someone rolls out to the receiver and pulls the red lever on the front cover **down**. Since the sear stage (2026-12-21) the lever trips the sear, exactly as the plunger does, and the line load opens the pawl and the hook.
 
-- The lever is 2 mm 420 stainless. It turns on the pawl pin, which now runs right through the cover and is held by an e-clip. A 3 mm drive pin, pressed into the lever, passes through an arc slot in the cover into a hole in the pawl, 9 mm from its pivot. The solenoid still works the same way, and the lever just follows it.
-- **Hand force** at the finger tab, 26 mm from the pivot: about 7 N at a 300 N line load with clean parts, and up to 18 N if the pawl tip is dirty or icy (friction 0.5). At a 1 kN load it's 22 to 60 N, still a one-finger pull. The pawl needs 16.9°, and the pocket allows 18°.
-- **No accidental release:** the lever sits flush in a pocket (0.2 mm below the cover face), so webbing slides over it. The tab is at the end of the lever, with a finger scoop under it. It only moves downward. Under load the pawl's 3° lock angle holds the lever in place. With no load, a 5 × 1 mm magnet under the lever holds it flush. The tab has a 3.2 mm hole, so you can add a short pull cord if gloves make the scoop awkward.
-- Last resort, if the hook itself is jammed: cut the soft shackles. They're the only part that has to be sacrificed.
+- The lever is 2 mm 420 stainless. It turns on the pawl pin, which runs right through the cover and is held by an e-clip. A 3 mm trip pin, pressed into the lever's short right arm, comes down through an arc slot in the cover and sits just under a 3 mm dowel standing forward from the sear. Pulling the tab down lifts the dowel and turns the sear.
+- **Hand force** at the finger tab, 26 mm from the pivot: about 2 N at a 300 N line load, including the magnet. The sear trips after 3.9° of pull, and the pocket allows 8°.
+- **No accidental release:** the lever sits flush in a pocket (0.2 mm below the cover face), so webbing slides over it. The tab is at the end of the lever, with a finger scoop under it. It only moves downward. A 5 × 1 mm magnet under the lever holds it flush. Because the pull is now light, the magnet is most of what holds it. If it feels too easy on the bench, use a 6 × 2 mm magnet. With no load, a trip does nothing: the pawl stays shut and the sear clicks back when you let go. The tab has a 3.2 mm hole, so you can add a short pull cord if gloves make the scoop awkward.
+- The lever no longer drives the pawl itself, so it can't force a jammed pawl (see the trade-offs above). Last resort, if the hook or pawl is jammed: cut the soft shackles. They're the only part that has to be sacrificed.
 
 ## Pawl engagement (2026-12-21)
+
+(Earlier the same day as the sear stage. The notch face has since been tilted, the solenoid no longer drives the pawl, and the steel note is in the BOM.)
 
 Cal looked at the 3D model and said there wasn't enough engagement to hold. He was right, and it was worse than it looked: the pawls were cut clear of the whole catch rim, so the tip sat *on* the rim with no engagement at all. That was a modelling error dating from the twin-plate redesign. Now:
 
 - **The tip drops into the notch.** The pawl is cut clear of the catch's real outline (0.15 mm), so the tip fills the notch and bears on its radial face. The back of the tip is trimmed so that it clears the rim once the pawl has turned the release angle.
 - **Deeper notch: 2.5 mm** (was 1.8). The pawl turns 16.9° to release. The tail is now 18 mm (was 20), so the solenoid stroke stays at 5.2 mm, inside its 5.5 mm.
-- **Twin pawls.** A second pawl on the front catch plate means both plates are held, not just the rear one. It sits on the same pawl pin, and the manual drive pin passes through both pawls, so they turn together.
+- **Twin pawls.** A second pawl on the front catch plate means both plates are held, not just the rear one. It sits on the same pawl pin, and a dowel through both pawls makes them turn together.
 - **Stainless load path.** The catch plates and both pawls are laser-cut from 3 mm 316, the same order as the hook, with DXFs in `out/`. A printed notch edge rounds over under the pawl tip, and an 8 mm roller on a printed plate is far past ASA's strength.
 
 | At the notch | Before | Now |
@@ -88,17 +129,18 @@ Everything goes in along one axis, from the front, into the tub. The springs are
 ![springs](renders/springs_anchors.png)
 
 1. **Inserts:** heat-set the 8 M3 inserts (4 in the front bosses, 4 in the back bosses) and the 2 M2 solenoid inserts in the bulkhead.
-2. **Pins:** press the catch pin (3 × 28), pawl pin (3 × 28, e-clip groove facing out) and hook pin (4 × 28) into their blind holes in the bulkhead. The holes stop 0.5 mm short of the back face, so the dry bay stays sealed and no sealant is needed. Use a printed jig or the front cover (with no screws in) to hold the pins square while you press.
-3. **Solenoid and latch switch:** screw the solenoid to its inserts and fit the switch. Feed both wire pairs through the 3 mm pass-through into the dry bay. Seal the hole with neutral-cure silicone from the dry side.
+2. **Pins:** press the catch pin (3 × 28), pawl pin (3 × 28, e-clip groove facing out), hook pin (4 × 28) and sear pin (3 × 26) into their blind holes in the bulkhead. The holes stop 0.5 mm short of the back face, so the dry bay stays sealed and no sealant is needed. Use a printed jig or the front cover (with no screws in) to hold the pins square while you press.
+3. **Solenoid and latch switch:** fit the 3.8 mm stroke spacer on the plunger. Screw the solenoid to its inserts, plunger pointing up, and fit the switch. Feed both wire pairs through the 3 mm pass-through into the dry bay. Seal the hole with neutral-cure silicone from the dry side.
 4. **Catch, rear half:** put the rear catch plate on the catch pin. Put the hub sleeve over the pin and the spacer sleeve and 3 × 18 dowel in the plate's spacer hole.
-5. **Pawl:** slide the rear pawl onto the pawl pin. Then fit the pawl spring: moving leg resting on the top edge of the pawl tail, fixed leg pointing up. Swing the fixed leg round the post with a pick so it rests against the right-hand side of the post.
+5. **Pawl:** slide the rear pawl onto the pawl pin and drop the coupling dowel into its second hole. Then fit the pawl spring: moving leg resting on the top edge of the pawl tail, fixed leg pointing up. Swing the fixed leg round the post with a pick so it rests against the right-hand side of the post.
 6. **Hook:** fit the roller halves on the tail pin, either side of the hook. Lower the hook onto its pin so the rear roller half drops into the rear plate's slot (catch in the latched position). Then fit the hook spring on the hook pin: moving leg on top of the tail, fixed leg wound round onto the side of the left screw boss with a pick.
-7. **Catch, front half:** fit the front catch plate over the pin, sleeve and spacer dowel, with its slot over the front roller half. Then slide the front pawl onto the pawl pin, level with the front plate.
-8. **Latch it:** push the hook closed by hand until the pawl clicks into the notch. Check the solenoid trips it (or lift the pawl tail with a pick), then re-latch it. Leave it latched: the pawl holds the catch still while you wind the catch spring.
-9. **Front cover:** push the magnet into its pocket (a drop of CA). Drop the catch spring into the pocket on the inside of the cover, moving leg pointing back. Fit the cover: the moving leg goes into the hole in the front plate, and the fixed leg comes out at the free (clockwise) end of the arc slot. Fit the 4 countersunk M3 screws.
-10. **Wind the catch spring:** with pliers, push the fixed leg anticlockwise along the slot (about 57°) and let it spring outward into the bay at the end. To service it, lift it back out of the bay.
-11. **Manual lever:** press the drive pin into the lever (it sits flush with the lever's outer face). Feed the drive pin through the arc slot and down through the holes in both pawls (line them up with a pick first), seat the lever on the pawl pin, and fit the e-clip. Pull the lever to check it trips the latch, then re-latch.
-12. **Dry bay:** fit the board and battery. Lay the gasket cord in the back lid's groove and screw the lid on with 4 M3 screws.
+7. **Catch, front half:** fit the front catch plate over the pin, sleeve and spacer dowel, with its slot over the front roller half. Then slide the front pawl onto the pawl pin and the coupling dowel, level with the front plate.
+8. **Sear:** press the 1.5 × 6 axle (hanging back) and the 3 × 11 sear dowel (standing forward) into the sear. Slide the brass spacer and then the bearing onto the axle. With the pawl latched, lower the sear onto its pin so the bearing drops onto the ledge at the end of the pawl tail and the sear's ear sits under the stop block. Fit the sear spring on the sear pin in front of the sear: moving leg into the sear's hole, fixed leg swung round onto the top of the stop block.
+9. **Latch it:** push the hook closed by hand until the pawl clicks into the notch and the sear clicks over the tail. Push the plunger up with a pick: the sear should trip. With no load the pawl stays in, so lift the pawl tail to open the hook, then re-latch. Leave it latched: the pawl holds the catch still while you wind the catch spring.
+10. **Front cover:** push the magnet into its pocket (a drop of CA). Drop the catch spring into the pocket on the inside of the cover, moving leg pointing back. Fit the cover: the sear pin goes into the pillar, the moving leg into the hole in the front plate, and the fixed leg comes out at the free (clockwise) end of the arc slot. Fit the 4 countersunk M3 screws.
+11. **Wind the catch spring:** with pliers, push the fixed leg anticlockwise along the slot (about 57°) and let it spring outward into the bay at the end. To service it, lift it back out of the bay.
+12. **Manual lever:** press the trip pin into the lever (flush with its outer face). Feed the trip pin through the arc slot so it sits under the sear dowel, seat the lever on the pawl pin, and fit the e-clip. Pull the lever: the sear should trip. Re-latch.
+13. **Dry bay:** fit the board and battery. Lay the gasket cord in the back lid's groove and screw the lid on with 4 M3 screws.
 
 **Magnets: where they're worth it.** The lever detent magnet is the only one in the model. It does a job nothing else does cheaply: it holds the lever flush when there's no load. One more is worth considering when the custom board is laid out. A 3 × 2 mm magnet in the rear catch plate and a low-power Hall switch (DRV5032 class, under 1 µA) on the board, right behind the 4 mm bulkhead, would replace the microswitch. That gets rid of the switch's wires through the bulkhead and its moving lever in the wet bay. The magnet is about 6 mm from the board through the bulkhead, so check the field strength before committing. Magnets as push-fit fasteners for the covers aren't worth it: the screws and inserts already hold the covers, and the box must not come open in a fall.
 
@@ -108,11 +150,11 @@ Everything goes in along one axis, from the front, into the tub. The springs are
 
 - **`out/step/scotch_receiver_assembly.step`**: the whole receiver, latched, as a nested assembly. Fusion, SolidWorks, Onshape and FreeCAD open it as components:
   - `housing`: tub, front_cover, back_lid (ASA)
-  - `latch`: hook, hook_tail_roller, catch_plate_rear, catch_plate_front, catch_hub_sleeve, catch_spacer_sleeve, pawl, manual_release_lever, manual_drive_pin_3x23, solenoid (frame, coil, plunger), microswitch and lever, the three torsion springs with their legs
-  - `fasteners`: pin_catch_3x28, pin_pawl_3x28_eclip, pin_hook_4x28, the lever's detent magnet, eight M3 heat-set inserts
+  - `latch`: hook, hook_tail_roller, catch_plate_rear, catch_plate_front, catch_hub_sleeve, catch_spacer_sleeve, pawl, pawl_front, pawl_coupling_dowel_3x18.5, sear, sear_roller_bearing_681X_1.5x4x2, sear_roller_pin_1.5x6, sear_roller_spacer, sear_dowel_3x11, manual_release_lever, manual_trip_pin_3x11, solenoid (frame, coil, plunger), microswitch and lever, the four torsion springs with their legs
+  - `fasteners`: pin_catch_3x28, pin_pawl_3x28_eclip, pin_hook_4x28, pin_sear_3x26, the lever's detent magnet, eight M3 heat-set inserts
   - `electronics`: envelopes for the Heltec V4, LiPo, antenna, boost board and capacitor (the custom board will replace these)
   - `highline_reference`: the two soft shackles and webbing, for fit only
-- **`out/step/parts/<name>.step`**: each part you make (housing, hook, roller, catch plates and sleeves, pawl, manual lever) on its own, in the same coordinates as the assembly. A part edited in CAD drops straight back into place.
+- **`out/step/parts/<name>.step`**: each part you make (housing, hook, roller, catch plates and sleeves, pawls, sear, manual lever) on its own, in the same coordinates as the assembly. A part edited in CAD drops straight back into place.
 
 Coordinates are mm, origin on the catch pivot, +X right, +Y up (lug at the top, highline below), +Z out of the front cover. The pose is latched: hook closed, catch at 0°.
 
@@ -121,6 +163,8 @@ STEP carries solids only, not CadQuery's feature history. In CAD, edit by direct
 ## How it works
 
 ![latch cycle](renders/latch_cycle.gif)
+
+The animation shows the current design: attach, release by radio, reattach, and release with the manual lever, with a close-up of the sear. The numbered steps below describe the earlier TESA-toggle version and are kept for reference; the [Sear stage](#sear-stage-2026-12-21) section describes the current release.
 
 1. **Arm by hand:** push the tape toggle up through the mouth in the bottom of the box. The toggle is longer than the catch is wide, and its ends ride in a fixed vertical **throat**: a 2.2 mm deep slot in the bulkhead and a matching one in the front cover. It can only move straight up and down. It drives the catch round about 58° (clockwise in the front view) until the pawl drops into the notch. The latch switch closes.
 2. **Hold:** the toggle is trapped where the throat crosses the catch's slot: it can't go down the throat unless the catch turns, and it can't slide out along the catch slot because the throat walls stop it. The line load pulls the bar down and tries to turn the catch back (counter-clockwise). The pawl is a short strut bearing on a radial face of the notch. The strut leans 3° past neutral, so the load presses the pawl *into* the notch. Vibration or shock load can't shake it open. Holding needs no current.
@@ -167,7 +211,14 @@ The force needed at the pawl, and through an optional sear, is:
 ```
 pawl load      N   = F_line × ratio × a / r_c
 at pawl tail   F_t = N × r_p × (μ + tan β) / r_s + pawl spring
-with a sear    F_s = F_t × lever × (μ_s + tan β_s) + sear spring
+```
+
+The sear stage (E) is worked out differently, because the load opens the pawl:
+
+```
+sear load      F_s = M_open / arm                 (M_open: the load's opening moment on the pawl)
+trip moment    M_t = F_s × (ρ × (sin λ + μ_b × r_b / R) + μ_s × r_s) + sear spring
+solenoid       F   = M_t / 6.7 mm                 (λ = 2° lock, ρ = 11 mm to the roller, bearing μ_b ≈ 0.01)
 ```
 
 | Design | Solenoid stroke | Needed at 300 N | Available at 12 V | Available, 20 V dump | Max release, 12 V | Max release, 20 V |
@@ -176,9 +227,11 @@ with a sear    F_s = F_t × lever × (μ_s + tan β_s) + sear spring
 | B: this model, sliding pawl (μ 0.15, β 3°) | 5.2 mm | 10.6 N | 0.54 N | 1.5 N | 0 | 15 N |
 | C: B + roller on the pawl tip (μ 0.02) | 5.2 mm | 4.4 N | 0.54 N | 1.5 N | 0 | 43 N |
 | D: B + 3-ring stage, 1:15 | 5.2 mm | 1.6 N | 0.54 N | 1.5 N | 0 | 231 N |
-| **E: C + sear stage in the box** | **1.5 mm** | **0.46 N** | **2.0 N** | **5.5 N** | **about 4 kN** | **> 10 kN** |
+| **E: sear stage (this model), bearing roller, sear pin greased** | **1.4 mm** | **1.69 N** | **2.08 N** | **5.61 N** | **383 N** | **1142 N** |
+| E: same, sear pin dry | 1.4 mm | 2.01 N | 2.08 N | 5.61 N | 312 N | 928 N |
+| E: fallback, plain roller on a dry pin | 1.4 mm | 4.14 N | 2.08 N | 5.61 N | 139 N | 415 N |
 
-(Updated 2026-12-21 for the hook, the 2.5 mm notch and the 18 mm pawl tail. The solenoid stroke is 5.2 mm because the deeper notch needs the pawl to turn 16.9°.)
+(A to D updated 2026-12-21 for the hook, the 2.5 mm notch and the 18 mm pawl tail: the direct drive needs a 5.2 mm stroke because the deeper notch needs the pawl to turn 16.9°. E is the sear stage as modelled on 2026-12-21; its stroke is the gap at the first push, after 0.3 mm of free travel. The "20 V dump" column is the receiver board's 19.7 V. An earlier version of this table gave E as 0.46 N at a 1.5 mm stroke: that was wrong, see the sear stage section.)
 
 ![release force](renders/release_force.png)
 
@@ -186,13 +239,12 @@ What the numbers say:
 
 - **An off-the-shelf cabinet lock will stall under load.** It releases a couple of kg at most. That matches how those locks behave when a door is pushed against them.
 - **Driving the pawl directly with the small solenoid doesn't work.** Even with good geometry and a roller (C), it needs 4.4 N at a 5.2 mm stroke, and this solenoid only gives about 1.5 N there when overdriven. An earlier version of this README assumed 5 N at 5 mm, which was too optimistic.
-- **Recommended: add a sear (E).** A small second lever inside the box holds the pawl tail on a roller, and the solenoid only has to flick the sear with a short 1.5 mm stroke, where it is strong. That needs 0.46 N at 300 N, and the solenoid gives 2 N at 12 V (4.3× margin) and about 5.5 N overdriven (12×). A 5 V coil straight off the cell would give about 1.1 N, a 2.4× margin, so keep the boost for now. The tape loop then sets the release limit, not the solenoid. The sear adds about one 15 mm lever and fits in the same box. The model doesn't show it yet.
-- With E, the margin is big enough that a **5 V version of the coil, run straight off the cell**, may do. That would remove the boost converter and make the box smaller. Worth a bench test.
+- **Done: the sear stage (E).** The solenoid now only trips a sear, over a short stroke where it is strong, and the load opens the pawl. It needs 1.7 N at 300 N (2.0 N with a dry sear pin). The receiver board's 19.7 V dump gives about 5.6 N, a 2.8 to 3.3× margin. At a plain 12 V it gives 2.1 N, which is too close, so **keep the boost and the dump**. The ball-bearing roller matters: a plain roller roughly doubles the force needed.
 - **A 3-ring stage (D)** would also work, but it puts more parts on the highline side. The sear does the same job inside the box.
 - Don't set the pawl or sear angle β to zero or negative to save force. With zero or negative β, tolerance or wear can let the load push them open by themselves.
-- **Keep springs light.** With a direct drive, the 1 N pawl spring alone is more than the solenoid gives at 5.2 mm. With the sear, the solenoid only works against a 0.3 N sear spring.
+- **Keep springs light.** The sear spring (about 2 N·mm) adds 0.3 N at the plunger. The pawl spring (about 3 N·mm) sets the lowest line load at which the pawl still opens after the trip, about 9 N.
 
-Measure the real solenoid force at 1.5 mm and 5.2 mm (a kitchen scale and a feeler gauge will do) before trusting any of this.
+Measure the real solenoid force at a 1.4 mm gap, at 12 V and on the 19.7 V dump (a kitchen scale and a feeler gauge will do), before trusting any of this.
 
 ## 3. The TESA loop
 
@@ -326,7 +378,7 @@ PETG yields at about 50 MPa (less after creep and in the sun), so the housing is
 - **A stainless strap:** 1.5 mm stainless, 12 mm wide, on the outside of the front cover. The catch and pawl pins go through it and its top end bolts through the lug. The metal then carries the load and the PETG only locates. It stays with the box, not the line.
 - **4 mm pins in 6 mm thick bosses:** halves the bearing stress, but costs about 4 mm of depth.
 
-The model has been checked for interference between every pair of parts (latch, electronics, housing, pins), latched and fired, and through the swing: pawl and plunger at 25 % steps of the stroke, then the catch opening at 25 % steps. The plunger pushes the pawl through a round 3 mm cross-pin nose so the tail can roll over it as it swings; it stays about 0.1 mm from contact all the way; the only overlaps left are parts inside their own assembly, like the coil inside the solenoid frame, and the inserts melted into their holes.
+The model has been checked for interference between every pair of parts (latch, electronics, housing, pins). Re-checked on 2026-12-21 for the sear stage: latched; fired with the plunger at its stop; the manual lever pulled; the pawl opening in steps to 16.9°; the hook swinging open in steps to 46°; and the re-arm, with the pawl coming home. All clear. The one contact is meant: at the instant of the trip, the roller rolling over the ledge corner needs the pawl to close about 0.2° (lifting the load a hair). That's the sear's 2° lock, and the hook and catch have room to close that far. The only overlaps left are parts inside their own assembly, like the coil inside the solenoid frame, and the inserts melted into their holes.
 
 Hardware per Scotch: see [BOM.md](BOM.md).
 
@@ -334,13 +386,14 @@ Hardware per Scotch: see [BOM.md](BOM.md).
 
 - **Latch switch input.** On the Scotch, GPIO4 (the remote's arm switch pin) is free. Wire it to GND with a pull-up. Closed means latched.
   - On ARM, refuse or warn if the switch reads open ("not loaded").
+  - The switch reads the catch, not the sear, so it can't tell whether the sear has clicked back over after a re-latch. A Hall sensor on the sear would, and is worth adding on the custom board.
   - After FIRE, stop the pulse as soon as the switch opens, and report RELEASED. If it is still closed at the end of the pulse, report STUCK, and optionally retry once after the capacitor recharges.
 - **Boost enable.** This needs one more free header pin, still to be chosen. It is off by default and on only while ARMED.
 - **Pulse length.** The current 200 ms pulse is fine for the test LED. With the capacitor, most of the energy is delivered in the first 100 ms, so ending the pulse when the switch opens is the better rule.
 
 ## Next steps on the bench
 
-1. Measure the solenoid's force at a 1.5 mm and a 4.4 mm gap, at 12 V and with a 20 V capacitor dump. Also try a 5 V coil straight off the cell.
-2. Print the catch, pawl and plate (PETG or nylon is fine for a test; the production parts should be steel or hardened at the notch and the pawl tip). Hang weights from a tape loop and find the stall load, with and without a roller on the pawl tip.
+1. Measure the solenoid's force at a 1.4 mm gap, at 12 V and on the 19.7 V capacitor dump. Check the plunger's 0.3 mm free travel with a feeler gauge.
+2. Cut the catch plates, pawls and sear (316 with a dry-film lube is fine for this). Hang weights from the hook and find: the stall load of the solenoid trip, the lowest load at which the pawl still opens after a trip, and that the sear clicks back over every time you re-latch. Repeat with the notch faces wet and gritty.
 3. Break-test TESA loops with rolled-tape toggles: 2, 3 and 4 turns round a webbing pair. Check that the toggle doesn't crush, bend or pull through between the catch plates.
 4. Measure the dogbone load on a real rig, before and after tensioning the mainline.
