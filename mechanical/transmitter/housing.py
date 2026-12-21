@@ -26,17 +26,23 @@ import cadquery as cq
 
 import params as p
 
-XO = p.IN_X + p.WALL                  # outer half width
-Y_TOP_O = p.IN_TOP + p.WALL_TOP       # outer top
-Y_BOT_O = p.IN_BOT - p.WALL           # outer bottom
+XO = p.IN_X + p.WALL                  # outer face of the -X wall (top as held), as +ve number
+X1_O = p.IN_X1 + p.WALL               # outer face of the +X wall (bottom as held)
+Y_TOP_O = p.IN_TOP + p.WALL_TOP       # outer antenna end
+Y_BOT_O = p.IN_BOT - p.WALL           # outer other end
+CX_O = (X1_O - XO) / 2
+W_O = X1_O + XO
 CY_O = (Y_TOP_O + Y_BOT_O) / 2
 LEN_O = Y_TOP_O - Y_BOT_O
+CX_I = (p.IN_X1 - p.IN_X) / 2
+W_I = p.IN_X1 + p.IN_X
 CY_I = (p.IN_TOP + p.IN_BOT) / 2
 LEN_I = p.IN_TOP - p.IN_BOT
 
 
 def outer_size():
-    return 2 * XO, LEN_O, p.Z_FRONT_OUT - p.Z_BACK_OUT
+    """(long side, short side, depth) as held: landscape."""
+    return LEN_O, W_O, p.Z_FRONT_OUT - p.Z_BACK_OUT
 
 
 def _rr(w, h, r, z0, z1, cx=0.0, cy=0.0):
@@ -60,13 +66,13 @@ def win_centre():
 # ----------------------------------------------------------------------------
 def shell():
     zb, zf_in, zf = p.Z_BACK_IN, p.Z_FRONT_IN, p.Z_FRONT_OUT
-    body = _rr(2 * XO, LEN_O, p.CORNER_R, zb, zf, 0, CY_O)
+    body = _rr(W_O, LEN_O, p.CORNER_R, zb, zf, CX_O, CY_O)
     body = body.faces(">Z").edges().fillet(p.EDGE_R)
-    cav = _rr(2 * p.IN_X, LEN_I, p.CORNER_R - p.WALL, zb - 1, zf_in, 0, CY_I)
+    cav = _rr(W_I, LEN_I, p.CORNER_R - p.WALL, zb - 1, zf_in, CX_I, CY_I)
     s = body.cut(cav)
 
-    # --- solid bottom-left corner for the lanyard hole --------------------
-    s = s.union(_box(-p.IN_X - 0.5, p.IN_BOT - 0.5, zb, -21.8, -64.2, zf_in + 0.5))
+    # --- solid corner (+X, -Y) for the lanyard hole ----------------------
+    s = s.union(_box(p.IN_X1 - 7.2, p.IN_BOT - 0.5, zb, p.IN_X1 + 0.5, p.IN_BOT + 4.8, zf_in + 0.5))
 
     # --- PCB bosses (front face down to the board top) --------------------
     for x, y in p.HOLES:
@@ -98,11 +104,11 @@ def shell():
     f_floor_in = zf - p.FIRE_WELL_DEPTH - p.FRONT_T
     s = s.union(_cyl(p.FIRE_WELL_D + 4, f_floor_in, zf_in + 0.5, fx, fy))
 
-    # --- POWER toggle well in the bottom end -------------------------------
+    # --- POWER toggle well in the +X end wall ------------------------------
     pw, ph, pd = p.PWR_WELL
-    y_floor_in = Y_BOT_O + pd + p.WALL
-    s = s.union(_box(p.PWR_X - pw / 2 - 2, p.IN_BOT - 0.5, p.PWR_Z - ph / 2 - 2,
-                     p.PWR_X + pw / 2 + 2, y_floor_in, p.PWR_Z + ph / 2 + 2))
+    x_floor_in = X1_O - pd - p.WALL
+    s = s.union(_box(x_floor_in, p.PWR_Y - pw / 2 - 2, p.PWR_Z - ph / 2 - 2,
+                     p.IN_X1 + 0.5, p.PWR_Y + pw / 2 + 2, p.PWR_Z + ph / 2 + 2))
 
     # ================= cuts =================================================
     # window pocket + aperture + tunnel bore
@@ -124,16 +130,16 @@ def shell():
     # ARM well + bushing hole (+ 2.5 mm anti-rotation hole for the tab washer)
     s = s.cut(_rr(aw, ah, 2.5, zf - ad, zf + 1, ax, ay))
     s = s.cut(_cyl(p.TOGGLE_HOLE, a_floor_in - 1, zf, ax, ay))
-    s = s.cut(_cyl(2.6, a_floor_in - 1, zf, ax, ay + 6.0))
+    s = s.cut(_cyl(2.6, a_floor_in - 1, zf, ax + p.ARM_KEY[0], ay + p.ARM_KEY[1]))
     # FIRE well + button hole
     s = s.cut(_cyl(p.FIRE_WELL_D, zf - p.FIRE_WELL_DEPTH, zf + 1, fx, fy))
     s = s.cut(_cyl(p.FIRE_HOLE, f_floor_in - 1, zf, fx, fy))
 
     # POWER well + bushing hole along Y
-    s = s.cut(_box(p.PWR_X - pw / 2, Y_BOT_O - 1, p.PWR_Z - ph / 2,
-                   p.PWR_X + pw / 2, Y_BOT_O + pd, p.PWR_Z + ph / 2).edges("|Y").fillet(2.0))
-    s = s.cut(cq.Workplane("XZ").workplane(offset=-(Y_BOT_O + pd - 1)).center(p.PWR_X, p.PWR_Z)
-              .circle(p.TOGGLE_HOLE / 2).extrude(-(p.WALL + 2)))
+    s = s.cut(_box(X1_O - pd, p.PWR_Y - pw / 2, p.PWR_Z - ph / 2,
+                   X1_O + 1, p.PWR_Y + pw / 2, p.PWR_Z + ph / 2).edges("|X").fillet(2.0))
+    s = s.cut(cq.Workplane("YZ").workplane(offset=x_floor_in - 1).center(p.PWR_Y, p.PWR_Z)
+              .circle(p.TOGGLE_HOLE / 2).extrude(p.WALL + 2))
 
     # USB-C opening (stadium) through the side wall
     uw, uh = p.USB_OPEN
@@ -172,13 +178,13 @@ def shell():
 def _ring(offset_out, offset_in, z0, z1):
     """Ring following the shell outline, between two inward offsets."""
     def rr(off):
-        return _rr(2 * (XO - off), LEN_O - 2 * off, max(p.CORNER_R - off, 0.3), z0, z1, 0, CY_O)
+        return _rr(W_O - 2 * off, LEN_O - 2 * off, max(p.CORNER_R - off, 0.3), z0, z1, CX_O, CY_O)
     return rr(offset_out).cut(rr(offset_in))
 
 
 def lid():
     zb, zo = p.Z_BACK_IN, p.Z_BACK_OUT
-    l = _rr(2 * XO, LEN_O, p.CORNER_R, zo, zb, 0, CY_O)
+    l = _rr(W_O, LEN_O, p.CORNER_R, zo, zb, CX_O, CY_O)
     l = l.faces("<Z").edges().fillet(p.EDGE_R)
 
     # standoffs that clamp the PCB against the shell bosses
@@ -278,8 +284,8 @@ def sun_cover():
     c = c.faces(">Z").edges().fillet(0.8)
     for mx, my in p.MAG_XY:
         c = c.cut(_cyl(p.MAG_D, zf, zf + p.MAG_T, mx, my))
-    # finger notch at the bottom edge
-    c = c.cut(_cyl(12, zf - 1, zf + 3, 0, cy - h / 2 - 3.5))
+    # finger notch on the +X edge (bottom as held)
+    c = c.cut(_cyl(12, zf - 1, zf + 3, w / 2 + 3.5, cy))
     return c
 
 

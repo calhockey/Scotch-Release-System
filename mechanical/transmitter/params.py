@@ -1,5 +1,10 @@
 """Every dimension of the transmitter housing, in one place (mm).
 
+LANDSCAPE layout (Cal, 2026-12-22): held with the antenna end on the RIGHT.
+The control strip runs along the board's right long edge (+X in board
+coordinates), which is the BOTTOM of the remote as held. In the hand:
+board +Y = right, board +X = down. Renders are rotated to match.
+
 Coordinates are board coordinates: origin at the centre of the 52 x 84 PCB,
 +X right, +Y toward the antenna (top) edge, +Z out of the component side
 (toward the e-paper and the front face). The board's top copper is z = 0.
@@ -33,10 +38,11 @@ EDGE_R = 1.5                  # outside edge round
 
 FRONT_CLR = 12.5              # board top to inside of the front face: fits the
                               # mated JST-PH plugs on J3/J5 (~10.5) with wire bend
-IN_X = PCB_W / 2 + PCB_GAP    # 26.6
-IN_TOP = PCB_H / 2 + PCB_GAP  # 42.6
-DECK_LEN = 29.4               # control deck below the board's bottom edge
-IN_BOT = -(PCB_H / 2 + DECK_LEN)   # -71.4
+IN_X = PCB_W / 2 + PCB_GAP    # 26.6 (board edge to wall, left side = top as held)
+IN_TOP = PCB_H / 2 + PCB_GAP  # 42.6 (antenna end)
+IN_BOT = -IN_TOP              # -42.6
+DECK_LEN = 22.0               # control strip beside the board's +X edge
+IN_X1 = IN_X + DECK_LEN       # 48.6 (+X inner wall = bottom as held)
 
 # --- Battery (803450, 1500 mAh, with protection PCB) ------------------------
 BAT_L, BAT_W, BAT_T = 50.0, 34.0, 8.0
@@ -80,14 +86,16 @@ LIGHTPIPE_D = 3.0             # 3 mm clear PC/acrylic rod
 # ARM: 1/4" (6.35 mm) bushing sub-miniature sealed toggle with a boot, in a
 # slot well so the lever can't be knocked. FIRE: 12 mm IP67 momentary
 # push button in a guard well. POWER: sealed sub-mini toggle in the bottom end.
-ARM_XY = (-13.5, -56.0)
-FIRE_XY = (13.5, -56.0)
+DECK_CX = IN_X + DECK_LEN / 2 # 37.6
+ARM_XY = (DECK_CX, -28.0)     # bottom-left as held
+FIRE_XY = (DECK_CX, 28.0)     # bottom-right as held
 TOGGLE_HOLE = 6.5
 FIRE_HOLE = 12.2
-ARM_WELL = (11.0, 22.0, 4.0)  # w, h, depth of the lever slot in the front face
+ARM_WELL = (20.0, 11.0, 4.0)  # x, y, depth of the lever slot (lever throws along X = up/down as held)
+ARM_KEY = (-6.0, 0.0)         # anti-rotation hole offset from the bushing
 FIRE_WELL_D, FIRE_WELL_DEPTH = 21.0, 3.0
-PWR_X, PWR_Z = 0.0, 0.5
-PWR_WELL = (12.0, 9.0, 4.0)   # w (x), h (z), depth (y) pocket in the bottom end
+PWR_Y, PWR_Z = 0.0, 0.5       # in the +X end wall (bottom face as held), between ARM and FIRE
+PWR_WELL = (12.0, 9.0, 4.0)   # w (y), h (z), depth (x) pocket
 
 # --- Ports ------------------------------------------------------------------
 # USB-C on the LEFT edge, high, next to the ESP32 USB pins (layout thread
@@ -98,8 +106,8 @@ USB_Z = 1.63                  # centre of a top-mount USB4105 (3.26 tall)
 USB_OPEN = (13.0, 7.2)        # fits common plug overmolds; TPU bung seals it
 TETHER_DY = -11.0             # tether peg hole, below the port (away from the antenna)
 
-# SMA bulkhead (IPEX pigtail from the E22) in the left wall beside the E22,
-# below the USB-C. Use an angled/swivel 915 MHz whip.
+# SMA bulkhead (IPEX pigtail from the E22) in the -X wall (top face as held)
+# beside the E22. A straight or swivel 915 MHz whip stands straight up.
 SMA_Y, SMA_Z = 0.0, 8.0
 SMA_HOLE = 6.5                # 1/4-36 UNS thread, 6.35 mm
 SMA_FLAT = 5.8                # D-flat across (anti-rotation), set None for round
@@ -114,8 +122,8 @@ CSK_D = 6.4                   # M3 countersunk head (ISO 10642), 90 deg
 
 # Lid screws through the board: M3 x 20 CSK, lid -> standoff -> board -> insert
 # in the front-shell boss. Deck corners: M3 x 10 CSK into inserts.
-DECK_BOSSES = [(-21.0, -66.4), (22.6, -67.4)]
-LANYARD_XY = (-25.6, -67.9)   # 3.5 mm Z-through hole in the solid bottom-left corner
+DECK_BOSSES = [(IN_X1 - 3.8, -36.5), (IN_X1 - 3.8, IN_TOP - 3.8)]
+LANYARD_XY = (IN_X1 - 3.5, IN_BOT + 1.0)   # 3.5 mm Z-through hole, bottom-left corner as held
 LANYARD_D = 3.5
 
 # Lid hooks at the antenna end (no metal there)

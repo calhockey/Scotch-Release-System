@@ -10,7 +10,7 @@ import os
 import cadquery as cq
 
 import params as p
-from housing import XO, Y_BOT_O, _box, _cyl, _rr
+from housing import X1_O, XO, _box, _cyl, _rr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -47,8 +47,7 @@ def components():
     """(name, solid, colour) for every footprint on the board."""
     out = []
     for c in envelope():
-        if c["ref"] == "J2":
-            out.append(("J2_usb_c", usb_box(), SILVER))
+        if c["ref"].startswith("H"):     # mounting-hole footprints
             continue
         x0, y0, x1, y1 = c["box"]
         # courtyards include margin; shrink a little so bodies look right
@@ -56,7 +55,7 @@ def components():
         col = BLACK
         if c["ref"].startswith(("J3", "J5", "J6")):
             col = WHITE
-        elif c["ref"] == "U1":
+        elif c["ref"] in ("U1", "J2"):
             col = SILVER
         elif c["ref"] == "U2":
             col = (0.85, 0.85, 0.8)
@@ -96,31 +95,30 @@ def fire_button():
 
 
 def arm_toggle():
+    """Sub-mini toggle; body long side and lever throw along X (up/down as held)."""
     x, y = p.ARM_XY
     floor_out = p.Z_FRONT_OUT - p.ARM_WELL[2]
     floor_in = floor_out - p.FRONT_T
     bush = _cyl(6.35, floor_in, floor_out + 2.0, x, y)
     nut = _cyl(10.0, floor_in - 1.5, floor_in, x, y)
-    body = _box(x - 3.9, y - 6.5, floor_in - 1.5 - 10.0, x + 3.9, y + 6.5, floor_in - 1.5)
-    lugs = _box(x - 2.5, y - 5, floor_in - 16.0, x + 2.5, y + 5, floor_in - 11.5)
-    # lever thrown toward the top (ARMED), 10 mm long, 12 deg
-    a = math.radians(12)
+    body = _box(x - 6.5, y - 3.9, floor_in - 1.5 - 10.0, x + 6.5, y + 3.9, floor_in - 1.5)
+    lugs = _box(x - 5, y - 2.5, floor_in - 16.0, x + 5, y + 2.5, floor_in - 11.5)
+    # lever thrown toward -X (up as held = ARMED), 10 mm long, 12 deg
     lever = (cq.Workplane("XY").workplane(offset=floor_out + 2.0).center(x, y).circle(1.6)
-             .extrude(10.0).rotate((x, y, floor_out + 2.0), (x + 1, y, floor_out + 2.0), -12))
+             .extrude(10.0).rotate((x, y, floor_out + 2.0), (x, y + 1, floor_out + 2.0), -12))
     return bush.union(nut).union(body).union(lugs), lever
 
 
 def power_toggle():
-    x, z = p.PWR_X, p.PWR_Z
-    floor_out = Y_BOT_O + p.PWR_WELL[2]
-    floor_in = floor_out + p.WALL
-    wp = cq.Workplane("XZ")
-    bush = cq.Workplane("XZ").workplane(offset=-floor_out + 2.0).center(x, z).circle(3.175).extrude(-(-floor_out + 2.0 - -floor_in))
-    bush = _ycyl(6.35, floor_out - 2.0, floor_in, x, z)
-    nut = _ycyl(10.0, floor_in, floor_in + 1.5, x, z)
-    body = _box(x - 3.9, floor_in + 1.5, z - 6.5, x + 3.9, floor_in + 11.5, z + 6.5)
-    lugs = _box(x - 2.5, floor_in + 11.5, z - 5, x + 2.5, floor_in + 16.0, z + 5)
-    lever = _ycyl(3.2, floor_out - 2.0 - 8.0, floor_out - 2.0, x, z)
+    """Same toggle, in the +X end wall, axis along X."""
+    y, z = p.PWR_Y, p.PWR_Z
+    floor_out = X1_O - p.PWR_WELL[2]
+    floor_in = floor_out - p.WALL
+    bush = _xcyl(6.35, floor_in, floor_out + 2.0, y, z)
+    nut = _xcyl(10.0, floor_in - 1.5, floor_in, y, z)
+    body = _box(floor_in - 11.5, y - 3.9, z - 6.5, floor_in - 1.5, y + 3.9, z + 6.5)
+    lugs = _box(floor_in - 16.0, y - 2.5, z - 5, floor_in - 11.5, y + 2.5, z + 5)
+    lever = _xcyl(3.2, floor_out + 2.0, floor_out + 10.0, y, z)
     return bush.union(nut).union(body).union(lugs), lever
 
 
@@ -134,15 +132,15 @@ def _xcyl(d, x0, x1, y, z):
 
 def sma():
     """Bulkhead SMA jack: threaded body through the left wall, nut inside,
-    IPEX pigtail exit; outside, a 90-deg swivel whip pointing up."""
+    IPEX pigtail exit; outside, the whip stands straight up as held."""
     y, z = p.SMA_Y, p.SMA_Z
     xi = -p.IN_X
     body = _xcyl(6.35, -XO - 7.5, xi + 4.0, y, z)
     nut_in = _xcyl(9.0, xi, xi + 2.0, y, z)
     back = _xcyl(5.0, xi + 4.0, xi + 9.0, y, z)
-    whip_knuckle = _xcyl(10.0, -XO - 20.0, -XO - 7.5, y, z)
-    whip = (cq.Workplane("XZ").workplane(offset=-(y + 4)).center(-XO - 14.0, z).circle(5.0).extrude(-60.0))
-    return body.union(nut_in).union(back), whip_knuckle.union(whip)
+    # whip straight out of the top face as held (-X)
+    whip = _xcyl(8.0, -XO - 20.0, -XO - 7.5, y, z).union(_xcyl(10.0, -XO - 80.0, -XO - 20.0, y, z))
+    return body.union(nut_in).union(back), whip
 
 
 def light_pipe():
