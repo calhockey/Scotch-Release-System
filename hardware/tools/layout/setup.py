@@ -1,5 +1,6 @@
 import pcbnew
 mm=pcbnew.FromMM; V=lambda x,y: pcbnew.VECTOR2I(mm(x),mm(y))
+HOLES=[(104.0,178.0),(148.5,145.5),(104.0,154.0),(147.6,180.1)]
 def run(b,X0,Y0,W,H):
     b.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER); b.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_POWER)
     b.SetLayerName(pcbnew.In1_Cu,'In1.Cu'); b.SetLayerName(pcbnew.In2_Cu,'In2.Cu')
@@ -29,6 +30,12 @@ def run(b,X0,Y0,W,H):
         z.SetZoneName(name)
         b.Add(z); return z
     bd=rect(X0,Y0,X0+W,Y0+H)
+    import math
+    for f in [f for f in b.GetFootprints() if f.GetReference().startswith('H')]: b.Remove(f)
+    for i,(hx,hy) in enumerate(HOLES,1):
+        h=pcbnew.FootprintLoad('/usr/share/kicad/footprints/MountingHole.pretty','MountingHole_3.2mm_M3')
+        h.SetReference('H%d'%i); h.SetValue('M3'); h.SetPosition(V(hx,hy)); h.Reference().SetVisible(False); b.Add(h)
+        zone(None,[pcbnew.F_Cu,pcbnew.B_Cu],[V(hx+3.6*math.cos(a*math.pi/12),hy+3.6*math.sin(a*math.pi/12)) for a in range(24)],rule='tv',name='boss_H%d'%i)
     allcu=[pcbnew.F_Cu,pcbnew.In1_Cu,pcbnew.In2_Cu,pcbnew.B_Cu]
     e=0.55
     for r in ((X0,Y0,X0+W,Y0+e),(X0,Y0+H-e,X0+W,Y0+H),(X0,Y0,X0+e,Y0+H),(X0+W-e,Y0,X0+W,Y0+H)):
@@ -46,9 +53,11 @@ def run(b,X0,Y0,W,H):
     # TPS63802 quiet ground island (AGND + FB) - no top pour
     u3=fp['U3'].GetPosition(); ux,uy=pcbnew.ToMM(u3.x),pcbnew.ToMM(u3.y)
     zone(None,[pcbnew.F_Cu],rect(ux-5.0,uy-1.3,ux-0.55,uy+2.6),rule='z',name='TPS63802_AGND')
-    for ref,num in (('R3','1'),('U3','3'),('U3','2')):
+    for ref,num in (('R3','1'),('U3','3'),('U3','2'),('U3','8')):
         for p in fp[ref].Pads():
             if p.GetNumber()==num: p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_NONE)
+    for p in fp['J2'].Pads():
+        if p.GetNumber()=='SH': p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     def pad(ref,num):
         for p in fp[ref].Pads():
             if p.GetNumber()==num: return p
@@ -81,7 +90,7 @@ def run(b,X0,Y0,W,H):
     for n in ('8','17'):
         q=P('J1',n); via(off(q,0,1.45),'GND',0.45,0.2); tr([q,off(q,0,1.45)],0.2,'GND')
     ux,uy=pcbnew.ToMM(fp['U2'].GetPosition().x),pcbnew.ToMM(fp['U2'].GetPosition().y)
-    keep=[(ux-9.4,uy-5.9,ux+9.4,uy+5.9),(X0,Y0,X0+W,Y0+6.3)]
+    keep=[(ux-9.4,uy-5.9,ux+9.4,uy+5.9),(X0,Y0,X0+W,Y0+6.3)]+[(hx-3.7,hy-3.7,hx+3.7,hy+3.7) for hx,hy in HOLES]
     # ESP32 exposed pad: 4 thermal vias
     c=fp['U1'].GetPosition(); cx,cy=pcbnew.ToMM(c.x),pcbnew.ToMM(c.y)
     for dx,dy in ((-2.2,1.76),(-0.8,1.76),(-2.2,3.16),(-0.8,3.16)):

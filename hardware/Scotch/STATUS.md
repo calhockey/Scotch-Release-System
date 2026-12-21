@@ -81,10 +81,9 @@ Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) sta
 - USB detect added: VBUS - R30 100 k - USB_DET (IO5) - R31 150 k - GND. 4.5-5.5 V VBUS gives 2.7-3.3 V, above the ESP32 VIH of 0.75 x VDD. Testable with a multimeter: about 3.0 V at R31 with USB in, 0 V without. Adds 20 uA load on VBUS only.
 
 ## Still to do
-- Mounting holes for the enclosure: not placed yet. The top 6 mm is the antenna strip and the bottom corners hold J2/J5, so pick hole spots with the enclosure (plastic screws if within 15 mm of the antenna).
 - After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29, TP1-TP3, R30/R31 (USB detect), TP4-TP11, R32/R33 and C26.
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
-- Layout: first pass done 2026-12-21 (see below). Review it in KiCad, then mounting holes once the enclosure is drawn.
+- Layout: first pass done 2026-12-21, USB moved and mounting holes added the same day (see below). Review it in KiCad.
 - Receiver project: copy this one, swap the e-paper/ARM/FIRE for the solenoid driver on IO6 (+ flyback, bulk) and latch switch on IO5 (move USB_DET to IO48 or IO2 on the receiver).
 
 ## Enclosure notes for the e-paper (2026-12-21)
@@ -109,7 +108,9 @@ Placed from scratch, autorouted with Freerouting 1.9, then checked with KiCad 10
 - **E22:** no tracks or vias under the module on any layer; F.Cu GND pour and In1 GND under it, In2 3V3 plane cut out under it. IPEX is at the top-left corner of the module. C8/C9 + R32 at the 3V3_RF pin.
 - **TPS63802 (TI SLVSEU9D layout guide):** C4 VIN, L1 and C5 VOUT within 2 mm of the pins, hand-routed. Quiet ground: R3 (FB bottom) runs to AGND pin 3, pin 3 to GND pin 2 and to the centre GND pin 8 with one via there; R3 pad 1 and pins 2/3 have no pour connection and a no-pour area keeps the top pour off that island, so switching current can't flow through the FB reference (Hayes Ch 9 p77).
 - **Decoupling:** C2 100 nF + C3 22 uF at ESP32 pin 2, e-paper caps in a row above J1, every GND/3V3 pad has its own via into the planes (Hayes Ch 10 p85-87). 102 GND stitching vias tie the outer pours to In1.
-- **USB:** USBLC6 (U5) 5 mm from J2, R26/R27 at the ESP32 pins. The pair runs up the left edge over solid GND and is long: D+ 86 mm, D- 80 mm. That is still under the critical length for full-speed USB (4 ns edges, about 110 mm by Hayes eq 14.1 p116), and R26/R27 can become 22-33R if edges ring.
+- **USB (moved 2026-12-21, Cal chose to shorten the pair):** J2 is on the LEFT edge, centred at y 121.8, opening facing -X, right beside the ESP32 USB pins. U5 USBLC6 sits between J2 and R26/R27. Pair is now D+ 17.5 mm, D- 21 mm in total (was 80-86 mm with J2 on the bottom edge), well under the FS USB critical length (Hayes eq 14.1 p116). VBUS now runs about 115 mm down the left side at 0.4 mm to the charger.
 - **ESD:** BAV99 clamps D5/D6 + R16/R18 next to J3 (Hayes Fig 5.6 p33); R17/R19 + C13/C14 filters at the ESP32 pins.
-- **Assumed mechanics (check with the enclosure):** e-paper glass sits over the middle of the board with the FPC tail folding back into J1 (opening faces the bottom edge); USB-C on the bottom edge; ARM/FIRE (J3), power switch (J6) and battery (J5) on cables.
+- **Mounting holes (agreed with the housing thread, PR 13):** 4 x M3 (3.2 mm NPTH) with a 7.2 mm no-track/no-via circle on F.Cu and B.Cu for the bosses: H1 (104.0, 178.0), H2 (148.5, 145.5), H3 (104.0, 154.0), H4 (147.6, 180.1). They are PCB-only footprints (not in the schematic): leave "Delete footprints with no symbols" unticked when updating from the schematic. To make room, J5 moved to (139.6, 180.5), C26, TP8 and TP11 moved, and D5/D6/R16/R18 shifted 2 mm left.
+- **Battery sense:** R12 (V_BATT side of the 1M/1M divider) moved next to the battery path at (133.4, 177.1); R13 and C12 stay at the ESP32 ADC pin, so the long BATT_ADC trace (about 93 mm) is held low-impedance by C12 at the pin end.
+- **Assumed mechanics (check with the enclosure):** e-paper glass sits about 4 mm over the middle of the board with the FPC tail folding back into J1 (opening faces the bottom edge); ARM/FIRE (J3), power switch (J6) and battery (J5) on cables.
 - **Still to check by eye:** J1 contact side vs the panel tail; silk (33 small refs hidden where they would sit on pads; they are still on F.Fab); 3D models for the stock parts load on the Mac (not in the container).

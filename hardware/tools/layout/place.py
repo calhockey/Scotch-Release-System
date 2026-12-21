@@ -1,6 +1,6 @@
 import pcbnew,sys,json
 P=json.load(open('/s/lay/pos.json'))
-b=pcbnew.LoadBoard('/w/Scotch.kicad_pcb')
+b=pcbnew.LoadBoard('/s/lay/src/Scotch.kicad_pcb')
 mm=pcbnew.FromMM; V=lambda x,y: pcbnew.VECTOR2I(mm(x),mm(y))
 b.SetCopperLayerCount(4)
 for f in b.GetFootprints():
