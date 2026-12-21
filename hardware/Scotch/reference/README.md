@@ -1,6 +1,6 @@
 # Reference documents
 
-Datasheets for the parts on the Scotch custom board, plus the course notes the design cites. The master copy also lives in the project files; add new datasheets to both.
+Datasheets for the parts on the Scotch custom boards (transmitter here, receiver in `../../Receiver`), plus the course notes the design cites. The master copy also lives in the project files; add new datasheets to both.
 
 | File | Covers | Used for |
 |---|---|---|
@@ -18,8 +18,11 @@ Datasheets for the parts on the Scotch custom board, plus the course notes the d
 | `1N5819HW_Diodes_Schottky_datasheet.pdf` | Diodes Inc 1N5819HW (1 A, 40 V, SOD-123) | Former VBUS Schottky, replaced 2026-12-21 because of reverse leakage (10-50 uA at 4 V, 25 C) |
 | `STPS1H100_ST_Schottky_datasheet.pdf` | ST STPS1H100A (1 A, 100 V, SMA) | D2, VBUS to V_SYS power-path Schottky. IR max 4 uA at 100 V, 25 C |
 | `Si1308EDL_Vishay_N-FET_datasheet.pdf` | Vishay Si1308EDL (SC-70) | E-paper boost MOSFET. Rated 30 V V_DS, ±12 V V_GS |
-| `MBR0530_onsemi_Schottky_datasheet.pdf` | onsemi MBR0530 | E-paper boost Schottky diodes |
-| `BAV99_onsemi_dual_diode_datasheet.pdf` | onsemi BAV99L (SOT-23) | ARM/FIRE input clamps (Hayes Fig 5.6). Pin 1 anode, 2 cathode, 3 common |
+| `MBR0530_onsemi_Schottky_datasheet.pdf` | onsemi MBR0530 | E-paper boost Schottky diodes; receiver boost rectifier D7 |
+| `BAV99_onsemi_dual_diode_datasheet.pdf` | onsemi BAV99L (SOT-23) | ARM/FIRE input clamps, receiver latch input clamp (Hayes Fig 5.6). Pin 1 anode, 2 cathode, 3 common |
+| `TPS61040_TI_boost_datasheet.pdf` | TI TPS61040 (SLVS413L) | Receiver: 20 V solenoid boost U7. Fig 7-1 values, eq 5 FB divider, Table 7-2/7-3 parts |
+| `TPS22917_TI_load_switch_datasheet.pdf` | TI TPS22917 (SLVSDW8B) | Receiver: U6 soft-start switch in front of the boost. CT slew (eq 5-6), QOD |
+| `DMN3404L_Diodes_N-FET_datasheet.pdf` | Diodes Inc DMN3404L (DS31787) | Receiver: Q2 solenoid switch. 30 V, 82 mOhm at VGS 3 V |
 | `TLV775_TI_LDO_datasheet.pdf` | TI TLV775 LDO | Compared against the TPS63802; not on the board |
 
 ## Still to add
