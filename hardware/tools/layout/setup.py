@@ -49,7 +49,6 @@ def run(b,X0,Y0,W,H):
     c=fp['U2'].GetPosition(); 
     ex=(pcbnew.ToMM(c.x),pcbnew.ToMM(c.y))
     zone(None,[pcbnew.F_Cu,pcbnew.B_Cu,pcbnew.In1_Cu,pcbnew.In2_Cu],rect(ex[0]-9.4,ex[1]-5.9,ex[0]+9.4,ex[1]+5.9),rule='tv',name='E22_keepout')
-    zone(None,[pcbnew.In2_Cu],rect(ex[0]-10.3,ex[1]-7.0,ex[0]+10.3,ex[1]+7.0),rule='z',name='E22_no_3V3')
     # TPS63802 quiet ground island (AGND + FB) - no top pour
     u3=fp['U3'].GetPosition(); ux,uy=pcbnew.ToMM(u3.x),pcbnew.ToMM(u3.y)
     zone(None,[pcbnew.F_Cu],rect(ux-5.0,uy-1.3,ux-0.55,uy+2.6),rule='z',name='TPS63802_AGND')
