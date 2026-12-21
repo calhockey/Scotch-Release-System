@@ -109,17 +109,18 @@ def arm_toggle():
     return bush.union(nut).union(body).union(lugs), lever
 
 
-def power_toggle():
-    """Same toggle, in the +X end wall, axis along X."""
+def power_rocker():
+    """Snap-in mini rocker in the +X end wall: body inside, bezel + rocker outside."""
     y, z = p.PWR_Y, p.PWR_Z
-    floor_out = X1_O - p.PWR_WELL[2]
-    floor_in = floor_out - p.WALL
-    bush = _xcyl(6.35, floor_in, floor_out + 2.0, y, z)
-    nut = _xcyl(10.0, floor_in - 1.5, floor_in, y, z)
-    body = _box(floor_in - 11.5, y - 3.9, z - 6.5, floor_in - 1.5, y + 3.9, z + 6.5)
-    lugs = _box(floor_in - 16.0, y - 2.5, z - 5, floor_in - 11.5, y + 2.5, z + 5)
-    lever = _xcyl(3.2, floor_out + 2.0, floor_out + 10.0, y, z)
-    return bush.union(nut).union(body).union(lugs), lever
+    fy_, fz_, fd = p.PWR_FLANGE
+    x_out = X1_O - fd                     # recess floor (outer face of the panel)
+    x_in = x_out - p.PWR_PANEL
+    by, bz, bd = p.PWR_BODY
+    body = _box(x_in - bd, y - by / 2, z - bz / 2, x_in, y + by / 2, z + bz / 2)
+    bezel = _box(x_out, y - (fy_ - 0.6) / 2, z - (fz_ - 0.6) / 2, x_out + 1.2, y + (fy_ - 0.6) / 2, z + (fz_ - 0.6) / 2)
+    rocker = (_box(x_out + 1.2, y - 8.0, z - 5.0, x_out + 3.0, y + 8.0, z + 5.0)
+              .rotate((x_out + 1.2, y, z), (x_out + 1.2, y, z + 1), 8))
+    return body, bezel.union(rocker)
 
 
 def _ycyl(d, y0, y1, x, z):
@@ -160,8 +161,8 @@ def parts():
     out += [("fire_button_body", fb, SILVER), ("fire_button_cap", fc, RED)]
     ab, al = arm_toggle()
     out += [("arm_toggle_body", ab, SILVER), ("arm_toggle_lever", al, SILVER)]
-    pb, pl = power_toggle()
-    out += [("power_toggle_body", pb, SILVER), ("power_toggle_lever", pl, SILVER)]
+    pb, pl = power_rocker()
+    out += [("power_rocker_body", pb, SILVER), ("power_rocker_cap", pl, SILVER)]
     sb, sw = sma()
     out += [("sma_bulkhead", sb, GOLD), ("antenna_915MHz", sw, BLACK)]
     out.append(("light_pipe", light_pipe(), (0.85, 0.95, 1.0)))

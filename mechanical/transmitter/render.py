@@ -43,7 +43,7 @@ def main():
     zf = p.Z_FRONT_OUT
 
     closed = [("shell", shell, ex.ASA, 1.0), ("lid", lid, ex.ASA_LID, 1.0), win, bung] + \
-        [q for q in inside if q[0] in ("fire_button_cap", "arm_toggle_lever", "power_toggle_lever",
+        [q for q in inside if q[0] in ("fire_button_cap", "arm_toggle_lever", "power_rocker_cap",
                                        "antenna_915MHz", "sma_bulkhead", "light_pipe", "epaper_active_area")]
     render(closed, os.path.join(RENDERS, "front_iso.png"), view=(-30, 25),
            title=f"Transmitter, landscape, {W:.0f} x {H:.0f} x {D:.0f} mm (without the whip), ASA shell",
@@ -55,10 +55,10 @@ def main():
                    ("SMA, 915 MHz whip", (-hs.XO - 30, p.SMA_Y, p.SMA_Z)),
                    ("USB-C + bung", (-hs.XO, p.USB_Y, p.USB_Z)),
                    ("ESP32 antenna end: plastic only", (-10, hs.Y_TOP_O, zf - 4))])
-    render(closed, os.path.join(RENDERS, "back_iso.png"), view=(-150, 20),
-           title="Back: lid with gasket, 6 x M3 countersunk, power toggle in the bottom end",
+    render(closed, os.path.join(RENDERS, "back_iso.png"), view=(-150, -28),
+           title="Back: lid with gasket, 6 x M3 countersunk, power rocker in the bottom face",
            labels=[("USB-C + TPU bung", (-hs.XO, p.USB_Y, p.USB_Z)),
-                   ("POWER toggle (recessed)", (hs.X1_O, p.PWR_Y, p.PWR_Z)),
+                   ("POWER rocker", (hs.X1_O, p.PWR_Y, p.PWR_Z)),
                    ("lanyard hole", (*p.LANYARD_XY, p.Z_BACK_OUT))])
 
     # shell with the lid off, from the back, and the lid's inside
@@ -81,7 +81,7 @@ def main():
 
     # inside the shell, from the back, PCB out
     render([("shell", shell, ex.ASA, 1.0), win, ("inserts", _v(hs.inserts()), ex.BRASS, 1.0)] +
-           [q for q in inside if q[0].startswith(("fire_button_body", "arm_toggle_body", "power_toggle_body", "sma_bulkhead", "light_pipe"))],
+           [q for q in inside if q[0].startswith(("fire_button_body", "arm_toggle_body", "power_rocker_body", "sma_bulkhead", "light_pipe"))],
            os.path.join(RENDERS, "shell_inside.png"), view=(180, 10), size=(1600, 1300),
            title="Shell from the back, PCB out: bosses, e-paper light tunnel, wells",
            labels=[("PCB boss + insert", (p.HOLES[1][0], p.HOLES[1][1], 0)),
@@ -135,7 +135,7 @@ def main():
            title="Section through the middle, seen from the right end (front face on the left)",
            labels=[("UV PC window", (6, 0, zf)), ("e-paper", (-10, 0, p.EPD_Z + 1)),
                    ("PCB", (-22, 0, -0.8)), ("LiPo", (5, 0, -6)), ("lid + gasket", (20, 0, p.Z_BACK_OUT + 1)),
-                   ("SMA", (-hs.XO, 0, p.SMA_Z)), ("POWER toggle", (hs.X1_O - 4, 0, p.PWR_Z)),
+                   ("SMA", (-hs.XO, 0, p.SMA_Z)), ("POWER rocker", (hs.X1_O - 4, 0, p.PWR_Z)),
                    ("ARM/FIRE deck", (p.DECK_CX, 0, p.Z_FRONT_IN))])
 
 

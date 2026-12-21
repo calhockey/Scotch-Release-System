@@ -104,11 +104,12 @@ def shell():
     f_floor_in = zf - p.FIRE_WELL_DEPTH - p.FRONT_T
     s = s.union(_cyl(p.FIRE_WELL_D + 4, f_floor_in, zf_in + 0.5, fx, fy))
 
-    # --- POWER toggle well in the +X end wall ------------------------------
-    pw, ph, pd = p.PWR_WELL
-    x_floor_in = X1_O - pd - p.WALL
-    s = s.union(_box(x_floor_in, p.PWR_Y - pw / 2 - 2, p.PWR_Z - ph / 2 - 2,
-                     p.IN_X1 + 0.5, p.PWR_Y + pw / 2 + 2, p.PWR_Z + ph / 2 + 2))
+    # --- POWER rocker: pad inside the +X end wall so the recess leaves a
+    # snap-clip panel of PWR_PANEL ----------------------------------------
+    fy_, fz_, fd = p.PWR_FLANGE
+    x_panel_in = X1_O - fd - p.PWR_PANEL
+    s = s.union(_box(x_panel_in, p.PWR_Y - fy_ / 2 - 2.5, p.PWR_Z - fz_ / 2 - 2.5,
+                     p.IN_X1 + 0.5, p.PWR_Y + fy_ / 2 + 2.5, p.PWR_Z + fz_ / 2 + 2.5))
 
     # ================= cuts =================================================
     # window pocket + aperture + tunnel bore
@@ -135,11 +136,12 @@ def shell():
     s = s.cut(_cyl(p.FIRE_WELL_D, zf - p.FIRE_WELL_DEPTH, zf + 1, fx, fy))
     s = s.cut(_cyl(p.FIRE_HOLE, f_floor_in - 1, zf, fx, fy))
 
-    # POWER well + bushing hole along Y
-    s = s.cut(_box(X1_O - pd, p.PWR_Y - pw / 2, p.PWR_Z - ph / 2,
-                   X1_O + 1, p.PWR_Y + pw / 2, p.PWR_Z + ph / 2).edges("|X").fillet(2.0))
-    s = s.cut(cq.Workplane("YZ").workplane(offset=x_floor_in - 1).center(p.PWR_Y, p.PWR_Z)
-              .circle(p.TOGGLE_HOLE / 2).extrude(p.WALL + 2))
+    # POWER rocker: bezel recess + rectangular snap-in cutout
+    s = s.cut(_box(X1_O - fd, p.PWR_Y - fy_ / 2, p.PWR_Z - fz_ / 2,
+                   X1_O + 1, p.PWR_Y + fy_ / 2, p.PWR_Z + fz_ / 2).edges("|X").fillet(1.0))
+    cy_, cz_ = p.PWR_CUT
+    s = s.cut(_box(x_panel_in - 1, p.PWR_Y - cy_ / 2, p.PWR_Z - cz_ / 2,
+                   X1_O, p.PWR_Y + cy_ / 2, p.PWR_Z + cz_ / 2))
 
     # USB-C opening (stadium) through the side wall
     uw, uh = p.USB_OPEN

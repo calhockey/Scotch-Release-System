@@ -94,8 +94,14 @@ FIRE_HOLE = 12.2
 ARM_WELL = (20.0, 11.0, 4.0)  # x, y, depth of the lever slot (lever throws along X = up/down as held)
 ARM_KEY = (-6.0, 0.0)         # anti-rotation hole offset from the bushing
 FIRE_WELL_D, FIRE_WELL_DEPTH = 21.0, 3.0
-PWR_Y, PWR_Z = 0.0, 0.5       # in the +X end wall (bottom face as held), between ARM and FIRE
-PWR_WELL = (12.0, 9.0, 4.0)   # w (y), h (z), depth (x) pocket
+# POWER: snap-in mini rocker (Cal, 2026-12-22: "a simple rocker"), sealed
+# IP65 type with a 19.2 x 12.9 mm cutout (KCD11 size), in the +X end wall
+# (bottom face as held), between ARM and FIRE, rocking left/right as held.
+PWR_Y, PWR_Z = 0.0, 0.5
+PWR_CUT = (19.4, 13.1)        # y, z: panel cutout
+PWR_FLANGE = (22.0, 16.0, 1.5)  # y, z, depth of the recess the bezel sits in (keeps it near flush)
+PWR_PANEL = 1.8               # wall left for the snap clips (most want 0.8-2.5 mm)
+PWR_BODY = (18.8, 12.6, 18.0) # body behind the panel incl. tabs (check your switch)
 
 # --- Ports ------------------------------------------------------------------
 # USB-C on the LEFT edge, high, next to the ESP32 USB pins (layout thread
