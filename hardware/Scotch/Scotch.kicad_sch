@@ -8640,7 +8640,7 @@
 	)
 	(wire
 		(pts
-			(xy 373.38 163.83) (xy 368.3 163.83)
+			(xy 373.38 163.83) (xy 353.06 163.83)
 		)
 		(stroke
 			(width 0)
@@ -19019,7 +19019,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 368.3 163.83 270)
+		(at 353.06 163.83 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19029,7 +19029,7 @@
 		(dnp no)
 		(uuid "90715319-2749-4793-9c26-c92ab738b62a")
 		(property "Reference" "#PWR052"
-			(at 368.3 163.83 0)
+			(at 353.06 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19040,7 +19040,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 363.47 162.56 90)
+			(at 348.23 163.83 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19050,7 +19050,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 368.3 163.83 0)
+			(at 353.06 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19061,7 +19061,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 368.3 163.83 0)
+			(at 353.06 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19072,7 +19072,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 368.3 163.83 0)
+			(at 353.06 163.83 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25491,7 +25491,7 @@
 	)
 	(text "3V3 UART adapter: TP1 to its RX, TP2 to its TX, TP3 to GND."
 		(exclude_from_sim yes)
-		(at 368.3 241.3 0)
+		(at 368.3 245.11 0)
 		(effects
 			(font
 				(size 1.27 1.27)
