@@ -100,8 +100,9 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 | 1 | FIRE button | 12 mm IP67 momentary, panel ≤ 3 mm, body ≤ 20 mm behind the panel, red cap |
 | 1 | ARM toggle | sub-mini SPST/SPDT toggle, 1/4" (6.35 mm) bushing, sealed with a rubber boot (IP67), body ≤ 8 × 13 × 16 mm behind the panel. Anti-rotation tab goes in the 2.6 mm hole above the bushing |
 | 1 | POWER toggle | same toggle as ARM |
-| 1 | SMA bulkhead | SMA female bulkhead with O-ring + U.FL/IPEX pigtail (1.13 mm coax, about 50 mm) |
-| 1 | Antenna | 915 MHz SMA male whip, 90° swivel, 2-3 dBi |
+| 1 | Pigtail + SMA bulkhead | Taoglas CAB.011: U.FL (I-PEX MHF I) to SMA female rear-mount bulkhead, 95 mm of 1.13 mm coax, brass nut and washer. 1/4-36 UNS thread in the 6.5 mm D-flat hole (5.8 mm across the flat), 2.5 mm wall |
+| 1 | O-ring | nitrile, about 6 mm ID × 1.5 mm, on the outside under the SMA's outer nut/antenna (not supplied with the CAB.011) |
+| 1 | Antenna | Taoglas TI.92.2113: 915 MHz half-wave dipole, SMA male, hinged, 198 mm long, 13 mm base, 22.5 g. Stands straight up from the top face |
 | 1 | Light pipe | 3 mm clear PC or acrylic rod, 13 mm |
 | — | Foam | 0.5 mm foam ring (e-paper), 1 mm foam (battery), small foam pads |
 | 1 | Silica gel | 1 g sachet |
@@ -127,5 +128,5 @@ Clearance check against the PR 12 layout (7111e9c): no part intersects the shell
 
 - Check the switches you buy against the body limits in the BOM before printing.
 - Mated JST heights are estimates (10.5 mm PH, 8 mm ZH). If your plugs and wires need more room, raise `FRONT_CLR`.
-- USB-C sits 20 mm from the SMA on the top face. A fat cable plug can touch the whip's base, so use a slim plug or a swivel whip.
+- USB-C sits 20 mm from the SMA on the top face. The whip's 13 mm hinge base leaves about 7 mm to the edge of the USB opening, so a fat cable overmold can touch it. Use a slim plug, or fold the whip away while charging.
 - BOOT/RESET (SW1/SW2) are inside and face the front, so they can only be reached with the board out. Flashing over native USB doesn't need them.
