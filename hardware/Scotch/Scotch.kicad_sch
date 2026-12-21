@@ -25613,7 +25613,7 @@
 		)
 	)
 	(label "3V3_RF"
-		(at 171.45 38.1 90)
+		(at 171.45 38.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -25624,7 +25624,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 176.53 38.1 90)
+		(at 184.15 38.1 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25634,7 +25634,7 @@
 		(dnp no)
 		(uuid "d73dbf10-9200-47a0-8195-1b874f6daa32")
 		(property "Reference" "R32"
-			(at 176.53 34.29 0)
+			(at 184.15 34.29 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25644,7 +25644,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 176.53 41.91 0)
+			(at 184.15 41.91 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25654,7 +25654,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 176.53 38.1 0)
+			(at 184.15 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25665,7 +25665,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 176.53 38.1 0)
+			(at 184.15 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25676,7 +25676,7 @@
 			)
 		)
 		(property "Description" "E22 supply link, 0R. Lift it and put a multimeter (mA range) across the pads to read the radio current on its own"
-			(at 176.53 38.1 0)
+			(at 184.15 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25687,7 +25687,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 176.53 38.1 0)
+			(at 184.15 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25698,7 +25698,7 @@
 			)
 		)
 		(property "MPN" "RC0805JR-070RL"
-			(at 176.53 38.1 0)
+			(at 184.15 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25725,7 +25725,7 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 38.1) (xy 181.61 38.1)
+			(xy 186.69 38.1) (xy 189.23 38.1)
 		)
 		(stroke
 			(width 0)
@@ -25735,7 +25735,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 181.61 38.1 270)
+		(at 189.23 38.1 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25745,7 +25745,7 @@
 		(dnp no)
 		(uuid "5ab49a90-46a4-4a6f-9316-564859a5ffe2")
 		(property "Reference" "#PWR077"
-			(at 181.61 38.1 0)
+			(at 189.23 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25756,7 +25756,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 185.42 38.1 0)
+			(at 193.04 38.1 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25766,7 +25766,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 181.61 38.1 0)
+			(at 189.23 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25777,7 +25777,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 181.61 38.1 0)
+			(at 189.23 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25788,7 +25788,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 181.61 38.1 0)
+			(at 189.23 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25812,7 +25812,7 @@
 	)
 	(wire
 		(pts
-			(xy 171.45 38.1) (xy 173.99 38.1)
+			(xy 171.45 38.1) (xy 181.61 38.1)
 		)
 		(stroke
 			(width 0)
@@ -25882,7 +25882,7 @@
 		(dnp no)
 		(uuid "025582c3-0398-43be-a8d6-b8186612692b")
 		(property "Reference" "R33"
-			(at 322.58 209.55 0)
+			(at 322.58 209.55 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25892,7 +25892,7 @@
 			)
 		)
 		(property "Value" "0"
-			(at 322.58 217.17 0)
+			(at 322.58 217.17 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
