@@ -14,7 +14,8 @@ Datasheets for the parts on the Scotch custom board, plus the course notes the d
 | `USBLC6-2_ST_USB_ESD_datasheet.pdf` | ST USBLC6-2SC6 | USB ESD protection at the connector |
 | `USB4105_GCT_USB-C_receptacle_drawing.pdf` | GCT USB4105-GF-A | USB-C receptacle footprint and drawing |
 | `DMG2305UX_Diodes_P-FET_datasheet.pdf` | Diodes Inc DMG2305UX | Power-path P-FET. Rated −20 V V_DS, ±8 V V_GS, so fine on a 1S cell and 5 V VBUS |
-| `1N5819HW_Diodes_Schottky_datasheet.pdf` | Diodes Inc 1N5819HW (1 A, 40 V, SOD-123) | VBUS Schottky; an equivalent of the B5819W / SS14 in the schematic notes |
+| `1N5819HW_Diodes_Schottky_datasheet.pdf` | Diodes Inc 1N5819HW (1 A, 40 V, SOD-123) | Former VBUS Schottky, replaced 2026-12-21 because of reverse leakage (10-50 uA at 4 V, 25 C) |
+| `STPS1H100_ST_Schottky_datasheet.pdf` | ST STPS1H100A (1 A, 100 V, SMA) | D2, VBUS to V_SYS power-path Schottky. IR max 4 uA at 100 V, 25 C |
 | `Si1308EDL_Vishay_N-FET_datasheet.pdf` | Vishay Si1308EDL (SC-70) | E-paper boost MOSFET. Rated 30 V V_DS, ±12 V V_GS |
 | `MBR0530_onsemi_Schottky_datasheet.pdf` | onsemi MBR0530 | E-paper boost Schottky diodes |
 | `BAV99_onsemi_dual_diode_datasheet.pdf` | onsemi BAV99L (SOT-23) | ARM/FIRE input clamps (Hayes Fig 5.6). Pin 1 anode, 2 cathode, 3 common |

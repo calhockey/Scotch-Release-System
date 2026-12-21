@@ -10907,7 +10907,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 148.59 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -11426,7 +11426,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 22.86 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -12704,7 +12704,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 46.99 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -14134,7 +14134,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 246.38 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -14473,7 +14473,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 91.44 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -14869,7 +14869,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 220.98 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -15683,7 +15683,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 335.28 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -16154,7 +16154,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF/25V"
+		(property "Value" "1uF/50V"
 			(at 335.28 184.15 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16165,7 +16165,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 335.28 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -16176,7 +16176,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E105KA12D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71H105KA12L"
 			(at 335.28 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -16209,7 +16209,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "GRM21BR71H105KA12L"
 			(at 335.28 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -17496,7 +17496,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 59.69 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -18244,7 +18244,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "499k"
 			(at 159.51 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18266,7 +18266,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 157.48 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -18277,7 +18277,7 @@
 				)
 			)
 		)
-		(property "Description" "Holds EN low while the slide switch is between positions"
+		(property "Description" "Bottom of the EN divider: battery cutoff at 3.0 V, restart at 3.3 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
 			(at 157.48 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -18299,7 +18299,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "RC0603FR-07499KL"
 			(at 157.48 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -18623,7 +18623,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 148.59 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -18802,7 +18802,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 27.94 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -19188,7 +19188,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 52.07 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -19628,7 +19628,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 332.74 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -19911,7 +19911,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 146.05 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -19992,7 +19992,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF/25V"
+		(property "Value" "1uF/50V"
 			(at 355.6 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20003,7 +20003,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 353.06 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -20014,7 +20014,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E105KA12D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71H105KA12L"
 			(at 353.06 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -20047,7 +20047,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "GRM21BR71H105KA12L"
 			(at 353.06 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -20116,7 +20116,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 59.69 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -20219,7 +20219,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 233.68 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -20505,7 +20505,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 228.6 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -21591,7 +21591,7 @@
 				)
 			)
 		)
-		(property "Value" "1N5819HW"
+		(property "Value" "STPS1H100A"
 			(at 26.9875 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21601,7 +21601,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
+		(property "Footprint" "Diode_SMD:D_SMA"
 			(at 26.67 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -21612,7 +21612,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/1N5819HW.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps1h100.pdf"
 			(at 26.67 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -21623,7 +21623,7 @@
 				)
 			)
 		)
-		(property "Description" "Schottky diode"
+		(property "Description" "VBUS to V_SYS power-path Schottky. Low leakage (IR max 4 uA at 100 V, 25 C) so V_SYS does not leak back into VBUS and lift the Q1 gate or drain the cell. 1N5819HW leaked 10-50 uA at 4 V, 25 C"
 			(at 26.67 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -21634,7 +21634,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Inc"
+		(property "Manufacturer" "STMicroelectronics"
 			(at 26.67 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -21645,7 +21645,7 @@
 				)
 			)
 		)
-		(property "MPN" "1N5819HW-7"
+		(property "MPN" "STPS1H100A"
 			(at 26.67 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -21818,7 +21818,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 266.7 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -22151,7 +22151,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 251.46 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -22478,7 +22478,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 266.7 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -23197,7 +23197,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 320.04 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -23298,7 +23298,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 220.98 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23925,7 +23925,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1M"
 			(at 177.29 218.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23947,7 +23947,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 175.26 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -23958,7 +23958,7 @@
 				)
 			)
 		)
-		(property "Description" "Limits current if the switch wiring shorts to GND"
+		(property "Description" "Top of the EN divider (with R25) and current limit for the switch wiring. With R23 499k the TPS63802 EN threshold (1.1 V rising, 1.0 V falling) turns 3V3 on above 3.3 V and off below 3.0 V"
 			(at 175.26 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -23980,7 +23980,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "RC0603FR-071ML"
 			(at 175.26 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -24108,7 +24108,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
 			(at 165.1 224.79 0)
 			(hide yes)
 			(show_name no)
@@ -24383,7 +24383,7 @@
 		)
 		(uuid "56731fa3-5148-4cc0-b64b-c69fc0eaf365")
 	)
-	(text "J6 goes to a sealed SPST panel switch in the housing (IP67 toggle or rocker, any rating: it carries only uA).\nClosed: EN = V_SYS, on. Open: R23 pulls EN low, off (about 2-4 uA from the cell). USB charging works when off."
+	(text "J6 goes to a sealed SPST panel switch in the housing (IP67 toggle or rocker, any rating: it carries only uA).\nClosed: on above 3.3 V, off below 3.0 V (EN divider R24+R25 / R23). Open: R23 pulls EN low, off (about 2-4 uA from the cell). USB charging works when off."
 		(exclude_from_sim yes)
 		(at 167.64 243.84 0)
 		(effects

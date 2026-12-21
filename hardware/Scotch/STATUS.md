@@ -21,7 +21,7 @@ Sheet is now A3. ERC: see the latest run in PR 9.
 - TPS63802 buck-boost 3V3 from V_SYS; MCP73831 charger; load-sharing power path.
 - Power path fix (2026-12-21 review): Q1 DMG2305UX was drawn with S on V_BATT and D on V_SYS, so with USB in, V_SYS (~4.7 V) charged the cell through the body diode and bypassed the MCP73831. Now S = V_SYS, D = V_BATT, G = VBUS (symbol mirrored top to bottom). Pinout 1 = G, 2 = S, 3 = D per Diodes DMG2305UX datasheet.
 - Battery connector J5 (added 2026-12-21, was missing): JST-PH 2-pin B2B-PH-K, pin 1 = V_BATT, pin 2 = GND. 1S LiPo with its own protection PCB; there is no reverse-polarity protection, so check the lead order.
-- Power switch (Cal chose 2026-12-21: sealed panel switch, replaces the on-board PCM12 SW3): J6 JST-ZH 2-pin (B2B-ZR, deliberately not PH so it can't be swapped with the J5 battery lead) to a sealed SPST toggle/rocker in the housing. V_SYS -> R24 10k -> J6.1; J6.2 -> net PWR_SW -> R25 1k -> PWR_EN (TPS63802 EN); R23 1M pull-down and C25 10 nF at EN. Closed = on (about 4 uA through R23), open = off (about 2-4 uA from the cell: battery divider plus MCP73831 leakage). R24 limits current if the harness shorts; R25 + C25 per Hayes Fig 5.6 p33. USB charging works when off.
+- Power switch (Cal chose 2026-12-21: sealed panel switch, replaces the on-board PCM12 SW3): J6 JST-ZH 2-pin (B2B-ZR, deliberately not PH so it can't be swapped with the J5 battery lead) to a sealed SPST toggle/rocker in the housing. V_SYS -> R24 1M -> J6.1; J6.2 -> net PWR_SW -> R25 1k -> PWR_EN (TPS63802 EN); R23 499k pull-down and C25 10 nF at EN (low-battery cutoff 3.0 V off / 3.3 V on). Closed = on (about 2.5 uA through the divider), open = off (about 2-4 uA from the cell: battery divider plus MCP73831 leakage). R24 limits current if the harness shorts; R25 + C25 per Hayes Fig 5.6 p33. USB charging works when off.
 - BATT_ADC on IO1: R12/R13 1M 1% divider from V_BATT, C12 100 nF.
 - Status LEDs: IO38 -> 680R -> red APT1608SURCK, IO21 -> 680R -> green APT1608SGC, about 2 mA (Hayes Fig 6.16, eq 6.2 p45).
 - ARM (IO4) / FIRE (IO6): J3 JST-PH 3-pin (ARM_SW, FIRE_SW, GND). Each input has a 10k pull-up, BAV99 clamp to the rails at the connector, 1k series and 10 nF at the pin (Hayes Ch 5 Fig 5.6, p33).
@@ -31,7 +31,7 @@ Sheet is now A3. ERC: see the latest run in PR 9.
 - Spare GPIO header J4 (1x8 2.54 mm): 3V3, IO2, IO39, IO40, IO41, IO42, IO47, GND (nets SPARE_IOx). No ESD, internal use.
 
 ## Parts, footprints and 3D models (2026-12-21)
-Every part now has a footprint, a datasheet link and Manufacturer/MPN fields. Resistors are Yageo RC0603FR-07 (0603, 1%). Caps are Murata GRM: 0603 for up to 4.7 uF/25 V on the charger, 0805 for 10 uF, 22 uF and the 4.7 uF/25 V e-paper boost caps (DC bias). D2 is 1N5819HW-7 (SOD-323, 1 A).
+Every part now has a footprint, a datasheet link and Manufacturer/MPN fields. Resistors are Yageo RC0603FR-07 (0603, 1%). Caps are Murata GRM: 0603 for up to 4.7 uF/25 V on the charger, 0805 for 10 uF, 22 uF and the 4.7 uF/25 V e-paper boost caps (DC bias). D2 is STPS1H100A (SMA, 1 A, low leakage; was 1N5819HW-7, see audit below).
 3D models: stock footprints use KiCad's own models. Scotch library footprints got models: E22 (EasyEDA STEP in lib/3d), SOT-23 for DMG2305UX, SOT-23-5 for TLV755. Stand-ins (check fit in the 3D viewer): EVQPNF05M uses SW_SPST_EVQPE1, DFE201612E uses DFE201610P, TPS63802 VSON-HR-10 uses WSON-10 2x3 mm, Jushuo AFC07 FPC uses Hirose FH12-24S (offset 0.25 mm), NR3015 uses APV ANR3015. KiCad has no models for those parts.
 Datasheet links not fetched from here (proxy): Murata, Yageo, Kingbright, Taiyo Yuden, JST, Wurth, Panasonic.
 
@@ -46,9 +46,18 @@ Datasheet links not fetched from here (proxy): Murata, Yageo, Kingbright, Taiyo 
 The screen is not the big load; the ESP32 awake time is. Four hours awake is roughly 140-180 mAh.
 Cell (Cal, 2026-12-21): 1500 mAh 3.7 V 1S LiPo with protection PCB, same as the receivers. About 22-30 h always awake after 20% cold/ageing derating; days with firmware deep sleep on idle (wake on ARM/FIRE, RTC pins IO4/IO6). Charge at 450 mA (PROG 2.2k) takes about 3.5-4 h. MCP73831 has no thermistor input: do not charge below 0 C.
 
+## Audit 2026-12-21 (ERC 0 errors, 1 warning: Q2 library mismatch only)
+Checked every pinout and value against the datasheets in reference/ (ESP32-S3-WROOM-1, E22, TPS63802, MCP73831, USBLC6, DMG2305UX, Si1308EDL, BAV99, MBR0530, GDEM0154D67WT spec section 9, SSD1681). Strapping pins IO0 (pull-up), IO3/IO45/IO46 (floating) are fine; nothing above 3.3 V reaches a GPIO. Changes made:
+- D2 1N5819HW -> STPS1H100A. The 1N5819HW leaks 10 uA typ / 50 uA max at 4 V, 25 C and about 1 mA at 100 C (Diodes datasheet). With USB out that current flows from V_SYS back into VBUS and R8, draining the cell and lifting the Q1 gate when warm. STPS1H100A: IR max 4 uA even at 100 V. Costs about 0.2 V more forward drop from USB, which the buck-boost doesn't mind.
+- Low-battery cutoff: R24 10k -> 1M, R23 1M -> 499k. TPS63802 EN has a precise threshold (1.1 V rising, 1.0 V falling, SLVSEU9 9.3.2), so 3V3 now turns off below 3.0 V and back on above 3.3 V instead of running the cell down to the protection PCB.
+- C20 / C22 (VGL / VGH, about -20 V / +20 V) -> 1 uF 50 V X7R 0805, because a 25 V 0603 X5R keeps only a fraction of its capacitance at 20 V.
+- Yageo datasheet link (404) replaced with Mouser's copy.
+Not changed, for Cal to decide: UART0 test pads; charger heat (455 mA from 5 V is about 0.6-0.9 W in SOT-23-5, so the MCP73831 thermally folds back; PROG 3.3k would give 300 mA); reverse-polarity protection on J5.
+Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) stays no-connect; use an IPEX-to-bulkhead-SMA pigtail through the housing (Ebyte manual: antenna outside any metal case).
+
 ## Still to do
 - Mounting holes for the enclosure (add at layout).
-- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25 and the Q1 net change.
+- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints.
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
 - Optional: test pads on TXD0/RXD0.
 - Layout (see reminders below).
