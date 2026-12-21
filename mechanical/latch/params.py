@@ -20,12 +20,12 @@ TOGGLE_L = TAPE_W + 0.5 + 2 * 3.0 + 2 * (0.5 + THROAT_D - 0.2)  # tape in the mi
 LOOP_DROP = 22.0     # toggle centre to webbing centre
 
 # --- Housing stack (Z) -------------------------------------------------------
-BASE_T = 4.0          # PETG bulkhead: the catch and pawl pins bear in it
+BASE_T = 4.0          # ASA bulkhead: the catch and pawl pins bear in it
 GAP = 0.5
 CATCH_T = TAPE_W + 0.5 + 2 * 3.0   # plates sit OUTSIDE the tape and hold the toggle's bare ends
 CATCH_PLATE_T = 3.0      # twin 3 mm catch plates (cabinet-lock profile, doubled), 14 mm apart outside
 PAWL_T = 3.0             # pawl works on the rear catch plate only
-COVER_T = 4.0         # PETG front cover: other end of the pins
+COVER_T = 4.0         # ASA front cover: other end of the pins
 Z_CATCH = BASE_T + GAP
 Z_COVER = Z_CATCH + CATCH_T + GAP
 STACK_T = Z_COVER + COVER_T
@@ -38,26 +38,56 @@ BAR_Y_CLOSED = 0.0      # toggle centre level with the pivot when latched: the c
 HORN_R = 15.0           # the catch's lower horn reaches out further, so it wraps well under the toggle
 HORN_SPAN = 40.0        # deg below the slot centreline (latched pose) that gets the longer horn
 # catch return spring: small torsion spring round the catch pin, in a pocket in
-# the inner face of the front cover (clear of the throat). One leg in the cover,
-# the other in a hole in the front catch plate
+# the inner face of the front cover (clear of the throat). One leg in a hole in
+# the front catch plate; the other runs out through an arc slot in the cover.
+# Assembly: fit the cover with that leg at the free end of the slot, then push
+# it round the slot with pliers (winds the spring) and let it drop into the bay
+# at the end. To re-tension or service, lift it back out of the bay.
 CSPRING_R = 2.75        # mean coil radius (OD 6.0 with 0.5 mm wire)
 CSPRING_WIRE = 0.5
 CSPRING_TURNS = 4
-CSPRING_POCKET_R = 3.25
+CSPRING_POCKET_R = 5.2       # wide enough for both legs to swing: plate leg (r 4.2) over the catch travel, cover leg (r 4.6) along its slot
 CSPRING_POCKET_D = 2.2
 CSPRING_LEG_PLATE = (2.97, -2.97)   # leg hole in the front catch plate (latched pose), r = 4.2
-CSPRING_LEG_COVER = (0.0, 4.6)      # leg hole in the cover
+CSPRING_LEG_COVER = (0.0, 4.6)      # bay at the wound end of the cover slot, r = 4.6
+CSPRING_WIND = 57.0                 # deg wound on the cover slot: about 9 N.mm latched, 3 N.mm open
+
+# pawl spring: on the pawl pin above the pawl, pushes the pawl into the notch.
+# One leg presses down on the top edge of the pawl tail (no hole: the pawl
+# is laser-cut steel), the other rests on a post on the
+# bulkhead (wind it past the post with a pick before the cover goes on).
+PSPRING_R, PSPRING_WIRE, PSPRING_TURNS = 3.0, 0.6, 3
+PSPRING_LEG = 7.5                   # fixed leg length, straight up (+Y) from the pin
+PSPRING_POST_R = 1.5
+# hook spring: on the hook pin in front of the hook plate, swings the hook open
+# (clockwise). One leg presses down on the top edge of the hook tail, the other
+# rests on the left front-cover screw boss. Wound with a pick before the cover.
+HSPRING_R, HSPRING_WIRE, HSPRING_TURNS = 3.6, 0.8, 3
+HSPRING_TAIL_X = 6.0                # leg on the tail, this far right of the hook pivot
 NOTCH_ANGLE = 30.0      # deg, where the pawl engages the catch rim when latched
-NOTCH_DEPTH = 1.8
+NOTCH_DEPTH = 2.5       # Cal (2026-12-21): 1.8 looked too little to hold. With twin pawls the
+                        # bearing area is 2 x 2.5 x 3 = 15 mm2 (was 5.4), and the parts are steel
 
 # --- Pawl ----------------------------------------------------------------------
 PAWL_ARM = 10.0         # pawl pivot to tip contact (r_p)
-PAWL_TAIL = 20.0        # pawl pivot to solenoid pin (r_s)
+PAWL_TAIL = 18.0        # pawl pivot to solenoid pin (r_s); 18 keeps the stroke under 5.5 mm with the 2.5 mm notch
 PAWL_W = 5.0
 PAWL_LOCK_ANGLE = 3.0   # deg the strut leans past neutral so load pushes the pawl IN (never out)
-PAWL_RELEASE_ROT = 12.7 # deg CCW: tip lifts 10*sin(12.7) = 2.2 mm, notch is 1.8 mm
+PAWL_RELEASE_ROT = None # set below from NOTCH_DEPTH: tip lifts 0.4 mm clear of the notch
 
 # --- Solenoid (JF-0530B class open-frame push/pull, used as PUSH from below the tail)
+# Manual release (Cal, 2026-12-21): if the solenoid can't fire, someone rolls out
+# and pulls a lever down by hand. The lever sits flush in a pocket on the front
+# cover, turns on the pawl pin, and drives the pawl through a 3 mm pin in an arc
+# slot in the cover. Pull DOWN on the finger tab = pawl turns CCW = release.
+MAN_L = 26.0            # pawl pivot to finger tab centre (handle points -X)
+MAN_W = 6.0             # lever width
+MAN_T = 2.0             # 2 mm 420 stainless (magnetic, for the detent magnet), laser cut with the hook
+MAN_DRIVE_R = 9.0       # pawl pivot to drive pin, along the pawl tail (+X)
+MAN_TRAVEL = 18.0       # deg the pocket allows (release needs PAWL_RELEASE_ROT, 16.9); more would cut into the hook pin hole
+MAN_MAG_D, MAN_MAG_T = 5.0, 1.0  # N52 disc magnet, push fit in the pocket floor (0.8 mm skin left)
+MAN_POCKET_D = 2.2      # pocket depth in the 4 mm cover; lever face 0.2 mm below the cover face
+
 SOL_BODY = (13.0, 20.0, 11.0)  # x, y, z of frame
 SOL_GAP = 5.0                  # tail pin to top of frame
 SOL_PLUNGER_D = 4.5
@@ -149,6 +179,10 @@ def lever_a():
     a1 = JAW_C[0] - HOOK_PIVOT[0]
     b1 = math.hypot(bar_closed()[0] - HOOK_PIVOT[0], bar_closed()[1] - HOOK_PIVOT[1])
     return a1 / b1 * lever_a_catch()
+
+
+PAWL_RELEASE_ROT = math.degrees(math.asin((NOTCH_DEPTH + 0.4) / PAWL_ARM))
+PSPRING_TAIL_X = 5.0    # pawl spring leg presses the tail this far right of the pawl pivot
 
 
 def notch_point():

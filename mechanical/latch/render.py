@@ -138,7 +138,7 @@ def box_views():
              ("front_cover", hs.front_cover().val(), (0.55, 0.7, 0.85), 0.18),
              ("back_lid", hs.back_lid().val(), (0.55, 0.7, 0.85), 0.18)]
     W, H, D = hs.outer_size()
-    title = f"Whole Scotch box, about {W:.0f} x {H:.0f} x {D:.0f} mm (PETG housing translucent)"
+    title = f"Whole Scotch box, about {W:.0f} x {H:.0f} x {D:.0f} mm (ASA housing translucent)"
     # exploded: front cover forward, back lid and battery back
     dz = 28.0
     expl = [tub] + [q for q in inside if q[0] not in ("lipo_1500mAh",)]
@@ -146,7 +146,7 @@ def box_views():
     expl += [("back_lid", hs.back_lid().translate((0, 0, -dz)).val(), (0.85, 0.85, 0.82), 1.0)]
     expl += [(n, s.translate((0, 0, -dz / 2)).val(), c, 1.0) for n, s, c in el.parts() if n == "lipo_1500mAh"]
     render(expl, os.path.join(RENDERS, "housing_exploded.png"), view=(-145, 22),
-           title="PETG housing, exploded: back lid, tub with bulkhead, front cover (M3 into brass inserts)",
+           title="ASA housing, exploded: back lid, tub with bulkhead, front cover (M3 into brass inserts)",
            labels=[("back lid + gasket", (0, el.Y0 + 5, el.Z0 - dz)),
                    ("tub (bulkhead = latch base)", (el.X1, el.Y1, el.Z0 + 5)),
                    ("dogbone lug", (0, el.Y1 + 15, el.Z0 + 10)),
@@ -157,11 +157,11 @@ def box_views():
            labels=[("USB-C port", (el.X0 - el.WALL, yc, zc)), ("Heltec V4", (el.BOARD[0] + 30, el.BOARD[1] + 20, el.BOARD[2]))])
     render([tub] + [q for q in inside if q[0] not in ("lipo_1500mAh",) and not q[0].startswith(("heltec", "usb", "cap", "boost"))],
            os.path.join(RENDERS, "housing_front_open.png"), view=(-20, 18), size=(1500, 1300),
-           title="Tub with the front cover off: latch bay (wet, drains through the mouth)",
-           labels=[("antenna pocket (open to dry bay)", (el.X0 + 2, el.Y0 + 26, p_stack())),
+           title="Tub with the front cover off: latch bay (wet, drains through the hook slot)",
+           labels=[("hook pivot, 4 mm pin", (*lm.p.HOOK_PIVOT, hs.ZF + 2)),
                    ("M3 insert", (hs.FRONT_SCREWS[0][0], hs.FRONT_SCREWS[0][1], hs.ZF)),
                    ("twin catch plates", (8, -9, p_stack())),
-                   ("mouth for the tape loop", (-5, el.Y0 - 3, 12)),
+                   ("hook jaw and keeper", (-12, el.Y0 - 24, 12)),
                    ("dogbone lug", (0, el.Y1 + 15, 6))])
     labels = [
         ("Heltec V4 (behind latch)", (el.BOARD[0] + 50, el.BOARD[1] + 20, el.BOARD[2])),

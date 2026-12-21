@@ -184,7 +184,7 @@ def catch():
     )
     body = body.union(lobe)
     body = body.cut(wp.circle(1.6).extrude(p.CATCH_T))  # 3 mm pivot shaft
-    body = body.cut(wp.center(*p.CSPRING_LEG_PLATE).circle(0.45).extrude(p.CATCH_T))  # catch spring leg
+    body = body.cut(wp.center(*p.CSPRING_LEG_PLATE).circle(0.5).extrude(p.CATCH_T))  # catch spring leg: 1.0 mm, drilled after laser cutting
     # twin plates (like the cabinet lock's catch, doubled) joined by a hub tube
     # round the pin and one spacer pin: the toggle spans the gap between plates
     gap0, gap1 = p.Z_CATCH + p.CATCH_PLATE_T, p.Z_COVER - p.GAP - p.CATCH_PLATE_T
@@ -193,6 +193,32 @@ def catch():
     body = body.union(wg.circle(2.7).circle(1.6).extrude(gap1 - gap0))
     body = body.union(wg.center(0, 9.0).circle(1.5).extrude(gap1 - gap0))
     return body
+
+
+def catch_clearance():
+    """The latched catch's outline grown by 0.15 mm, as a solid to cut from the
+    pawls: the full rim except in the notch, where only the notch floor is kept,
+    so the pawl tip fills the notch and bears on its radial face. (Before
+    2026-12-21 the pawls were cut by the whole rim circle, which left the tip
+    sitting ON the rim with no engagement at all; Cal spotted it.)"""
+    c = 0.15
+    a0 = p.NOTCH_ANGLE + math.degrees(c / (p.CATCH_R - p.NOTCH_DEPTH))
+    a1 = p.NOTCH_ANGLE + 45
+    R = p.CATCH_R + 2
+    wp = cq.Workplane("XY")
+    pts = [(0, 0)] + [(R * math.cos(math.radians(a0 + (a1 - a0) * i / 12)), R * math.sin(math.radians(a0 + (a1 - a0) * i / 12))) for i in range(13)]
+    rim = wp.circle(p.CATCH_R + c).extrude(p.STACK_T)
+    notch = wp.polyline(pts).close().extrude(p.STACK_T)
+    floor = wp.circle(p.CATCH_R - p.NOTCH_DEPTH + c).extrude(p.STACK_T)
+    return rim.cut(notch).union(floor)
+
+
+def lift_clearance():
+    """Trim the back of the pawl tip so that, once the pawl has turned
+    PAWL_RELEASE_ROT, every part of it is outside the catch rim (+0.1 mm):
+    the rim disk seen from the pawl, turned back by the release angle."""
+    disk = cq.Workplane("XY").circle(p.CATCH_R + 0.1).extrude(p.STACK_T)
+    return rot_z(disk, -p.PAWL_RELEASE_ROT, p.pawl_pivot())
 
 
 def pawl():
@@ -215,10 +241,60 @@ def pawl():
         .extrude(p.PAWL_T)
     )
     body = body.union(tipblk)
-    body = body.cut(wp.pushPoints([P, T]).circle(1.6).extrude(p.PAWL_T))
-    # cut the catch's rim out of the tip so the parts do not overlap
-    body = body.cut(cq.Workplane("XY").circle(p.CATCH_R + 0.15).extrude(p.STACK_T))
-    return body
+    D = drive_xy()
+    body = body.union(wp.center(*D).circle(3.75).extrude(p.PAWL_T))  # boss round the manual-release drive pin
+    body = body.cut(wp.pushPoints([P, T, D]).circle(1.6).extrude(p.PAWL_T))
+    # clear the catch by 0.15 mm everywhere, but let the tip drop INTO the notch
+    return body.cut(catch_clearance()).cut(lift_clearance())
+
+
+def pawl_front():
+    """Second pawl, on the front catch plate, so both plates are held at the
+    notch. Same arm as the rear pawl, no tail: it turns with the rear pawl
+    because both sit on the pawl pin and the manual drive pin passes through
+    both. 3 mm stainless, latched pose."""
+    P = p.pawl_pivot()
+    E = p.notch_point()
+    dx, dy = p.notch_force_dir()
+    z0 = p.Z_COVER - p.GAP - p.CATCH_PLATE_T
+    wp = cq.Workplane("XY").workplane(offset=z0)
+    D = drive_xy()
+    body = slot2d(wp, P, (E[0] + 2.5 * dx, E[1] + 2.5 * dy), p.PAWL_W).extrude(p.PAWL_T)
+    body = body.union(slot2d(wp, P, D, p.PAWL_W).extrude(p.PAWL_T))
+    body = body.union(wp.center(*D).circle(3.75).extrude(p.PAWL_T))
+    ang = math.degrees(math.atan2(dy, dx))
+    tipblk = wp.center(E[0] + 1.2 * dx, E[1] + 1.2 * dy).transformed(rotate=(0, 0, ang)).rect(3.0, p.PAWL_W).extrude(p.PAWL_T)
+    body = body.union(tipblk)
+    body = body.cut(wp.pushPoints([P, D]).circle(1.6).extrude(p.PAWL_T))
+    return body.cut(catch_clearance()).cut(lift_clearance())
+
+
+def drive_xy():
+    px, py = p.pawl_pivot()
+    return (px + p.MAN_DRIVE_R, py)
+
+
+def manual_lever():
+    """Manual release lever, latched pose: 2 mm stainless, flush in the pocket
+    on the front cover. Turns on the pawl pin; a 3 mm pin through the arc slot
+    in the cover drives the pawl. Finger tab at the left end, pull down."""
+    import housing as hs
+    P = p.pawl_pivot()
+    z0 = hs.ZF + p.COVER_T - p.MAN_POCKET_D
+    wp = cq.Workplane("XY").workplane(offset=z0)
+    tip = (P[0] - p.MAN_L, P[1])
+    body = slot2d(wp, tip, drive_xy(), p.MAN_W).extrude(p.MAN_T)
+    body = body.union(wp.center(*P).circle(4.0).extrude(p.MAN_T))
+    body = body.union(wp.center(*tip).circle(4.5).extrude(p.MAN_T))  # finger tab
+    body = body.cut(wp.pushPoints([P, drive_xy()]).circle(1.55).extrude(p.MAN_T))
+    return body.cut(wp.center(*tip).circle(1.6).extrude(p.MAN_T))  # hole for an optional pull cord
+
+
+def drive_pin():
+    """3 x 23 mm dowel: pressed in the lever, a sliding fit in the pawl."""
+    import housing as hs
+    top = hs.ZF + p.COVER_T - p.MAN_POCKET_D + p.MAN_T
+    return cq.Workplane("XY").workplane(offset=p.Z_CATCH).center(*drive_xy()).circle(1.5).extrude(top - p.Z_CATCH)
 
 
 def solenoid():
@@ -261,18 +337,88 @@ def plunger(lift=0.0):
     return rod.union(pad)
 
 
+def _wire(a, b, d):
+    """Straight length of spring wire from point a to point b (3D)."""
+    va, vb = cq.Vector(*a), cq.Vector(*b)
+    return cq.Solid.makeCylinder(d / 2, (vb - va).Length, va, (vb - va).normalized())
+
+
+def _coil(c, R, d, z0, turns):
+    return [cq.Solid.makeTorus(R, d / 2, pnt=cq.Vector(c[0], c[1], z0 + d / 2 + d * k)) for k in range(turns)]
+
+
 def springs():
-    """Torsion springs on the catch and pawl pivots, shown as coils of wire."""
-    out = []
+    """The three torsion springs, latched pose, each a list of solids (coil
+    turns plus legs), and where each leg is anchored."""
+    import housing as hs
     P = p.pawl_pivot()
-    for k in range(3):  # pawl spring, above the pawl
-        out.append(cq.Solid.makeTorus(3.0, 0.45, pnt=cq.Vector(P[0], P[1], p.Z_CATCH + p.PAWL_T + 0.6 + 0.9 * k)))
-    for k in range(3):  # hook spring (opens the hook), in front of the hook plate
-        out.append(cq.Solid.makeTorus(3.6, 0.45, pnt=cq.Vector(*p.HOOK_PIVOT, z_hook() + p.HOOK_T + 0.8 + 0.9 * k)))
-    w = p.CSPRING_WIRE
-    for k in range(p.CSPRING_TURNS):  # catch spring, in the pocket in the front cover
-        out.append(cq.Solid.makeTorus(p.CSPRING_R, w / 2, pnt=cq.Vector(0, 0, p.Z_COVER + w / 2 + 0.05 + w * k)))
+    H = p.HOOK_PIVOT
+    out = {}
+    # pawl spring: moving leg down into the pawl, fixed leg up to the post
+    d, R, n = p.PSPRING_WIRE, p.PSPRING_R, p.PSPRING_TURNS
+    z0 = p.Z_CATCH + p.PAWL_T + 0.3
+    zt = z0 + d * n - d / 2
+    s = _coil(P, R, d, z0, n)
+    w = lambda a, b: _wire(a, b, d)
+    ty = P[1] + p.PAWL_W / 2 + d / 2 + 0.05
+    xs = P[0] + math.sqrt(max(R * R - (ty - P[1]) ** 2, 0.0))
+    xl = P[0] + p.PSPRING_TAIL_X
+    s.append(w((xs, ty, z0 + d / 2), (xl, ty, z0 + d / 2)))
+    s.append(w((xl, ty, z0 + d / 2), (xl, ty, p.Z_CATCH + 1.0)))
+    s.append(w((P[0], P[1] + R, zt), (P[0], P[1] + p.PSPRING_LEG, zt)))
+    out["pawl_spring"] = s
+    # hook spring: moving leg radial along the tail then down onto its top edge;
+    # fixed leg radial out to the left front screw boss
+    d, R, n = p.HSPRING_WIRE, p.HSPRING_R, p.HSPRING_TURNS
+    z0 = z_hook() + p.HOOK_T + 0.3
+    zt = z0 + d * n - d / 2
+    ty = hook_tail_top() + d / 2 + 0.05
+    s = _coil(H, R, d, z0, n)
+    w = lambda a, b: _wire(a, b, d)
+    xl = H[0] + p.HSPRING_TAIL_X
+    s.append(w((H[0] + R, ty, z0 + d / 2), (xl, ty, z0 + d / 2)))
+    s.append(w((xl, ty, z0 + d / 2), (xl, ty, z_hook() + p.HOOK_T - 2.5)))
+    bx, by = hspring_boss_contact()
+    s.append(w((H[0] + R * (bx - H[0]) / math.hypot(bx - H[0], by - H[1]), H[1] + R * (by - H[1]) / math.hypot(bx - H[0], by - H[1]), zt), (bx, by, zt)))
+    out["hook_spring"] = s
+    # catch spring: moving leg back into the front plate, fixed leg out through the cover slot
+    d, R, n = p.CSPRING_WIRE, p.CSPRING_R, p.CSPRING_TURNS
+    z0 = p.Z_COVER + 0.05
+    s = _coil((0, 0), R, d, z0, n)
+    w = lambda a, b: _wire(a, b, d)
+    lx, ly = p.CSPRING_LEG_PLATE
+    s.append(w((lx, ly, p.Z_COVER - p.GAP - 2.0), (lx, ly, z0 + d / 2)))
+    s.append(w((R * lx / math.hypot(lx, ly), R * ly / math.hypot(lx, ly), z0 + d / 2), (lx, ly, z0 + d / 2)))
+    cx, cy = p.CSPRING_LEG_COVER
+    zt = z0 + d * n - d / 2
+    s.append(w((0, R, zt), (cx, cy, zt)))
+    s.append(w((cx, cy, zt), (cx, cy, hs.ZF + p.COVER_T + 2.0 + 1.0)))
+    out["catch_spring"] = s
     return out
+
+
+def hook_tail_top():
+    return 4.0   # top edge of the hook tail arm (y), from hook()
+
+
+def hspring_boss_contact():
+    """Where the hook spring's fixed leg touches the left front screw boss.
+    The spring pushes the hook clockwise, so this leg is pushed anticlockwise:
+    it lies just clockwise of the boss, touching it."""
+    import housing as hs
+    H = p.HOOK_PIVOT
+    bx, by = hs.FRONT_SCREWS[3]
+    dist = math.hypot(bx - H[0], by - H[1])
+    a = math.atan2(by - H[1], bx - H[0]) - math.asin((hs.BOSS_D / 2 + p.HSPRING_WIRE / 2) / dist)
+    L = math.sqrt(dist ** 2 - (hs.BOSS_D / 2 + p.HSPRING_WIRE / 2) ** 2)
+    return (H[0] + L * math.cos(a), H[1] + L * math.sin(a))
+
+
+def pspring_post_xy():
+    """Post on the bulkhead for the pawl spring's fixed leg. The spring pushes
+    the pawl clockwise, so the leg is pushed anticlockwise (towards -X)."""
+    P = p.pawl_pivot()
+    return (P[0] - p.PSPRING_POST_R - p.PSPRING_WIRE / 2, P[1] + p.PSPRING_LEG - 1.2)
 
 
 def pivots():
@@ -409,9 +555,18 @@ def build(state="latched", with_cover=False, with_tape=True):
     add("base_plate", base_plate(), (0.16, 0.17, 0.2))
     add("catch", rot_z(catch(), c_rot), (0.85, 0.42, 0.12))
     add("pawl", rot_z(pawl(), pw_rot, p.pawl_pivot()), (0.18, 0.45, 0.8))
+    add("pawl_front", rot_z(pawl_front(), pw_rot, p.pawl_pivot()), (0.18, 0.45, 0.8))
+    add("manual_lever", rot_z(manual_lever(), pw_rot, p.pawl_pivot()), (0.85, 0.12, 0.12))
+    add("drive_pin", rot_z(drive_pin(), pw_rot, p.pawl_pivot()), steel)
     add("pivots", pivots(), steel)
-    for i, s in enumerate(springs()):
-        add(f"spring{i}", s, (0.8, 0.8, 0.82))
+    # the leg on the moving part turns with it
+    moving = {"pawl_spring": (p.pawl_pivot(), pw_rot, [p.PSPRING_TURNS, p.PSPRING_TURNS + 1]),
+              "hook_spring": (p.HOOK_PIVOT, -phi, [p.HSPRING_TURNS, p.HSPRING_TURNS + 1]),
+              "catch_spring": ((0, 0), c_rot, [p.CSPRING_TURNS, p.CSPRING_TURNS + 1])}
+    for name, sol in springs().items():
+        c, ang, idx = moving[name]
+        sol = [s.rotate(cq.Vector(c[0], c[1], 0), cq.Vector(c[0], c[1], 1), ang) if k in idx and ang else s for k, s in enumerate(sol)]
+        add(name, cq.Compound.makeCompound(sol), (0.8, 0.8, 0.82))
     frame, coil = solenoid()
     add("solenoid_frame", frame, steel)
     add("solenoid_coil", coil, (0.15, 0.3, 0.85))
@@ -471,6 +626,7 @@ def printable_parts():
         "catch_hub_sleeve": hub,
         "catch_spacer_sleeve": spacer,
         "pawl": pw,
+        "pawl_front": pawl_front().translate((0, 0, -(p.Z_COVER - p.GAP - p.CATCH_PLATE_T))),
         "housing_tub": housing.tub(),
         "housing_front_cover": housing.front_cover(),
         "housing_back_lid": housing.back_lid(),
@@ -488,6 +644,15 @@ def export():
             os.remove(os.path.join(OUT, old))
     hk = hook().translate((0, 0, -z_hook()))
     cq.exporters.export(hk.section(p.HOOK_T / 2), os.path.join(OUT, "hook_stainless_5mm.dxf"))
+    lv = manual_lever()
+    z = lv.val().BoundingBox().zmin
+    cq.exporters.export(lv.translate((0, 0, -z)).section(p.MAN_T / 2), os.path.join(OUT, "manual_lever_420ss_2mm.dxf"))
+    # load-path parts laser-cut from 3 mm stainless (Cal 2026-12-21: more engagement)
+    rear, front, _, _ = catch_plates()
+    for name, part, t in (("catch_plate_rear_316_3mm", rear, p.CATCH_PLATE_T), ("catch_plate_front_316_3mm", front, p.CATCH_PLATE_T),
+                          ("pawl_rear_316_3mm", pawl().translate((0, 0, -p.Z_CATCH)), p.PAWL_T),
+                          ("pawl_front_316_3mm", pawl_front().translate((0, 0, -(p.Z_COVER - p.GAP - p.CATCH_PLATE_T))), p.PAWL_T)):
+        cq.exporters.export(part.section(t / 2), os.path.join(OUT, f"{name}.dxf"))
     for n, s in printable_parts().items():
         bb = s.val().BoundingBox()
         print(f"{n:22s} {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:5.1f} mm  vol {s.val().Volume()/1000:5.2f} cm3")
