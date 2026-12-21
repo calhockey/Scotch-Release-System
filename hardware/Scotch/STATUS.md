@@ -70,13 +70,16 @@ Checked, no change needed:
 Firmware notes from the review: before deep sleep, hold or pull the SPI, EPD and RXEN pins (gpio_hold_en / rtc pulls) so the E22 and SSD1681 inputs do not float near the switching voltage (Hayes Ch4 p28 crowbar current). Put the E22 and SSD1681 into their sleep modes first.
 Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) stays no-connect; use an IPEX-to-bulkhead-SMA pigtail through the housing (Ebyte manual: antenna outside any metal case).
 
+## Battery and USB detect (2026-12-21)
+- Cell: 803450 3.7 V 1500 mAh LiPo with its own protection PCB (Cal confirmed), so no protection IC on the board. Standard 4.2 V chemistry matches the MCP73831-2 (4.20 V); the cell's protection trips above that (about 4.25-4.3 V).
+- USB detect added: VBUS - R30 100 k - USB_DET (IO5) - R31 150 k - GND. 4.5-5.5 V VBUS gives 2.7-3.3 V, above the ESP32 VIH of 0.75 x VDD. Testable with a multimeter: about 3.0 V at R31 with USB in, 0 V without. Adds 20 uA load on VBUS only.
+
 ## Still to do
 - Mounting holes for the enclosure (add at layout).
-- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29 and TP1-TP3.
+- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29, TP1-TP3 and R30/R31 (USB detect).
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
-- Optional: test pads on TXD0/RXD0.
 - Layout (see reminders below).
-- Receiver project: copy this one, swap the e-paper/ARM/FIRE for the solenoid driver on IO6 (+ flyback, bulk) and latch switch on IO5.
+- Receiver project: copy this one, swap the e-paper/ARM/FIRE for the solenoid driver on IO6 (+ flyback, bulk) and latch switch on IO5 (move USB_DET to IO48 or IO2 on the receiver).
 
 ## Enclosure notes for the e-paper (2026-12-21)
 **Decided (Cal, 2026-12-21): keep the e-paper. The transmitter housing must have a protective window over the screen.** Alternatives looked at: Sharp memory LCD, 2.42" SSD1309 OLED as on the LineScale 3 (which sits behind a 1.5-2 mm polycarbonate window).
