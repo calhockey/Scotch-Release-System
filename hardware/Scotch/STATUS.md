@@ -52,12 +52,27 @@ Checked every pinout and value against the datasheets in reference/ (ESP32-S3-WR
 - Low-battery cutoff: R24 10k -> 1M, R23 1M -> 499k. TPS63802 EN has a precise threshold (1.1 V rising, 1.0 V falling, SLVSEU9 9.3.2), so 3V3 now turns off below 3.0 V and back on above 3.3 V instead of running the cell down to the protection PCB.
 - C20 / C22 (VGL / VGH, about -20 V / +20 V) -> 1 uF 50 V X7R 0805, because a 25 V 0603 X5R keeps only a fraction of its capacitance at 20 V.
 - Yageo datasheet link (404) replaced with Mouser's copy.
-Not changed, for Cal to decide: UART0 test pads; charger heat (455 mA from 5 V is about 0.6-0.9 W in SOT-23-5, so the MCP73831 thermally folds back; PROG 3.3k would give 300 mA); reverse-polarity protection on J5.
+Charger heat left as is: 455 mA from 5 V is about 0.6-0.9 W in SOT-23-5, so the MCP73831 thermal regulation folds the current back when hot; safe, just slower. PROG 3.3k would give 300 mA.
+
+## Review against Hayes, further reading and datasheets (2026-12-21, Cal asked)
+Added:
+- Q3 DMG2305UX reverse-polarity P-FET between J5 (net BATT_IN) and V_BATT, gate to GND (the PMOS reverse protection from Cal's FYP). Correct cell: body diode then channel on, conducts both ways so charging works. Reversed cell: off. Limitation: USB with a reversed cell turns Q3 on from the charger side (MCP73831 limits it to 455 mA).
+- R28 / R29 33 R source termination on SPI_SCK / SPI_MOSI at the ESP32 (nets SPI_SCK_U1 / SPI_MOSI_U1). Shared clock to two loads; R about Z0 - Ro (Hayes Ch16 p139), and slower edges near the radio (Hayes Ch12 p105; TI SCBA004D caveat is fine because SX1262 and SSD1681 have Schmitt/CMOS inputs at a few ns).
+- R26 / R27 0 R on USB D+ / D- at the ESP32 (nets USB_D+_U1 / USB_D-_U1), as in Espressif WROOM-1 datasheet Fig 9-1, for EMI tuning later.
+- TP1 UART0_TX, TP2 UART0_RX, TP3 GND test pads (Espressif Fig 9-1 brings UART0 out for download/recovery).
+Checked, no change needed:
+- Ch1 reset/power: EN 10k / 1 uF matches Espressif's recommendation; IO0 pull-up, IO3/IO45/IO46 floating as allowed (IO45 must not be pulled high on N8).
+- Ch4 p28 / Ch5: no input driven above 3.3 V; ARM/FIRE get 1k + BAV99 clamp + 10 nF (Fig 5.6 p33); J6 switch line 1k + 10 nF with 1M feed; USB has USBLC6. E22 and e-paper share the 3V3 rail with the ESP32, so no back-powering through I/O (Ch5 exercises).
+- Ch6 eq 6.2: LEDs about 2 mA at 680R; charge LED about 6 mA from VBUS (MCP73831 STAT sinks 25 mA max).
+- Ch10/11: 100 nF + bulk at every IC (U1 C2/C3, U2 C9/C8, U3 C4/C5 per TI, U4 C7/C6, e-paper per Good Display section 9). VBUS hot-plug capacitance about 10 uF effective (C7 + C4 through D2), at the USB limit; no ferrite bead needed.
+- Ch12/13/17: layout items (ground plane under E22, short USB pair, no slots) are in the layout reminders.
+- Good Display section 9: every booster part matches; TSCL/TSDA/VPP left open as in the reference circuit and SSD1681 pin table.
+Firmware notes from the review: before deep sleep, hold or pull the SPI, EPD and RXEN pins (gpio_hold_en / rtc pulls) so the E22 and SSD1681 inputs do not float near the switching voltage (Hayes Ch4 p28 crowbar current). Put the E22 and SSD1681 into their sleep modes first.
 Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) stays no-connect; use an IPEX-to-bulkhead-SMA pigtail through the housing (Ebyte manual: antenna outside any metal case).
 
 ## Still to do
 - Mounting holes for the enclosure (add at layout).
-- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints.
+- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29 and TP1-TP3.
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
 - Optional: test pads on TXD0/RXD0.
 - Layout (see reminders below).

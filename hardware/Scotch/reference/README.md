@@ -5,6 +5,7 @@ Datasheets for the parts on the Scotch custom board, plus the course notes the d
 | File | Covers | Used for |
 |---|---|---|
 | `ENCE461_High_Speed_Digital_Design_Hayes.pdf` | Dr Michael P. Hayes, ENCE461 *High-Speed Digital Design* v62 | Decoupling, ESD, LED drive, layout rules cited as "Hayes Ch n, p" |
+| `hayes-further-reading.md` | Every further-reading entry and link in the Hayes notes, by chapter | Live/moved status of each link (checked 2026-12-20) |
 | `ESP32-S3-WROOM-1_WROOM-1U_datasheet.pdf` | ESP32-S3-WROOM-1 (Espressif, v1.8) | MCU module, pin map (Table 3-1) |
 | `E22-900M22S_Ebyte_user_manual.pdf` | Ebyte E22-900M22S | LoRa module pinout, SPI limit, layout keep-out |
 | `TPS63802_TI_buck-boost_datasheet.pdf` | TI TPS63802 (SLVSEU9D) | 3V3 buck-boost, Fig 10-1 values, layout |

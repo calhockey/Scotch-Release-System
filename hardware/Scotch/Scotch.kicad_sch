@@ -6620,10 +6620,133 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "Status LEDs"
 		(exclude_from_sim yes)
-		(at 233.68 60.96 0)
+		(at 203.708 60.96 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -6650,6 +6773,16 @@
 			)
 		)
 		(uuid "4b430127-d730-4a61-abb0-8ff4d40a71ff")
+	)
+	(text "J6 goes to a sealed SPST panel switch in the housing (IP67 toggle or rocker, any rating: it carries only uA).\nClosed: on above 3.3 V, off below 3.0 V (EN divider R24+R25 / R23). Open: R23 pulls EN low, off (about 2-4 uA from the cell). USB charging works when off."
+		(exclude_from_sim yes)
+		(at 167.64 243.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "4bdd27d9-889d-48a2-810a-d5b6a8dd21ca")
 	)
 	(text "Battery sense"
 		(exclude_from_sim yes)
@@ -6681,7 +6814,7 @@
 		)
 		(uuid "86d26abb-adfe-4433-ad34-f09fe8fd20a1")
 	)
-	(text "1S LiPo 1000-2000 mAh with protection PCB.\nPin 1 = BAT+. Check lead order: no reverse protection."
+	(text "1S LiPo 1500 mAh with protection PCB.\nPin 1 = BAT+. Q3 blocks a reversed cell."
 		(exclude_from_sim yes)
 		(at 59.69 234.95 0)
 		(effects
@@ -7034,6 +7167,12 @@
 		(uuid "ebed7c72-3beb-47e6-b8af-96ea728e8025")
 	)
 	(junction
+		(at 157.48 224.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ee95475e-2b4c-4130-bab5-2952a0253dbf")
+	)
+	(junction
 		(at 63.5 33.02)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7062,10 +7201,6 @@
 		(uuid "5ad5ff4e-0009-43b2-8222-d55fe3d63182")
 	)
 	(no_connect
-		(at 78.74 53.34)
-		(uuid "6f674e68-ec9c-4fcb-a530-42bbe93c2648")
-	)
-	(no_connect
 		(at 78.74 96.52)
 		(uuid "7203a26a-a3a2-4c49-9d5e-7e2b4f147b68")
 	)
@@ -7088,10 +7223,6 @@
 	(no_connect
 		(at 373.38 138.43)
 		(uuid "ad9bfbb3-05fe-447e-bb7f-dea0175dde06")
-	)
-	(no_connect
-		(at 78.74 50.8)
-		(uuid "ae3ec3e6-f1e5-4dc7-af81-cd91faa71435")
 	)
 	(no_connect
 		(at 373.38 168.91)
@@ -7230,6 +7361,16 @@
 			(type default)
 		)
 		(uuid "08ef4a8c-0e2b-40df-90df-cb201c1454bc")
+	)
+	(wire
+		(pts
+			(xy 167.64 224.79) (xy 180.34 224.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09df3680-ff2b-494c-b5bc-214309ed7d8a")
 	)
 	(wire
 		(pts
@@ -7623,7 +7764,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 83.82) (xy 218.44 83.82)
+			(xy 187.96 83.82) (xy 195.58 83.82)
 		)
 		(stroke
 			(width 0)
@@ -7913,6 +8054,16 @@
 	)
 	(wire
 		(pts
+			(xy 152.4 224.79) (xy 152.4 227.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56731fa3-5148-4cc0-b64b-c69fc0eaf365")
+	)
+	(wire
+		(pts
 			(xy 111.76 35.56) (xy 116.84 35.56)
 		)
 		(stroke
@@ -8040,6 +8191,16 @@
 			(type default)
 		)
 		(uuid "63f43391-b56e-4914-97cf-28063c889df7")
+	)
+	(wire
+		(pts
+			(xy 162.56 224.79) (xy 157.48 224.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "643efb12-1e3c-427e-81b0-f8a9ed30eb73")
 	)
 	(wire
 		(pts
@@ -8343,7 +8504,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 71.12) (xy 218.44 71.12)
+			(xy 187.96 71.12) (xy 195.58 71.12)
 		)
 		(stroke
 			(width 0)
@@ -8390,6 +8551,16 @@
 			(type default)
 		)
 		(uuid "8b382da4-7174-4ffd-92a3-7105c5de7779")
+	)
+	(wire
+		(pts
+			(xy 157.48 224.79) (xy 152.4 224.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b4389ee-e54f-4f96-910a-935acd2a7aa7")
 	)
 	(wire
 		(pts
@@ -8573,7 +8744,7 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 83.82) (xy 229.87 83.82)
+			(xy 200.66 83.82) (xy 207.01 83.82)
 		)
 		(stroke
 			(width 0)
@@ -8863,7 +9034,7 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 71.12) (xy 229.87 71.12)
+			(xy 200.66 71.12) (xy 207.01 71.12)
 		)
 		(stroke
 			(width 0)
@@ -8970,6 +9141,16 @@
 			(type default)
 		)
 		(uuid "c314247c-fe12-4be8-a4fb-04ea7c6c4873")
+	)
+	(wire
+		(pts
+			(xy 175.26 222.25) (xy 180.34 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c458a270-e1ab-420a-a835-a8a15ffd67ab")
 	)
 	(wire
 		(pts
@@ -9483,6 +9664,16 @@
 	)
 	(wire
 		(pts
+			(xy 175.26 219.71) (xy 175.26 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6e5b98f-07c5-4560-aee1-2e1fb34a986c")
+	)
+	(wire
+		(pts
 			(xy 22.86 177.8) (xy 22.86 184.15)
 		)
 		(stroke
@@ -9711,7 +9902,7 @@
 		)
 		(uuid "1ff023f6-bae7-48a4-9ab9-ba81e5018a71")
 	)
-	(label "SPI_SCK"
+	(label "SPI_SCK_U1"
 		(at 43.18 78.74 180)
 		(effects
 			(font
@@ -9881,7 +10072,7 @@
 		)
 		(uuid "46053060-42bc-475d-b430-34604f99b5d0")
 	)
-	(label "USB_D-"
+	(label "USB_D-_U1"
 		(at 83.82 60.96 0)
 		(effects
 			(font
@@ -9890,6 +10081,16 @@
 			(justify left bottom)
 		)
 		(uuid "47f81a8b-8a61-4b63-a668-a33f63b21d97")
+	)
+	(label "V_SYS"
+		(at 175.26 214.63 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "516e8a52-aadc-4993-b7c2-d1e6891fbdc0")
 	)
 	(label "EPD_VCOM"
 		(at 368.3 181.61 180)
@@ -9961,7 +10162,7 @@
 		)
 		(uuid "61842dbd-a04e-4ada-9301-1506f041adb1")
 	)
-	(label "SPI_MOSI"
+	(label "SPI_MOSI_U1"
 		(at 43.18 81.28 180)
 		(effects
 			(font
@@ -10072,7 +10273,7 @@
 		(uuid "808cc892-16af-40e4-a034-85d362239009")
 	)
 	(label "LED_RED"
-		(at 210.82 71.12 180)
+		(at 187.96 71.12 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10172,7 +10373,7 @@
 		(uuid "9d5771c2-692b-4b87-bd69-89919dcade4a")
 	)
 	(label "LED_GREEN"
-		(at 210.82 83.82 180)
+		(at 187.96 83.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10251,6 +10452,16 @@
 		)
 		(uuid "aa753f6c-4746-49ce-9f39-3d83e49efe78")
 	)
+	(label "PWR_SW"
+		(at 172.72 224.79 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "aae87cb8-3315-4a55-801c-56378f4ebbb5")
+	)
 	(label "EPD_VCOM"
 		(at 327.66 190.5 180)
 		(effects
@@ -10281,7 +10492,7 @@
 		)
 		(uuid "b25a671b-3580-44a1-bc9c-62bcebe8d3f3")
 	)
-	(label "USB_D+"
+	(label "USB_D+_U1"
 		(at 83.82 63.5 0)
 		(effects
 			(font
@@ -10331,7 +10542,7 @@
 		)
 		(uuid "bcf8ff1d-443c-4bf8-9eca-cbda348703fe")
 	)
-	(label "V_BATT"
+	(label "BATT_IN"
 		(at 49.53 222.25 180)
 		(effects
 			(font
@@ -10570,6 +10781,107 @@
 			(justify right bottom)
 		)
 		(uuid "ff519027-53ed-4bb2-bad1-15bab06a44fb")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 165.1 224.79 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "00b410f6-ac68-4403-ac0f-788435d5a210")
+		(property "Reference" "R25"
+			(at 165.1 220.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 165.1 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 165.1 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+			(at 165.1 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Series resistor for the off-board switch wire (Hayes Fig 5.6 p33)"
+			(at 165.1 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 165.1 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 165.1 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bb831ead-6d98-4bf7-b434-bfd87e48fafe")
+		)
+		(pin "2"
+			(uuid "21013d60-826c-4a9e-b84c-5ee142ae969b")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Scotch:EVQPNF05M")
@@ -12304,6 +12616,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 152.4 232.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "124bc296-d72c-43fe-bccb-8be3e3206d99")
+		(property "Reference" "#PWR073"
+			(at 152.4 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 237.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c15609ea-ec63-4514-b8c1-fec267bc4f2f")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR073")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 304.8 63.5 0)
 		(unit 1)
@@ -13960,7 +14349,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 270.51 198.12 0)
+			(at 268.986 196.85 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14829,7 +15218,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 220.98 71.12 90)
+		(at 198.12 71.12 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14839,7 +15228,7 @@
 		(dnp no)
 		(uuid "3ce2af7a-0ced-4a55-93d1-2efeb1bef24c")
 		(property "Reference" "R14"
-			(at 220.98 67.31 90)
+			(at 198.12 67.31 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14849,7 +15238,7 @@
 			)
 		)
 		(property "Value" "680"
-			(at 220.98 74.93 90)
+			(at 198.12 74.93 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14859,7 +15248,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 220.98 71.12 0)
+			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14870,7 +15259,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 220.98 71.12 0)
+			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14881,7 +15270,7 @@
 			)
 		)
 		(property "Description" "~2 mA, Hayes ENCE461 eq 6.2 p45"
-			(at 220.98 71.12 0)
+			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14892,7 +15281,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 220.98 71.12 0)
+			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14903,7 +15292,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-07680RL"
-			(at 220.98 71.12 0)
+			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15109,7 +15498,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 233.68 71.12 180)
+		(at 210.82 71.12 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15119,7 +15508,7 @@
 		(dnp no)
 		(uuid "486606a2-57a6-4f89-bbfa-a14613a5f74a")
 		(property "Reference" "D3"
-			(at 233.68 67.31 0)
+			(at 210.82 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15129,7 +15518,7 @@
 			)
 		)
 		(property "Value" "red"
-			(at 233.68 74.93 0)
+			(at 210.82 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15139,7 +15528,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 233.68 71.12 0)
+			(at 210.82 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15150,7 +15539,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf"
-			(at 233.68 71.12 0)
+			(at 210.82 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15161,7 +15550,7 @@
 			)
 		)
 		(property "Description" "red status LED 0603"
-			(at 233.68 71.12 0)
+			(at 210.82 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15172,7 +15561,7 @@
 			)
 		)
 		(property "Manufacturer" "Kingbright"
-			(at 233.68 71.12 0)
+			(at 210.82 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15183,7 +15572,7 @@
 			)
 		)
 		(property "MPN" "APT1608SURCK"
-			(at 233.68 71.12 0)
+			(at 210.82 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15461,6 +15850,109 @@
 			(project "Scotch"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
 					(reference "#PWR056")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 185.42 222.25 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "53fa8c06-75b7-44c5-974a-3ec5a9723884")
+		(property "Reference" "J6"
+			(at 187.96 219.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PWR_SW"
+			(at 187.96 227.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical"
+			(at 185.42 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf"
+			(at 185.42 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "To the sealed SPST on/off switch in the housing. JST-ZH, deliberately different from the J5 battery JST-PH so the leads cannot be swapped"
+			(at 185.42 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 185.42 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "B2B-ZR"
+			(at 185.42 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "22fe29ea-4d3f-4f48-991d-4c5aada45ae2")
+		)
+		(pin "2"
+			(uuid "59de09fe-5b1a-4abe-b8cd-1cc558cfac1b")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "J6")
 					(unit 1)
 				)
 			)
@@ -15822,7 +16314,7 @@
 	)
 	(symbol
 		(lib_id "Device:LED")
-		(at 233.68 83.82 180)
+		(at 210.82 83.82 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15832,7 +16324,7 @@
 		(dnp no)
 		(uuid "57b9f0a7-9737-4bdd-a64f-e5e1dd78f671")
 		(property "Reference" "D4"
-			(at 233.68 80.01 0)
+			(at 210.82 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15842,7 +16334,7 @@
 			)
 		)
 		(property "Value" "green"
-			(at 233.68 87.63 0)
+			(at 210.82 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15852,7 +16344,7 @@
 			)
 		)
 		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
-			(at 233.68 83.82 0)
+			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15863,7 +16355,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SGC.pdf"
-			(at 233.68 83.82 0)
+			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15874,7 +16366,7 @@
 			)
 		)
 		(property "Description" "green status LED 0603"
-			(at 233.68 83.82 0)
+			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15885,7 +16377,7 @@
 			)
 		)
 		(property "Manufacturer" "Kingbright"
-			(at 233.68 83.82 0)
+			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15896,7 +16388,7 @@
 			)
 		)
 		(property "MPN" "APT1608SGC"
-			(at 233.68 83.82 0)
+			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16862,7 +17354,7 @@
 		(dnp no)
 		(uuid "65677107-c901-4f3c-a050-a793b57aaaf2")
 		(property "Reference" "D6"
-			(at 238.76 172.72 0)
+			(at 238.76 172.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16873,7 +17365,7 @@
 			)
 		)
 		(property "Value" "BAV99"
-			(at 238.76 175.26 0)
+			(at 238.76 175.26 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17865,7 +18357,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 237.49 71.12 90)
+		(at 214.63 71.12 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17875,7 +18367,7 @@
 		(dnp no)
 		(uuid "7ea1d886-1922-42be-825b-bd7d868bef95")
 		(property "Reference" "#PWR037"
-			(at 237.49 71.12 0)
+			(at 214.63 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17886,7 +18378,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 242.57 71.12 0)
+			(at 219.71 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17896,7 +18388,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 237.49 71.12 0)
+			(at 214.63 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17907,7 +18399,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 71.12 0)
+			(at 214.63 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17918,7 +18410,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 237.49 71.12 0)
+			(at 214.63 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18320,6 +18812,109 @@
 			(project "Scotch"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
 					(reference "R23")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 175.26 217.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8ee94a6e-5e3e-4168-818b-f5222e9fcb6d")
+		(property "Reference" "R24"
+			(at 177.29 215.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1M"
+			(at 177.29 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 175.26 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+			(at 175.26 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Top of the EN divider (with R25) and current limit for the switch wiring. With R23 499k the TPS63802 EN threshold (1.1 V rising, 1.0 V falling) turns 3V3 on above 3.3 V and off below 3.0 V"
+			(at 175.26 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 175.26 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071ML"
+			(at 175.26 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6ba9d96a-c616-475a-a46e-bfb3b88c1522")
+		)
+		(pin "2"
+			(uuid "abd3bc1d-8a9f-41e3-81c6-1a39e9df6dec")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "R24")
 					(unit 1)
 				)
 			)
@@ -19406,7 +20001,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 237.49 83.82 90)
+		(at 214.63 83.82 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19416,7 +20011,7 @@
 		(dnp no)
 		(uuid "9d5255f7-6363-42ad-9822-16235cc3ff77")
 		(property "Reference" "#PWR038"
-			(at 237.49 83.82 0)
+			(at 214.63 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19427,7 +20022,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 242.57 83.82 0)
+			(at 219.71 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19437,7 +20032,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 237.49 83.82 0)
+			(at 214.63 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19448,7 +20043,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 83.82 0)
+			(at 214.63 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19459,7 +20054,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 237.49 83.82 0)
+			(at 214.63 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20367,7 +20962,7 @@
 		(dnp no)
 		(uuid "a84886e1-bc66-472f-92a4-8e2c2baf610b")
 		(property "Reference" "D5"
-			(at 243.84 128.27 0)
+			(at 243.84 128.27 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23154,6 +23749,109 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 152.4 229.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ec295255-920b-41a3-b9e6-ff5941e22e01")
+		(property "Reference" "C25"
+			(at 147.32 228.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10nF"
+			(at 147.32 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 152.4 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H103KA01D"
+			(at 152.4 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Filters the switch line at EN"
+			(at 152.4 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 152.4 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM188R71H103KA01D"
+			(at 152.4 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4a847f8a-c541-446e-9e1d-bd5a830b63b0")
+		)
+		(pin "2"
+			(uuid "ff28fd5f-fff1-4b64-80d9-cf7f41fa8599")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "C25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Small")
 		(at 320.04 81.28 0)
 		(unit 1)
@@ -23258,7 +23956,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 220.98 83.82 90)
+		(at 198.12 83.82 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23268,7 +23966,7 @@
 		(dnp no)
 		(uuid "edde561b-7947-4534-ab8e-c776ed29130b")
 		(property "Reference" "R15"
-			(at 220.98 80.01 90)
+			(at 198.12 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23278,7 +23976,7 @@
 			)
 		)
 		(property "Value" "680"
-			(at 220.98 87.63 90)
+			(at 198.12 87.63 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23288,7 +23986,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 220.98 83.82 0)
+			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23299,7 +23997,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 220.98 83.82 0)
+			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23310,7 +24008,7 @@
 			)
 		)
 		(property "Description" "~2 mA, Hayes ENCE461 eq 6.2 p45"
-			(at 220.98 83.82 0)
+			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23321,7 +24019,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 220.98 83.82 0)
+			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23332,7 +24030,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-07680RL"
-			(at 220.98 83.82 0)
+			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23746,7 +24444,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 269.24 215.9 0)
+			(at 269.24 215.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23800,112 +24498,19 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x02")
-		(at 185.42 222.25 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "53fa8c06-75b7-44c5-974a-3ec5a9723884")
-		(property "Reference" "J6"
-			(at 187.96 219.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+	(text "Series resistors"
+		(exclude_from_sim yes)
+		(at 276.86 233.68 0)
+		(effects
+			(font
+				(size 2.54 2.54)
 			)
 		)
-		(property "Value" "PWR_SW"
-			(at 187.96 227.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical"
-			(at 185.42 222.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eZH.pdf"
-			(at 185.42 222.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "To the sealed SPST on/off switch in the housing. JST-ZH, deliberately different from the J5 battery JST-PH so the leads cannot be swapped"
-			(at 185.42 222.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 185.42 222.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "B2B-ZR"
-			(at 185.42 222.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "22fe29ea-4d3f-4f48-991d-4c5aada45ae2")
-		)
-		(pin "2"
-			(uuid "59de09fe-5b1a-4abe-b8cd-1cc558cfac1b")
-		)
-		(instances
-			(project "Scotch"
-				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "32c40025-45fd-4a28-85b6-6f2e9e9a2864")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 175.26 217.17 0)
+		(at 299.72 243.84 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23913,31 +24518,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8ee94a6e-5e3e-4168-818b-f5222e9fcb6d")
-		(property "Reference" "R24"
-			(at 177.29 215.9 0)
+		(uuid "8d94e98c-ef60-42c4-a149-e0bbe5b443f9")
+		(property "Reference" "R26"
+			(at 299.72 240.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "1M"
-			(at 177.29 218.44 0)
+		(property "Value" "0"
+			(at 299.72 247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 175.26 217.17 0)
+			(at 299.72 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23948,7 +24551,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 175.26 217.17 0)
+			(at 299.72 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23958,8 +24561,8 @@
 				)
 			)
 		)
-		(property "Description" "Top of the EN divider (with R25) and current limit for the switch wiring. With R23 499k the TPS63802 EN threshold (1.1 V rising, 1.0 V falling) turns 3V3 on above 3.3 V and off below 3.0 V"
-			(at 175.26 217.17 0)
+		(property "Description" "USB D+ series link, 0R by default. Footprint for EMI tuning (Espressif WROOM-1 DS Fig 9-1)"
+			(at 299.72 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23970,7 +24573,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 175.26 217.17 0)
+			(at 299.72 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23980,8 +24583,8 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
-			(at 175.26 217.17 0)
+		(property "MPN" "RC0603JR-070RL"
+			(at 299.72 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23992,83 +24595,63 @@
 			)
 		)
 		(pin "1"
-			(uuid "6ba9d96a-c616-475a-a46e-bfb3b88c1522")
+			(uuid "5f1ea4c7-84d6-4a6a-afe7-c191ef5b4e73")
 		)
 		(pin "2"
-			(uuid "abd3bc1d-8a9f-41e3-81c6-1a39e9df6dec")
+			(uuid "a4f59d14-90d7-459c-a825-84988c7c0f98")
 		)
 		(instances
 			(project "Scotch"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "R24")
+					(reference "R26")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(label "V_SYS"
-		(at 175.26 214.63 90)
+	(wire
+		(pts
+			(xy 297.18 243.84) (xy 289.56 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f067005d-2d36-46e8-ab46-22eb79daf39e")
+	)
+	(label "USB_D+_U1"
+		(at 289.56 243.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c4fec2df-a051-412d-9208-68c5fde41052")
+	)
+	(wire
+		(pts
+			(xy 302.26 243.84) (xy 309.88 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "035a063e-fcf5-4821-ae44-00b6d2511eda")
+	)
+	(label "USB_D+"
+		(at 309.88 243.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "516e8a52-aadc-4993-b7c2-d1e6891fbdc0")
-	)
-	(wire
-		(pts
-			(xy 175.26 219.71) (xy 175.26 222.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6e5b98f-07c5-4560-aee1-2e1fb34a986c")
-	)
-	(wire
-		(pts
-			(xy 175.26 222.25) (xy 180.34 222.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c458a270-e1ab-420a-a835-a8a15ffd67ab")
-	)
-	(wire
-		(pts
-			(xy 180.34 224.79) (xy 172.72 224.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "700ab480-7343-4390-94eb-d248380513c9")
-	)
-	(label "PWR_SW"
-		(at 172.72 224.79 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "aae87cb8-3315-4a55-801c-56378f4ebbb5")
-	)
-	(wire
-		(pts
-			(xy 172.72 224.79) (xy 167.64 224.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09df3680-ff2b-494c-b5bc-214309ed7d8a")
+		(uuid "705b67a6-dbca-4ebf-89a0-222d0bd5884f")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 165.1 224.79 90)
+		(at 299.72 254.0 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24076,9 +24659,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "00b410f6-ac68-4403-ac0f-788435d5a210")
-		(property "Reference" "R25"
-			(at 165.1 220.98 0)
+		(uuid "f7dc8cd1-a130-4c89-86ed-5cf7f1d0f966")
+		(property "Reference" "R27"
+			(at 299.72 250.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24087,8 +24670,8 @@
 				)
 			)
 		)
-		(property "Value" "1k"
-			(at 165.1 228.6 0)
+		(property "Value" "0"
+			(at 299.72 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24098,7 +24681,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 165.1 224.79 0)
+			(at 299.72 254.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24109,7 +24692,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 165.1 224.79 0)
+			(at 299.72 254.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24119,8 +24702,8 @@
 				)
 			)
 		)
-		(property "Description" "Series resistor for the off-board switch wire (Hayes Fig 5.6 p33)"
-			(at 165.1 224.79 0)
+		(property "Description" "USB D- series link, 0R by default. Footprint for EMI tuning (Espressif WROOM-1 DS Fig 9-1)"
+			(at 299.72 254.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24131,7 +24714,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 165.1 224.79 0)
+			(at 299.72 254.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24141,8 +24724,8 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL"
-			(at 165.1 224.79 0)
+		(property "MPN" "RC0603JR-070RL"
+			(at 299.72 254.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24153,15 +24736,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "bb831ead-6d98-4bf7-b434-bfd87e48fafe")
+			(uuid "87807c43-bdcc-47ec-81c7-d90d1aaa7fac")
 		)
 		(pin "2"
-			(uuid "21013d60-826c-4a9e-b84c-5ee142ae969b")
+			(uuid "75942a99-172c-4e08-9142-81438215e0d1")
 		)
 		(instances
 			(project "Scotch"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "R25")
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -24169,33 +24752,47 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 224.79) (xy 157.48 224.79)
+			(xy 297.18 254.0) (xy 289.56 254.0)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "643efb12-1e3c-427e-81b0-f8a9ed30eb73")
+		(uuid "f8cb5847-749c-4c87-8c1d-6f2efe55af86")
+	)
+	(label "USB_D-_U1"
+		(at 289.56 254.0 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "86a67da0-20d2-41ce-aa46-678c5b3a2dc1")
 	)
 	(wire
 		(pts
-			(xy 157.48 224.79) (xy 152.4 224.79)
+			(xy 302.26 254.0) (xy 309.88 254.0)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8b4389ee-e54f-4f96-910a-935acd2a7aa7")
+		(uuid "3464e05a-9692-476a-be4a-f87b38969e70")
 	)
-	(junction
-		(at 157.48 224.79)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ee95475e-2b4c-4130-bab5-2952a0253dbf")
+	(label "USB_D-"
+		(at 309.88 254.0 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8f2c4006-3016-431f-bd52-e73a12e18aa5")
 	)
 	(symbol
-		(lib_id "Device:C_Small")
-		(at 152.4 229.87 0)
+		(lib_id "Device:R_Small")
+		(at 299.72 264.16 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24203,31 +24800,29 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ec295255-920b-41a3-b9e6-ff5941e22e01")
-		(property "Reference" "C25"
-			(at 147.32 228.6 0)
+		(uuid "76dbff0a-36a9-4857-ae62-a3d5af67973e")
+		(property "Reference" "R28"
+			(at 299.72 260.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "10nF"
-			(at 147.32 231.14 0)
+		(property "Value" "33"
+			(at 299.72 267.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 152.4 229.87 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 299.72 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24237,8 +24832,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H103KA01D"
-			(at 152.4 229.87 0)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+			(at 299.72 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24248,8 +24843,8 @@
 				)
 			)
 		)
-		(property "Description" "Filters the switch line at EN"
-			(at 152.4 229.87 0)
+		(property "Description" "Source termination at the ESP32 for the shared SPI clock: R about Z0 - Ro (Hayes Ch16 p139); also slows edges near the radio (Hayes Ch12 p105)"
+			(at 299.72 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24259,8 +24854,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
-			(at 152.4 229.87 0)
+		(property "Manufacturer" "Yageo"
+			(at 299.72 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24270,8 +24865,8 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H103KA01D"
-			(at 152.4 229.87 0)
+		(property "MPN" "RC0603FR-0733RL"
+			(at 299.72 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24282,23 +24877,548 @@
 			)
 		)
 		(pin "1"
-			(uuid "4a847f8a-c541-446e-9e1d-bd5a830b63b0")
+			(uuid "d0f00cbe-9886-4a92-b4f2-401c24ba8d19")
 		)
 		(pin "2"
-			(uuid "ff28fd5f-fff1-4b64-80d9-cf7f41fa8599")
+			(uuid "3cc8d3ec-3ee6-4b2a-a8a1-6615f9549495")
 		)
 		(instances
 			(project "Scotch"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "C25")
+					(reference "R28")
 					(unit 1)
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 297.18 264.16) (xy 289.56 264.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b7550b4-2023-4d13-baca-a4a4c089421a")
+	)
+	(label "SPI_SCK_U1"
+		(at 289.56 264.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f8a8e2ec-b1e4-4ca4-bf73-0a50ac5d0aeb")
+	)
+	(wire
+		(pts
+			(xy 302.26 264.16) (xy 309.88 264.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d1291c26-5971-4099-8644-dcdaadafa762")
+	)
+	(label "SPI_SCK"
+		(at 309.88 264.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "db794cc6-b17d-4653-9164-1aca9e7cefe4")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 299.72 274.32 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c60a353a-73d8-459b-99d3-6ac8e8c5e626")
+		(property "Reference" "R29"
+			(at 299.72 270.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "33"
+			(at 299.72 278.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 299.72 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+			(at 299.72 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Source termination at the ESP32 for the shared SPI data line (Hayes Ch16 p139, Ch12 p105)"
+			(at 299.72 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 299.72 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0733RL"
+			(at 299.72 274.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3381c120-de9e-4b06-9854-748ad7d60718")
+		)
+		(pin "2"
+			(uuid "fbdce091-b239-4a21-b582-f88bfd351a22")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "R29")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 297.18 274.32) (xy 289.56 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e324a55-67cd-4a2a-8f2a-c7da01312d3f")
+	)
+	(label "SPI_MOSI_U1"
+		(at 289.56 274.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "106e4ef1-d667-446f-9a39-803087af1d12")
+	)
+	(wire
+		(pts
+			(xy 302.26 274.32) (xy 309.88 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7288a31e-26f4-44db-ac9f-08da23fb2392")
+	)
+	(label "SPI_MOSI"
+		(at 309.88 274.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "83a0609c-7db2-4de6-aaff-1536200e6c16")
+	)
+	(text "Place R26-R29 right at the ESP32 pins."
+		(exclude_from_sim yes)
+		(at 299.72 283.21 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "08cb96b6-3b89-48f7-b7de-a941fad41fa8")
+	)
+	(wire
+		(pts
+			(xy 78.74 53.34) (xy 83.82 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d883c07-2393-46b9-92bb-20970ac41533")
+	)
+	(label "UART0_RX"
+		(at 83.82 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0aefcfd9-adf6-42ba-9bc6-9ff58f22a7b5")
+	)
+	(wire
+		(pts
+			(xy 78.74 50.8) (xy 83.82 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31342676-e2f4-4517-a057-49e32e883c8a")
+	)
+	(label "UART0_TX"
+		(at 83.82 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "37b74f26-cbb9-467e-bc75-477f95f1c82f")
+	)
+	(text "UART0 test pads"
+		(exclude_from_sim yes)
+		(at 350.52 233.68 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+		)
+		(uuid "773b2ca9-e6a2-40ca-b91f-55411bc5d4eb")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 355.6 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "64b1833c-b6e2-4b51-8039-c0fd8416bf8f")
+		(property "Reference" "TP1"
+			(at 356.87 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "UART0_TX"
+			(at 356.87 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 355.6 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 355.6 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Recovery/debug pad for UART0 (ESP32 ROM log and serial download if native USB fails)"
+			(at 355.6 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "123f43f0-ee6a-47c7-bb64-191981e7a1e9")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "TP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 355.6 248.92) (xy 355.6 254.0)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "faef8627-af28-4c2b-9b68-b2f8458ff432")
+	)
+	(label "UART0_TX"
+		(at 355.6 254.0 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cce228d6-8b7f-487d-9025-ada050767f12")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 368.3 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "62077468-cb73-44ab-b723-a7f970d9ed0d")
+		(property "Reference" "TP2"
+			(at 369.57 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "UART0_RX"
+			(at 369.57 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 368.3 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 368.3 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Recovery/debug pad for UART0 (ESP32 ROM log and serial download if native USB fails)"
+			(at 368.3 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bafa2632-f496-4f8f-8b99-70521046ee3c")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 368.3 248.92) (xy 368.3 254.0)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c81a6d10-3b9f-4754-81a4-756f902ddb03")
+	)
+	(label "UART0_RX"
+		(at 368.3 254.0 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9739c31e-c4ea-4669-958e-e1ad6ee8de0a")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 381.0 248.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a360380a-b293-4dfe-a60d-54293f5898fa")
+		(property "Reference" "TP3"
+			(at 382.27 243.84 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 382.27 246.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 381.0 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 381.0 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Recovery/debug pad for UART0 (ESP32 ROM log and serial download if native USB fails)"
+			(at 381.0 248.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "95d8b2e7-337e-4795-822e-2c69fbf2c1f0")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 381.0 248.92) (xy 381.0 254.0)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22282fd9-53dd-4aa9-89da-bc065c26fcf8")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 152.4 232.41 0)
+		(at 381.0 254.0 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24306,9 +25426,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "124bc296-d72c-43fe-bccb-8be3e3206d99")
-		(property "Reference" "#PWR073"
-			(at 152.4 232.41 0)
+		(uuid "e055e2ae-d26d-4470-994a-7c5fbdce6184")
+		(property "Reference" "#PWR074"
+			(at 381.0 254.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24319,7 +25439,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 152.4 237.49 0)
+			(at 381.0 259.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24329,7 +25449,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 152.4 232.41 0)
+			(at 381.0 254.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24340,7 +25460,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 232.41 0)
+			(at 381.0 254.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24351,7 +25471,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 152.4 232.41 0)
+			(at 381.0 254.0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24362,12 +25482,138 @@
 			)
 		)
 		(pin "1"
-			(uuid "c15609ea-ec63-4514-b8c1-fec267bc4f2f")
+			(uuid "4b6b30ec-5a5d-4598-881a-52088f3ed53b")
 		)
 		(instances
 			(project "Scotch"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "#PWR073")
+					(reference "#PWR074")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "3V3 UART adapter: TP1 to its RX, TP2 to its TX, TP3 to GND."
+		(exclude_from_sim yes)
+		(at 368.3 264.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "bd3f3fe0-3284-4d86-a203-4542a1d18eba")
+	)
+	(text "Reverse-polarity protection"
+		(exclude_from_sim yes)
+		(at 76.2 210.82 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+		)
+		(uuid "a43fab32-fad8-46f4-8ffe-bce86b308929")
+	)
+	(symbol
+		(lib_id "Scotch:DMG2305UX-7")
+		(at 88.9 224.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dd1c5f70-74f2-4476-beb9-c47b9cae7bd5")
+		(property "Reference" "Q3"
+			(at 92.71 218.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DMG2305UX-7"
+			(at 92.71 220.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Scotch:SOT-23_DMG2305UX"
+			(at 88.9 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf"
+			(at 88.9 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Battery reverse-polarity protection. Right way round: body diode conducts, then VGS = -VBAT turns the channel on (about 50 mOhm, both directions, so charging works). Reversed: off"
+			(at 88.9 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Diodes Inc"
+			(at 88.9 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "DMG2305UX-7"
+			(at 88.9 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "522212ed-56c2-4b1d-8b9f-38204e8f2665")
+		)
+		(pin "2"
+			(uuid "ddac64ac-d50b-46e0-87e0-0aa31e18f012")
+		)
+		(pin "3"
+			(uuid "0a4ca9dd-22e9-4276-ae34-47b46f4e9b24")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "Q3")
 					(unit 1)
 				)
 			)
@@ -24375,23 +25621,140 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 224.79) (xy 152.4 227.33)
+			(xy 83.82 222.25) (xy 78.74 222.25)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "56731fa3-5148-4cc0-b64b-c69fc0eaf365")
+		(uuid "c7734f11-68f7-422b-b15b-41af16c23587")
 	)
-	(text "J6 goes to a sealed SPST panel switch in the housing (IP67 toggle or rocker, any rating: it carries only uA).\nClosed: on above 3.3 V, off below 3.0 V (EN divider R24+R25 / R23). Open: R23 pulls EN low, off (about 2-4 uA from the cell). USB charging works when off."
+	(label "BATT_IN"
+		(at 78.74 222.25 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a03e7eec-786b-4ac1-a9de-2db773afc9c2")
+	)
+	(wire
+		(pts
+			(xy 93.98 222.25) (xy 99.06 222.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c7ee67d-9725-488e-a1dd-060a7a9a01e5")
+	)
+	(label "V_BATT"
+		(at 99.06 222.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c6fd30d-50c4-4e0f-89e7-66d814991b4a")
+	)
+	(wire
+		(pts
+			(xy 91.44 227.33) (xy 91.44 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99f7e41d-358d-42f8-9f28-af289c393eff")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 91.44 232.41 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3b3e6f57-8408-4e24-a717-cfa92b0b66ec")
+		(property "Reference" "#PWR075"
+			(at 91.44 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 91.44 237.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 91.44 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 91.44 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "71ff9c1f-99d6-471c-8a3d-e68c5c67bee3")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR075")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "A reversed cell is blocked. Do not plug in USB with a reversed cell: the charger output would turn Q3 on."
 		(exclude_from_sim yes)
-		(at 167.64 243.84 0)
+		(at 88.9 240.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 		)
-		(uuid "4bdd27d9-889d-48a2-810a-d5b6a8dd21ca")
+		(uuid "eb4683d1-35ad-456e-a586-d326d7ad5228")
 	)
 	(sheet_instances
 		(path "/"
