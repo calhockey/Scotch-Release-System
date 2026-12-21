@@ -230,6 +230,64 @@ def drive_numbers():
 
 
 # ----------------------------------------------------------------------------- report
+# ----------------------------------------------------------------------------- 5. housing strength (2026-12-21)
+# Cal (2026-12-21): the housing will probably be printed in PETG. Printed PETG
+# yields at about 40-45 MPa along the layers for a short load; for a load that
+# hangs for hours, keep it under about 12 MPa (creep).
+PETG_SHORT, PETG_SUSTAINED = 40.0, 12.0
+
+
+def pin_reactions():
+    """Loads the pins put into the housing, per newton of line load (statics in
+    the front view, latched). Hook: the line load sits 6 mm from the hook pivot
+    and the tail roller 13 mm out, so the roller takes 0.46 and the pivot the
+    rest. Catch: the roller pushes down 8 mm from the catch pin; the pawl nose
+    holds it along the notch face's normal."""
+    import numpy as np
+    a_seat = p.HOOK_PIVOT[0] - p.JAW_C[0]
+    a_roll = p.bar_closed()[0] - p.HOOK_PIVOT[0]
+    roll = abs(a_seat) / a_roll
+    hook = 1.0 - roll
+    E = np.array(p.nose_point())
+    nf = np.array(p.notch_face()[3])
+    R = np.array([0.0, -roll])
+    Mr = p.bar_closed()[0] * R[1]
+    d = -nf if (E[0] * -nf[1] - E[1] * -nf[0]) * Mr < 0 else nf
+    N = -Mr / (E[0] * d[1] - E[1] * d[0])
+    catch = float(np.linalg.norm(R + N * d))
+    sear = sear_numbers(1.0)["F_sear"]
+    return dict(roller=roll, hook=hook, catch=catch, pawl=N - sear, nose=N)
+
+
+def _split(z_load, z_rear, z_front):
+    """Share of a load at z_load carried by the rear support (simple beam)."""
+    return (z_front - z_load) / (z_front - z_rear)
+
+
+def housing_strength(F):
+    """Bearing and lug stresses in the printed housing at line load F (N)."""
+    import housing as hs
+    import latch_model as lm
+    r = pin_reactions()
+    rows = []
+    zh = lm.z_hook() + p.HOOK_T / 2
+    hr, hf = (hs.HOOK_PIN_Z0, lm.z_hook() - 0.5), (hs.ZF, hs.ZF + 5.0)
+    s = _split(zh, sum(hr) / 2, sum(hf) / 2)
+    rows.append(("Hook pin (4 mm) in the bulkhead boss", r["hook"] * F * s / (4.0 * (hr[1] - hr[0]))))
+    rows.append(("Hook pin (4 mm) in the front cover", r["hook"] * F * (1 - s) / (4.0 * (hf[1] - hf[0]))))
+    d = p.CATCH_PIN_D
+    cr, cf = (hs.CATCH_PIN_Z0, p.BASE_T), (hs.ZF + p.CSPRING_POCKET_D, hs.CATCH_PIN_Z0 + p.CATCH_PIN_L)
+    zr, zf = p.Z_CATCH + p.CATCH_PLATE_T / 2, p.Z_COVER - p.GAP - p.CATCH_PLATE_T / 2
+    rear = r["catch"] * F / 2 * (_split(zr, sum(cr) / 2, sum(cf) / 2) + _split(zf, sum(cr) / 2, sum(cf) / 2))
+    rows.append((f"Catch pin ({d:.0f} mm) in the bulkhead and rear boss, {cr[1] - cr[0]:.1f} mm deep", rear / (d * (cr[1] - cr[0]))))
+    rows.append((f"Catch pin ({d:.0f} mm) in the front cover boss, {cf[1] - cf[0]:.1f} mm deep", (r["catch"] * F - rear) / (d * (cf[1] - cf[0]))))
+    rows.append(("Pawl pin (3 mm) in the bulkhead", r["pawl"] * F * 0.55 / (3.0 * (p.BASE_T - hs.HOOK_PIN_Z0))))
+    net = 2 * hs.LUG_LIG * hs.LUG_T - 4 * (1 - math.pi / 4) * hs.LUG_EDGE_R ** 2
+    rows.append(("Dogbone tab, across the hole (mean)", F / net))
+    rows.append(("Dogbone tab, crown where the eye sits (shear)", F / net))
+    return rows
+
+
 def main():
     os.makedirs(RENDERS, exist_ok=True)
     print("## 1. Loads on one Scotch\n")
@@ -290,6 +348,18 @@ def main():
     print(f"12 V coil, {CAP_F*1e6:.0f} uF charged to {CAP_V:.1f} V: {d['E']:.2f} J, peak {d['i_peak']:.2f} A, "
           f"tau {d['tau_ms']:.0f} ms, {d['mah']:.3f} mAh per fire, {d['fires']:.0f} fires per 5 % of a {BATT_MAH:.0f} mAh cell")
     print(f"5 V coil straight off the cell: {d['i5']:.2f} A, {d['f5']*100:.0f} % of rated force, {d['mah5']:.3f} mAh per 100 ms fire")
+
+    print("\n## 5. Housing strength (printed PETG)\n")
+    r = pin_reactions()
+    print(f"Per newton of line load: hook pin {r['hook']:.2f}, catch pin {r['catch']:.2f}, pawl pin {r['pawl']:.2f} (pawl nose {r['nose']:.2f}), "
+          f"roller on the catch {r['roller']:.2f}")
+    loads = (160.0, DESIGN_RELEASE_N, DESIGN_HOLD_N)
+    print("| Where | " + " | ".join(f"{W:.0f} N" for W in loads) + " |")
+    print("|---|" + "---|" * len(loads))
+    tabs = [housing_strength(W) for W in loads]
+    for k, (name, _) in enumerate(tabs[0]):
+        print(f"| {name} | " + " | ".join(f"{t[k][1]:.1f} MPa" for t in tabs) + " |")
+    print(f"PETG: about {PETG_SHORT:.0f} MPa for a short load along the layers; keep sustained loads under about {PETG_SUSTAINED:.0f} MPa")
 
     charts(rows)
 

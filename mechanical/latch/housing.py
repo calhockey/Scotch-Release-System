@@ -3,8 +3,8 @@
 Three printed parts, held with M3 screws into brass heat-set inserts:
 
 - tub: perimeter walls, the bulkhead that the latch is built on (the latch
-  "base plate"), the floor with the mouth for the tape loop, the dogbone lug,
-  and the antenna pocket. Print it standing on its back opening, so every
+  "base plate"), the floor with the slot the hook swings in, the dogbone tab,
+  and the turret for the antenna's SMA bulkhead. Print it standing on its back opening, so every
   layer is an XY plane and the hanging load (along Y) runs along the layers.
 - front cover: closes the latch bay and carries the front ends of the steel
   catch and pawl pins. 4 x M3 x 10 countersunk screws into inserts in the tub.
@@ -13,7 +13,8 @@ Three printed parts, held with M3 screws into brass heat-set inserts:
 
 The latch bay is wet by design: the tape loop mouth is open at the bottom, so
 water drains out the same way. The electronics bay behind the bulkhead is the
-dry side. The antenna sits in a pocket open to the dry side only. Solenoid and
+dry side. The whip antenna screws onto an SMA bulkhead in a turret on the top
+face, behind the tab; its O-ring seals the dry bay. Solenoid and
 latch-switch wires pass through one 3 mm hole in the bulkhead, sealed with
 silicone or hot glue.
 """
@@ -30,6 +31,7 @@ SCREW_CLEAR = 3.4
 
 X0, X1, Y0, Y1, Z0 = el.X0, el.X1, el.Y0, el.Y1, el.Z0
 HOOK_PIN_Z0 = 0.5                  # bottom of the hook pin's blind hole (bulkhead is 0..BASE_T)
+CATCH_PIN_Z0 = -p.CATCH_REAR_BOSS + 0.5   # bottom of the catch pin's blind hole, in the rear boss
 
 
 def lm_z_hook():
@@ -71,10 +73,14 @@ def tub():
     # screw bosses with inserts: front (latch bay) and back (electronics bay)
     t = t.union(bosses(FRONT_SCREWS, p.BASE_T, ZF)).cut(insert_holes(FRONT_SCREWS, ZF, 6.5))
     t = t.union(bosses(BACK_SCREWS, Z0, Z0 + 8.0)).cut(insert_holes(BACK_SCREWS, Z0, 6.5, +1))
-    # pin holes in the bulkhead: 3 mm hardened dowels, catch and pawl
+    # pin holes in the bulkhead: hardened dowels, blind (0.5 mm skin left) so
+    # the dry bay stays sealed; press fit. Pawl: 3 mm in the 4 mm bulkhead
     P = p.pawl_pivot()
-    # blind (0.5 mm skin left) so the dry bay stays sealed; press fit
-    t = t.cut(cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).pushPoints([(0, 0), P]).circle(1.5).extrude(p.BASE_T - HOOK_PIN_Z0))
+    t = t.cut(cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*P).circle(1.5).extrude(p.BASE_T - HOOK_PIN_Z0))
+    # catch: 4 mm pin in a 9 mm boss that stands 5 mm behind the bulkhead
+    # (into the dry bay; the board sits behind it), 8.5 mm of bearing
+    t = t.union(cq.Workplane("XY").workplane(offset=-p.CATCH_REAR_BOSS).circle(p.CATCH_BOSS_D / 2).extrude(p.CATCH_REAR_BOSS + 0.1))
+    t = t.cut(cq.Workplane("XY").workplane(offset=CATCH_PIN_Z0).circle(p.CATCH_PIN_D / 2).extrude(p.BASE_T - CATCH_PIN_Z0))
     # hook pivot: 4 mm stainless pin in a blind hole so the dry bay stays
     # sealed. The boss stands on the FRONT of the bulkhead, up to 0.5 mm behind
     # the hook plate (a rear boss hit the board in the dry bay).
@@ -109,33 +115,101 @@ def tub():
     t = t.union(lm.keeper(Y0))
     # small drain in the floor of the latch bay at the solenoid side
     t = t.cut(cq.Workplane("XZ", origin=(0, Y0 + 0.1, 0)).center(32.5, (p.BASE_T + ZF) / 2).circle(1.5).extrude(W + 0.2))
-    # dogbone lug on top: a rib the full depth of the tub, with concave root
-    # fillets (no undercut at the junction), centred over the jaw
+    # dogbone tab on top, centred over the jaw, and the antenna turret behind it
     t = t.union(lug())
-    return t
+    return sma_turret(t)
 
 
-LUG_NECK = 14.0
-LUG_ROOT_R = 6.0
-LUG_HOLE_D = 6.0
-LUG_X = p.JAW_C[0]   # over the jaw, so the box hangs plumb under line load
+def sma_turret(t):
+    """Turret on the top face for the SMA bulkhead: 15 mm round, 5 mm tall,
+    with a 3 mm cap. The bulkhead goes in from inside (flange under the cap),
+    the O-ring, washer and nut go on outside, and the whip screws on. Its
+    flat back is flush with the tub's back face, so it prints standing on
+    the bed with the tub. The 6.5 mm hole has a D-flat 5.8 mm across on its
+    front side so the bulkhead can't turn when the whip is screwed on."""
+    x, z = el.SMA_XZ
+    top = el.TOP
+    h, r = el.TURRET_H, el.TURRET_D / 2
+    cyl = lambda rad, y0, hh: cq.Workplane("XZ", origin=(0, y0, 0)).center(x, z).circle(rad).extrude(-hh)
+    tur = cyl(r, top - 0.5, h + 0.5).union(box(x - r, x + r, top - 0.5, top + h, Z0, z))
+    t = t.union(tur)
+    t = t.cut(cyl(el.TURRET_BORE / 2, Y1 - 0.1, top + h - el.TURRET_CAP - Y1 + 0.1))
+    hole = cyl(el.SMA_HOLE / 2, top + h - el.TURRET_CAP - 0.1, el.TURRET_CAP + 0.2)
+    flat = el.SMA_FLAT - el.SMA_HOLE / 2               # flat's distance from the axis
+    hole = hole.cut(box(x - 5, x + 5, top, top + h + 1, z + flat, z + 5))
+    return t.cut(hole)
+
+
+LUG_HOLE_D = 10.0   # passes a girth-hitched bight of 5 mm 12-strand (or a 6 mm eye spliced in place)
+LUG_LIG = 5.0       # ligament round the hole: the eye bears on the top one
+LUG_NECK = LUG_HOLE_D + 2 * LUG_LIG
+LUG_T = 10.0        # tab thickness front to back, where the eye bears (was the full 40 mm box depth)
+LUG_ROOT_R = 6.0    # concave root fillets, left and right
+LUG_EDGE_R = 2.0    # rounds on the hole and crown edges, so the rope bends over a radius
+LUG_X = p.JAW_C[0]  # over the jaw, so the box hangs plumb under line load
+
+
+def lug_z():
+    """Tab centred front to back on the hook's plane, where the line load acts,
+    so the box hangs plumb under load."""
+    import latch_model as lm
+    return lm.z_hook() + p.HOOK_T / 2
+
+
+def lug_hole_y():
+    return Y1 + W + 7.0
 
 
 def lug():
-    """Profile in XY, extruded along Z over the tub depth. Cord or dogbone
-    passes front to back through the hole. Ligament above the hole: 4 mm."""
+    """Dogbone tab on top of the tub, for a spliced eye in 12-strand HMPE.
+    Front view: a 20 mm neck with a 10 mm hole and 6 mm root fillets. Side
+    view: 10 mm thick at the crown where the eye bears, widening at 45 deg
+    toward the back so it lands over the bulkhead and the dry bay (the load
+    goes into the bulkhead and walls, not into bending the 2 mm top wall) and
+    prints without support. The eye passes through the hole (front to back)
+    and sits on the crown."""
     y0 = Y1 + W
-    zc0, zc1 = Z0 + 2.0, ZF - 2.0
-    hc = y0 + 8.0
-    wp = cq.Workplane("XY").workplane(offset=zc0)
-    body = wp.center(0, (y0 - 1 + hc) / 2).rect(LUG_NECK, hc - y0 + 1).extrude(zc1 - zc0)
-    body = body.union(wp.center(0, hc).circle(LUG_NECK / 2).extrude(zc1 - zc0))
+    hc = lug_hole_y()
+    zc = lug_z()
+    za, zb = zc - LUG_T / 2, zc + LUG_T / 2
+    top = hc + LUG_NECK / 2
+    zlo, zhi = Z0, ZF
+    # front view profile, extruded over the whole flare depth
+    wp = cq.Workplane("XY").workplane(offset=zlo)
+    front = wp.center(0, (y0 - 1 + hc) / 2).rect(LUG_NECK, hc - y0 + 1).extrude(zhi - zlo)
+    front = front.union(wp.center(0, hc).circle(LUG_NECK / 2).extrude(zhi - zlo))
     for sgn in (-1, 1):
         x_in, x_out = sgn * LUG_NECK / 2, sgn * (LUG_NECK / 2 + LUG_ROOT_R)
-        blk = box(min(x_in, x_out), max(x_in, x_out), y0 - 1, y0 + LUG_ROOT_R, zc0, zc1)
-        cut = cq.Workplane("XY").workplane(offset=zc0 - 1).center(x_out, y0 + LUG_ROOT_R).circle(LUG_ROOT_R).extrude(zc1 - zc0 + 2)
-        body = body.union(blk.cut(cut))
-    body = body.cut(cq.Workplane("XY").workplane(offset=zc0 - 1).center(0, hc).circle(LUG_HOLE_D / 2).extrude(zc1 - zc0 + 2))
+        blk = box(min(x_in, x_out), max(x_in, x_out), y0 - 1, y0 + LUG_ROOT_R, zlo, zhi)
+        cut = cq.Workplane("XY").workplane(offset=zlo - 1).center(x_out, y0 + LUG_ROOT_R).circle(LUG_ROOT_R).extrude(zhi - zlo + 2)
+        front = front.union(blk.cut(cut))
+    # side view: 10 mm at the crown. The back face slopes at 45 deg down into the
+    # top wall (over the bulkhead and dry bay), so the tab prints with no
+    # support with the tub on its back; the front face is vertical with a
+    # concave flare onto the front rim.
+    X = LUG_NECK / 2 + LUG_ROOT_R + 1
+    zr = za - (top - (y0 - 1))
+    side = (cq.Workplane("YZ", origin=(-X, 0, 0))
+            .polyline([(y0 - 1, zr), (top + 1, za + 1), (top + 1, zb), (y0 - 1, zb)]).close().extrude(2 * X))
+    rf = min(hc - y0, zhi - zb)          # front flare: lands on the front rim
+    ff = box(-X, X, y0 - 1, y0 + rf, zb, zb + rf)
+    ff = ff.cut(cq.Workplane("YZ", origin=(-X - 1, 0, 0)).center(y0 + rf, zb + rf).circle(rf).extrude(2 * X + 2))
+    side = side.union(ff)
+    body = front.intersect(side)
+    body = body.cut(cq.Workplane("XY").workplane(offset=zlo - 1).center(0, hc).circle(LUG_HOLE_D / 2).extrude(zhi - zlo + 2))
+    # round the edges of the hole and the crown, where the rope bends
+    sel = []
+    for f in body.faces().vals():
+        if f.geomType() != "CYLINDER":
+            continue
+        ax = f._geomAdaptor().Cylinder()
+        loc, rad = ax.Location(), ax.Radius()
+        if abs(loc.X()) < 1e-3 and abs(loc.Y() - hc) < 1e-3 and (abs(rad - LUG_HOLE_D / 2) < 1e-3 or abs(rad - LUG_NECK / 2) < 1e-3):
+            sel += [e for e in f.Edges() if e.geomType() != "LINE"]
+    try:
+        body = body.newObject(sel).fillet(LUG_EDGE_R)
+    except Exception:
+        body = body.newObject(sel).chamfer(LUG_EDGE_R * 0.75)
     return body.translate((LUG_X, 0, 0))
 
 
@@ -168,15 +242,21 @@ def front_cover():
     c = c.union(cq.Workplane("XY").workplane(offset=zp).center(*S).circle(2.8).extrude(ZF - zp + 0.5))
     c = c.cut(cq.Workplane("XY").workplane(offset=zp).center(*S).circle(1.5).extrude(ZF + 3.0 - zp))
     # catch return spring: pocket round the catch pin, clear of the throat, with
-    # a hole for the spring's fixed leg. A 2 mm boss on the outside gives the
-    # catch pin back the depth the pocket takes: 5 mm blind hole
-    c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).circle(4.5).extrude(2.0))
+    # a hole for the spring's fixed leg. A 5 mm boss on the outside gives the
+    # 4 mm catch pin 5.8 mm of bearing past the pocket: 8.5 mm blind hole. The
+    # boss is 8 mm round so the spring's leg comes out of its slot beside it
+    c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).circle(p.CATCH_COVER_BOSS_D / 2).extrude(p.CATCH_COVER_BOSS))
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CSPRING_POCKET_R).extrude(p.CSPRING_POCKET_D))
-    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(1.5).extrude(5.0))
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CATCH_PIN_D / 2).extrude(catch_cover_hole()))
     c = c.cut(catch_spring_slot())
     # hook pivot pin, 4 mm, front end: blind hole on a 2 mm boss
     c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).center(*p.HOOK_PIVOT).circle(4.5).extrude(2.0))
     return c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.HOOK_PIVOT).circle(2.0).extrude(5.0))
+
+
+def catch_cover_hole():
+    """Depth of the catch pin's blind hole in the front cover (0.5 mm skin)."""
+    return p.COVER_T + p.CATCH_COVER_BOSS - 0.5
 
 
 def catch_spring_slot():
@@ -263,9 +343,10 @@ def back_lid():
 
 
 def pins():
-    """3 mm hardened steel dowels: catch and pawl pivots, bulkhead to cover."""
+    """Hardened steel dowels, bulkhead to cover: catch 4 x 36, hook 4 x 28,
+    pawl and sear 3 mm."""
     P = p.pawl_pivot()
-    catch_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).circle(1.5).extrude(ZF + 5.0 - HOOK_PIN_Z0)
+    catch_pin = cq.Workplane("XY").workplane(offset=CATCH_PIN_Z0).circle(p.CATCH_PIN_D / 2).extrude(p.CATCH_PIN_L)
     hook_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0 + 0.1).center(*p.HOOK_PIVOT).circle(2.0).extrude(ZF + 4.9 - (HOOK_PIN_Z0 + 0.1))
     # pawl pin runs right through the cover and the manual lever; e-clip outside
     pawl_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*P).circle(1.5).extrude(ZF + p.COVER_T + 1.0 - HOOK_PIN_Z0)

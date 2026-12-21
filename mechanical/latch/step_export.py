@@ -73,7 +73,7 @@ def latch_parts():
 
 
 def fasteners():
-    by_x = {0.0: "pin_catch_3x28", p.pawl_pivot()[0]: "pin_pawl_3x28_eclip", p.HOOK_PIVOT[0]: "pin_hook_4x28", p.SEAR_S[0]: "pin_sear_3x26"}
+    by_x = {0.0: "pin_catch_4x36", p.pawl_pivot()[0]: "pin_pawl_3x28_eclip", p.HOOK_PIVOT[0]: "pin_hook_4x28", p.SEAR_S[0]: "pin_sear_3x26"}
     out = [(by_x[min(by_x, key=lambda k: abs(k - s.Center().x))], s, STEEL) for s in hs.pins().val().Solids()]
     mx, my = hs.manual_magnet_xy()
     z = hs.ZF + p.COVER_T - p.MAN_POCKET_D - p.MAN_MAG_T

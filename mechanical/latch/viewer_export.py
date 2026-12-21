@@ -27,7 +27,8 @@ GROUPS = {
     "Sear and solenoid": ["sear", "sear_roller", "sear_roller_pin", "sear_roller_spacer", "sear_dowel", "sear_spring", "sear_spring_leg",
                           "solenoid_frame", "solenoid_coil", "plunger"],
     "Manual release": ["manual_lever", "trip_pin", "lever_magnet"],
-    "Electronics": ["heltec_pcb", "heltec_module", "heltec_oled", "usb_c", "lipo_1500mAh", "helical_antenna_915", "cap_1000uF", "boost_driver_board"],
+    "Electronics": ["heltec_pcb", "heltec_module", "heltec_oled", "usb_c", "lipo_1500mAh", "cap_1000uF", "boost_driver_board"],
+    "Antenna": ["sma_bulkhead_CAB011", "sma_oring_6x1.5", "sma_nut_washer", "whip_TI.92.2113_915MHz"],
     "Shackles and webbing": ["shackles", "webbing_a", "webbing_b"],
     "Inserts": ["inserts"],
 }

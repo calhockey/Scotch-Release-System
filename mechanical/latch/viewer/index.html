@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scotch box 3D model</title>
-<meta name="claude:search" content="Interactive 3D model of a small remote-release box: ASA housing, a hook jaw held by a rotary catch with pawl and solenoid, a manual release lever, electronics board, battery, antenna, and the soft shackles it grips. Rotate and zoom it, hide groups of parts, cut it open, and play the attach, release and reattach cycle. Looks like an engineering datasheet with a cobalt title strip and a large 3D viewport.">
+<meta name="claude:search" content="Interactive 3D model of a small remote-release box: PETG housing, a hook jaw held by a rotary catch with pawl and solenoid, a manual release lever, electronics board, battery, a 915 MHz whip antenna, and the soft shackles it grips. Rotate and zoom it, hide groups of parts, cut it open, and play the attach, release and reattach cycle. Looks like an engineering datasheet with a cobalt title strip and a large 3D viewport.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,7 @@ dt{color:var(--mut)}dd{margin:0}
 {
 const $ = id => document.getElementById(id);
 const view = $('view');
-const GROUP_COL = {"Housing":"#3d4552","Front cover":"#d9d9d4","Hook and catch":"#c0601c","Electronics":"#1a7a3a","Shackles and webbing":"#5a5e66","Inserts":"#cc9940","Manual release":"#c0201f","Sear and solenoid":"#2e8b62"};
+const GROUP_COL = {"Housing":"#3d4552","Front cover":"#d9d9d4","Hook and catch":"#c0601c","Electronics":"#1a7a3a","Shackles and webbing":"#5a5e66","Inserts":"#cc9940","Manual release":"#c0201f","Sear and solenoid":"#2e8b62","Antenna":"#7a4bc2"};
 const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.localClippingEnabled = true;
@@ -208,14 +208,14 @@ async function load(){
     (groups[m.group] ||= new THREE.Group()).add(holder);
     byName[m.name] = mesh;
   }
-  const order = ["Housing","Front cover","Hook and catch","Sear and solenoid","Manual release","Shackles and webbing","Electronics","Inserts"];
+  const order = ["Housing","Front cover","Hook and catch","Sear and solenoid","Manual release","Shackles and webbing","Electronics","Antenna","Inserts"];
   for (const n of Object.keys(groups).sort((a,b)=>order.indexOf(a)-order.indexOf(b))){ const g=groups[n]; delete groups[n]; groups[n]=g; root.add(g); }
   const box = new THREE.Box3().setFromObject(groups["Housing"]||root); box.getCenter(centre); centre.y -= 14; zmin = box.min.z; zmax = box.max.z + 4;
   $('groups').innerHTML = Object.keys(groups).map((n,i) => `<label><input type="checkbox" data-g="${i}" checked><span class="sw" style="background:${GROUP_COL[n]||'#888'}"></span>${n}</label>`).join('');
   const names = Object.keys(groups);
   $('groups').querySelectorAll('input').forEach(cb => cb.onchange = () => groups[names[cb.dataset.g]].visible = cb.checked);
   const [W,H,D] = K.size;
-  $('dl').innerHTML = [["Box",`${W} × ${H} × ${D} mm + lug`],["Catch turn",`${K.open_rot.toFixed(0)}° to open`],["Grips","2 soft shackles at a highline joint"],["Hook",`5 mm stainless, opens ${K.stop}°`],["Release target","300 N line load"],["Release",`Sear stage: ${K.sear_trip.toFixed(1)}° trip, then the load opens the pawl`],["Drive",`Small 12 V solenoid on a 19.7 V cap dump, ${K.sol_stop} mm stroke`],["Backup","Manual lever trips the sear: about 3 to 4 N pull at 300 N"],["Housing","ASA, M3 heat-set inserts"]]
+  $('dl').innerHTML = [["Box",`${W} × ${H} × ${D} mm + tab`],["Catch turn",`${K.open_rot.toFixed(0)}° to open`],["Grips","2 soft shackles at a highline joint"],["Hook",`5 mm stainless, opens ${K.stop}°`],["Release target","300 N line load"],["Release",`Sear stage: ${K.sear_trip.toFixed(1)}° trip, then the load opens the pawl`],["Drive",`Small 12 V solenoid on a 19.7 V cap dump, ${K.sol_stop} mm stroke`],["Backup","Manual lever trips the sear: about 2 N pull at 300 N"],["Housing","PETG, M3 heat-set inserts"],["Antenna","198 mm 915 MHz whip on an SMA bulkhead, top"],["Hold","4 mm catch pin: PETG bearing about 16 MPa at 1 kN"]]
     .map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   $('load').remove(); size(); setView('iso');
 }

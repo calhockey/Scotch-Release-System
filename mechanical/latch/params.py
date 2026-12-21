@@ -30,6 +30,16 @@ Z_CATCH = BASE_T + GAP
 Z_COVER = Z_CATCH + CATCH_T + GAP
 STACK_T = Z_COVER + COVER_T
 
+# catch pin: 4 mm dowel (4 x 36), carrying 0.77 x the line load. It sits in a
+# boss behind the bulkhead (in the dry bay) and a taller boss on the front
+# cover, so printed PETG bears it at about 12 / 16 MPa at 1 kN
+CATCH_PIN_D = 4.0
+CATCH_PIN_L = 36.0
+CATCH_REAR_BOSS = 5.0      # boss depth behind the bulkhead (z -5..0)
+CATCH_BOSS_D = 9.0
+CATCH_COVER_BOSS = 5.0     # boss height on the front of the cover (was 2.0)
+CATCH_COVER_BOSS_D = 8.0   # inside the catch spring's leg slot (r 4.15), so the leg runs beside it
+
 # --- Rotary catch ------------------------------------------------------------
 CATCH_R = 13.0          # catch outer radius = radius of the locking notch (r_c)
 CHANNEL_X = -8.0        # throat centreline offset from the catch pivot

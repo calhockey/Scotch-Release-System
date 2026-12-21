@@ -10,18 +10,24 @@ from the model, not from the bench yet: measure the solenoid's force at a
 1.4 mm gap and the stall load before you hang a highline on it (README,
 "Next steps on the bench").
 
+Changed 2026-12-22: the housing is **PETG**; the dogbone lug is now a slim tab
+(10 mm hole, 20 mm wide, 10 mm thick) for a 12-strand HMPE eye; the catch pin
+is **4 mm** in deeper bosses (the Heltec build is 5 mm deeper to make room);
+and the internal helical antenna is replaced by an **external 915 MHz whip** on
+an SMA bulkhead in a turret on the top.
+
 ## 1. Printed parts (STLs in `out/`)
 
 | File | Qty | Size (mm) | Print notes |
 |---|---|---|---|
-| `housing_tub.stl` | 1 | 74 × 71 × 44 (incl. lug and keeper) | ASA. Stand it on its back opening, so the lug and the walls print upright and the bulkhead bridges. Supports under the USB-C recess and the keeper's roof. 4 perimeters, 40 % gyroid |
-| `housing_front_cover.stl` | 1 | 74 × 43.5 × 6 (incl. pin bosses) | ASA, flat, outside face down. Countersinks face up |
-| `housing_back_lid.stl` | 1 | 74 × 43.5 × 2 | ASA, flat, gasket groove up |
+| `housing_tub.stl` | 1 | 74 × 73 × 49 (incl. tab, SMA turret and keeper) | PETG. Stand it on its back opening, so the tab, the turret and the walls print upright and the bulkhead bridges. Supports under the bulkhead and the catch pin's boss behind it, the USB-C recess and the keeper's roof. The tab's back slope and the turret need none. 5 perimeters, 40 % gyroid or more |
+| `housing_front_cover.stl` | 1 | 74 × 43.5 × 9 outside (catch boss 5 mm proud), 19.5 with the sear pillar inside | PETG, flat, inside face down (the bosses face up). Countersinks face up |
+| `housing_back_lid.stl` | 1 | 74 × 43.5 × 2 | PETG, flat, gasket groove up |
 | `catch_plate_rear_ss_3mm.dxf` (`.stl` for a bench print) | 1 | 27 × 26 × 3 | **Laser-cut 3 mm stainless** (see the note on steel below). The plate with the switch lobe. The notch face is tilted 22° so the load pushes the pawl open: keep that face flat and its corners sharp |
 | `catch_plate_front_ss_3mm.dxf` (`.stl` for a bench print) | 1 | 26 × 26 × 3 | **Laser-cut 3 mm stainless.** Drill the catch spring's leg hole 1.0 mm after cutting |
-| `catch_hub_sleeve.stl` | 1 | Ø5.4 × 12.3 | Spaces the plates on the pivot pin. Print upright, 100 % |
+| `catch_hub_sleeve.stl` | 1 | Ø6.4 × 12.3, 4.3 bore | Spaces the plates on the 4 mm pivot pin. Print upright, 100 % |
 | `catch_spacer_sleeve.stl` | 1 | Ø4.5 × 12.3 | Spaces the plates on the spacer dowel. Print upright, 100 % |
-| `hook_stainless_5mm.stl` / `.dxf` | 1 | about 25 × 47 × 5 | **Laser-cut from 5 mm 316 stainless** (send the DXF). It carries about 1.4× the line load. A ASA print is fine for a bench test at low load only |
+| `hook_stainless_5mm.stl` / `.dxf` | 1 | about 25 × 47 × 5 | **Laser-cut from 5 mm 316 stainless** (send the DXF). It carries about 1.4× the line load. A PETG print is fine for a bench test at low load only |
 | `manual_lever_420ss_2mm.dxf` | 1 | about 49 × 16 × 2 | **Manual release lever. Laser-cut from 2 mm 420 stainless** (magnetic, so the detent magnet holds it; 316 is not). Now has a short right arm that carries the trip pin. Order with the hook |
 | `pawl_rear_ss_3mm.dxf` (`pawl.stl` for a bench print) | 1 | about 23 × 14 × 3 | **Laser-cut 3 mm stainless.** Rear pawl. The square end of its tail has the ledge the sear's roller sits on: keep the ledge's outer corner sharp (edge break 0.2 mm at most), because the sear trips when the roller rolls over that corner |
 | `pawl_front_ss_3mm.dxf` (`pawl_front.stl`) | 1 | about 15 × 14 × 3 | **Laser-cut 3 mm stainless.** Front pawl: holds the front catch plate. Turns with the rear pawl on the pawl pin and the coupling dowel |
@@ -35,11 +41,11 @@ pawl noses and the tail ledge get a dry-film lube (PTFE or MoS2 spray, not
 grease, which collects grit). For field units, cut them from a harder grade
 (17-4PH aged to H900 after cutting, or 420 hardened) and keep the dry film.
 
-The two catch plates are joined by two 3 mm dowels (the pivot pin and the
-spacer dowel) through their sleeves, so they can only line up one way. Ream the
-3 mm holes with a 3.1 mm drill if the pins are tight; the pivot holes in the
-plates and the pawl should turn freely, and the bulkhead holes should be a
-press fit.
+The two catch plates are joined by the 4 mm pivot pin and the 3 mm spacer
+dowel through their sleeves, so they can only line up one way. The catch
+plates' pivot holes are cut 4.1 mm; ream any hole that is tight 0.1 mm over.
+The pivot holes in the plates and the pawl should turn freely, and the
+bulkhead holes should be a press fit.
 
 `step/scotch_receiver_assembly.step` is the full assembly and `step/parts/` has each made part, for editing in your own CAD (see the README).
 
@@ -52,7 +58,7 @@ press fit.
 | M3 × 10 countersunk screw, stainless | 4 | Front cover |
 | M3 × 8 socket or pan head, stainless | 4 | Back lid |
 | M2 × 4 screw | 2 | Solenoid |
-| 3 mm × 28 mm hardened dowel pin | 1 | Catch pivot (blind hole in the bulkhead to the 5 mm blind hole in the front cover boss) |
+| 4 mm × 36 mm hardened dowel pin | 1 | **Catch pivot** (was 3 × 28). Blind hole through the bulkhead into the 5 mm boss behind it (8.5 mm of bearing), to the 8.5 mm blind hole in the front cover's boss (5.8 mm of bearing past the spring pocket) |
 | 3 mm × 28 mm stainless pin with an e-clip groove about 1 mm from one end (just outside the lever) | 1 | Pawl pivot: blind hole in the bulkhead, through both pawls, through the cover and the manual lever. Or a 3 × 28 dowel with a groove turned in it |
 | DIN 6799 e-clip for a 3 mm shaft (size 2.3), stainless | 1 | Keeps the manual lever on the pawl pin |
 | 3 mm × 18 mm hardened dowel pin | 1 | Pawl coupling dowel: through the 3.2 mm holes in both pawls, so they turn together, trapped between the bulkhead and the cover (the model shows 18.5 mm; 18 still engages 2.5 mm of the front pawl). Replaces the old 3 × 23 drive pin |
@@ -67,13 +73,13 @@ press fit.
 | 4 mm × 18 mm stainless pin | 1 | Hook tail pin |
 | 8 mm OD × 4 mm ID stainless or bronze bushing, about 15 mm | 1 | Tail roller: cut into two 6.5 mm lengths, one each side of the hook plate on the tail pin. Their ends sit in the catch plates' slots |
 | Torsion spring: hook. 0.8 mm music wire, 7.2 mm mean coil, 3 turns | 1 | Swings the hook open when there's no load. On the hook pin in front of the hook plate. Moving leg: radial 6 mm then bent 3 mm toward the box back, pressing down on the top edge of the hook tail. Fixed leg: straight radial, about 10 mm, resting on the left front-cover screw boss |
-| Torsion spring: catch. 0.5 mm music wire, 5.5 mm mean coil, 4 turns | 1 | Opens the catch. In the pocket inside the front cover. Moving leg: radial to 4.2 mm, then 2 mm axial back into the 0.9 mm hole in the front catch plate. Fixed leg: radial to 4.6 mm, then axial forward out through the arc slot in the cover (stands 1 mm proud of the boss). Wound 57° into the bay at the end of the slot: about 9 N·mm latched, 3 N·mm open |
+| Torsion spring: catch. 0.5 mm music wire, 5.5 mm mean coil, 4 turns | 1 | Opens the catch. In the pocket inside the front cover. Moving leg: radial to 4.2 mm, then 2 mm axial back into the 0.9 mm hole in the front catch plate. Fixed leg: radial to 4.6 mm, then axial forward out through the arc slot in the cover (stands 3 mm proud of the cover, beside the catch boss). Wound 57° into the bay at the end of the slot: about 9 N·mm latched, 3 N·mm open |
 | Torsion spring: pawl. 0.6 mm music wire, 6 mm mean coil, 3 turns | 1 | Pushes the pawl into the notch. On the pawl pin above the pawl. Moving leg: radial 5 mm along the top edge of the pawl tail, then bent 2.5 mm down so it presses on that edge (no hole in the steel pawl). Fixed leg: straight radial, 7.5 mm, resting on the post on the bulkhead. **Keep it light: about 3 N·mm latched (about 8° of preload).** A stiffer spring raises the line load below which the pawl won't open after the sear trips (9 N with 3 N·mm) |
 | Torsion spring: sear. 0.5 mm music wire, 4.8 mm mean coil, 3 turns | 1 | **New.** Turns the sear back over the pawl tail when you re-latch. On the sear pin in front of the sear. Moving leg: radial, then bent 1 mm back into the 1.0 mm hole in the sear. Fixed leg: radial, bent forward, resting on top of the stop block on the tub's right wall. About 2 N·mm latched |
 | 1.5 mm silicone or EPDM cord | about 230 mm | Back lid gasket |
 | Silicone USB-C dust plug | 1 | Fits the recess round the charging port |
 | Neutral-cure silicone | a dab | Seals the wire pass-through in the bulkhead |
-| Optional: 1.5 mm stainless strap | 1 | Spreads the pin load into the walls, needed for 1 kN hold |
+| Optional: 1.5 mm stainless strap | 1 | Only if 1 kN has to be held for hours: puts the pin loads in metal (README, Strength in PETG) |
 
 The leg shapes above are what the model and the anchors expect. For the first
 build, wind them yourself: music wire round a drill bit one size under the coil
@@ -91,7 +97,9 @@ The list below is for the Heltec bench build.
 |---|---|---|
 | Heltec WiFi LoRa 32 V4.3.1 (915 MHz) | 1 | Already bought |
 | 1S LiPo, about 1500 mAh, 803450 size (50 × 34 × 8), with protection board, JST-PH 1.25 or 2.0 lead to suit the Heltec | 1 | Check the Heltec's battery connector before ordering |
-| 915 MHz helical (spring) antenna, U.FL / IPEX lead, about 6 × 22 mm | 1 | Lies along the top right of the dry bay, beside the boost board |
+| Taoglas TI.92.2113, 915 MHz half-wave dipole whip, SMA male, hinged, 198 mm | 1 | Screws onto the bulkhead on top of the box and stands vertical. No ground plane needed. Same part as the transmitter, so spares swap. Watch for RP-SMA look-alikes: they won't mate |
+| Taoglas CAB.011, U.FL (IPEX MHF I) to SMA female rear-mount bulkhead, 95 mm of 1.13 coax | 1 | Goes in from inside the turret (flange under the 3 mm cap), nut and washer outside. Coax runs down the battery's left side to the Heltec's LoRa U.FL socket |
+| Nitrile O-ring, about 6 mm ID × 1.5 mm | 1 | Under the bulkhead's nut, outside, to seal the hole |
 | Open-frame push-pull solenoid, 12 V, about 40 Ω (Adafruit 412 / JF-0530B class) | 1 | Push mode, standing under the sear's trip arm. **Shorten its stroke to 1.7 mm**: a 3.8 mm spacer on the plunger (printed, or a cut tube) under its e-clip or head, so the plunger rests 1.7 mm from closed. Its tip then sits 0.3 mm under the sear's nub (check with a feeler gauge; sand the spacer to adjust) |
 | TPS61040 boost converter (SOT-23-5) with 10 µH inductor, Schottky diode and feedback resistors set for 20 V, or a small ready-made boost module that reaches 20 V | 1 | Enable pin driven by a Heltec GPIO, on only while ARMED |
 | 1000 µF 25 V low-ESR electrolytic, 10 × 16 mm | 1 | Pulse capacitor |
@@ -111,6 +119,11 @@ Nothing. The jaw grips the two double-wrapped 3 mm soft shackles that already
 join the webbing sections. The model assumes they make a bundle about 12 × 8 mm.
 
 ## 5. Not yet in this list
+
+- Check the real CAB.011 before printing: its thread has to pass the 3 mm cap,
+  the O-ring, washer and nut and still leave about 4 mm for the whip's nut, and
+  its body has to fit the 10 mm bore under the cap. If the thread is short, put
+  the O-ring inside under the flange instead, or thin the cap to 2.5 mm.
 
 - A re-arm sensor. The latch switch reads the catch, so it shows "closed"
   even if the sear hasn't clicked back over the pawl tail. The sear is what

@@ -76,9 +76,8 @@ def base_plate():
     )
     # pivots and dogbone hole
     px, py = p.pawl_pivot()
-    plate = plate.cut(
-        cq.Workplane("XY").pushPoints([(0, 0), (px, py)]).circle(1.6).extrude(p.BASE_T)
-    )
+    plate = plate.cut(cq.Workplane("XY").center(px, py).circle(1.6).extrude(p.BASE_T))
+    plate = plate.cut(cq.Workplane("XY").circle(p.CATCH_PIN_D / 2 + 0.05).extrude(p.BASE_T))
     return plate.cut(cq.Workplane("XY").center(*p.HOOK_PIVOT).circle(2.05).extrude(p.BASE_T))
 
 
@@ -101,7 +100,8 @@ def cover_plate():
         .edges("|Z").fillet(3)
     )
     px, py = p.pawl_pivot()
-    plate = plate.cut(cq.Workplane("XY").pushPoints([(0, 0), (px, py)]).circle(1.6).extrude(p.STACK_T + 1))
+    plate = plate.cut(cq.Workplane("XY").center(px, py).circle(1.6).extrude(p.STACK_T + 1))
+    plate = plate.cut(cq.Workplane("XY").circle(p.CATCH_PIN_D / 2 + 0.05).extrude(p.STACK_T + 1))
     plate = plate.cut(cq.Workplane("XY").workplane(offset=p.Z_COVER).circle(p.CSPRING_POCKET_R).extrude(p.CSPRING_POCKET_D))
     return plate.cut(cq.Workplane("XY").center(*p.HOOK_PIVOT).circle(2.05).extrude(p.STACK_T + 1))
 
@@ -176,14 +176,14 @@ def catch():
         .extrude(p.CATCH_PLATE_T)
     )
     body = body.union(lobe)
-    body = body.cut(wp.circle(1.6).extrude(p.CATCH_T))  # 3 mm pivot shaft
+    body = body.cut(wp.circle(p.CATCH_PIN_D / 2 + 0.05).extrude(p.CATCH_T))  # 4 mm pivot pin, running fit
     body = body.cut(wp.center(*p.CSPRING_LEG_PLATE).circle(0.5).extrude(p.CATCH_T))  # catch spring leg: 1.0 mm, drilled after laser cutting
     # twin plates (like the cabinet lock's catch, doubled) joined by a hub tube
     # round the pin and one spacer pin: the toggle spans the gap between plates
     gap0, gap1 = p.Z_CATCH + p.CATCH_PLATE_T, p.Z_COVER - p.GAP - p.CATCH_PLATE_T
     body = body.cut(cq.Workplane("XY").workplane(offset=gap0).circle(p.CATCH_R + 6).extrude(gap1 - gap0))
     wg = cq.Workplane("XY").workplane(offset=gap0)
-    body = body.union(wg.circle(2.7).circle(1.6).extrude(gap1 - gap0))
+    body = body.union(wg.circle(SLEEVE_OD["hub"] / 2).circle(p.CATCH_PIN_D / 2 + 0.05).extrude(gap1 - gap0))
     body = body.union(wg.center(0, 9.0).circle(1.5).extrude(gap1 - gap0))
     return body
 
@@ -781,14 +781,14 @@ def build(state="latched", with_cover=False, with_tape=True):
     return parts
 
 
-SLEEVE_OD = {"hub": 5.4, "spacer": 4.5}
+SLEEVE_OD = {"hub": 6.4, "spacer": 4.5}
 SPACER_XY = (0.0, 9.0)
 
 
 def catch_plates():
     """The catch as printed: two flat 3 mm plates. The hub tube and spacer pin
-    of the assembly model become two short printed sleeves on steel 3 mm
-    dowels (pivot shaft and spacer dowel), which also key the plates
+    of the assembly model become two short printed sleeves on steel dowels
+    (the 4 mm catch pin and a 3 mm spacer dowel), which also key the plates
     together. Returned lying flat at z = 0."""
     gap0, gap1 = p.Z_CATCH + p.CATCH_PLATE_T, p.Z_COVER - p.GAP - p.CATCH_PLATE_T
     c = catch()
@@ -800,7 +800,7 @@ def catch_plates():
     rear = rear.cut(hole(p.Z_CATCH - 1, p.CATCH_PLATE_T + 2)).translate((0, 0, -p.Z_CATCH))
     front = front.cut(hole(gap1 - 1, p.CATCH_PLATE_T + 2)).translate((0, 0, -gap1))
     L = gap1 - gap0 - 0.2
-    hub = cq.Workplane("XY").circle(SLEEVE_OD["hub"] / 2).circle(1.65).extrude(L)
+    hub = cq.Workplane("XY").circle(SLEEVE_OD["hub"] / 2).circle(p.CATCH_PIN_D / 2 + 0.15).extrude(L)
     spacer = cq.Workplane("XY").circle(SLEEVE_OD["spacer"] / 2).circle(1.65).extrude(L)
     return rear, front, hub, spacer
 

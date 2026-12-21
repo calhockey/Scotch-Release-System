@@ -129,28 +129,30 @@ def render(parts, path, view=(0, 0), size=(1600, 1200), title=None, labels=None,
 def box_views():
     import electronics as el
     import housing as hs
+    import params as p
 
     skip = ("webbing", "base_plate", "bottom_wall", "cover_plate", "pivots")
     latch = [q for q in lm.build("latched") if not q[0].startswith(skip)]
-    inside = latch + [(n, s.val(), c, 1.0) for n, s, c in el.parts()]
+    inside = latch + [(n, s.val(), c, 1.0) for n, s, c in el.parts(whip=False)]
     inside += [("pins", hs.pins().val(), (0.62, 0.64, 0.68), 1.0), ("inserts", hs.inserts().val(), (0.8, 0.6, 0.25), 1.0)]
     tub = ("tub", hs.tub().val(), (0.2, 0.22, 0.26), 1.0)
     shell = [("tub", hs.tub().val(), (0.55, 0.7, 0.85), 0.22),
              ("front_cover", hs.front_cover().val(), (0.55, 0.7, 0.85), 0.18),
              ("back_lid", hs.back_lid().val(), (0.55, 0.7, 0.85), 0.18)]
     W, H, D = hs.outer_size()
-    title = f"Whole Scotch box, about {W:.0f} x {H:.0f} x {D:.0f} mm (ASA housing translucent)"
+    title = f"Whole receiver box, about {W:.0f} x {H:.0f} x {D:.0f} mm (PETG housing translucent, whip cut short)"
     # exploded: front cover forward, back lid and battery back
     dz = 28.0
     expl = [tub] + [q for q in inside if q[0] not in ("lipo_1500mAh",)]
     expl += [("front_cover", hs.front_cover().translate((0, 0, dz)).val(), (0.85, 0.85, 0.82), 1.0)]
     expl += [("back_lid", hs.back_lid().translate((0, 0, -dz)).val(), (0.85, 0.85, 0.82), 1.0)]
-    expl += [(n, s.translate((0, 0, -dz / 2)).val(), c, 1.0) for n, s, c in el.parts() if n == "lipo_1500mAh"]
+    expl += [(n, s.translate((0, 0, -dz / 2)).val(), c, 1.0) for n, s, c in el.parts(whip=False) if n == "lipo_1500mAh"]
     render(expl, os.path.join(RENDERS, "housing_exploded.png"), view=(-145, 22),
-           title="ASA housing, exploded: back lid, tub with bulkhead, front cover (M3 into brass inserts)",
+           title="PETG housing, exploded: back lid, tub with bulkhead, front cover (M3 into brass inserts)",
            labels=[("back lid + gasket", (0, el.Y0 + 5, el.Z0 - dz)),
                    ("tub (bulkhead = latch base)", (el.X1, el.Y1, el.Z0 + 5)),
-                   ("dogbone lug", (0, el.Y1 + 15, el.Z0 + 10)),
+                   ("dogbone tab", (hs.LUG_X, hs.lug_hole_y() + 8, hs.lug_z())),
+                   ("SMA turret", (el.SMA_XZ[0], el.sma_y(), el.SMA_XZ[1])),
                    ("1500 mAh LiPo", (el.X1 - 5, el.Y0 + 25, el.Z0 - dz / 2))])
     yc, zc = hs.usb_centre()
     render([tub] + [q for q in inside if q[0].startswith(("heltec", "usb"))], os.path.join(RENDERS, "housing_usb.png"),
@@ -163,14 +165,14 @@ def box_views():
                    ("M3 insert", (hs.FRONT_SCREWS[0][0], hs.FRONT_SCREWS[0][1], hs.ZF)),
                    ("twin catch plates", (8, -9, p_stack())),
                    ("hook jaw and keeper", (-12, el.Y0 - 24, 12)),
-                   ("dogbone lug", (0, el.Y1 + 15, 6))])
+                   ("dogbone tab", (hs.LUG_X, hs.lug_hole_y() + 8, hs.lug_z()))])
     labels = [
         ("Heltec V4 (behind latch)", (el.BOARD[0] + 50, el.BOARD[1] + 20, el.BOARD[2])),
         ("1500 mAh LiPo (back)", (el.BATT[0] + 48, el.BATT[1] + 30, el.BATT[2])),
-        ("915 MHz helical antenna", (el.ANT[0], el.ANT[1] + el.ANT_L, el.ANT[2])),
-        ("1000 uF cap + boost", (el.BOARD[0] + 18, el.BOARD[1] + el.BOARD_DIM[1] + 6, el.BOARD[2] + 5)),
+        ("SMA bulkhead + whip (cut short)", (el.SMA_XZ[0], el.sma_y() + 20, el.SMA_XZ[1])),
+        ("1000 uF cap + boost", (el.CAP_X + 18, el.BOARD[1] + el.BOARD_DIM[1] + 6, el.BOARD[2] + 5)),
         ("latch", (13, -9, p_stack())),
-        ("tape loop exits here", (-5, -18, 10)),
+        ("hook jaw (highline joint)", (p.JAW_C[0], p.JAW_C[1], 10)),
     ]
     render(inside + shell, os.path.join(RENDERS, "box_iso.png"), view=(-35, 25), title=title, labels=labels)
     render(inside, os.path.join(RENDERS, "box_front.png"), view=(-90, 0), size=(1400, 1100),
@@ -178,8 +180,8 @@ def box_views():
            labels=[("1500 mAh LiPo", (0, el.BATT[1] + 2, el.BATT[2] + 4)),
                    ("Heltec V4", (0, el.BOARD[1] + 3, el.BOARD[2] + 3)),
                    ("1000 uF cap + boost", (0, el.BOARD[1] + el.BOARD_DIM[1] + 12, el.BOARD[2] + 6)),
-                   ("helical antenna", (el.ANT[0], el.ANT[1] + 14, el.ANT[2] + 3)),
-                   ("12 mm tape loop", (-5, -24, p_stack() - 6))])
+                   ("SMA bulkhead", (0, el.sma_y() - 4, el.SMA_XZ[1])),
+                   ("soft shackles in the jaw", (0, p.JAW_C[1], p_stack() - 6))])
 
 
 def _panels(images, captions, path, head=None):
@@ -258,6 +260,19 @@ def detail_views():
            title="The four torsion springs (fixed legs on the tub or cover)")
 
 
+def tab_views():
+    """The dogbone tab (2026-12-21): iso, front and side, top of the box."""
+    import housing as hs
+
+    parts = [("tub", hs.tub().val(), (0.55, 0.6, 0.68), 1.0), ("cover", hs.front_cover().val(), (0.85, 0.85, 0.82), 1.0),
+             ("lid", hs.back_lid().val(), (0.4, 0.42, 0.48), 1.0)]
+    fr = np.array([[-45, 8, -25], [15, 47, 30]])
+    ims = [render(parts, None, view=v, size=(720, 520), frame=fr) for v in ((-35, 25), (0, 0), (-90, 0))]
+    _panels(ims, ["Iso", f"Front: {hs.LUG_HOLE_D:.0f} mm hole, {hs.LUG_NECK:.0f} mm wide",
+                  f"Side: {hs.LUG_T:.0f} mm crown, 45 deg back, no supports"],
+            os.path.join(RENDERS, "dogbone_tab.png"), head="Dogbone tab for a spliced 12-strand eye, centred over the hook")
+
+
 def p_stack():
     import params as p
 
@@ -299,10 +314,13 @@ def main():
            view=(-28, 30), title="Mechanism (cover off): hook, tail roller, catch, pawl, solenoid")
     box_views()
     detail_views()
+    tab_views()
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["details"]:
         detail_views()
+    elif sys.argv[1:] == ["tab"]:
+        tab_views()
     else:
         main()
