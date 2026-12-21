@@ -10,15 +10,12 @@ KiCad (xk, yk) -> (xk - 126, 142 - yk).
 PCB_W, PCB_H, PCB_T, PCB_R = 52.0, 84.0, 1.6, 2.0
 PCB_GAP = 0.6                 # board edge to inside wall
 
-# Proposed M3 mounting holes (board coords). KiCad: H1 (103.5, 115.0),
-# H2 (148.5, 145.5), H3 (104.0, 154.0). Each keeps a 7.2 mm circle clear of
-# every footprint (bosses come down from the front) and is >= 16 mm from the
-# ESP32 antenna strip. The power section at the bottom has no free spot, so
-# the bottom edge is held by ribs on the 0.55 mm copper-free edge strip
-# (front) and two posts (lid) instead of a fourth screw.
-HOLES = [(-22.5, 27.0), (22.5, -3.5), (-22.0, -12.0)]
-EDGE_RIB_X = [-22.0, -2.0, 23.5]     # front-shell ribs on the bottom edge strip
-EDGE_POST_XY = [(-22.5, -40.4), (22.5, -40.4)]   # lid posts under the board back
+# M3 mounting holes (3.2 mm NPTH, 7.2 mm top-side keep-clear), as placed by
+# the layout thread 2026-12-21 (KiCad): H1 (104.0, 178.0), H2 (148.5, 145.5),
+# H3 (104.0, 154.0), H4 (147.6, 180.1). All >= 15 mm from the antenna strip.
+HOLES = [(-22.0, -36.0), (22.5, -3.5), (-22.0, -12.0), (21.6, -38.1)]
+EDGE_RIB_X = []                      # not needed with four holes
+EDGE_POST_XY = []
 HOLE_D = 3.2
 
 # ESP32-S3-WROOM-1 PCB antenna strip (top 6 mm of the module). No metal,
@@ -93,16 +90,17 @@ PWR_X, PWR_Z = 0.0, 0.5
 PWR_WELL = (12.0, 9.0, 4.0)   # w (x), h (z), depth (y) pocket in the bottom end
 
 # --- Ports ------------------------------------------------------------------
-# USB-C: the deck blocks the board's bottom edge, so the housing assumes J2
-# moves to the LEFT edge. Change USB_SIDE / USB_Y to follow the layout.
+# USB-C on the LEFT edge, high, next to the ESP32 USB pins (layout thread
+# 2026-12-21: KiCad y 121.8). Change USB_SIDE / USB_Y to follow the layout.
 USB_SIDE = -1                 # -1 left wall, +1 right wall
-USB_Y = -31.0
+USB_Y = 20.2
 USB_Z = 1.63                  # centre of a top-mount USB4105 (3.26 tall)
 USB_OPEN = (13.0, 7.2)        # fits common plug overmolds; TPU bung seals it
+TETHER_DY = -11.0             # tether peg hole, below the port (away from the antenna)
 
-# SMA bulkhead (IPEX pigtail from the E22) in the left wall, above the E22,
-# 20 mm from the ESP32 antenna. Use an angled/swivel 915 MHz whip.
-SMA_Y, SMA_Z = 18.0, 8.0
+# SMA bulkhead (IPEX pigtail from the E22) in the left wall beside the E22,
+# below the USB-C. Use an angled/swivel 915 MHz whip.
+SMA_Y, SMA_Z = 0.0, 8.0
 SMA_HOLE = 6.5                # 1/4-36 UNS thread, 6.35 mm
 SMA_FLAT = 5.8                # D-flat across (anti-rotation), set None for round
 

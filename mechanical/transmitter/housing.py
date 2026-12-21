@@ -13,7 +13,7 @@ usb_bung  TPU 95A plug for the USB-C opening, tethered to the shell.
 sun_cover optional ASA cover over the window, held by 2 magnets each side.
 
 Assembly in one sentence: the PCB drops into the shell face down onto four
-bosses, the battery lies on its back, and the lid's three standoffs clamp
+bosses, the battery lies on its back, and the lid's four standoffs clamp
 both when the lid's M3 x 20 countersunk screws go through the board holes into
 the bosses' inserts. Two more M3 x 10 at the deck corners and two printed
 hooks at the antenna end close the gasket. No metal within 15 mm of the
@@ -141,8 +141,8 @@ def shell():
     usb = (cq.Workplane("YZ").workplane(offset=xw - 3).center(p.USB_Y, p.USB_Z)
            .slot2D(uw, uh, 0).extrude(6))
     s = s.cut(usb)
-    # tether peg hole for the bung, 11 mm toward the top from the port
-    s = s.cut(cq.Workplane("YZ").workplane(offset=xw - 3).center(p.USB_Y + 11.0, p.USB_Z)
+    # tether peg hole for the bung, beside the port
+    s = s.cut(cq.Workplane("YZ").workplane(offset=xw - 3).center(p.USB_Y + p.TETHER_DY, p.USB_Z)
               .circle(1.1).extrude(6))
 
     # SMA bulkhead hole (D-flat) in the left wall
@@ -258,9 +258,9 @@ def usb_bung():
             .slot2D(uw + 0.2, uh + 0.2, 0).extrude(XO - p.IN_X - 0.3))
     flange = (cq.Workplane("YZ").workplane(offset=XO).center(yc, zc)
               .slot2D(uw + 3.0, uh + 3.0, 0).extrude(1.0))
-    strap = cq.Workplane("YZ").workplane(offset=XO).center(yc + 6.5, zc).rect(10.0, 3.0).extrude(1.0)
-    peg = cq.Workplane("YZ").workplane(offset=p.IN_X).center(yc + 11.0, zc).circle(1.0).extrude(XO - p.IN_X)
-    head = cq.Workplane("YZ").workplane(offset=p.IN_X - 1.2).center(yc + 11.0, zc).circle(1.6).extrude(1.2)
+    strap = cq.Workplane("YZ").workplane(offset=XO).center(yc + p.TETHER_DY * 0.6, zc).rect(10.0, 3.0).extrude(1.0)
+    peg = cq.Workplane("YZ").workplane(offset=p.IN_X).center(yc + p.TETHER_DY, zc).circle(1.0).extrude(XO - p.IN_X)
+    head = cq.Workplane("YZ").workplane(offset=p.IN_X - 1.2).center(yc + p.TETHER_DY, zc).circle(1.6).extrude(1.2)
     tab = cq.Workplane("YZ").workplane(offset=XO).center(yc - uw / 2 - 1.0, zc).rect(3.0, 4.0).extrude(4.0)
     b = body.union(flange).union(strap).union(peg).union(head).union(tab)
     return b.mirror("YZ") if p.USB_SIDE < 0 else b

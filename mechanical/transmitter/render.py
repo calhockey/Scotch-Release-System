@@ -42,7 +42,7 @@ def main():
                    ("SMA, 915 MHz whip", (-hs.XO - 8, p.SMA_Y, p.SMA_Z)),
                    ("ESP32 antenna end: plastic only", (0, hs.Y_TOP_O, zf - 4))])
     render(closed, os.path.join(RENDERS, "back_iso.png"), view=(-150, 20),
-           title="Back: lid with gasket, 5 x M3 countersunk, power toggle in the bottom end",
+           title="Back: lid with gasket, 6 x M3 countersunk, power toggle in the bottom end",
            labels=[("USB-C + TPU bung", (-hs.XO, p.USB_Y, p.USB_Z)),
                    ("POWER toggle (recessed)", (p.PWR_X, hs.Y_BOT_O, p.PWR_Z)),
                    ("lanyard hole", (*p.LANYARD_XY, p.Z_BACK_OUT))])
@@ -53,15 +53,14 @@ def main():
     render(open_back, os.path.join(RENDERS, "back_open.png"), view=(-160, 25), size=(1500, 1400),
            title="Lid off: PCB face down on the bosses, LiPo on its back, lead round the bottom edge to J5",
            labels=[("1500 mAh LiPo (portrait)", (p.BAT_CX, p.BAT_CY + 10, p.Z_BOARD_BACK - 8.5)),
-                   ("PCB back (H1-H3 screw holes)", (p.HOLES[0][0], p.HOLES[0][1], -1.6)),
+                   ("PCB back (H1-H4 screw holes)", (p.HOLES[0][0], p.HOLES[0][1], -1.6)),
                    ("hook slots", (p.HOOK_X[1], p.IN_TOP, p.Z_BACK_IN + 5)),
                    ("ARM / FIRE / POWER bodies", (p.FIRE_XY[0], p.FIRE_XY[1], -8)),
                    ("deck insert", (p.DECK_BOSSES[0][0], p.DECK_BOSSES[0][1], p.Z_BACK_IN))])
     render([("lid", lid, ex.ASA_LID, 1.0), ("gasket", _v(hs.gasket()), ex.TPU, 1.0)],
            os.path.join(RENDERS, "lid_inside.png"), view=(-25, 40), size=(1300, 1300),
-           title="Lid, inside face: standoffs, edge posts, battery ribs, hooks, gasket groove",
+           title="Lid, inside face: standoffs, battery ribs, hooks, gasket groove",
            labels=[("standoff (clamps PCB)", (p.HOLES[1][0], p.HOLES[1][1], p.Z_BOARD_BACK)),
-                   ("edge post", (p.EDGE_POST_XY[1][0], p.EDGE_POST_XY[1][1], p.Z_BOARD_BACK)),
                    ("hooks", (p.HOOK_X[0], p.IN_TOP, p.Z_BACK_IN + p.HOOK_H)),
                    ("1.5 mm silicone cord", (hs.XO - 1.25, -20, p.Z_BACK_IN)),
                    ("battery ribs + 1 mm foam", (p.BAT_CX, p.BAT_CY + 25, p.Z_BACK_IN + 2))])
@@ -73,7 +72,6 @@ def main():
            title="Shell from the back, PCB out: bosses, e-paper light tunnel, wells",
            labels=[("PCB boss + insert", (p.HOLES[1][0], p.HOLES[1][1], 0)),
                    ("e-paper tunnel", (wx, wy - 15, 5.1)),
-                   ("edge ribs", (p.EDGE_RIB_X[0], -42, 0)),
                    ("lid hook slots", (p.HOOK_X[0], p.IN_TOP, p.Z_BACK_IN + 5)),
                    ("deck screw boss", (p.DECK_BOSSES[1][0], p.DECK_BOSSES[1][1], p.Z_BACK_IN)),
                    ("USB-C", (-p.IN_X, p.USB_Y, p.USB_Z)),
@@ -89,7 +87,7 @@ def main():
            labels=[("ESP32 antenna: 15 mm keep-out", (0, 33, 3)),
                    ("e-paper over E22, FPC to J1", (wx - 6, wy, 5)),
                    ("E22 IPEX pigtail -> SMA", (-p.IN_X + 3, p.SMA_Y, 8)),
-                   ("H1", (*p.HOLES[0], 3)), ("H2", (*p.HOLES[1], 3)), ("H3", (*p.HOLES[2], 3)),
+                   ("H1", (*p.HOLES[0], 3)), ("H2", (*p.HOLES[1], 3)), ("H3", (*p.HOLES[2], 3)), ("H4", (*p.HOLES[3], 3)),
                    ("J3 ARM/FIRE lead", (18, 8.5, 10)),
                    ("J5 battery, J6 power", (14, -39, 10)),
                    ("ARM", (*p.ARM_XY, 12)), ("FIRE", (*p.FIRE_XY, 12))])
