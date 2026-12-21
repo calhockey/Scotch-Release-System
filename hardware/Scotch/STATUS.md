@@ -21,7 +21,7 @@ Sheet is now A3. ERC: see the latest run in PR 9.
 - TPS63802 buck-boost 3V3 from V_SYS; MCP73831 charger; load-sharing power path.
 - Power path fix (2026-12-21 review): Q1 DMG2305UX was drawn with S on V_BATT and D on V_SYS, so with USB in, V_SYS (~4.7 V) charged the cell through the body diode and bypassed the MCP73831. Now S = V_SYS, D = V_BATT, G = VBUS (symbol mirrored top to bottom). Pinout 1 = G, 2 = S, 3 = D per Diodes DMG2305UX datasheet.
 - Battery connector J5 (added 2026-12-21, was missing): JST-PH 2-pin B2B-PH-K, pin 1 = V_BATT, pin 2 = GND. 1S LiPo with its own protection PCB; there is no reverse-polarity protection, so check the lead order.
-- Power switch SW3 (added 2026-12-21): C&K PCM12SMTR SPDT slide switch on the TPS63802 EN (net PWR_EN). ON = V_SYS, OFF = GND, R23 1M pull-down. Off draws about 2-4 uA from the cell (battery divider plus MCP73831 leakage). USB charging works in both positions.
+- Power switch (Cal chose 2026-12-21: sealed panel switch, replaces the on-board PCM12 SW3): J6 JST-ZH 2-pin (B2B-ZR, deliberately not PH so it can't be swapped with the J5 battery lead) to a sealed SPST toggle/rocker in the housing. V_SYS -> R24 10k -> J6.1; J6.2 -> net PWR_SW -> R25 1k -> PWR_EN (TPS63802 EN); R23 1M pull-down and C25 10 nF at EN. Closed = on (about 4 uA through R23), open = off (about 2-4 uA from the cell: battery divider plus MCP73831 leakage). R24 limits current if the harness shorts; R25 + C25 per Hayes Fig 5.6 p33. USB charging works when off.
 - BATT_ADC on IO1: R12/R13 1M 1% divider from V_BATT, C12 100 nF.
 - Status LEDs: IO38 -> 680R -> red APT1608SURCK, IO21 -> 680R -> green APT1608SGC, about 2 mA (Hayes Fig 6.16, eq 6.2 p45).
 - ARM (IO4) / FIRE (IO6): J3 JST-PH 3-pin (ARM_SW, FIRE_SW, GND). Each input has a 10k pull-up, BAV99 clamp to the rails at the connector, 1k series and 10 nF at the pin (Hayes Ch 5 Fig 5.6, p33).
@@ -44,11 +44,11 @@ Datasheet links not fetched from here (proxy): Murata, Yageo, Kingbright, Taiyo 
 | Deep sleep | about 25 uA | ESP32 7-8 uA, E22 sleep 2 uA, TPS63802 Iq 11 uA, divider 2 uA, charger leakage up to 2 uA |
 | Switched off (SW3) | about 2-4 uA | divider + MCP73831 leakage; TPS63802 shutdown 45 nA |
 The screen is not the big load; the ESP32 awake time is. Four hours awake is roughly 140-180 mAh.
-Recommended cell: 1000-2000 mAh 1S LiPo with a protection PCB (margin for multi-day use and cold, where LiPo capacity drops). Charge at 450 mA (PROG 2.2k) takes about 2.5 h for 1000 mAh and 5 h for 2000 mAh. MCP73831 has no thermistor input: do not charge below 0 C.
+Cell (Cal, 2026-12-21): 1500 mAh 3.7 V 1S LiPo with protection PCB, same as the receivers. About 22-30 h always awake after 20% cold/ageing derating; days with firmware deep sleep on idle (wake on ARM/FIRE, RTC pins IO4/IO6). Charge at 450 mA (PROG 2.2k) takes about 3.5-4 h. MCP73831 has no thermistor input: do not charge below 0 C.
 
 ## Still to do
 - Mounting holes for the enclosure (add at layout).
-- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, SW3 and R23 and the Q1 net change.
+- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25 and the Q1 net change.
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
 - Optional: test pads on TXD0/RXD0.
 - Layout (see reminders below).
