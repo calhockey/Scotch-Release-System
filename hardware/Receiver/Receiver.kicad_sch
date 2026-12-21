@@ -22234,18 +22234,18 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6c099f01-6341-44ae-8884-37da96ffcd99")
+		(uuid "06e41ce4-2fa1-49c6-a92f-8aab32b0c09b")
 	)
 	(text "SOL_ARM high: U6 ramps BOOST_IN up slowly (C14, about 90 mA into C19),\nthen U7 charges C19 to 19.7 V in well under a second. SOL_ARM low:\nU6 off and QOD empties BOOST_IN, C19 bleeds down through R19-R22.\nDisarmed the whole block draws about 10 nA."
 		(exclude_from_sim yes)
-		(at 304.8 106.68 0)
+		(at 304.8 139.7 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "c0d0d9a7-d795-44cb-9a46-3499b534dbc5")
+		(uuid "7d22d2f9-ffb2-4a77-9716-31467c2cba76")
 	)
 	(symbol
 		(lib_id "Power_Management:TPS22917DBV")
@@ -22257,9 +22257,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "285244a1-0062-4bc4-8905-93b5d49665d4")
+		(uuid "52f02776-17c4-47e2-a768-2931a905abe6")
 		(property "Reference" "U6"
-			(at 323.85 54.61 0)
+			(at 321.31 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22269,7 +22269,7 @@
 			)
 		)
 		(property "Value" "TPS22917DBVR"
-			(at 323.85 57.15 0)
+			(at 321.31 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22334,22 +22334,22 @@
 			)
 		)
 		(pin "1"
-			(uuid "fcef3e14-59f3-4343-91e7-ca0d2d02d8b3")
+			(uuid "cdd0d544-87a6-40e4-af8c-63eb2271eb1d")
 		)
 		(pin "2"
-			(uuid "1aac2576-e6cc-4d25-ab0e-2ac4b0334fc9")
+			(uuid "da751a40-f0ca-4f2e-8e3f-c6ba08144557")
 		)
 		(pin "3"
-			(uuid "328d0c30-ac7e-4c09-89ec-66837d909127")
+			(uuid "3bf66b3e-3af6-4434-9f88-a253bf82c961")
 		)
 		(pin "4"
-			(uuid "f750d96e-c934-4593-8296-c1a8d77a06f1")
+			(uuid "dcdebc26-c48e-4954-92c8-12f1e52981b7")
 		)
 		(pin "5"
-			(uuid "7429859f-258f-435f-95b1-b9b549e45306")
+			(uuid "28bca40c-0e03-4a3e-9c4e-9f61d5fb4f75")
 		)
 		(pin "6"
-			(uuid "9102b8d3-37fe-4e98-9b21-ab453ca426f2")
+			(uuid "e7bc6124-b027-4b9f-b526-20ed79f9e5d2")
 		)
 		(instances
 			(project "Receiver"
@@ -22369,7 +22369,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "56c4f158-e7e1-48fe-a176-5e6721c6be17")
+		(uuid "68fcb5e6-1c33-403d-b84e-1fcd98a94feb")
 	)
 	(label "V_SYS"
 		(at 308.61 53.34 180)
@@ -22379,7 +22379,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0c541238-177d-4871-89dc-c198811faad0")
+		(uuid "870a26f1-8c1b-4eec-8f9e-f0a0c6d503be")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -22391,7 +22391,7 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a19b174a-d79d-42ee-abd5-0f8416fa2f2c")
+		(uuid "53fc5937-ef01-4a28-8daa-214e3be0e4a3")
 		(property "Reference" "#PWR082"
 			(at 321.31 63.5 0)
 			(hide yes)
@@ -22447,7 +22447,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e21c8765-e6b7-4eab-8052-a6e134ee3a52")
+			(uuid "209dd649-25d1-4acb-a082-e400dc57ff4e")
 		)
 		(instances
 			(project "Receiver"
@@ -22467,7 +22467,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8d1ca980-0c65-4c6f-9669-64d5e6e14cf2")
+		(uuid "eba2f060-5f4d-4d02-b136-bc728e691c80")
 	)
 	(label "SOL_ARM"
 		(at 308.61 58.42 180)
@@ -22477,7 +22477,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2c54badb-fd1c-4cd2-ad43-2529489fbbee")
+		(uuid "2091dc28-4121-43c3-aa43-0864ea893d32")
 	)
 	(wire
 		(pts
@@ -22488,7 +22488,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5c5f73a8-ff58-4a21-80ae-1720fce71314")
+		(uuid "9b4b0208-4eec-48c1-8f2b-c6dd66dd90c2")
 	)
 	(label "SOL_CT"
 		(at 308.61 55.88 180)
@@ -22498,7 +22498,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6651ec64-c3d9-4473-b562-cbe10ccd87ac")
+		(uuid "6e8eb852-27c8-4a7a-936f-afc141768ee1")
 	)
 	(wire
 		(pts
@@ -22509,7 +22509,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "212540a5-8b66-4e87-8a25-dd0efec41284")
+		(uuid "837f7953-cdb0-413a-b01d-856a0f5959e7")
 	)
 	(label "BOOST_QOD"
 		(at 334.01 58.42 0)
@@ -22519,7 +22519,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ea0b1e7c-c616-4a3e-a0e2-e1184bd50161")
+		(uuid "b8bf3ccf-1ddc-440b-91c2-0bc5c8bb40b7")
 	)
 	(wire
 		(pts
@@ -22530,7 +22530,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f7dea3fe-c52b-4e96-b637-20821c818d2a")
+		(uuid "6158305b-aeb4-4109-a13b-1caa2a0d57a7")
 	)
 	(label "BOOST_IN"
 		(at 334.01 53.34 0)
@@ -22540,7 +22540,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c0e17697-c92d-44fd-8c89-002c8642b66d")
+		(uuid "71a8a954-a6f7-4d59-a27c-e6c5ce6db4ee")
 	)
 	(symbol
 		(lib_id "Regulator_Switching:TPS61040DBV")
@@ -22552,9 +22552,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "63580ba3-164f-4fff-8610-0e7f4043582f")
+		(uuid "a9a9b410-4352-403c-807e-173d41a40f68")
 		(property "Reference" "U7"
-			(at 368.3 54.61 0)
+			(at 365.76 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22564,7 +22564,7 @@
 			)
 		)
 		(property "Value" "TPS61040DBVR"
-			(at 368.3 57.15 0)
+			(at 365.76 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22629,19 +22629,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "793fbd7f-514d-4e61-8922-72f9d9ff49f7")
+			(uuid "0f6d506d-3248-480a-ba80-7926eae6baf3")
 		)
 		(pin "2"
-			(uuid "c03e9c3d-cdcb-4218-8e57-f882761123e2")
+			(uuid "3b416e86-b92f-4725-af2e-7d7170bb9db8")
 		)
 		(pin "3"
-			(uuid "6a08e605-a73a-4295-87a3-86ab1018d39e")
+			(uuid "c3c0c8c5-637c-456f-a663-5f60b60f071f")
 		)
 		(pin "4"
-			(uuid "52bba5ff-26cf-476a-95e0-d555b823f56d")
+			(uuid "e86e522e-fe93-40bd-918c-768c98c4042d")
 		)
 		(pin "5"
-			(uuid "0ee1ac52-fe1a-4999-8ef6-a04858cce926")
+			(uuid "c5705fea-1d3c-4951-92b5-96669aa8da63")
 		)
 		(instances
 			(project "Receiver"
@@ -22661,7 +22661,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1595f82f-3a43-44d5-be28-ebdc681bdc4a")
+		(uuid "e33d19ec-cbed-4ba2-ab0e-99bd484d4495")
 	)
 	(label "BOOST_SW"
 		(at 375.92 53.34 0)
@@ -22671,7 +22671,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fcc4efbb-df34-4625-92d0-2d5f3c546029")
+		(uuid "5b724f09-1346-41c4-9b0c-dcdf7ac3d54e")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -22683,7 +22683,7 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e7d7f557-d3e5-4fa0-a86d-b2798e0d6533")
+		(uuid "f8bfef0b-1ffd-447e-a224-72f1467eaa27")
 		(property "Reference" "#PWR083"
 			(at 365.76 63.5 0)
 			(hide yes)
@@ -22739,7 +22739,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "978cb0c3-52ad-4c2b-9717-f525b547f023")
+			(uuid "8dd82187-4d27-4351-a45a-5a7319e7b97b")
 		)
 		(instances
 			(project "Receiver"
@@ -22759,7 +22759,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b28213c7-e281-4d54-8813-30bc94aa5d81")
+		(uuid "0e925a58-04a5-4867-b33b-58edecbd07b1")
 	)
 	(label "BOOST_FB"
 		(at 375.92 55.88 0)
@@ -22769,7 +22769,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "13df485e-7a88-45bd-8f94-2fb10e089006")
+		(uuid "b17752d2-45d5-4595-b75f-875804ce9dd2")
 	)
 	(wire
 		(pts
@@ -22780,7 +22780,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "10708f6e-51bd-4f16-8738-b1d3df85282d")
+		(uuid "9520e2be-841b-40e7-a3c4-80c01dd4c118")
 	)
 	(label "BOOST_IN"
 		(at 355.6 55.88 180)
@@ -22790,7 +22790,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e88ca753-07be-47e2-8ab1-341e20b9fe45")
+		(uuid "da0c06bd-341e-409b-9bfa-786cee684f45")
 	)
 	(wire
 		(pts
@@ -22801,7 +22801,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1ca32ae7-08e5-4b09-a3fc-97033991abc2")
+		(uuid "eaeb0b8e-3e39-4d9d-a241-21f1f754e949")
 	)
 	(label "BOOST_IN"
 		(at 355.6 53.34 180)
@@ -22811,7 +22811,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "52662d67-e641-488e-89f8-17c66e357135")
+		(uuid "d77f579e-923b-4025-9536-3718d69147a4")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -22823,7 +22823,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1cd1b63e-b343-4da0-a762-b80bf01df7bb")
+		(uuid "7919db30-c804-4f58-a462-0439f4877301")
 		(property "Reference" "C14"
 			(at 307.34 82.55 0)
 			(show_name no)
@@ -22832,6 +22832,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "22nF"
@@ -22842,6 +22843,7 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -22900,10 +22902,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "da0337b0-a655-4d9d-9eaf-3e8ec70b4931")
+			(uuid "b92c7f8a-35fd-4353-9fbe-16ad7b0e618d")
 		)
 		(pin "2"
-			(uuid "b4234810-7bcf-4e28-b680-24b81bd78fd7")
+			(uuid "48a0f89b-b294-4826-a6e2-741c8bacb47a")
 		)
 		(instances
 			(project "Receiver"
@@ -22923,7 +22925,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fc903755-a12f-49d0-b91f-1e4f9ba4c1a6")
+		(uuid "a9472e14-93a6-4087-b466-e24112216487")
 	)
 	(label "SOL_CT"
 		(at 304.8 78.74 90)
@@ -22933,7 +22935,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f611846d-18e7-436d-b149-b2f747f6fcb7")
+		(uuid "3e136b7a-34d7-4882-b9b3-9572f5f149d6")
 	)
 	(wire
 		(pts
@@ -22944,7 +22946,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8acbe13a-e56b-45b1-b532-24713a368035")
+		(uuid "285e3983-6c77-48b9-8e60-47db72b99e38")
 	)
 	(label "V_SYS"
 		(at 304.8 88.9 270)
@@ -22954,11 +22956,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "30da6c87-2e75-4cfb-bd8b-98e6138eeb41")
+		(uuid "1f21cce6-0eea-4704-9b9b-2263c8f3c18b")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 312.42 83.82 0)
+		(at 316.23 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22966,29 +22968,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f708b52c-0010-47ca-9ef7-b56491b6c234")
+		(uuid "5f6928d1-62ba-4125-bc77-2d48d382dbe2")
 		(property "Reference" "C15"
-			(at 314.96 82.55 0)
+			(at 318.77 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "1uF"
-			(at 314.96 85.09 0)
+			(at 318.77 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 312.42 83.82 0)
+			(at 316.23 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22999,7 +23003,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E105KA12D"
-			(at 312.42 83.82 0)
+			(at 316.23 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23010,7 +23014,7 @@
 			)
 		)
 		(property "Description" "U6 input decoupling (TPS22917 CIN 1 uF)"
-			(at 312.42 83.82 0)
+			(at 316.23 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23021,7 +23025,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 312.42 83.82 0)
+			(at 316.23 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23032,7 +23036,7 @@
 			)
 		)
 		(property "MPN" "GRM188R61E105KA12D"
-			(at 312.42 83.82 0)
+			(at 316.23 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23043,10 +23047,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "977ff468-9ee8-41a7-a12c-b01daf9cfbd6")
+			(uuid "3387954e-8647-4b16-8957-213f5e617259")
 		)
 		(pin "2"
-			(uuid "00a29548-e89e-4072-bbbc-4f8f82976241")
+			(uuid "9431dc8f-43ff-4543-95f7-7087f8225a96")
 		)
 		(instances
 			(project "Receiver"
@@ -23059,28 +23063,28 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 81.28)
-			(xy 312.42 78.74)
+			(xy 316.23 81.28)
+			(xy 316.23 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f0c63080-bd89-4128-b773-bf2ee6266e8b")
+		(uuid "076d81a4-7c6a-4ad7-93d8-f72b233b093a")
 	)
 	(label "V_SYS"
-		(at 312.42 78.74 90)
+		(at 316.23 78.74 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "2b2d637f-1f2c-460d-9e2b-c77ee4918269")
+		(uuid "400e62d2-c21c-4ab4-8d6c-60f5afb9cdf2")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 312.42 86.36 0)
+		(at 316.23 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23088,9 +23092,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "037ebf90-698c-49c0-b9dd-e5f32f082db2")
+		(uuid "826a147d-2d79-45be-9f04-6f8f5c5bcd6d")
 		(property "Reference" "#PWR084"
-			(at 312.42 86.36 0)
+			(at 316.23 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23101,7 +23105,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 312.42 91.44 0)
+			(at 316.23 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23111,7 +23115,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 312.42 86.36 0)
+			(at 316.23 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23122,7 +23126,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 312.42 86.36 0)
+			(at 316.23 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23133,7 +23137,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 312.42 86.36 0)
+			(at 316.23 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23144,7 +23148,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5f073a3d-398c-4d3e-99e6-bb5cd2cc7f26")
+			(uuid "dc9fd6b3-e301-4364-8e96-7d4b9d564f32")
 		)
 		(instances
 			(project "Receiver"
@@ -23157,7 +23161,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 320.04 83.82 0)
+		(at 327.66 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23165,29 +23169,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ad19e552-9547-42f6-a052-7e4fcd79fcc5")
+		(uuid "1f2745c4-074e-4f2b-8b04-d1cc5ffef1dc")
 		(property "Reference" "R18"
-			(at 322.58 82.55 0)
+			(at 330.2 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "100k"
-			(at 322.58 85.09 0)
+			(at 330.2 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 320.04 83.82 0)
+			(at 327.66 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23198,7 +23204,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 320.04 83.82 0)
+			(at 327.66 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23209,7 +23215,7 @@
 			)
 		)
 		(property "Description" "Holds U6 off while the ESP32 boots (SOL_ARM floats until firmware drives it)"
-			(at 320.04 83.82 0)
+			(at 327.66 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23220,7 +23226,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 320.04 83.82 0)
+			(at 327.66 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23231,7 +23237,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-07100KL"
-			(at 320.04 83.82 0)
+			(at 327.66 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23242,214 +23248,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "2cb735bf-3616-407a-ae75-d94b879fe25c")
+			(uuid "3e2ea09b-3bdc-4edf-a911-5db5bc6db6c2")
 		)
 		(pin "2"
-			(uuid "39f9c01e-f13e-44df-837c-06d0dea9aded")
+			(uuid "d5360d85-f246-4b3c-8d16-c3fd9836d115")
 		)
 		(instances
 			(project "Receiver"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
 					(reference "R18")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 320.04 81.28)
-			(xy 320.04 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f582e4d-9b8a-4ecd-86d3-f7322bc7c0c2")
-	)
-	(label "SOL_ARM"
-		(at 320.04 78.74 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "35a46887-964a-4de6-9301-c6f61ad4fd53")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 320.04 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e5a7d4b8-b65e-493a-bac0-475aadaf24b3")
-		(property "Reference" "#PWR085"
-			(at 320.04 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 320.04 91.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 320.04 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.04 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 320.04 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1b18c9b5-6a92-4b93-a9c7-a0921b9b0617")
-		)
-		(instances
-			(project "Receiver"
-				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "#PWR085")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Small")
-		(at 327.66 83.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d06d8759-33e6-4b17-801c-48b94514fa22")
-		(property "Reference" "C16"
-			(at 330.2 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7uF"
-			(at 330.2 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 327.66 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D"
-			(at 327.66 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "U7 input cap, TI Fig 7-1 C1 4.7 uF"
-			(at 327.66 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 327.66 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "GRM188R61E475KE11D"
-			(at 327.66 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "253cf3ab-9cd6-4bf4-9400-7d99eb66bab3")
-		)
-		(pin "2"
-			(uuid "d909d33e-3427-4df9-b142-630dd16a6cbb")
-		)
-		(instances
-			(project "Receiver"
-				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "C16")
 					(unit 1)
 				)
 			)
@@ -23464,9 +23271,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "65814eda-e995-4621-8e14-47703f6605db")
+		(uuid "10e27534-6d19-4845-97fb-6b87660e4c16")
 	)
-	(label "BOOST_IN"
+	(label "SOL_ARM"
 		(at 327.66 78.74 90)
 		(effects
 			(font
@@ -23474,7 +23281,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9c770e76-0f4d-422f-ae88-079873973432")
+		(uuid "dcfb9127-2afb-49a7-84a8-6a511aa5798e")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -23486,8 +23293,8 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "79f4bff0-c7bd-4422-9c2a-a942c6b22e51")
-		(property "Reference" "#PWR086"
+		(uuid "4bf40918-d21e-4073-97d3-6b696f266c46")
+		(property "Reference" "#PWR085"
 			(at 327.66 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -23542,7 +23349,208 @@
 			)
 		)
 		(pin "1"
-			(uuid "15a72b82-6b6f-4f0f-853f-e07098a1cc80")
+			(uuid "122e96d8-c765-479f-a416-d9ddf7fbd2a5")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR085")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 339.09 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "21923893-0d7f-409b-ae2c-0ede4da7d9ee")
+		(property "Reference" "C16"
+			(at 341.63 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7uF"
+			(at 341.63 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 339.09 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D"
+			(at 339.09 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "U7 input cap, TI Fig 7-1 C1 4.7 uF"
+			(at 339.09 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 339.09 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM188R61E475KE11D"
+			(at 339.09 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "44f44f33-c2b8-475e-867c-473a610da441")
+		)
+		(pin "2"
+			(uuid "e6e1a9eb-b3c9-4d99-b47d-6b5c53923430")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 339.09 81.28)
+			(xy 339.09 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "008e2deb-3ac5-45e7-824c-d318a63452c2")
+	)
+	(label "BOOST_IN"
+		(at 339.09 78.74 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6bf7f9b5-d856-408f-83aa-2aefc9b2a349")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 339.09 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6eaa9203-3b0b-49ab-b735-d0fc7d6708d5")
+		(property "Reference" "#PWR086"
+			(at 339.09 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 339.09 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 339.09 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 339.09 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 339.09 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "022b67eb-8741-4504-8986-f8ef28739a19")
 		)
 		(instances
 			(project "Receiver"
@@ -23555,7 +23563,7 @@
 	)
 	(symbol
 		(lib_id "Device:L_Small")
-		(at 335.28 83.82 0)
+		(at 350.52 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23563,29 +23571,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b1369027-409d-4431-a65a-c982419584c0")
+		(uuid "4fc64ec3-7dd8-47f6-bb76-a4487c0a7956")
 		(property "Reference" "L2"
-			(at 337.82 82.55 0)
+			(at 353.06 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10uH"
-			(at 337.82 85.09 0)
+			(at 353.06 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Scotch:L_Taiyo-Yuden_NR-30xx"
-			(at 335.28 83.82 0)
+			(at 350.52 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23596,7 +23606,7 @@
 			)
 		)
 		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=NR3015T100M"
-			(at 335.28 83.82 0)
+			(at 350.52 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23607,7 +23617,7 @@
 			)
 		)
 		(property "Description" "10 uH, 710 mA, 276 mOhm max (above the 450 mA max switch limit). TI Table 7-2 suggests 10 uH"
-			(at 335.28 83.82 0)
+			(at 350.52 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23618,7 +23628,7 @@
 			)
 		)
 		(property "Manufacturer" "Taiyo Yuden"
-			(at 335.28 83.82 0)
+			(at 350.52 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23629,7 +23639,7 @@
 			)
 		)
 		(property "MPN" "NR3015T100M"
-			(at 335.28 83.82 0)
+			(at 350.52 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23640,301 +23650,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "2ca10d22-3f76-4e8a-82cd-e4a5a97deece")
+			(uuid "18febaca-c46c-4eb2-8340-44d61bc2bc4a")
 		)
 		(pin "2"
-			(uuid "135b603b-2e5c-43ff-8c45-2993dbf97248")
+			(uuid "29060477-b7e9-4539-87fc-4c3c9ffb4892")
 		)
 		(instances
 			(project "Receiver"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
 					(reference "L2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 335.28 81.28)
-			(xy 335.28 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d55e152-8a11-480c-8298-6a907575bce3")
-	)
-	(label "BOOST_IN"
-		(at 335.28 78.74 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3c144f9d-9dc2-48db-b848-36159ee23cb0")
-	)
-	(wire
-		(pts
-			(xy 335.28 86.36)
-			(xy 335.28 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4f5929d-7dc0-4a7d-b5ce-930303554bab")
-	)
-	(label "BOOST_SW"
-		(at 335.28 88.9 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "be24e503-8528-4879-bd5e-0cd2471bfa39")
-	)
-	(symbol
-		(lib_id "Diode:MBR0530")
-		(at 342.9 83.82 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a606a03d-e60b-40dd-8737-03075028d7c3")
-		(property "Reference" "D7"
-			(at 345.44 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MBR0530"
-			(at 345.44 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-123"
-			(at 342.9 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/mbr0530t1-d.pdf"
-			(at 342.9 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Boost rectifier, 30 V 0.5 A Schottky as in TI Fig 7-1"
-			(at 342.9 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "onsemi"
-			(at 342.9 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "MBR0530T1G"
-			(at 342.9 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "472c5152-42cf-4f25-8030-558e4f890ac0")
-		)
-		(pin "2"
-			(uuid "d390c5c2-c2b9-4a1c-aea6-c699a83752ea")
-		)
-		(instances
-			(project "Receiver"
-				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "D7")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 342.9 80.01)
-			(xy 342.9 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c14ea0f3-7320-4c8f-ade7-82302dd2e1c5")
-	)
-	(label "V_CAP"
-		(at 342.9 77.47 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3d9a92b8-085f-42fd-9cfc-f1aabb124911")
-	)
-	(wire
-		(pts
-			(xy 342.9 87.63)
-			(xy 342.9 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b536aad-d5cc-41cf-8524-639a17aadb80")
-	)
-	(label "BOOST_SW"
-		(at 342.9 90.17 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "07ac63ed-71fc-4fe9-9f2c-efcbb7b56a49")
-	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 350.52 83.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bc45ea70-0913-4606-a613-ae6a1afd1517")
-		(property "Reference" "R19"
-			(at 353.06 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1.5M"
-			(at 353.06 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 350.52 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 350.52 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "FB top: VOUT = 1.233 x (1 + 1.5M/100k) = 19.7 V (SLVS413L eq 5)"
-			(at 350.52 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 350.52 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-071M5L"
-			(at 350.52 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cbd4b330-8084-4f3a-acd3-86b3f662c914")
-		)
-		(pin "2"
-			(uuid "8bd3da5f-4689-4147-8c02-581e74a98877")
-		)
-		(instances
-			(project "Receiver"
-				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -23949,9 +23673,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ad1d50ca-c5b0-49fa-bf9f-2c65b5511b0c")
+		(uuid "49054803-f3d3-4b42-a576-c6f9f75b6771")
 	)
-	(label "V_CAP"
+	(label "BOOST_IN"
 		(at 350.52 78.74 90)
 		(effects
 			(font
@@ -23959,7 +23683,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c946ef5c-b0a6-4237-841e-11521e3980ae")
+		(uuid "f08803c4-b8d1-4000-ac9a-8b3389146d56")
 	)
 	(wire
 		(pts
@@ -23970,9 +23694,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "838ae0c9-5d43-436a-8609-f4c5b5d9681c")
+		(uuid "35686400-bf5d-436a-8208-ee89779f731b")
 	)
-	(label "BOOST_FB"
+	(label "BOOST_SW"
 		(at 350.52 88.9 270)
 		(effects
 			(font
@@ -23980,11 +23704,11 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "39ecd836-38c1-4025-a8c4-4cebf4164e65")
+		(uuid "bfaeb710-b883-4489-9bd3-0ca14fcd795f")
 	)
 	(symbol
-		(lib_id "Device:C_Small")
-		(at 358.14 83.82 0)
+		(lib_id "Diode:MBR0530")
+		(at 361.95 83.82 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23992,29 +23716,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8502236a-acd3-410e-9ea3-e853852e540f")
-		(property "Reference" "C17"
-			(at 360.68 82.55 0)
+		(uuid "832fc495-46f8-41c6-b9b8-0678723cb825")
+		(property "Reference" "D7"
+			(at 364.49 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "22pF"
-			(at 360.68 85.09 0)
+		(property "Value" "MBR0530"
+			(at 364.49 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 358.14 83.82 0)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 361.95 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24024,8 +23750,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1885C1H220JA01D"
-			(at 358.14 83.82 0)
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/mbr0530t1-d.pdf"
+			(at 361.95 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24035,8 +23761,8 @@
 				)
 			)
 		)
-		(property "Description" "Feed-forward across R19, TI Fig 7-1 (22 pF)"
-			(at 358.14 83.82 0)
+		(property "Description" "Boost rectifier, 30 V 0.5 A Schottky as in TI Fig 7-1"
+			(at 361.95 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24046,8 +23772,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
-			(at 358.14 83.82 0)
+		(property "Manufacturer" "onsemi"
+			(at 361.95 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24057,8 +23783,8 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1885C1H220JA01D"
-			(at 358.14 83.82 0)
+		(property "MPN" "MBR0530T1G"
+			(at 361.95 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24069,10 +23795,300 @@
 			)
 		)
 		(pin "1"
-			(uuid "9bbaf143-3b66-4cd3-804c-d7d89ce7f947")
+			(uuid "e0d2eef7-5aa8-4bec-b8b2-294163021416")
 		)
 		(pin "2"
-			(uuid "8c5ddeb2-d55c-4aeb-aa1f-41f4c15878e7")
+			(uuid "63a5818f-cc65-4530-92ea-8bdd0e3448ff")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 361.95 80.01)
+			(xy 361.95 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b615dde3-ed89-47ce-b806-bdf18140ec06")
+	)
+	(label "V_CAP"
+		(at 361.95 77.47 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "66e5c1ac-5d12-4b98-a8f4-1d8982ac0ff7")
+	)
+	(wire
+		(pts
+			(xy 361.95 87.63)
+			(xy 361.95 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd6513a4-9c2d-4345-b96c-e85f4b780d2a")
+	)
+	(label "BOOST_SW"
+		(at 361.95 90.17 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8451504b-96eb-456f-b2c4-d61f5dbd9d6a")
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 304.8 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b3553af7-3fe3-4706-9ec7-3f1f4832e40e")
+		(property "Reference" "R19"
+			(at 307.34 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1.5M"
+			(at 307.34 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 304.8 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+			(at 304.8 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "FB top: VOUT = 1.233 x (1 + 1.5M/100k) = 19.7 V (SLVS413L eq 5)"
+			(at 304.8 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 304.8 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071M5L"
+			(at 304.8 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "12fab4c3-597d-492f-9283-25786b1cb580")
+		)
+		(pin "2"
+			(uuid "862adee3-fc81-40e9-8f4d-6c839630861a")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 304.8 119.38)
+			(xy 304.8 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cfd439c2-b2f1-428f-86bc-b01f46da422f")
+	)
+	(label "V_CAP"
+		(at 304.8 116.84 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "de1ed260-d853-4efd-b256-d16731afca41")
+	)
+	(wire
+		(pts
+			(xy 304.8 124.46)
+			(xy 304.8 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d71bb547-2136-43f7-bc2c-f3454b16d30e")
+	)
+	(label "BOOST_FB"
+		(at 304.8 127 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2132c579-b8ed-49ba-89eb-64f536639c11")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 317.5 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ca7cea79-6bf8-4cc3-b9a3-206c89954067")
+		(property "Reference" "C17"
+			(at 320.04 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22pF"
+			(at 320.04 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 317.5 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1885C1H220JA01D"
+			(at 317.5 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Feed-forward across R19, TI Fig 7-1 (22 pF)"
+			(at 317.5 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 317.5 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM1885C1H220JA01D"
+			(at 317.5 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "49aaf679-947d-46c0-95ef-8ceba43a2d7e")
+		)
+		(pin "2"
+			(uuid "f4560d48-18dc-40cc-accc-e1542a39a320")
 		)
 		(instances
 			(project "Receiver"
@@ -24085,49 +24101,49 @@
 	)
 	(wire
 		(pts
-			(xy 358.14 81.28)
-			(xy 358.14 78.74)
+			(xy 317.5 119.38)
+			(xy 317.5 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5a3e4eb8-4f3f-4cb5-9717-5a6e1d12a268")
+		(uuid "92897a6f-0237-4b7a-a227-2a532a357c72")
 	)
 	(label "V_CAP"
-		(at 358.14 78.74 90)
+		(at 317.5 116.84 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "fd4e8c4d-1b1e-406b-b480-60e0e239d6d0")
+		(uuid "8c0eb4cd-95a4-417a-b479-3571fa1d1cfc")
 	)
 	(wire
 		(pts
-			(xy 358.14 86.36)
-			(xy 358.14 88.9)
+			(xy 317.5 124.46)
+			(xy 317.5 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "96421b6a-d24a-46f7-8442-c069d6abac90")
+		(uuid "48d3b630-8fbb-4df9-b0a3-b4fc98245ffe")
 	)
 	(label "BOOST_FB"
-		(at 358.14 88.9 270)
+		(at 317.5 127 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "66c9f9b7-47b9-48d5-9e26-75b0651a54d7")
+		(uuid "a3d2d541-085f-415c-aaa8-410e9615c909")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 365.76 83.82 0)
+		(at 330.2 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24135,29 +24151,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d2b5d19b-9bc0-4d3a-86d5-7feb41f5a410")
+		(uuid "fa11faab-a59d-43df-b14c-a020241603a4")
 		(property "Reference" "R20"
-			(at 368.3 82.55 0)
+			(at 332.74 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "100k"
-			(at 368.3 85.09 0)
+			(at 332.74 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 365.76 83.82 0)
+			(at 330.2 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24168,7 +24186,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 365.76 83.82 0)
+			(at 330.2 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24179,7 +24197,7 @@
 			)
 		)
 		(property "Description" "FB bottom, TI: R2 <= 200k"
-			(at 365.76 83.82 0)
+			(at 330.2 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24190,7 +24208,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 365.76 83.82 0)
+			(at 330.2 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24201,7 +24219,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-07100KL"
-			(at 365.76 83.82 0)
+			(at 330.2 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24212,10 +24230,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "da11b8c8-cc3b-4563-b129-a96c03e68aba")
+			(uuid "edf6fd69-071b-49ea-967a-341cff4534b7")
 		)
 		(pin "2"
-			(uuid "c84e6bec-9d54-422f-a35a-0362a3d82e60")
+			(uuid "008f5801-4d3e-4d0b-96e0-d61cd33e3d26")
 		)
 		(instances
 			(project "Receiver"
@@ -24228,28 +24246,28 @@
 	)
 	(wire
 		(pts
-			(xy 365.76 81.28)
-			(xy 365.76 78.74)
+			(xy 330.2 119.38)
+			(xy 330.2 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0a7d0a23-8cf7-4a83-85b1-abcf7a16a5ad")
+		(uuid "9a26b80a-67b2-48aa-a16f-368998b8f00b")
 	)
 	(label "BOOST_FB"
-		(at 365.76 78.74 90)
+		(at 330.2 116.84 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "759bb983-3443-4fab-aeca-20bd8258d300")
+		(uuid "15b0a2a1-ca3a-44e1-85c4-0a70a70f278d")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 365.76 86.36 0)
+		(at 330.2 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24257,9 +24275,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "524760d7-bdb3-4618-9d03-d886b188ac80")
+		(uuid "62004d59-72f7-4cc0-a592-5c6cd1b040ab")
 		(property "Reference" "#PWR087"
-			(at 365.76 86.36 0)
+			(at 330.2 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24270,7 +24288,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 365.76 91.44 0)
+			(at 330.2 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24280,7 +24298,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 365.76 86.36 0)
+			(at 330.2 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24291,7 +24309,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 365.76 86.36 0)
+			(at 330.2 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24302,7 +24320,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 365.76 86.36 0)
+			(at 330.2 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24313,7 +24331,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1a2f2f8b-0ebc-4539-972b-a3097e5328c5")
+			(uuid "4395d6c1-68f8-4d72-96fa-6739525fa42a")
 		)
 		(instances
 			(project "Receiver"
@@ -24326,7 +24344,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 373.38 83.82 0)
+		(at 342.9 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24334,29 +24352,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9b33c104-b751-4588-99c0-6e94d994e19a")
+		(uuid "b88a61d8-a8c3-41cc-bf67-294184b343b0")
 		(property "Reference" "C18"
-			(at 375.92 82.55 0)
+			(at 345.44 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "1uF/35V"
-			(at 375.92 85.09 0)
+			(at 345.44 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 373.38 83.82 0)
+			(at 342.9 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24367,7 +24387,7 @@
 			)
 		)
 		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=GMK316BJ105KL-T"
-			(at 373.38 83.82 0)
+			(at 342.9 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24378,7 +24398,7 @@
 			)
 		)
 		(property "Description" "U7 output ceramic, TI Table 7-3 (1 uF 35 V 1206) right at D7"
-			(at 373.38 83.82 0)
+			(at 342.9 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24389,7 +24409,7 @@
 			)
 		)
 		(property "Manufacturer" "Taiyo Yuden"
-			(at 373.38 83.82 0)
+			(at 342.9 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24400,6 +24420,408 @@
 			)
 		)
 		(property "MPN" "GMK316BJ105KL-T"
+			(at 342.9 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "07d8dbd9-1a41-424d-9ca0-7728b75aac2b")
+		)
+		(pin "2"
+			(uuid "c8cc24af-d6ef-439c-9212-8d694fca3aa8")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "C18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 342.9 119.38)
+			(xy 342.9 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fd3a0de-44be-411d-9716-a3d6cf064700")
+	)
+	(label "V_CAP"
+		(at 342.9 116.84 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf2cbafe-62c9-43f3-bde0-425926a77a67")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 342.9 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d6e424a2-49ab-433d-8dea-cc694417f96d")
+		(property "Reference" "#PWR088"
+			(at 342.9 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 342.9 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 342.9 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 342.9 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 342.9 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3721f23f-8fcf-493c-a6fc-7fd320979053")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR088")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Polarized_Small")
+		(at 355.6 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7400c86b-b333-4492-bc1a-f721ea91c604")
+		(property "Reference" "C19"
+			(at 358.14 120.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1000uF/25V"
+			(at 358.14 123.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:CP_Elec_10x10"
+			(at 355.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://industrial.panasonic.com/ww/products/pt/ft"
+			(at 355.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solenoid energy store: 0.19 J at 19.7 V, dumped into the coil by Q2. Panasonic FT 10 x 10.2 mm, 60 mOhm ESR, 1.19 A ripple. Check the land pattern against Panasonic size G at layout"
+			(at 355.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Panasonic"
+			(at 355.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "EEE-FT1E102UP"
+			(at 355.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dc6a9b84-7d09-4e79-9d38-b4de051bad25")
+		)
+		(pin "2"
+			(uuid "d9b18ab9-8bd3-4581-aa5d-53d8dccfec83")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "C19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 355.6 119.38)
+			(xy 355.6 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "deaa4e1b-b1c5-4a6d-a362-8ad645306c4b")
+	)
+	(label "V_CAP"
+		(at 355.6 116.84 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "add62471-90b3-4980-a7f5-fb5219210441")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 355.6 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a1a9bf3e-2365-41bc-8e86-631327bfac14")
+		(property "Reference" "#PWR089"
+			(at 355.6 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 355.6 129.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 355.6 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.6 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 355.6 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "08ea84d8-777d-44dd-9925-abed1cbe5ccc")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR089")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 373.38 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "74649d3a-eafb-483e-97cf-2cfd19b2c67e")
+		(property "Reference" "R35"
+			(at 375.92 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100"
+			(at 375.92 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 373.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+			(at 373.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "U6 QOD resistor to VOUT (TPS22917 9.3.3 option 1). Discharges BOOST_IN through 100R + internal 150R when disarmed"
+			(at 373.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 373.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100RL"
 			(at 373.38 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -24411,15 +24833,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "35e7a1a5-8d20-4656-b65e-55756ca63af1")
+			(uuid "c2dbf8cb-1c82-4c2a-b454-8545979cf69d")
 		)
 		(pin "2"
-			(uuid "46d49aa0-842b-4d81-a37d-b52d3a63117f")
+			(uuid "c1067ea8-d0ec-4f19-866e-efaebd975a75")
 		)
 		(instances
 			(project "Receiver"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "C18")
+					(reference "R35")
 					(unit 1)
 				)
 			)
@@ -24434,9 +24856,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e40d6922-3270-4980-b64b-a24af5a9f94f")
+		(uuid "8bd97345-7fb3-44a9-b7de-a1c06113e769")
 	)
-	(label "V_CAP"
+	(label "BOOST_IN"
 		(at 373.38 78.74 90)
 		(effects
 			(font
@@ -24444,430 +24866,32 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "56ac7f0d-9710-492b-85c6-78d05a0c8bc5")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 373.38 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9962acff-48ca-4e5f-b798-584ce38d02d1")
-		(property "Reference" "#PWR088"
-			(at 373.38 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 373.38 91.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 373.38 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 373.38 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 373.38 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4703ef5c-229f-4b77-a108-cdb8c37ab370")
-		)
-		(instances
-			(project "Receiver"
-				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "#PWR088")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized_Small")
-		(at 381 83.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "033e126f-6f66-47f8-bed5-dbc0f7037b9c")
-		(property "Reference" "C19"
-			(at 383.54 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1000uF/25V"
-			(at 383.54 85.09 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_10x10"
-			(at 381 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://industrial.panasonic.com/ww/products/pt/ft"
-			(at 381 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Solenoid energy store: 0.19 J at 19.7 V, dumped into the coil by Q2. Panasonic FT 10 x 10.2 mm, 60 mOhm ESR, 1.19 A ripple. Check the land pattern against Panasonic size G at layout"
-			(at 381 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Panasonic"
-			(at 381 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "EEE-FT1E102UP"
-			(at 381 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cb17b411-ea0b-4c79-b28e-6dd9dbf91be1")
-		)
-		(pin "2"
-			(uuid "51ce9c77-9b85-49ce-801e-c68e3fa7af27")
-		)
-		(instances
-			(project "Receiver"
-				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "C19")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "4fc66014-1ad8-4192-a626-67c33fa318b9")
 	)
 	(wire
 		(pts
-			(xy 381 81.28)
-			(xy 381 78.74)
+			(xy 373.38 86.36)
+			(xy 373.38 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6ba3d267-3ed4-4cdb-b7d2-8593c4f9f1bb")
-	)
-	(label "V_CAP"
-		(at 381 78.74 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f587e5c3-1ee2-4b1d-9555-49d6cee14fa2")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 381 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7546f5dd-0ead-4227-9638-372a9d11b127")
-		(property "Reference" "#PWR089"
-			(at 381 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 381 91.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 381 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 381 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "19c23c44-8687-42ef-baa5-b5312312db11")
-		)
-		(instances
-			(project "Receiver"
-				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "#PWR089")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_Small")
-		(at 335.28 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b089dbff-853c-4516-b67b-e62394871cc7")
-		(property "Reference" "R35"
-			(at 337.82 97.79 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100"
-			(at 337.82 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 335.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 335.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "U6 QOD resistor to VOUT (TPS22917 9.3.3 option 1). Discharges BOOST_IN through 100R + internal 150R when disarmed"
-			(at 335.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 335.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-07100RL"
-			(at 335.28 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "825f645e-59e0-40f0-a5aa-4a9951212671")
-		)
-		(pin "2"
-			(uuid "53a686c7-7e7a-42f4-84d0-a8f67291cc5d")
-		)
-		(instances
-			(project "Receiver"
-				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
-					(reference "R35")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 335.28 96.52)
-			(xy 335.28 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3a1a8615-2bad-4f53-b89e-489f7c568ff9")
-	)
-	(label "BOOST_IN"
-		(at 335.28 93.98 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "052bfd17-4626-4947-afc0-a916dfff8c6f")
-	)
-	(wire
-		(pts
-			(xy 335.28 101.6)
-			(xy 335.28 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cd7f96e2-3833-4e2e-a247-2780faa21329")
+		(uuid "bb5fd89e-3eca-42f9-9e9b-ea5b073672a9")
 	)
 	(label "BOOST_QOD"
-		(at 335.28 104.14 270)
+		(at 373.38 88.9 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "004d0df1-9a5b-443d-8ba1-fb27a66838bb")
+		(uuid "928f3744-6fba-4089-9d75-9730604261b9")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 388.62 83.82 0)
+		(at 368.3 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24875,29 +24899,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9fad2a26-366d-4802-a011-47cd75923231")
+		(uuid "a12395f9-2879-4576-8dba-fcf9e060123a")
 		(property "Reference" "R21"
-			(at 391.16 82.55 0)
+			(at 370.84 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "1M"
-			(at 391.16 85.09 0)
+			(at 370.84 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 388.62 83.82 0)
+			(at 368.3 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24908,7 +24934,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 388.62 83.82 0)
+			(at 368.3 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24919,7 +24945,7 @@
 			)
 		)
 		(property "Description" "CAP_ADC divider top: 19.7 V reads 1.79 V"
-			(at 388.62 83.82 0)
+			(at 368.3 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24930,7 +24956,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 388.62 83.82 0)
+			(at 368.3 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24941,7 +24967,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-071ML"
-			(at 388.62 83.82 0)
+			(at 368.3 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24952,10 +24978,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d8121860-2dad-4611-a999-86e8d5d83ade")
+			(uuid "4f3fea9d-2141-42ba-8aa2-96929baa1329")
 		)
 		(pin "2"
-			(uuid "124c9402-7005-47f8-af09-71cb2513245a")
+			(uuid "43050c00-3773-4172-914c-639e5336ebea")
 		)
 		(instances
 			(project "Receiver"
@@ -24968,49 +24994,49 @@
 	)
 	(wire
 		(pts
-			(xy 388.62 81.28)
-			(xy 388.62 78.74)
+			(xy 368.3 119.38)
+			(xy 368.3 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c6c53597-3d9f-445b-89c7-51e1a7d81115")
+		(uuid "0934a4f3-38ec-43cb-ad6d-ed5d6d504b91")
 	)
 	(label "V_CAP"
-		(at 388.62 78.74 90)
+		(at 368.3 116.84 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "e68395be-937c-4fcf-9149-752d02c7eee9")
+		(uuid "418968dc-4060-44b5-afc5-75172cafbac8")
 	)
 	(wire
 		(pts
-			(xy 388.62 86.36)
-			(xy 388.62 88.9)
+			(xy 368.3 124.46)
+			(xy 368.3 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a52b8bfb-d347-4bd6-8ae1-300418bb26d6")
+		(uuid "80b3eb22-8148-472f-ab21-0eb57ea4b695")
 	)
 	(label "CAP_ADC"
-		(at 388.62 88.9 270)
+		(at 368.3 127 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "7fddd213-2c2c-4a66-8ee9-4c44842b6245")
+		(uuid "49c760c2-7827-4f36-90bd-236778e0294b")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 396.24 83.82 0)
+		(at 381 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25018,29 +25044,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "aaebee83-411f-443f-9e85-71c56389852b")
+		(uuid "9069d823-ce2c-4d58-ba62-e0939c224cc0")
 		(property "Reference" "R22"
-			(at 398.78 82.55 0)
+			(at 383.54 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "100k"
-			(at 398.78 85.09 0)
+			(at 383.54 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 396.24 83.82 0)
+			(at 381 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25051,7 +25079,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 396.24 83.82 0)
+			(at 381 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25062,7 +25090,7 @@
 			)
 		)
 		(property "Description" "CAP_ADC divider bottom"
-			(at 396.24 83.82 0)
+			(at 381 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25073,7 +25101,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 396.24 83.82 0)
+			(at 381 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25084,7 +25112,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-07100KL"
-			(at 396.24 83.82 0)
+			(at 381 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25095,10 +25123,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f315ff4f-e285-485f-a89e-6daf906f32bc")
+			(uuid "348f0d60-579f-406b-9d13-c167d4f27b5d")
 		)
 		(pin "2"
-			(uuid "c05362bd-b577-4e5d-8802-55290ac756c1")
+			(uuid "0258c460-da53-4479-bd04-54249291bae8")
 		)
 		(instances
 			(project "Receiver"
@@ -25111,28 +25139,28 @@
 	)
 	(wire
 		(pts
-			(xy 396.24 81.28)
-			(xy 396.24 78.74)
+			(xy 381 119.38)
+			(xy 381 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8142c793-22d6-46c2-bb2e-e3b186bcf18e")
+		(uuid "91eaa5f2-e8de-4e3d-8735-a65b9f772275")
 	)
 	(label "CAP_ADC"
-		(at 396.24 78.74 90)
+		(at 381 116.84 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "3188933f-c604-4cca-95a2-bd6aad5e79c0")
+		(uuid "9c7519c2-072f-494b-8ef1-d1a3524768e5")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 396.24 86.36 0)
+		(at 381 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25140,9 +25168,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fb5e9137-882e-4823-85da-5a22d1f65b12")
+		(uuid "84904b8c-b7c7-4cbd-81bb-f8acf4a19b92")
 		(property "Reference" "#PWR090"
-			(at 396.24 86.36 0)
+			(at 381 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25153,7 +25181,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 396.24 91.44 0)
+			(at 381 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25163,7 +25191,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 396.24 86.36 0)
+			(at 381 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25174,7 +25202,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 86.36 0)
+			(at 381 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25185,7 +25213,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 396.24 86.36 0)
+			(at 381 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25196,7 +25224,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c9bb5ee9-e89e-466e-876b-89cfc55fc3f4")
+			(uuid "2d9a7f81-f3cc-4588-ad72-dfd844fe215b")
 		)
 		(instances
 			(project "Receiver"
@@ -25209,7 +25237,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 396.24 96.52 0)
+		(at 393.7 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25217,29 +25245,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "aad299d7-e42d-45d2-8f56-b914e419eefc")
+		(uuid "ee20da93-0e38-4af8-99ff-4e65a946336e")
 		(property "Reference" "C20"
-			(at 398.78 95.25 0)
+			(at 396.24 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10nF"
-			(at 398.78 97.79 0)
+			(at 396.24 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 396.24 96.52 0)
+			(at 393.7 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25250,7 +25280,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H103KA01D"
-			(at 396.24 96.52 0)
+			(at 393.7 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25261,7 +25291,7 @@
 			)
 		)
 		(property "Description" "ADC sample reservoir"
-			(at 396.24 96.52 0)
+			(at 393.7 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25272,7 +25302,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 396.24 96.52 0)
+			(at 393.7 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25283,7 +25313,7 @@
 			)
 		)
 		(property "MPN" "GRM188R71H103KA01D"
-			(at 396.24 96.52 0)
+			(at 393.7 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25294,10 +25324,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c534f8a6-7e83-4c90-9371-f56d4b6506e6")
+			(uuid "bdff7d66-782e-43ca-b318-8555dd0a21a7")
 		)
 		(pin "2"
-			(uuid "552b0d52-0ac3-4566-8420-f855f346860f")
+			(uuid "d946ba26-5031-44b3-8afb-0c22be699e30")
 		)
 		(instances
 			(project "Receiver"
@@ -25310,28 +25340,28 @@
 	)
 	(wire
 		(pts
-			(xy 396.24 93.98)
-			(xy 396.24 91.44)
+			(xy 393.7 119.38)
+			(xy 393.7 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4100f363-988e-4078-971c-ee77f902bef9")
+		(uuid "8c5b5239-164d-497b-b693-f71384aad9fd")
 	)
 	(label "CAP_ADC"
-		(at 396.24 91.44 90)
+		(at 393.7 116.84 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "884f74d9-78e2-4817-adbf-8e53ddd8a092")
+		(uuid "7e82b077-1b3c-4a2a-aad4-b1d582531da2")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 396.24 99.06 0)
+		(at 393.7 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25339,9 +25369,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "30e629fb-2376-4656-9125-431751c7cf5e")
+		(uuid "63b8a039-0b49-4a68-8de1-e79d1638dbce")
 		(property "Reference" "#PWR091"
-			(at 396.24 99.06 0)
+			(at 393.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25352,7 +25382,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 396.24 104.14 0)
+			(at 393.7 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25362,7 +25392,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 396.24 99.06 0)
+			(at 393.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25373,7 +25403,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 99.06 0)
+			(at 393.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25384,7 +25414,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 396.24 99.06 0)
+			(at 393.7 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25395,7 +25425,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "307d23c8-a45f-4603-870d-5ad288dffa96")
+			(uuid "33bb0dea-9cc3-4ccb-ba79-91048332089f")
 		)
 		(instances
 			(project "Receiver"
@@ -25408,7 +25438,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 389.89 96.52 0)
+		(at 384.81 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25416,29 +25446,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d6b23d15-f7f6-4351-8975-a2b2ddd5102a")
+		(uuid "80e808fd-df53-42d3-9cb0-266862632fa0")
 		(property "Reference" "TP12"
-			(at 392.43 95.25 0)
+			(at 387.35 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "V_CAP"
-			(at 392.43 97.79 0)
+			(at 387.35 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 389.89 96.52 0)
+			(at 384.81 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25449,7 +25481,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 389.89 96.52 0)
+			(at 384.81 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25460,7 +25492,7 @@
 			)
 		)
 		(property "Description" "Multimeter probe pad: about 19.7 V when armed"
-			(at 389.89 96.52 0)
+			(at 384.81 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25471,7 +25503,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f93d7149-cfb2-4edf-b3ab-e442a74d66a7")
+			(uuid "507c71d0-a28b-44f9-a13a-f80ba0bc576d")
 		)
 		(instances
 			(project "Receiver"
@@ -25484,39 +25516,39 @@
 	)
 	(wire
 		(pts
-			(xy 389.89 96.52)
-			(xy 389.89 99.06)
+			(xy 384.81 81.28)
+			(xy 384.81 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "64eac1df-e5eb-4cb3-9035-4586bfa11a5f")
+		(uuid "165a4f1d-fe18-4e27-9daa-37c678744fc4")
 	)
 	(label "V_CAP"
-		(at 389.89 99.06 270)
+		(at 384.81 83.82 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "8a22e049-1061-4d9a-a556-23377343c747")
+		(uuid "9670e532-39fe-42b7-be37-7835c0eb9c88")
 	)
 	(text "Solenoid driver"
 		(exclude_from_sim yes)
-		(at 304.8 128.27 0)
+		(at 304.8 152.4 0)
 		(effects
 			(font
 				(size 2.54 2.54)
 			)
 			(justify left bottom)
 		)
-		(uuid "6eaaf6c9-6b9c-44f1-8da8-62aa448e2b5f")
+		(uuid "86d767f9-757b-4045-bad6-d0240c63714d")
 	)
 	(symbol
 		(lib_id "Transistor_FET:DMN3404L")
-		(at 330.2 152.4 0)
+		(at 337.82 172.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25524,29 +25556,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e6f0a10a-b0db-4807-bd79-35eb365eb9ab")
+		(uuid "af412984-97b8-45d1-9bc2-0a35072f6332")
 		(property "Reference" "Q2"
-			(at 332.74 151.13 0)
+			(at 342.9 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "DMN3404L-7"
-			(at 332.74 153.67 0)
+			(at 342.9 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 330.2 152.4 0)
+			(at 337.82 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25557,7 +25591,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31787.pdf"
-			(at 330.2 152.4 0)
+			(at 337.82 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25568,7 +25602,7 @@
 			)
 		)
 		(property "Description" "Low-side solenoid switch. 30 V; 82 mOhm max at VGS 3 V, 42 mOhm at 4.5 V (DS31787). 1=G 2=S 3=D"
-			(at 330.2 152.4 0)
+			(at 337.82 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25579,7 +25613,7 @@
 			)
 		)
 		(property "Manufacturer" "Diodes Inc"
-			(at 330.2 152.4 0)
+			(at 337.82 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25590,7 +25624,7 @@
 			)
 		)
 		(property "MPN" "DMN3404L-7"
-			(at 330.2 152.4 0)
+			(at 337.82 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25601,13 +25635,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "ab3eaeb1-4994-46e4-ae1f-0299d5b03975")
+			(uuid "eee19ea3-3310-4210-912f-f8586538cce3")
 		)
 		(pin "2"
-			(uuid "f4fa56a5-5a1e-494c-acd3-edd02da2d936")
+			(uuid "a5774241-41bc-4507-a0bf-cf0bd6c4b9f5")
 		)
 		(pin "3"
-			(uuid "1d3757ac-743a-4669-8589-af153c0470ff")
+			(uuid "be5a71e0-0706-4f40-b686-2f1034a6e1ca")
 		)
 		(instances
 			(project "Receiver"
@@ -25620,28 +25654,28 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 152.4)
-			(xy 322.58 152.4)
+			(xy 332.74 172.72)
+			(xy 330.2 172.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4204efb1-9671-4974-aefa-5b2644b26ea8")
+		(uuid "8147c2f9-7731-4123-961f-621cc8f0c659")
 	)
 	(label "SOL_GATE"
-		(at 322.58 152.4 180)
+		(at 330.2 172.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "2d59de72-5393-4c3b-85c3-17ed31d4a279")
+		(uuid "8e4f6f33-1e1c-4bc3-bcf0-d99cfe0a0b46")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 332.74 157.48 0)
+		(at 340.36 177.8 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25649,9 +25683,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "66b171cf-0192-43db-88e9-2bece2322029")
+		(uuid "f7460d73-df8d-4d91-bee9-6aff010dc6f2")
 		(property "Reference" "#PWR092"
-			(at 332.74 157.48 0)
+			(at 340.36 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25662,7 +25696,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 332.74 162.56 0)
+			(at 340.36 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25672,7 +25706,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 332.74 157.48 0)
+			(at 340.36 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25683,7 +25717,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 332.74 157.48 0)
+			(at 340.36 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25694,7 +25728,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 332.74 157.48 0)
+			(at 340.36 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25705,7 +25739,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7afa8cea-40d5-4e40-87f8-50532b54ad4a")
+			(uuid "a24c5554-4fbf-45ac-940f-358343c98836")
 		)
 		(instances
 			(project "Receiver"
@@ -25718,28 +25752,28 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 147.32)
-			(xy 332.74 144.78)
+			(xy 340.36 167.64)
+			(xy 340.36 165.1)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a84238f5-9f75-43af-90fa-5e0beec523ca")
+		(uuid "d41e0fae-21b9-4295-bb0e-328341d6cf48")
 	)
 	(label "SOL_N"
-		(at 332.74 144.78 90)
+		(at 340.36 165.1 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "50a50833-25a0-4795-af98-31c04eb75930")
+		(uuid "07e43a62-abe9-427f-8219-aeb515c37596")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 312.42 152.4 0)
+		(at 304.8 172.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25747,29 +25781,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5e040f45-7c06-4b56-91fd-ba7bbf8f54e6")
+		(uuid "eea4bbcc-8711-4c43-a643-ef59ddce9538")
 		(property "Reference" "R33"
-			(at 314.96 151.13 0)
+			(at 307.34 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "100"
-			(at 314.96 153.67 0)
+			(at 307.34 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 312.42 152.4 0)
+			(at 304.8 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25780,7 +25816,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 312.42 152.4 0)
+			(at 304.8 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25791,7 +25827,7 @@
 			)
 		)
 		(property "Description" "Gate resistor: slows the edge a little and limits GPIO current into Q2 gate charge (Hayes Ch12 p105)"
-			(at 312.42 152.4 0)
+			(at 304.8 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25802,7 +25838,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 312.42 152.4 0)
+			(at 304.8 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25813,7 +25849,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-07100RL"
-			(at 312.42 152.4 0)
+			(at 304.8 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25824,10 +25860,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ce9d018a-cb7b-455b-948f-d64ab53f9e4e")
+			(uuid "d6a9112f-3dc2-42a7-b2f8-3a4138df2fde")
 		)
 		(pin "2"
-			(uuid "e7961d4e-36ef-462f-bd53-e2319ecf5f4b")
+			(uuid "7c02465f-7820-4dff-8982-be807221aca5")
 		)
 		(instances
 			(project "Receiver"
@@ -25840,49 +25876,49 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 149.86)
-			(xy 312.42 147.32)
+			(xy 304.8 170.18)
+			(xy 304.8 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b503c1f8-33a1-4484-ba29-d9a4f7c53173")
+		(uuid "26a15ca7-c8b1-4514-a439-52e749b5eee3")
 	)
 	(label "SOL_FIRE"
-		(at 312.42 147.32 90)
+		(at 304.8 167.64 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "9227cf23-4820-405b-b872-596b735d7c0a")
+		(uuid "20c854e0-a846-4710-8087-9a222501161f")
 	)
 	(wire
 		(pts
-			(xy 312.42 154.94)
-			(xy 312.42 157.48)
+			(xy 304.8 175.26)
+			(xy 304.8 177.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5c6fad54-ed70-4047-9b2c-b3ef3b70d6ca")
+		(uuid "98526fbc-601a-4116-b87e-3cbfa472ec6d")
 	)
 	(label "SOL_GATE"
-		(at 312.42 157.48 270)
+		(at 304.8 177.8 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "29fea0b8-8d04-4170-91a4-ab8692c9e5c4")
+		(uuid "3247df18-445b-441f-82f5-19447beec086")
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 320.04 162.56 0)
+		(at 312.42 172.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -25890,29 +25926,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c55a9b48-feba-43d6-a3a2-fa1cc1729ea3")
+		(uuid "6e73d309-cd74-4c6d-8565-7df2f62cd788")
 		(property "Reference" "R34"
-			(at 322.58 161.29 0)
+			(at 314.96 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "100k"
-			(at 322.58 163.83 0)
+			(at 314.96 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 320.04 162.56 0)
+			(at 312.42 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25923,7 +25961,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
-			(at 320.04 162.56 0)
+			(at 312.42 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25934,7 +25972,7 @@
 			)
 		)
 		(property "Description" "Holds Q2 off through reset and boot"
-			(at 320.04 162.56 0)
+			(at 312.42 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25945,7 +25983,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 320.04 162.56 0)
+			(at 312.42 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25956,7 +25994,7 @@
 			)
 		)
 		(property "MPN" "RC0603FR-07100KL"
-			(at 320.04 162.56 0)
+			(at 312.42 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25967,10 +26005,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ddedda4c-1dc6-46b1-8f85-ba7d4cdcd5a0")
+			(uuid "bbec7f99-48dd-4637-9fea-85f54439a7ac")
 		)
 		(pin "2"
-			(uuid "1cb55265-af1b-4899-bf24-c7ad3a4fad9d")
+			(uuid "93bfcd8c-ecf3-49a3-97da-22eb0a5b2076")
 		)
 		(instances
 			(project "Receiver"
@@ -25983,28 +26021,28 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 160.02)
-			(xy 320.04 157.48)
+			(xy 312.42 170.18)
+			(xy 312.42 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d98bc578-54df-4f40-88bf-0fb50c12dd3f")
+		(uuid "792d368c-0a12-4676-ae55-aa4b9c1882ea")
 	)
 	(label "SOL_GATE"
-		(at 320.04 157.48 90)
+		(at 312.42 167.64 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "644f86a0-6439-48bb-8f46-e05c8e49f0f1")
+		(uuid "aad01d50-86fe-415d-817e-89c12ae730dc")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 320.04 165.1 0)
+		(at 312.42 175.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26012,9 +26050,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fd1424eb-d849-4c5c-8d2f-13b2be7aa490")
+		(uuid "72484b77-7f4a-48e5-85df-acfb684be889")
 		(property "Reference" "#PWR093"
-			(at 320.04 165.1 0)
+			(at 312.42 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26025,7 +26063,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 320.04 170.18 0)
+			(at 312.42 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26035,7 +26073,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 320.04 165.1 0)
+			(at 312.42 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26046,7 +26084,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 320.04 165.1 0)
+			(at 312.42 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26057,7 +26095,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 320.04 165.1 0)
+			(at 312.42 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26068,7 +26106,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "152da112-013d-4c87-a55f-d45eb4ae60ef")
+			(uuid "51115532-0d40-402b-8445-1d6478b1d103")
 		)
 		(instances
 			(project "Receiver"
@@ -26081,7 +26119,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
-		(at 345.44 152.4 270)
+		(at 350.52 172.72 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26089,29 +26127,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "373943ad-ef3c-498d-8ea7-3c544f2d5aa6")
+		(uuid "48eb6bcd-fd04-4567-ab9e-98ee2fb4fd19")
 		(property "Reference" "D6"
-			(at 347.98 151.13 0)
+			(at 353.06 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "STPS1H100A"
-			(at 347.98 153.67 0)
+			(at 353.06 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 345.44 152.4 0)
+			(at 350.52 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26122,7 +26162,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps1h100.pdf"
-			(at 345.44 152.4 0)
+			(at 350.52 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26133,7 +26173,7 @@
 			)
 		)
 		(property "Description" "Flyback across the coil (cathode to V_CAP). 1 A, 100 V. Same part as D2"
-			(at 345.44 152.4 0)
+			(at 350.52 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26144,7 +26184,7 @@
 			)
 		)
 		(property "Manufacturer" "STMicroelectronics"
-			(at 345.44 152.4 0)
+			(at 350.52 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26155,7 +26195,7 @@
 			)
 		)
 		(property "MPN" "STPS1H100A"
-			(at 345.44 152.4 0)
+			(at 350.52 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26166,10 +26206,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c55c71e-d627-4eac-8c51-82916221f708")
+			(uuid "e76641e3-4f4c-4aeb-bc93-0d9acf9490f2")
 		)
 		(pin "2"
-			(uuid "cc875bab-ce28-4ee2-a2fe-82dd981aeb0e")
+			(uuid "d383763f-353e-4707-94d4-1b73abaf4143")
 		)
 		(instances
 			(project "Receiver"
@@ -26182,49 +26222,49 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 148.59)
-			(xy 345.44 146.05)
+			(xy 350.52 168.91)
+			(xy 350.52 166.37)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fe106456-2c7d-4e69-ab6b-d7366f208d08")
+		(uuid "c7eb4ed7-00b1-4b0e-8eef-eb064c55591a")
 	)
 	(label "V_CAP"
-		(at 345.44 146.05 90)
+		(at 350.52 166.37 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "fdd223f7-7cb8-4410-a88c-6fe40d88df7c")
+		(uuid "ffffcde6-7ab6-4198-b8d9-ee46b5a7d5de")
 	)
 	(wire
 		(pts
-			(xy 345.44 156.21)
-			(xy 345.44 158.75)
+			(xy 350.52 176.53)
+			(xy 350.52 179.07)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "28340f62-9c79-4637-97a8-318e7f3e0b1e")
+		(uuid "3f114c93-277e-4c8c-9a3f-9a2ba0edac81")
 	)
 	(label "SOL_N"
-		(at 345.44 158.75 270)
+		(at 350.52 179.07 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "7f5cd2db-2e75-41b5-b8c1-48dadbfb62c0")
+		(uuid "53efbbfc-5715-4ea8-9bcf-06c5ffa91b40")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
-		(at 368.3 152.4 0)
+		(at 375.92 172.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26232,29 +26272,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4669788f-640a-4e38-b927-77db78a1a601")
+		(uuid "a0b1dbe8-4ec9-4247-920c-d46993235c7f")
 		(property "Reference" "J3"
-			(at 370.84 151.13 0)
+			(at 378.46 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "SOL_LATCH"
-			(at 370.84 153.67 0)
+			(at 378.46 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
-			(at 368.3 152.4 0)
+			(at 375.92 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26265,7 +26307,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf"
-			(at 368.3 152.4 0)
+			(at 375.92 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26276,7 +26318,7 @@
 			)
 		)
 		(property "Description" "Solenoid + latch switch harness through the bulkhead. 1 SOL+ (V_CAP), 2 SOL-, 3 GND, 4 latch switch (closed = latched, to GND). 4-pin so it cannot take the 2-pin battery lead"
-			(at 368.3 152.4 0)
+			(at 375.92 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26287,7 +26329,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 368.3 152.4 0)
+			(at 375.92 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26298,7 +26340,7 @@
 			)
 		)
 		(property "MPN" "B4B-PH-K-S"
-			(at 368.3 152.4 0)
+			(at 375.92 172.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26309,16 +26351,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b9a5cae-2863-4aa5-9fbe-a7c20ffa34c4")
+			(uuid "11d5743a-1d70-425b-8411-150f640d62a5")
 		)
 		(pin "2"
-			(uuid "59e19d92-b6c4-4af6-8d1a-51c206749b13")
+			(uuid "67275582-2b91-42a3-80eb-ebaf537be660")
 		)
 		(pin "3"
-			(uuid "c4b744ff-5a52-4c0f-b6e6-f23357b6918a")
+			(uuid "f1ef78b9-4719-42e3-8fc4-886703505b7b")
 		)
 		(pin "4"
-			(uuid "dc8bcad2-9cd2-419f-81ef-9931166bce6c")
+			(uuid "1c5526b9-ce00-40b4-ac05-bedabed14841")
 		)
 		(instances
 			(project "Receiver"
@@ -26331,60 +26373,60 @@
 	)
 	(wire
 		(pts
-			(xy 363.22 149.86)
-			(xy 360.68 149.86)
+			(xy 370.84 170.18)
+			(xy 368.3 170.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0ffacec6-9747-46b2-824e-306aa07dc517")
+		(uuid "3bbed86a-fc83-4622-91f4-ae7b65bc8042")
 	)
 	(label "V_CAP"
-		(at 360.68 149.86 180)
+		(at 368.3 170.18 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "3c0069e0-6cfb-422c-9a76-b92758c48322")
+		(uuid "adaa12eb-aa52-41fc-be7e-2fc4a8936f87")
 	)
 	(wire
 		(pts
-			(xy 363.22 152.4)
-			(xy 360.68 152.4)
+			(xy 370.84 172.72)
+			(xy 368.3 172.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a82acf38-9cb8-4ef4-8a95-14a46d9d5dd1")
+		(uuid "1729114a-b9d4-4cbe-a940-c0fa2330a3c7")
 	)
 	(label "SOL_N"
-		(at 360.68 152.4 180)
+		(at 368.3 172.72 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "911561e9-6fa1-4554-aff6-49504456d0aa")
+		(uuid "1c064a45-4a2d-40d1-b648-910b81057650")
 	)
 	(wire
 		(pts
-			(xy 363.22 154.94)
-			(xy 360.68 154.94)
+			(xy 370.84 175.26)
+			(xy 368.3 175.26)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b2b45f5e-7095-4df1-a3e8-6b0977e363ba")
+		(uuid "8419b02e-d6ce-4cd1-adbc-3f6226b91151")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 360.68 154.94 270)
+		(at 368.3 175.26 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -26392,9 +26434,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d94a5c29-b82b-40e4-a2e1-3bff2c07850b")
+		(uuid "3a638194-52df-45bd-8676-d1e8c9ff4634")
 		(property "Reference" "#PWR094"
-			(at 360.68 154.94 0)
+			(at 368.3 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26405,7 +26447,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 360.68 160.02 0)
+			(at 368.3 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -26415,7 +26457,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 360.68 154.94 0)
+			(at 368.3 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26426,7 +26468,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 360.68 154.94 0)
+			(at 368.3 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26437,7 +26479,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 360.68 154.94 0)
+			(at 368.3 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -26448,7 +26490,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e5fe953-267b-455c-8d53-234db23f8451")
+			(uuid "c7ad0670-a522-46f8-aa47-28b41860187f")
 		)
 		(instances
 			(project "Receiver"
@@ -26461,43 +26503,43 @@
 	)
 	(wire
 		(pts
-			(xy 363.22 157.48)
-			(xy 360.68 157.48)
+			(xy 370.84 177.8)
+			(xy 368.3 177.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f45b6790-08f0-488b-bf08-22679d814b9f")
+		(uuid "81578379-af07-430c-9242-70ca7782fde0")
 	)
 	(label "LATCH_IN"
-		(at 360.68 157.48 180)
+		(at 368.3 177.8 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "34483a4e-f903-4972-b5b5-654253a3aee3")
+		(uuid "bb73320f-6627-431e-80b0-6d09ea9e7413")
 	)
 	(text "Fire: SOL_ARM high, wait for CAP_ADC > 1.6 V (V_CAP > 17.6 V),\nthen SOL_FIRE high for 50-100 ms. Two GPIOs must agree before\nthe coil can move. Drives the 12 V 40 Ohm JF-0530B at 0.5 A peak;\nQ2/D6/J3 take a 2 A coil if a bigger solenoid is fitted.\nWithout SOL_ARM, C19 sits at 0 V and a stray SOL_FIRE does nothing."
 		(exclude_from_sim yes)
-		(at 304.8 180.34 0)
+		(at 304.8 195.58 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "f4dd1ab2-700a-4168-aabc-93595e7fdfc8")
+		(uuid "0d977cf3-05bd-420e-867c-7c49f32f2e88")
 	)
 	(no_connect
 		(at 78.74 55.88)
-		(uuid "ef555545-ba32-41b7-8f6d-8de7a9b1cd06")
+		(uuid "b50179ff-6af4-4858-9b9a-7f4684e4b929")
 	)
 	(no_connect
 		(at 78.74 58.42)
-		(uuid "56feeaed-9016-4e2f-8bba-65d386b20a8e")
+		(uuid "1e8cc3f6-0f5c-4730-ae76-d6c45e21154c")
 	)
 	(text "0R link R32 (E22): lift it and meter across\nits pads to read the radio current."
 		(exclude_from_sim yes)
@@ -26508,7 +26550,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e0dc3c64-f43f-4997-a9b2-3fa26e40cff7")
+		(uuid "21b3ab3e-c337-4947-82a0-f39fe8c501b4")
 	)
 	(sheet_instances
 		(path "/"
