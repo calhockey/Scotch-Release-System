@@ -81,10 +81,10 @@ Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) sta
 - USB detect added: VBUS - R30 100 k - USB_DET (IO5) - R31 150 k - GND. 4.5-5.5 V VBUS gives 2.7-3.3 V, above the ESP32 VIH of 0.75 x VDD. Testable with a multimeter: about 3.0 V at R31 with USB in, 0 V without. Adds 20 uA load on VBUS only.
 
 ## Still to do
-- Mounting holes for the enclosure (add at layout).
+- Mounting holes for the enclosure: not placed yet. The top 6 mm is the antenna strip and the bottom corners hold J2/J5, so pick hole spots with the enclosure (plastic screws if within 15 mm of the antenna).
 - After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29, TP1-TP3, R30/R31 (USB detect), TP4-TP11, R32/R33 and C26.
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
-- Layout (see reminders below).
+- Layout: first pass done 2026-12-21 (see below). Review it in KiCad, then mounting holes once the enclosure is drawn.
 - Receiver project: copy this one, swap the e-paper/ARM/FIRE for the solenoid driver on IO6 (+ flyback, bulk) and latch switch on IO5 (move USB_DET to IO48 or IO2 on the receiver).
 
 ## Enclosure notes for the e-paper (2026-12-21)
@@ -100,3 +100,16 @@ The transmitter is used outdoors. Good Display rates the GDEM0154D67WT -25 to +5
 - No traces under the E22; solid ground there.
 - ESD parts at the USB connector; USB pair short and side by side over ground.
 - E-paper FPC: check connector contact side vs panel tail.
+
+## Layout, first pass (2026-12-21)
+Placed from scratch, autorouted with Freerouting 1.9, then checked with KiCad 10.0.9 DRC: **0 errors, 0 unconnected**. Warnings left: footprint-vs-library mismatches (stock footprints) and 2 silk-to-edge (J2/J5 bodies overhang the edge on purpose). Renders: `docs/layout/`. Scripts that rebuild it: `hardware/tools/layout/` (placement is in `pos.py`).
+- **Board:** 52 x 84 mm, 1.6 mm, 4 layers: F.Cu signal + GND pour, In1 solid GND, In2 3V3 plane, B.Cu signal + GND pour (JLC04161H-7628 stackup). Rounded corners r 2 mm. All parts on top (one-sided assembly).
+- **Rules (JLCPCB 4-layer, with margin):** 0.15 mm clearance / 0.2 mm track default, Power class 0.4 mm (VBUS, V_SYS, V_BATT, BATT_IN, +3V3, 3V3_RF, buck-boost switch nodes), Mid 0.3 mm (3V3_EPD, boost switch node, GND), USB 0.2 mm. Vias 0.6/0.3 (0.45/0.2 only at the TPS63802, J1 and ESP32 pad). Copper to edge 0.3 mm, 0.55 mm no-track strip round the edge.
+- **ESP32 antenna:** module flush with the top edge; the 48 x 21 mm keep-out from the footprint now covers all four copper layers, so the top 6 mm of the board has no copper at all (Espressif HW design guidelines).
+- **E22:** no tracks or vias under the module on any layer; F.Cu GND pour and In1 GND under it, In2 3V3 plane cut out under it. IPEX is at the top-left corner of the module. C8/C9 + R32 at the 3V3_RF pin.
+- **TPS63802 (TI SLVSEU9D layout guide):** C4 VIN, L1 and C5 VOUT within 2 mm of the pins, hand-routed. Quiet ground: R3 (FB bottom) runs to AGND pin 3, pin 3 to GND pin 2 and to the centre GND pin 8 with one via there; R3 pad 1 and pins 2/3 have no pour connection and a no-pour area keeps the top pour off that island, so switching current can't flow through the FB reference (Hayes Ch 9 p77).
+- **Decoupling:** C2 100 nF + C3 22 uF at ESP32 pin 2, e-paper caps in a row above J1, every GND/3V3 pad has its own via into the planes (Hayes Ch 10 p85-87). 102 GND stitching vias tie the outer pours to In1.
+- **USB:** USBLC6 (U5) 5 mm from J2, R26/R27 at the ESP32 pins. The pair runs up the left edge over solid GND and is long: D+ 86 mm, D- 80 mm. That is still under the critical length for full-speed USB (4 ns edges, about 110 mm by Hayes eq 14.1 p116), and R26/R27 can become 22-33R if edges ring.
+- **ESD:** BAV99 clamps D5/D6 + R16/R18 next to J3 (Hayes Fig 5.6 p33); R17/R19 + C13/C14 filters at the ESP32 pins.
+- **Assumed mechanics (check with the enclosure):** e-paper glass sits over the middle of the board with the FPC tail folding back into J1 (opening faces the bottom edge); USB-C on the bottom edge; ARM/FIRE (J3), power switch (J6) and battery (J5) on cables.
+- **Still to check by eye:** J1 contact side vs the panel tail; silk (33 small refs hidden where they would sit on pads; they are still on F.Fab); 3D models for the stock parts load on the Mac (not in the container).
