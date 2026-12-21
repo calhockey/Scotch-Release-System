@@ -38,15 +38,31 @@ BAR_Y_CLOSED = 0.0      # toggle centre level with the pivot when latched: the c
 HORN_R = 15.0           # the catch's lower horn reaches out further, so it wraps well under the toggle
 HORN_SPAN = 40.0        # deg below the slot centreline (latched pose) that gets the longer horn
 # catch return spring: small torsion spring round the catch pin, in a pocket in
-# the inner face of the front cover (clear of the throat). One leg in the cover,
-# the other in a hole in the front catch plate
+# the inner face of the front cover (clear of the throat). One leg in a hole in
+# the front catch plate; the other runs out through an arc slot in the cover.
+# Assembly: fit the cover with that leg at the free end of the slot, then push
+# it round the slot with pliers (winds the spring) and let it drop into the bay
+# at the end. To re-tension or service, lift it back out of the bay.
 CSPRING_R = 2.75        # mean coil radius (OD 6.0 with 0.5 mm wire)
 CSPRING_WIRE = 0.5
 CSPRING_TURNS = 4
-CSPRING_POCKET_R = 3.25
+CSPRING_POCKET_R = 5.2       # wide enough for both legs to swing: plate leg (r 4.2) over the catch travel, cover leg (r 4.6) along its slot
 CSPRING_POCKET_D = 2.2
 CSPRING_LEG_PLATE = (2.97, -2.97)   # leg hole in the front catch plate (latched pose), r = 4.2
-CSPRING_LEG_COVER = (0.0, 4.6)      # leg hole in the cover
+CSPRING_LEG_COVER = (0.0, 4.6)      # bay at the wound end of the cover slot, r = 4.6
+CSPRING_WIND = 57.0                 # deg wound on the cover slot: about 9 N.mm latched, 3 N.mm open
+
+# pawl spring: on the pawl pin above the pawl, pushes the pawl into the notch.
+# One leg drops into a hole in the pawl, the other rests on a post on the
+# bulkhead (wind it past the post with a pick before the cover goes on).
+PSPRING_R, PSPRING_WIRE, PSPRING_TURNS = 3.0, 0.6, 3
+PSPRING_LEG = 7.5                   # fixed leg length, straight up (+Y) from the pin
+PSPRING_POST_R = 1.5
+# hook spring: on the hook pin in front of the hook plate, swings the hook open
+# (clockwise). One leg presses down on the top edge of the hook tail, the other
+# rests on the left front-cover screw boss. Wound with a pick before the cover.
+HSPRING_R, HSPRING_WIRE, HSPRING_TURNS = 3.6, 0.8, 3
+HSPRING_TAIL_X = 6.0                # leg on the tail, this far right of the hook pivot
 NOTCH_ANGLE = 30.0      # deg, where the pawl engages the catch rim when latched
 NOTCH_DEPTH = 1.8
 
@@ -58,6 +74,18 @@ PAWL_LOCK_ANGLE = 3.0   # deg the strut leans past neutral so load pushes the pa
 PAWL_RELEASE_ROT = 12.7 # deg CCW: tip lifts 10*sin(12.7) = 2.2 mm, notch is 1.8 mm
 
 # --- Solenoid (JF-0530B class open-frame push/pull, used as PUSH from below the tail)
+# Manual release (Cal, 2026-12-21): if the solenoid can't fire, someone rolls out
+# and pulls a lever down by hand. The lever sits flush in a pocket on the front
+# cover, turns on the pawl pin, and drives the pawl through a 3 mm pin in an arc
+# slot in the cover. Pull DOWN on the finger tab = pawl turns CCW = release.
+MAN_L = 28.0            # pawl pivot to finger tab centre (handle points -X)
+MAN_W = 6.0             # lever width
+MAN_T = 2.0             # 2 mm 420 stainless (magnetic, for the detent magnet), laser cut with the hook
+MAN_DRIVE_R = 9.0       # pawl pivot to drive pin, along the pawl tail (+X)
+MAN_TRAVEL = 16.0       # deg the pocket allows (release needs PAWL_RELEASE_ROT)
+MAN_MAG_D, MAN_MAG_T = 5.0, 1.0  # N52 disc magnet, push fit in the pocket floor (0.8 mm skin left)
+MAN_POCKET_D = 2.2      # pocket depth in the 4 mm cover; lever face 0.2 mm below the cover face
+
 SOL_BODY = (13.0, 20.0, 11.0)  # x, y, z of frame
 SOL_GAP = 5.0                  # tail pin to top of frame
 SOL_PLUNGER_D = 4.5

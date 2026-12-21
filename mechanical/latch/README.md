@@ -51,17 +51,49 @@ Setup: `pip install cadquery matplotlib numpy pillow`.
 
 This is a concept model to check proportions and kinematics, not a manufacturing drawing. Clearances, spring seats, the cover fixings and the box are left out.
 
+## Manual release (backup if the solenoid can't fire)
+
+![manual release](renders/manual_release_front.png)
+
+If the solenoid, board or battery fails, someone rolls out to the receiver and pulls the red lever on the front cover **down**. That turns the pawl out of the notch exactly as the solenoid would, and the line load opens the hook.
+
+- The lever is 2 mm 420 stainless. It turns on the pawl pin, which now runs right through the cover and is held by an e-clip. A 3 mm drive pin, pressed into the lever, passes through an arc slot in the cover into a hole in the pawl, 9 mm from its pivot. The solenoid still works the same way, and the lever just follows it.
+- **Hand force** at the finger tab, 28 mm from the pivot: about 7 N at a 300 N line load with clean parts, and up to 18 N if the pawl tip is dirty or icy (friction 0.5). At a 1 kN load it's 22 to 60 N, still a one-finger pull. The pawl only needs 12.7°, and the pocket allows 16°.
+- **No accidental release:** the lever sits flush in a pocket (0.2 mm below the cover face), so webbing slides over it. The tab is at the end of the lever, with a finger scoop under it. It only moves downward. Under load the pawl's 3° lock angle holds the lever in place. With no load, a 5 × 1 mm magnet under the lever holds it flush. The tab has a 3.2 mm hole, so you can add a short pull cord if gloves make the scoop awkward.
+- Last resort, if the hook itself is jammed: cut the soft shackles. They're the only part that has to be sacrificed.
+
+## Assembly
+
+Everything goes in along one axis, from the front, into the tub. The springs are wound against fixed parts of the tub, so the cover goes on with no spring fighting you. The only exception is the catch spring, which is wound through the cover after the cover is on.
+
+![springs](renders/springs_anchors.png)
+
+1. **Inserts:** heat-set the 8 M3 inserts (4 in the front bosses, 4 in the back bosses) and the 2 M2 solenoid inserts in the bulkhead.
+2. **Pins:** press the catch pin (3 × 28), pawl pin (3 × 28, e-clip groove facing out) and hook pin (4 × 28) into their blind holes in the bulkhead. The holes stop 0.5 mm short of the back face, so the dry bay stays sealed and no sealant is needed. Use a printed jig or the front cover (with no screws in) to hold the pins square while you press.
+3. **Solenoid and latch switch:** screw the solenoid to its inserts and fit the switch. Feed both wire pairs through the 3 mm pass-through into the dry bay. Seal the hole with neutral-cure silicone from the dry side.
+4. **Catch, rear half:** put the rear catch plate on the catch pin. Put the hub sleeve over the pin and the spacer sleeve and 3 × 18 dowel in the plate's spacer hole.
+5. **Pawl:** slide the pawl onto the pawl pin. Then fit the pawl spring: moving leg into the 0.9 mm hole in the pawl, fixed leg pointing up. Swing the fixed leg round the post with a pick so it rests against the right-hand side of the post.
+6. **Hook:** fit the roller halves on the tail pin, either side of the hook. Lower the hook onto its pin so the rear roller half drops into the rear plate's slot (catch in the latched position). Then fit the hook spring on the hook pin: moving leg on top of the tail, fixed leg wound round onto the side of the left screw boss with a pick.
+7. **Catch, front half:** fit the front catch plate over the pin, sleeve and spacer dowel, with its slot over the front roller half.
+8. **Latch it:** push the hook closed by hand until the pawl clicks into the notch. Check the solenoid trips it (or lift the pawl tail with a pick), then re-latch it. Leave it latched: the pawl holds the catch still while you wind the catch spring.
+9. **Front cover:** push the magnet into its pocket (a drop of CA). Drop the catch spring into the pocket on the inside of the cover, moving leg pointing back. Fit the cover: the moving leg goes into the hole in the front plate, and the fixed leg comes out at the free (clockwise) end of the arc slot. Fit the 4 countersunk M3 screws.
+10. **Wind the catch spring:** with pliers, push the fixed leg anticlockwise along the slot (about 57°) and let it spring outward into the bay at the end. To service it, lift it back out of the bay.
+11. **Manual lever:** press the drive pin into the lever (it sits flush with the lever's outer face). Feed the drive pin through the arc slot into the pawl's hole, seat the lever on the pawl pin, and fit the e-clip. Pull the lever to check it trips the latch, then re-latch.
+12. **Dry bay:** fit the board and battery. Lay the gasket cord in the back lid's groove and screw the lid on with 4 M3 screws.
+
+**Magnets: where they're worth it.** The lever detent magnet is the only one in the model. It does a job nothing else does cheaply: it holds the lever flush when there's no load. One more is worth considering when the custom board is laid out. A 3 × 2 mm magnet in the rear catch plate and a low-power Hall switch (DRV5032 class, under 1 µA) on the board, right behind the 4 mm bulkhead, would replace the microswitch. That gets rid of the switch's wires through the bulkhead and its moving lever in the wet bay. The magnet is about 6 mm from the board through the bulkhead, so check the field strength before committing. Magnets as push-fit fasteners for the covers aren't worth it: the screws and inserts already hold the covers, and the box must not come open in a fall.
+
 ## Editing in CAD (STEP)
 
 `python3 step_export.py` writes:
 
 - **`out/step/scotch_receiver_assembly.step`**: the whole receiver, latched, as a nested assembly. Fusion, SolidWorks, Onshape and FreeCAD open it as components:
   - `housing`: tub, front_cover, back_lid (ASA)
-  - `latch`: hook, hook_tail_roller, catch_plate_rear, catch_plate_front, catch_hub_sleeve, catch_spacer_sleeve, pawl, solenoid (frame, coil, plunger), microswitch and lever, the three torsion springs
-  - `fasteners`: pin_catch_3x28, pin_pawl_3x26, pin_hook_4x28, eight M3 heat-set inserts
+  - `latch`: hook, hook_tail_roller, catch_plate_rear, catch_plate_front, catch_hub_sleeve, catch_spacer_sleeve, pawl, manual_release_lever, manual_drive_pin_3x23, solenoid (frame, coil, plunger), microswitch and lever, the three torsion springs with their legs
+  - `fasteners`: pin_catch_3x28, pin_pawl_3x28_eclip, pin_hook_4x28, the lever's detent magnet, eight M3 heat-set inserts
   - `electronics`: envelopes for the Heltec V4, LiPo, antenna, boost board and capacitor (the custom board will replace these)
   - `highline_reference`: the two soft shackles and webbing, for fit only
-- **`out/step/parts/<name>.step`**: each part you make (housing, hook, roller, catch plates and sleeves, pawl) on its own, in the same coordinates as the assembly. A part edited in CAD drops straight back into place.
+- **`out/step/parts/<name>.step`**: each part you make (housing, hook, roller, catch plates and sleeves, pawl, manual lever) on its own, in the same coordinates as the assembly. A part edited in CAD drops straight back into place.
 
 Coordinates are mm, origin on the catch pivot, +X right, +Y up (lug at the top, highline below), +Z out of the front cover. The pose is latched: hook closed, catch at 0°.
 

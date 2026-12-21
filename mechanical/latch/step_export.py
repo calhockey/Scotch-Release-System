@@ -62,15 +62,17 @@ def latch_parts():
         ("microswitch", built["microswitch"]),
         ("microswitch_lever", built["switch_lever"]),
     ]
-    springs = [built[f"spring{i}"][0] for i in range(6 + p.CSPRING_TURNS)]
-    for name, idx in (("pawl_spring", range(0, 3)), ("hook_spring", range(3, 6)), ("catch_spring", range(6, 6 + p.CSPRING_TURNS))):
-        out.append((name, (cq.Compound.makeCompound([springs[i] for i in idx]), (0.8, 0.8, 0.82))))
+    out += [("manual_release_lever", built["manual_lever"]), ("manual_drive_pin_3x23", built["drive_pin"])]
+    out += [(n, built[n]) for n in ("pawl_spring", "hook_spring", "catch_spring")]
     return [(n, _solid(s), c) for n, (s, c) in out]
 
 
 def fasteners():
-    by_x = {0.0: "pin_catch_3x28", p.pawl_pivot()[0]: "pin_pawl_3x26", p.HOOK_PIVOT[0]: "pin_hook_4x28"}
+    by_x = {0.0: "pin_catch_3x28", p.pawl_pivot()[0]: "pin_pawl_3x28_eclip", p.HOOK_PIVOT[0]: "pin_hook_4x28"}
     out = [(by_x[min(by_x, key=lambda k: abs(k - s.Center().x))], s, STEEL) for s in hs.pins().val().Solids()]
+    mx, my = hs.manual_magnet_xy()
+    z = hs.ZF + p.COVER_T - p.MAN_POCKET_D - p.MAN_MAG_T
+    out.append(("magnet_5x1_lever_detent", cq.Workplane("XY").workplane(offset=z).center(mx, my).circle(p.MAN_MAG_D / 2).extrude(p.MAN_MAG_T).val(), (0.5, 0.5, 0.55)))
     for i, s in enumerate(sorted(hs.inserts().val().Solids(), key=lambda s: (round(s.Center().z), s.Center().x, s.Center().y))):
         out.append((f"insert_m3_{i + 1}", s, BRASS))
     return out
@@ -89,7 +91,7 @@ def groups():
 
 # Parts you make. Everything else is bought (or is reference geometry).
 MADE = ["tub", "front_cover", "back_lid", "hook", "hook_tail_roller", "catch_plate_rear", "catch_plate_front",
-        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl"]
+        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "manual_release_lever"]
 
 
 def main():

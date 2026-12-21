@@ -69,13 +69,18 @@ def tub():
     t = t.union(bosses(BACK_SCREWS, Z0, Z0 + 8.0)).cut(insert_holes(BACK_SCREWS, Z0, 6.5, +1))
     # pin holes in the bulkhead: 3 mm hardened dowels, catch and pawl
     P = p.pawl_pivot()
-    t = t.cut(cq.Workplane("XY").pushPoints([(0, 0), P]).circle(1.5).extrude(p.BASE_T))
+    # blind (0.5 mm skin left) so the dry bay stays sealed; press fit
+    t = t.cut(cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).pushPoints([(0, 0), P]).circle(1.5).extrude(p.BASE_T - HOOK_PIN_Z0))
     # hook pivot: 4 mm stainless pin in a blind hole so the dry bay stays
     # sealed. The boss stands on the FRONT of the bulkhead, up to 0.5 mm behind
     # the hook plate (a rear boss hit the board in the dry bay).
     zb = lm_z_hook() - 0.5
     t = t.union(cq.Workplane("XY").workplane(offset=p.BASE_T).center(*p.HOOK_PIVOT).circle(4.5).extrude(zb - p.BASE_T))
     t = t.cut(cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*p.HOOK_PIVOT).circle(2.0).extrude(zb - HOOK_PIN_Z0 + 0.1))
+    # post for the pawl spring's fixed leg
+    import latch_model as lm
+    t = t.union(cq.Workplane("XY").workplane(offset=p.BASE_T).center(*lm.pspring_post_xy()).circle(p.PSPRING_POST_R)
+                .extrude(p.Z_CATCH + p.PAWL_T + 0.3 + p.PSPRING_WIRE * p.PSPRING_TURNS + 1.0 - p.BASE_T))
     # solenoid and latch switch mounting: M2/M3 inserts from the front face of the bulkhead
     T = p.pawl_tail()
     sol_pts = [(T[0] - 4.5, T[1] - p.SOL_GAP - 3.0), (T[0] + 4.5, T[1] - p.SOL_GAP - 3.0)]
@@ -144,17 +149,76 @@ def front_cover():
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T - 1.7).pushPoints(FRONT_SCREWS).circle(3.0).extrude(1.8))
     # blind holes for the front ends of the pins (3 mm deep)
     P = p.pawl_pivot()
-    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*P).circle(1.5).extrude(3.0))
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*P).circle(1.6).extrude(p.COVER_T))  # pawl pin runs through: it carries the manual lever
+    c = c.cut(manual_pocket())
     # catch return spring: pocket round the catch pin, clear of the throat, with
     # a hole for the spring's fixed leg. A 2 mm boss on the outside gives the
     # catch pin back the depth the pocket takes: 5 mm blind hole
     c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).circle(4.5).extrude(2.0))
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CSPRING_POCKET_R).extrude(p.CSPRING_POCKET_D))
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(1.5).extrude(5.0))
-    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.CSPRING_LEG_COVER).circle(0.45).extrude(p.CSPRING_POCKET_D + 1.5))
+    c = c.cut(catch_spring_slot())
     # hook pivot pin, 4 mm, front end: blind hole on a 2 mm boss
     c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).center(*p.HOOK_PIVOT).circle(4.5).extrude(2.0))
     return c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.HOOK_PIVOT).circle(2.0).extrude(5.0))
+
+
+def catch_spring_slot():
+    """Arc slot right through the cover (and its boss) for the catch spring's
+    fixed leg, CSPRING_WIND long, ending in a small bay that opens outward:
+    the wound leg springs into the bay and its wall stops it unwinding."""
+    import math
+    cx, cy = p.CSPRING_LEG_COVER
+    r = math.hypot(cx, cy)
+    a1 = math.degrees(math.atan2(cy, cx))
+    w = p.CSPRING_WIRE / 2 + 0.2
+    out = None
+    for k in range(13):
+        a = math.radians(a1 - p.CSPRING_WIND + k * p.CSPRING_WIND / 12)
+        d = cq.Workplane("XY").workplane(offset=ZF - 0.1).center(r * math.cos(a), r * math.sin(a)).circle(w).extrude(p.COVER_T + 2.3)
+        out = d if out is None else out.union(d)
+    a = math.radians(a1)
+    bay = cq.Workplane("XY").workplane(offset=ZF - 0.1).center((r + 0.6) * math.cos(a), (r + 0.6) * math.sin(a)).circle(w).extrude(p.COVER_T + 2.3)
+    return out.union(bay)
+
+
+def manual_pocket():
+    """Pocket for the manual release lever (flush, so webbing can't snag it),
+    swept over its travel, with a finger scoop under the tab, plus the arc
+    slot for the drive pin right through the cover."""
+    import math
+    import latch_model as lm
+    P = p.pawl_pivot()
+    z0 = ZF + p.COVER_T - p.MAN_POCKET_D
+    sweep = None
+    for a in [k * p.MAN_TRAVEL / 8 for k in range(9)]:
+        hull = lm.slot2d(cq.Workplane("XY").workplane(offset=z0), (P[0] - p.MAN_L, P[1]), lm.drive_xy(), p.MAN_W + 0.8)
+        h = hull.extrude(p.MAN_POCKET_D + 0.1).union(
+            cq.Workplane("XY").workplane(offset=z0).pushPoints([P]).circle(4.4).extrude(p.MAN_POCKET_D + 0.1)).union(
+            cq.Workplane("XY").workplane(offset=z0).center(P[0] - p.MAN_L, P[1]).circle(4.9).extrude(p.MAN_POCKET_D + 0.1))
+        h = h.rotate((P[0], P[1], 0), (P[0], P[1], 1), a)
+        sweep = h if sweep is None else sweep.union(h)
+    # finger scoop below the tab
+    t = (P[0] - p.MAN_L, P[1])
+    tr = math.radians(p.MAN_TRAVEL)
+    tip_low = (P[0] - p.MAN_L * math.cos(tr), P[1] - p.MAN_L * math.sin(tr))
+    scoop = cq.Workplane("XY").workplane(offset=z0).center(tip_low[0], tip_low[1] - 2.5).ellipse(5.5, 2.5).extrude(p.MAN_POCKET_D + 0.1)
+    sweep = sweep.union(scoop)
+    # arc slot for the drive pin
+    slot = None
+    for k in range(9):
+        a = math.radians(-2.0 + k * (p.MAN_TRAVEL + 2.0) / 8)
+        d = cq.Workplane("XY").workplane(offset=ZF - 0.1).center(P[0] + p.MAN_DRIVE_R * math.cos(a), P[1] + p.MAN_DRIVE_R * math.sin(a)).circle(1.8).extrude(p.COVER_T + 0.2)
+        slot = d if slot is None else slot.union(d)
+    # push-fit magnet under the lever: holds the (magnetic, 420 stainless) lever
+    # flush, so a brush from the webbing can't flick it when the line is slack
+    mag = cq.Workplane("XY").workplane(offset=z0 - p.MAN_MAG_T).center(*manual_magnet_xy()).circle(p.MAN_MAG_D / 2 + 0.05).extrude(p.MAN_MAG_T + 0.1)
+    return sweep.union(slot).union(mag)
+
+
+def manual_magnet_xy():
+    P = p.pawl_pivot()
+    return (P[0] - p.MAN_L + 9.0, P[1])
 
 
 def throat_slot(z0):
@@ -182,9 +246,11 @@ def back_lid():
 def pins():
     """3 mm hardened steel dowels: catch and pawl pivots, bulkhead to cover."""
     P = p.pawl_pivot()
-    catch_pin = cq.Workplane("XY").circle(1.5).extrude(ZF + 5.0)
+    catch_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).circle(1.5).extrude(ZF + 5.0 - HOOK_PIN_Z0)
     hook_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0 + 0.1).center(*p.HOOK_PIVOT).circle(2.0).extrude(ZF + 4.9 - (HOOK_PIN_Z0 + 0.1))
-    return catch_pin.union(cq.Workplane("XY").center(*P).circle(1.5).extrude(ZF + 3.0)).union(hook_pin)
+    # pawl pin runs right through the cover and the manual lever; e-clip outside
+    pawl_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*P).circle(1.5).extrude(ZF + p.COVER_T + 1.0 - HOOK_PIN_Z0)
+    return catch_pin.union(pawl_pin).union(hook_pin)
 
 
 def inserts():

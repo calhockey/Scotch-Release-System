@@ -115,9 +115,20 @@ def timeline():
 def meshes():
     """Tessellate each part once in its latched pose."""
     out = []
+    import cadquery as cq
+    moving = {"pawl_spring": [p.PSPRING_TURNS], "hook_spring": [p.HSPRING_TURNS, p.HSPRING_TURNS + 1],
+              "catch_spring": [p.CSPRING_TURNS, p.CSPRING_TURNS + 1]}
+    springs = lm.springs()
     for name, shape, rgb, alpha in lm.build("latched"):
-        if name.startswith("webbing"):
-            continue  # the webbing runs along the line, end on in this view
+        if name.startswith("webbing") or name == "manual_lever":
+            continue  # webbing runs end on in this view; the lever is outside the (hidden) cover
+        if name in moving:
+            sol = springs[name]
+            fixed = cq.Compound.makeCompound([s for k, s in enumerate(sol) if k not in moving[name]])
+            mov = cq.Compound.makeCompound([s for k, s in enumerate(sol) if k in moving[name]])
+            out.append((name, rd.tessellate(fixed), rgb, alpha))
+            out.append((name + "_leg", rd.tessellate(mov), rgb, alpha))
+            continue
         out.append((name, rd.tessellate(shape), rgb, alpha))
     return out
 
@@ -139,11 +150,13 @@ def pose(base, s):
     for name, (v, t), rgb, alpha in base:
         if name == "catch":
             v = rotz(v, c)
-        elif name == "pawl":
+        elif name in ("pawl", "drive_pin", "pawl_spring_leg"):
             v = rotz(v, s["pawl"], P)
+        elif name == "catch_spring_leg":
+            v = rotz(v, c)
         elif name == "plunger":
             v = v + np.array([0, s["plunger"], 0])
-        elif name in ("hook", "tail_roller"):
+        elif name in ("hook", "tail_roller", "hook_spring_leg"):
             v = rotz(v, -s["phi"], p.HOOK_PIVOT)
         elif name == "shackles":
             v = v + np.array([s["sh"][0] - S0[0], s["sh"][1] - S0[1], 0])
