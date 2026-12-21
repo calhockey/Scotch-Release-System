@@ -289,6 +289,44 @@ def sun_cover():
     return c
 
 
+def screen_frame():
+    """Printed frame that presses over the end of the e-paper light tunnel.
+    A pocket holds the glass by its edges; the side the FPC leaves by is
+    open, and the wall is notched round the J3 header."""
+    gx0 = p.EPD_CX - p.EPD_W / 2 - p.FRAME_GLASS_CLR
+    gx1 = p.EPD_CX + p.EPD_W / 2 + p.FRAME_GLASS_CLR
+    gy0 = p.EPD_BOT - p.FRAME_GLASS_CLR
+    gy1 = p.EPD_BOT + p.EPD_H + p.FRAME_GLASS_CLR
+    w = p.FRAME_WALL
+    zg = p.EPD_Z + p.EPD_T + 0.05                       # glass top
+    wx, wy = win_centre()
+    t = p.APERTURE / 2 + p.TUNNEL_WALL                  # tunnel outer half size
+    sx0, sx1 = wx - t - p.FRAME_SLEEVE_CLR, wx + t + p.FRAME_SLEEVE_CLR
+    sy0, sy1 = wy - t - p.FRAME_SLEEVE_CLR, wy + t + p.FRAME_SLEEVE_CLR
+    ox0, ox1 = min(gx0, sx0) - w, max(gx1, sx1) + w
+    oy0, oy1 = min(gy0, sy0) - w, max(gy1, sy1) + w
+    f = _box(ox0, oy0, p.FRAME_Z0, ox1, oy1, p.FRAME_Z1)
+    f = f.cut(_box(gx0, gy0, p.FRAME_Z0 - 1, gx1, gy1, zg))                  # glass pocket
+    f = f.cut(_box(sx0, sy0, zg - 0.01, sx1, sy1, p.FRAME_Z1 + 1))           # tunnel sleeve
+    f = f.cut(_box(wx - p.APERTURE / 2, wy - p.APERTURE / 2, p.FRAME_Z0 - 1,
+                   wx + p.APERTURE / 2, wy + p.APERTURE / 2, p.FRAME_Z1 + 1))
+    # lead-in chamfer on the pocket mouth so the glass finds its way in
+    f = f.cut(cq.Workplane("XY").workplane(offset=p.FRAME_Z0 - 0.01)
+              .center((gx0 + gx1) / 2, (gy0 + gy1) / 2).rect(gx1 - gx0 + 1.2, gy1 - gy0 + 1.2)
+              .workplane(offset=0.6).rect(gx1 - gx0, gy1 - gy0).loft())
+    # FPC side open (the glass's bottom edge, toward J1)
+    f = f.cut(_box(p.EPD_CX - 6.0, oy0 - 1, p.FRAME_Z0 - 1, p.EPD_CX + 6.0, gy0 + 0.01, p.FRAME_Z1 + 1))
+    # notch round J3 (courtyard x >= 15.55, y 5.7..11.2) + 0.3 mm
+    f = f.cut(_box(15.25, 5.4, p.FRAME_Z0 - 1, ox1 + 1, 11.5, p.FRAME_Z1 + 1))
+    # crush ribs: one per side, 0.25 into the sleeve gap
+    r = 0.25 + p.FRAME_SLEEVE_CLR
+    zr0 = zg + 0.5
+    for x0, y0, x1, y1 in [(sx0, wy - 3, sx0 + r, wy + 3), (sx1 - r, wy - 8, sx1, wy - 2),
+                           (wx - 3, sy0, wx + 3, sy0 + r), (wx - 3, sy1 - r, wx + 3, sy1)]:
+        f = f.union(_box(x0, y0, zr0, x1, y1, p.FRAME_Z1))
+    return f
+
+
 # ----------------------------------------------------------------------------
 def inserts():
     """Brass M3 heat-set inserts (visual)."""

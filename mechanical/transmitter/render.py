@@ -34,6 +34,7 @@ def _v(s):
 def main():
     shell, lid = _v(hs.shell()), _v(hs.lid())
     inside = [(n, _v(s), c, 1.0) for n, s, c in el.parts()]
+    inside.append(("screen_frame", _v(hs.screen_frame()), (0.15, 0.15, 0.17), 1.0))
     fast = [("inserts", _v(hs.inserts()), ex.BRASS, 1.0), ("screws", _v(hs.screws()), ex.STEEL, 1.0)]
     win = ("window", _v(hs.window()), ex.PC, 0.35)
     bung = ("usb_bung", _v(hs.usb_bung()), ex.TPU, 1.0)
@@ -89,6 +90,19 @@ def main():
                    ("deck screw boss", (p.DECK_BOSSES[1][0], p.DECK_BOSSES[1][1], p.Z_BACK_IN)),
                    ("USB-C", (-p.IN_X, p.USB_Y, p.USB_Z)),
                    ("SMA", (-p.IN_X, p.SMA_Y, p.SMA_Z))])
+
+    # screen frame close-up: shell cut away round the tunnel, from behind
+    box = cq.Workplane("XY").box(46, 52, 40).translate((wx, wy - 3, 0)).val()
+    near = [(n, s.intersect(box), c, a) for n, s, c, a in
+            [("shell", shell, ex.ASA, 1.0), win, ("screen_frame", _v(hs.screen_frame()), (0.15, 0.15, 0.17), 1.0)]]
+    g, aa, tail = el.epaper()
+    near += [("glass", _v(g), el.EPD, 1.0), ("fpc", _v(tail), (0.75, 0.5, 0.15), 1.0)]
+    render(near, os.path.join(RENDERS, "screen_frame.png"), view=(-160, 35), size=(1400, 1200),
+           title="Screen frame (black) pressed over the light tunnel, holding the glass by its edges",
+           labels=[("frame: crush ribs grip the tunnel", (wx - 17, wy + 8, 7)),
+                   ("e-paper glass sits in the pocket", (wx + 5, wy, p.EPD_Z)),
+                   ("open side: FPC to J1", (p.EPD_CX, p.EPD_BOT - 1, 3)),
+                   ("notch clears J3", (16, 8.5, 6))])
 
     # front, shell translucent, showing the board and the keep-out
     ant = cq.Workplane("XY").box(p.ANT[2] - p.ANT[0] + 2 * p.KEEP_ANT, p.ANT[3] - p.ANT[1] + p.KEEP_ANT, 0.2) \

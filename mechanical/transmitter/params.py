@@ -63,7 +63,7 @@ Z_FRONT_OUT = Z_FRONT_IN + FRONT_T                           # 15.5
 # Lies 3.6 mm above the board (clears the 3.0 mm E22) with its FPC folding
 # back into J1; its bottom edge is about 1.3 mm past J1's courtyard.
 EPD_W, EPD_H, EPD_T = 31.8, 37.32, 1.0
-EPD_CX = 0.0
+EPD_CX = -0.3                 # 0.3 mm left of J1 so the glass edge clears the J3 header body
 EPD_BOT = -23.5
 EPD_Z = 3.6                   # back face of the glass
 EPD_AA = 27.0
@@ -137,3 +137,11 @@ GROOVE_W, GROOVE_D = 1.6, 1.1
 # Optional magnetic sun cover over the window: 2 x 6 x 2 mm N52 discs each side
 MAG_D, MAG_T = 6.1, 2.1  # 6 x 2 mm N52 discs, glued in
 MAG_XY = [(-21.6, -2.1), (21.6, -2.1)]  # either side of the window
+
+# Screen frame: clips over the end of the light tunnel (crush ribs) and holds
+# the glass by its edges. Open on the FPC side and notched round J3.
+FRAME_WALL = 1.0
+FRAME_GLASS_CLR = 0.2         # glass to frame pocket, each side
+FRAME_SLEEVE_CLR = 0.1        # tunnel to sleeve, each side (crush ribs take up the rest)
+FRAME_Z0 = 3.8                # frame underside (E22 top is 3.0); the glass back is 0.2 lower
+FRAME_Z1 = 8.5                # top of the sleeve
