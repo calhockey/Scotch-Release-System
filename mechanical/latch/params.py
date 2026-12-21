@@ -53,7 +53,8 @@ CSPRING_LEG_COVER = (0.0, 4.6)      # bay at the wound end of the cover slot, r 
 CSPRING_WIND = 57.0                 # deg wound on the cover slot: about 9 N.mm latched, 3 N.mm open
 
 # pawl spring: on the pawl pin above the pawl, pushes the pawl into the notch.
-# One leg drops into a hole in the pawl, the other rests on a post on the
+# One leg presses down on the top edge of the pawl tail (no hole: the pawl
+# is laser-cut steel), the other rests on a post on the
 # bulkhead (wind it past the post with a pick before the cover goes on).
 PSPRING_R, PSPRING_WIRE, PSPRING_TURNS = 3.0, 0.6, 3
 PSPRING_LEG = 7.5                   # fixed leg length, straight up (+Y) from the pin
@@ -64,25 +65,26 @@ PSPRING_POST_R = 1.5
 HSPRING_R, HSPRING_WIRE, HSPRING_TURNS = 3.6, 0.8, 3
 HSPRING_TAIL_X = 6.0                # leg on the tail, this far right of the hook pivot
 NOTCH_ANGLE = 30.0      # deg, where the pawl engages the catch rim when latched
-NOTCH_DEPTH = 1.8
+NOTCH_DEPTH = 2.5       # Cal (2026-12-21): 1.8 looked too little to hold. With twin pawls the
+                        # bearing area is 2 x 2.5 x 3 = 15 mm2 (was 5.4), and the parts are steel
 
 # --- Pawl ----------------------------------------------------------------------
 PAWL_ARM = 10.0         # pawl pivot to tip contact (r_p)
-PAWL_TAIL = 20.0        # pawl pivot to solenoid pin (r_s)
+PAWL_TAIL = 18.0        # pawl pivot to solenoid pin (r_s); 18 keeps the stroke under 5.5 mm with the 2.5 mm notch
 PAWL_W = 5.0
 PAWL_LOCK_ANGLE = 3.0   # deg the strut leans past neutral so load pushes the pawl IN (never out)
-PAWL_RELEASE_ROT = 12.7 # deg CCW: tip lifts 10*sin(12.7) = 2.2 mm, notch is 1.8 mm
+PAWL_RELEASE_ROT = None # set below from NOTCH_DEPTH: tip lifts 0.4 mm clear of the notch
 
 # --- Solenoid (JF-0530B class open-frame push/pull, used as PUSH from below the tail)
 # Manual release (Cal, 2026-12-21): if the solenoid can't fire, someone rolls out
 # and pulls a lever down by hand. The lever sits flush in a pocket on the front
 # cover, turns on the pawl pin, and drives the pawl through a 3 mm pin in an arc
 # slot in the cover. Pull DOWN on the finger tab = pawl turns CCW = release.
-MAN_L = 28.0            # pawl pivot to finger tab centre (handle points -X)
+MAN_L = 26.0            # pawl pivot to finger tab centre (handle points -X)
 MAN_W = 6.0             # lever width
 MAN_T = 2.0             # 2 mm 420 stainless (magnetic, for the detent magnet), laser cut with the hook
 MAN_DRIVE_R = 9.0       # pawl pivot to drive pin, along the pawl tail (+X)
-MAN_TRAVEL = 16.0       # deg the pocket allows (release needs PAWL_RELEASE_ROT)
+MAN_TRAVEL = 18.0       # deg the pocket allows (release needs PAWL_RELEASE_ROT, 16.9); more would cut into the hook pin hole
 MAN_MAG_D, MAN_MAG_T = 5.0, 1.0  # N52 disc magnet, push fit in the pocket floor (0.8 mm skin left)
 MAN_POCKET_D = 2.2      # pocket depth in the 4 mm cover; lever face 0.2 mm below the cover face
 
@@ -177,6 +179,10 @@ def lever_a():
     a1 = JAW_C[0] - HOOK_PIVOT[0]
     b1 = math.hypot(bar_closed()[0] - HOOK_PIVOT[0], bar_closed()[1] - HOOK_PIVOT[1])
     return a1 / b1 * lever_a_catch()
+
+
+PAWL_RELEASE_ROT = math.degrees(math.asin((NOTCH_DEPTH + 0.4) / PAWL_ARM))
+PSPRING_TAIL_X = 5.0    # pawl spring leg presses the tail this far right of the pawl pivot
 
 
 def notch_point():

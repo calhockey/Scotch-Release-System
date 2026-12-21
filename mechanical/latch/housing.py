@@ -202,7 +202,7 @@ def manual_pocket():
     t = (P[0] - p.MAN_L, P[1])
     tr = math.radians(p.MAN_TRAVEL)
     tip_low = (P[0] - p.MAN_L * math.cos(tr), P[1] - p.MAN_L * math.sin(tr))
-    scoop = cq.Workplane("XY").workplane(offset=z0).center(tip_low[0], tip_low[1] - 2.5).ellipse(5.5, 2.5).extrude(p.MAN_POCKET_D + 0.1)
+    scoop = cq.Workplane("XY").workplane(offset=z0).center(tip_low[0], tip_low[1] - 1.8).ellipse(5.5, 2.0).extrude(p.MAN_POCKET_D + 0.1)
     sweep = sweep.union(scoop)
     # arc slot for the drive pin
     slot = None

@@ -22,7 +22,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path
 GROUPS = {
     "Housing": ["tub", "back_lid"],
     "Front cover": ["front_cover"],
-    "Hook and catch": ["hook", "tail_roller", "catch", "pawl", "solenoid_frame", "solenoid_coil", "plunger", "microswitch", "switch_lever", "pins",
+    "Hook and catch": ["hook", "tail_roller", "catch", "pawl", "pawl_front", "solenoid_frame", "solenoid_coil", "plunger", "microswitch", "switch_lever", "pins",
                        "pawl_spring", "pawl_spring_leg", "hook_spring", "hook_spring_leg", "catch_spring", "catch_spring_leg"],
     "Manual release": ["manual_lever", "drive_pin", "lever_magnet"],
     "Electronics": ["heltec_pcb", "heltec_module", "heltec_oled", "usb_c", "lipo_1500mAh", "helical_antenna_915", "cap_1000uF", "boost_driver_board"],
@@ -36,7 +36,7 @@ def collect():
     import cadquery as cq
     # springs split into the part that stays put (coil + fixed leg) and the leg
     # that rides on the moving part, so the viewer can turn the leg with it
-    moving = {"pawl_spring": [p.PSPRING_TURNS], "hook_spring": [p.HSPRING_TURNS, p.HSPRING_TURNS + 1],
+    moving = {"pawl_spring": [p.PSPRING_TURNS, p.PSPRING_TURNS + 1], "hook_spring": [p.HSPRING_TURNS, p.HSPRING_TURNS + 1],
               "catch_spring": [p.CSPRING_TURNS, p.CSPRING_TURNS + 1]}
     springs = lm.springs()
     parts = []

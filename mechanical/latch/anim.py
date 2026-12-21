@@ -32,7 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_GIF = os.path.join(rd.RENDERS, "latch_cycle.gif")
 SIZE = (900, 960)
 STOP = p.HOOK_STOP
-RIM_ROT = math.degrees(math.asin(p.NOTCH_DEPTH / p.PAWL_ARM)) + 0.3  # tip just on the rim
+RIM_ROT = p.PAWL_RELEASE_ROT - 0.4  # tip resting on the rim (the tip is trimmed to clear the rim at the release angle)
 S0 = lm.shackle_seat(0.0)
 FAR = (lm.shackle_seat(STOP)[0] + 24, lm.shackle_seat(STOP)[1] - 28)  # where the shackles start and end
 
@@ -116,7 +116,7 @@ def meshes():
     """Tessellate each part once in its latched pose."""
     out = []
     import cadquery as cq
-    moving = {"pawl_spring": [p.PSPRING_TURNS], "hook_spring": [p.HSPRING_TURNS, p.HSPRING_TURNS + 1],
+    moving = {"pawl_spring": [p.PSPRING_TURNS, p.PSPRING_TURNS + 1], "hook_spring": [p.HSPRING_TURNS, p.HSPRING_TURNS + 1],
               "catch_spring": [p.CSPRING_TURNS, p.CSPRING_TURNS + 1]}
     springs = lm.springs()
     for name, shape, rgb, alpha in lm.build("latched"):
@@ -150,7 +150,7 @@ def pose(base, s):
     for name, (v, t), rgb, alpha in base:
         if name == "catch":
             v = rotz(v, c)
-        elif name in ("pawl", "drive_pin", "pawl_spring_leg"):
+        elif name in ("pawl", "pawl_front", "drive_pin", "pawl_spring_leg"):
             v = rotz(v, s["pawl"], P)
         elif name == "catch_spring_leg":
             v = rotz(v, c)

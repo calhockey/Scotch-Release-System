@@ -56,6 +56,7 @@ def latch_parts():
         ("catch_hub_sleeve", (place(hub, gap0 + 0.1), orange)),
         ("catch_spacer_sleeve", (place(spacer, gap0 + 0.1, lm.SPACER_XY), orange)),
         ("pawl", built["pawl"]),
+        ("pawl_front", built["pawl_front"]),
         ("solenoid_frame", built["solenoid_frame"]),
         ("solenoid_coil", built["solenoid_coil"]),
         ("solenoid_plunger", built["plunger"]),
@@ -91,7 +92,7 @@ def groups():
 
 # Parts you make. Everything else is bought (or is reference geometry).
 MADE = ["tub", "front_cover", "back_lid", "hook", "hook_tail_roller", "catch_plate_rear", "catch_plate_front",
-        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "manual_release_lever"]
+        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "pawl_front", "manual_release_lever"]
 
 
 def main():

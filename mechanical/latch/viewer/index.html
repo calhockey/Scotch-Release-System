@@ -145,7 +145,7 @@ function stateAt(u){
   const s = ph[ph.length-1][2](1); s.txt=ph[ph.length-1][1]; s.step=step; return s;
 }
 let coilMat, coilCol;
-const PAWL_SET = ["pawl","manual_lever","drive_pin","pawl_spring_leg"], HOOK_SET = ["hook","tail_roller","hook_spring_leg"], CATCH_SET = ["catch","catch_spring_leg"];
+const PAWL_SET = ["pawl","pawl_front","manual_lever","drive_pin","pawl_spring_leg"], HOOK_SET = ["hook","tail_roller","hook_spring_leg"], CATCH_SET = ["catch","catch_spring_leg"];
 function pose(s){
   const c = catchFor(s.phi);
   for (const n of CATCH_SET) byName[n] && (byName[n].rotation.z = c*Math.PI/180);

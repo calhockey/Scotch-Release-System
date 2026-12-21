@@ -16,13 +16,14 @@ load before you hang a highline on it.
 | `housing_tub.stl` | 1 | 74 × 71 × 44 (incl. lug and keeper) | ASA. Stand it on its back opening, so the lug and the walls print upright and the bulkhead bridges. Supports under the USB-C recess and the keeper's roof. 4 perimeters, 40 % gyroid |
 | `housing_front_cover.stl` | 1 | 74 × 43.5 × 6 (incl. pin bosses) | ASA, flat, outside face down. Countersinks face up |
 | `housing_back_lid.stl` | 1 | 74 × 43.5 × 2 | ASA, flat, gasket groove up |
-| `catch_plate_rear.stl` | 1 | 27 × 26 × 3 | The plate with the switch lobe. Print flat, 100 % infill. ASA for the bench; nylon (PA12/PA-CF) or steel later |
-| `catch_plate_front.stl` | 1 | 26 × 26 × 3 | Flat, 100 % infill |
+| `catch_plate_rear_316_3mm.dxf` (`.stl` for a bench print) | 1 | 27 × 26 × 3 | **Laser-cut 3 mm 316 stainless.** The plate with the switch lobe. Keep the notch corner sharp |
+| `catch_plate_front_316_3mm.dxf` (`.stl` for a bench print) | 1 | 26 × 26 × 3 | **Laser-cut 3 mm 316 stainless.** Drill the catch spring's leg hole 1.0 mm after cutting |
 | `catch_hub_sleeve.stl` | 1 | Ø5.4 × 12.3 | Spaces the plates on the pivot pin. Print upright, 100 % |
 | `catch_spacer_sleeve.stl` | 1 | Ø4.5 × 12.3 | Spaces the plates on the spacer dowel. Print upright, 100 % |
 | `hook_stainless_5mm.stl` / `.dxf` | 1 | about 25 × 47 × 5 | **Laser-cut from 5 mm 316 stainless** (send the DXF). It carries about 1.4× the line load. A ASA print is fine for a bench test at low load only |
 | `manual_lever_420ss_2mm.dxf` | 1 | about 45 × 9 × 2 | **Manual release lever. Laser-cut from 2 mm 420 stainless** (magnetic, so the detent magnet holds it; 316 is not). Order with the hook |
-| `pawl.stl` | 1 | 25 × 11.6 × 3 | Flat, 100 % infill. The tip carries the full notch load, so a steel tip or roller is the upgrade |
+| `pawl_rear_316_3mm.dxf` (`pawl.stl` for a bench print) | 1 | about 23 × 12 × 3 | **Laser-cut 3 mm 316 stainless.** Rear pawl, with the tail the solenoid pushes |
+| `pawl_front_316_3mm.dxf` (`pawl_front.stl`) | 1 | about 15 × 12 × 3 | **Laser-cut 3 mm 316 stainless.** Front pawl: holds the front catch plate. Turns with the rear pawl on the pawl pin and the drive pin |
 
 The two catch plates are joined by two 3 mm dowels (the pivot pin and the
 spacer dowel) through their sleeves, so they can only line up one way. Ream the
@@ -42,9 +43,9 @@ press fit.
 | M3 × 8 socket or pan head, stainless | 4 | Back lid |
 | M2 × 4 screw | 2 | Solenoid |
 | 3 mm × 28 mm hardened dowel pin | 1 | Catch pivot (blind hole in the bulkhead to the 5 mm blind hole in the front cover boss) |
-| 3 mm × 28 mm stainless pin with an e-clip groove about 1 mm from one end (just outside the lever) | 1 | Pawl pivot: blind hole in the bulkhead, through the pawl, through the cover and the manual lever. Or a 3 × 28 dowel with a groove turned in it |
+| 3 mm × 28 mm stainless pin with an e-clip groove about 1 mm from one end (just outside the lever) | 1 | Pawl pivot: blind hole in the bulkhead, through both pawls, through the cover and the manual lever. Or a 3 × 28 dowel with a groove turned in it |
 | DIN 6799 e-clip for a 3 mm shaft (size 2.3), stainless | 1 | Keeps the manual lever on the pawl pin |
-| 3 mm × 23 mm hardened dowel pin | 1 | Manual release drive pin: press fit in the lever, slides in the pawl's 3.2 mm hole through the arc slot in the cover |
+| 3 mm × 23 mm hardened dowel pin | 1 | Manual release drive pin: press fit in the lever, passes through the arc slot in the cover and slides in the 3.2 mm holes in both pawls, so they turn together |
 | 5 × 1 mm N52 disc magnet | 1 | Push fit in the pocket floor under the manual lever. Holds the lever flush so webbing brushing past can't flick it open when the line is slack. Glue it with a drop of CA |
 | 3 mm × 18 mm dowel pin | 1 | Catch spacer dowel (through both plates) |
 | 4 mm × 28 mm stainless or hardened dowel pin | 1 | Hook pivot (blind holes in the boss on the front of the bulkhead and in the front cover boss) |
@@ -52,7 +53,7 @@ press fit.
 | 8 mm OD × 4 mm ID stainless or bronze bushing, about 15 mm | 1 | Tail roller: cut into two 6.5 mm lengths, one each side of the hook plate on the tail pin. Their ends sit in the catch plates' slots |
 | Torsion spring: hook. 0.8 mm music wire, 7.2 mm mean coil, 3 turns | 1 | Swings the hook open when there's no load. On the hook pin in front of the hook plate. Moving leg: radial 6 mm then bent 3 mm toward the box back, pressing down on the top edge of the hook tail. Fixed leg: straight radial, about 10 mm, resting on the left front-cover screw boss |
 | Torsion spring: catch. 0.5 mm music wire, 5.5 mm mean coil, 4 turns | 1 | Opens the catch. In the pocket inside the front cover. Moving leg: radial to 4.2 mm, then 2 mm axial back into the 0.9 mm hole in the front catch plate. Fixed leg: radial to 4.6 mm, then axial forward out through the arc slot in the cover (stands 1 mm proud of the boss). Wound 57° into the bay at the end of the slot: about 9 N·mm latched, 3 N·mm open |
-| Torsion spring: pawl. 0.6 mm music wire, 6 mm mean coil, 3 turns | 1 | Pushes the pawl into the notch. On the pawl pin above the pawl. Moving leg: axial down into the 0.9 mm hole in the pawl. Fixed leg: straight radial, 7.5 mm, resting on the post on the bulkhead |
+| Torsion spring: pawl. 0.6 mm music wire, 6 mm mean coil, 3 turns | 1 | Pushes the pawl into the notch. On the pawl pin above the pawl. Moving leg: radial 5 mm along the top edge of the pawl tail, then bent 2.5 mm down so it presses on that edge (no hole in the steel pawl). Fixed leg: straight radial, 7.5 mm, resting on the post on the bulkhead |
 | 1.5 mm silicone or EPDM cord | about 230 mm | Back lid gasket |
 | Silicone USB-C dust plug | 1 | Fits the recess round the charging port |
 | Neutral-cure silicone | a dab | Seals the wire pass-through in the bulkhead |
