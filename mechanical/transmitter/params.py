@@ -143,5 +143,6 @@ MAG_XY = [(-21.6, -2.1), (21.6, -2.1)]  # either side of the window
 FRAME_WALL = 1.0
 FRAME_GLASS_CLR = 0.2         # glass to frame pocket, each side
 FRAME_SLEEVE_CLR = 0.1        # tunnel to sleeve, each side (crush ribs take up the rest)
+FRAME_RIB = 0.2               # crush-rib interference; PETG is tougher than ASA, so keep it small
 FRAME_Z0 = 3.8                # frame underside (E22 top is 3.0); the glass back is 0.2 lower
 FRAME_Z1 = 8.5                # top of the sleeve

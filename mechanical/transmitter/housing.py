@@ -319,7 +319,7 @@ def screen_frame():
     # notch round J3 (courtyard x >= 15.55, y 5.7..11.2) + 0.3 mm
     f = f.cut(_box(15.25, 5.4, p.FRAME_Z0 - 1, ox1 + 1, 11.5, p.FRAME_Z1 + 1))
     # crush ribs: one per side, 0.25 into the sleeve gap
-    r = 0.25 + p.FRAME_SLEEVE_CLR
+    r = p.FRAME_RIB + p.FRAME_SLEEVE_CLR
     zr0 = zg + 0.5
     for x0, y0, x1, y1 in [(sx0, wy - 3, sx0 + r, wy + 3), (sx1 - r, wy - 8, sx1, wy - 2),
                            (wx - 3, sy0, wx + 3, sy0 + r), (wx - 3, sy1 - r, wx + 3, sy1)]:
