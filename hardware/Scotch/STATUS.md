@@ -149,3 +149,11 @@ From the full schematic and PCB review. KiCad 10 DRC after the changes: 0 errors
 - **E-paper boost:** moved from the right of J1 to its left end, beside pins 2 and 3. EPD_RESE went from 36 to 4 mm, EPD_GDR from 35 to 5 mm, C23 to L2 from 14.5 to 0.9 mm. C22 and C20 are now 2.3 and 3.5 mm from J1 pins 21 and 23 (were about 18). J1, the USB connector, the mounting holes and the board outline have not moved. (Hayes Ch 9 p77, Ch 10 p86.)
 - **Trade-offs:** SPI_SCK now has 4 vias instead of 2, and C16-C19 are up to 0.8 mm (C21 2.4 mm) further from J1.
 - **Receiver only:** R36 10k bleeds the solenoid capacitor after disarm (see `hardware/Receiver/README.md`).
+
+## D2 moved clear of the e-paper ribbon (2026-12-22)
+D2 (STPS1H100A, SMA, up to 2.65 mm tall) sat 1.3 mm in front of J1's opening, in the path of the screen's ribbon. Found in the housing inspection. Where this differs from the notes above, this section is current.
+- **Move:** D2 went from (127.5, 166.5) to (127.6, 177.1), turned 180 degrees, so its anode sits over the existing VBUS track beside the charger. V_SYS has a new 0.4 mm track to its cathode, V_BATT shifted 0.25 mm beside it, and three GND stitching vias moved. The schematic, parts list, connectors, holes and outline are unchanged.
+- **Track lengths:** VBUS 110 to 106 mm, V_SYS 40 to 46 mm, V_BATT unchanged at 61 mm.
+- **Keep clear:** no tall parts in front of J1, x 119 to 133, y 163.6 to 171. Only R23 (0603) and the edge of Q1 (SOT-23, about 1.1 mm) are in or next to it now.
+- **Checks:** KiCad 10 DRC 0 errors, 0 unconnected; the PCB matches the schematic apart from the four mounting holes. The panel and `jlcpcb/` files were remade. D2 is the only line that changed in `cpl.csv` and `bom.csv` did not change. **Do not order from files made before this change.**
+- **Silkscreen:** R12's reference is hidden and D2's is below the part, for room.
