@@ -187,6 +187,7 @@ void handleSerial() {
 }  // namespace
 
 void setup() {
+  board::requireRightBoard();
   board::init();
   Serial.begin(115200);
   uint32_t t0 = millis();

@@ -1,4 +1,7 @@
+// Heltec V4 hardware. The custom receiver board is in board_receiver.cpp.
 #include "board.h"
+
+#if !defined(BOARD_SCOTCH_RECEIVER)
 
 #include <Arduino.h>
 #include <driver/rtc_io.h>
@@ -118,3 +121,5 @@ uint16_t batteryMillivolts() {
 }
 
 }  // namespace board
+
+#endif

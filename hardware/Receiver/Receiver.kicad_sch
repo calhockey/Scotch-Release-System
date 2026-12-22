@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "SCOTCH RECEIVER SCHEMATIC")
-		(date "21/12/2026")
-		(rev "1")
+		(date "22/12/2026")
+		(rev "2")
 		(company "CALLUM HOCKEY")
 	)
 	(lib_symbols
@@ -3211,6 +3211,257 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Jumper:SolderJumper_3_Bridged12"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at -2.54 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_3_Bridged12"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "3-pole Solder Jumper, pins 1+2 closed/bridged"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Solder Jumper SPDT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Bridged12*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_3_Bridged12_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -2.032 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 1.016) (xy -1.016 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.016 0.508)
+					(end -0.508 -0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -1.016 -1.016)
+					(mid -2.0276 0)
+					(end -1.016 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -0.508 1.016)
+					(end 0.508 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.016 1.016)
+					(mid 2.0276 0)
+					(end 1.016 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.016) (xy 1.016 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 2.032 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_3_Bridged12_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7265,7 +7516,7 @@
 		(uuid "3c9f348b-f70b-4eee-a4fe-c3109872d8e4")
 	)
 	(junction
-		(at 40.64 193.04)
+		(at 43.18 193.04)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "454e46b8-18cc-4ad0-b8e6-d9c4406c33c6")
@@ -8772,13 +9023,13 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 182.88) (xy 36.83 193.04)
+			(xy 36.83 182.88) (xy 36.83 189.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b23cd5c9-6568-4630-af2d-06c84e486406")
+		(uuid "4366ccd0-ac9d-574c-8e6b-f6bdae773cb8")
 	)
 	(wire
 		(pts
@@ -8792,13 +9043,13 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 193.04) (xy 48.26 193.04)
+			(xy 43.18 193.04) (xy 48.26 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b3cd3491-d1d5-4696-b657-d5ba59e340a6")
+		(uuid "17f0e644-ef37-5ced-8427-e32093d7e366")
 	)
 	(wire
 		(pts
@@ -9182,13 +9433,13 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 193.04) (xy 40.64 193.04)
+			(xy 41.91 193.04) (xy 43.18 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dcd2c46f-ea98-4d59-aff0-00cc7d426348")
+		(uuid "a88993cb-6994-5fb1-96f8-10cf094273b0")
 	)
 	(wire
 		(pts
@@ -10351,6 +10602,166 @@
 		(uuid "ff23fa51-2047-443a-8f4a-2bd77617dc87")
 	)
 	(symbol
+		(lib_id "Jumper:SolderJumper_3_Bridged12")
+		(at 36.83 193.04 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "0fe718b3-09a9-5bd3-974e-20f857c21641")
+		(property "Reference" "JP1"
+			(at 36.83 196.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MODE"
+			(at 36.83 199.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm"
+			(at 36.83 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 36.83 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "U3 MODE link, bare copper. As made: 1-2 bridged, MODE to GND = power save. Cut 1-2 and solder 2-3 for forced PWM"
+			(at 36.83 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9b345ddf-12ae-54a2-aa0a-4906c4294cfc")
+		)
+		(pin "2"
+			(uuid "346b5ad2-7d98-524c-ae20-365757393302")
+		)
+		(pin "3"
+			(uuid "9abd8433-624c-551b-b9d2-c1fa41d9e451")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 31.75 193.04 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "49ec2f19-9c98-5ee9-8f71-3df3cf42b550")
+		(property "Reference" "#PWR096"
+			(at 31.75 196.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 31.75 198.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 31.75 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 31.75 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 31.75 193.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "75d5f3d5-e348-5e90-a68a-f47a34d66d2d")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR096")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Small")
 		(at 167.64 267.97 90)
 		(unit 1)
@@ -10392,7 +10803,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21190.pdf"
 			(at 167.64 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -10414,7 +10825,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 167.64 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -10425,7 +10836,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL"
+		(property "MPN" "0603WAF1001T5E"
+			(at 167.64 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
 			(at 167.64 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -10460,7 +10882,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "017ae9d7-dfd8-4aa2-b969-5f6500a0b414")
 		(property "Reference" "SW1"
@@ -10505,7 +10927,7 @@
 				)
 			)
 		)
-		(property "Description" "Panasonic 6 x 3.5mm SMD Light Touch Switch Type SMD"
+		(property "Description" "Not fitted: no room behind the board. To reset, short TP9 to TP11 (GND) or use the power switch"
 			(at 119.38 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -10528,6 +10950,17 @@
 			)
 		)
 		(property "MPN" "EVQ-PNF05M"
+			(at 119.38 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2915178"
 			(at 119.38 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -10598,7 +11031,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2286.pdf"
 			(at 64.77 227.33 0)
 			(hide yes)
 			(show_name no)
@@ -10631,7 +11064,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Kingbright"
+		(property "Manufacturer" "Hubei KENTO"
 			(at 64.77 227.33 0)
 			(hide yes)
 			(show_name no)
@@ -10642,7 +11075,18 @@
 				)
 			)
 		)
-		(property "MPN" "APT1608SURCK"
+		(property "MPN" "KT-0603R"
+			(at 64.77 227.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2286"
 			(at 64.77 227.33 0)
 			(hide yes)
 			(show_name no)
@@ -10710,7 +11154,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23186.pdf"
 			(at 148.59 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -10732,7 +11176,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 148.59 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -10743,7 +11187,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L"
+		(property "MPN" "0603WAF5101T5E"
+			(at 148.59 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
 			(at 148.59 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -10892,7 +11347,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -10914,7 +11369,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -10925,7 +11380,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
+			(at 27.94 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -10960,7 +11426,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0959d32b-be91-4acc-aced-8331f83e3213")
 		(property "Reference" "J4"
 			(at 289.56 219.71 0)
@@ -11006,7 +11472,7 @@
 				)
 			)
 		)
-		(property "Description" "Spare GPIO for later: IO15, IO39-IO42 (JTAG pins, free when using USB JTAG), IO47. No ESD: internal use only"
+		(property "Description" "Not fitted: too tall for the box. 8-pin 2.54 mm header for spare GPIO on the bench"
 			(at 287.02 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -11029,6 +11495,17 @@
 			)
 		)
 		(property "MPN" "61300811121"
+			(at 287.02 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6400764"
 			(at 287.02 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -11160,6 +11637,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C131337"
+			(at 40.64 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "03e1229a-c382-4389-9419-c53a2980ec9c")
 		)
@@ -11219,7 +11707,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -11241,7 +11729,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -11252,7 +11740,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
+			(at 269.24 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -11633,7 +12132,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E105KA12D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15849.pdf"
 			(at 40.64 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -11655,7 +12154,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 40.64 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -11666,7 +12165,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 40.64 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
 			(at 40.64 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -11889,7 +12399,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 46.99 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -11911,7 +12421,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 46.99 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -11922,7 +12432,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
+			(at 46.99 39.37 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 46.99 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -11991,7 +12512,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C19666.pdf"
 			(at 110.49 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -12013,7 +12534,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 110.49 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -12024,7 +12545,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "CL10A475KO8NNNC"
+			(at 110.49 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19666"
 			(at 110.49 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -12129,6 +12661,17 @@
 			)
 		)
 		(property "MPN" "ESP32-S3-WROOM-1-N8"
+			(at 63.5 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2913198"
 			(at 63.5 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -12352,6 +12895,17 @@
 			)
 		)
 		(property "MPN" "MCP73831T-2ACI/OT"
+			(at 116.84 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C424093"
 			(at 116.84 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -13187,7 +13741,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2k"
+		(property "Value" "3.3k"
 			(at 106.68 227.3299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13198,7 +13752,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 104.14 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -13209,7 +13763,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25890.pdf"
 			(at 104.14 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -13220,7 +13774,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Charge current set: 1000 V / 3.3k = 303 mA"
 			(at 104.14 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -13231,7 +13785,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 104.14 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -13242,7 +13796,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-072K2L"
+		(property "MPN" "0402WGF3301TCE"
+			(at 104.14 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25890"
 			(at 104.14 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -13310,7 +13875,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C14663.pdf"
 			(at 180.34 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -13332,7 +13897,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "YAGEO"
 			(at 180.34 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -13343,7 +13908,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 180.34 229.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 180.34 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -13447,6 +14023,17 @@
 			)
 		)
 		(property "MPN" "USBLC6-2SC6"
+			(at 220.98 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C7519"
 			(at 220.98 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -13682,7 +14269,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22808.pdf"
 			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -13704,7 +14291,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -13715,7 +14302,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
+			(at 198.12 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22808"
 			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -13772,7 +14370,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 167.64 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -13783,7 +14381,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1525.pdf"
 			(at 167.64 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -13794,7 +14392,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "E22 supply bypass, right at pin 9"
 			(at 167.64 25.4 0)
 			(hide yes)
 			(show_name no)
@@ -13805,7 +14403,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 167.64 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -13816,7 +14414,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "CL05B104KO5NNNC"
+			(at 167.64 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 167.64 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -13962,7 +14571,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2286.pdf"
 			(at 210.82 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -13984,7 +14593,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Kingbright"
+		(property "Manufacturer" "Hubei KENTO"
 			(at 210.82 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -13995,7 +14604,18 @@
 				)
 			)
 		)
-		(property "MPN" "APT1608SURCK"
+		(property "MPN" "KT-0603R"
+			(at 210.82 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2286"
 			(at 210.82 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -14109,7 +14729,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "504c85ac-cbe8-483e-8c3e-dd784c584ee9")
 		(property "Reference" "SW2"
@@ -14154,7 +14774,7 @@
 				)
 			)
 		)
-		(property "Description" "Panasonic 6 x 3.5mm SMD Light Touch Switch Type SMD"
+		(property "Description" "Not fitted: out of stock at JLCPCB and USB flashing does not need it. To force the bootloader, hold TP10 to GND while switching on"
 			(at 180.34 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -14177,6 +14797,17 @@
 			)
 		)
 		(property "MPN" "EVQ-PNF05M"
+			(at 180.34 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2915178"
 			(at 180.34 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -14290,6 +14921,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C158011"
+			(at 187.96 265.43 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "22fe29ea-4d3f-4f48-991d-4c5aada45ae2")
 		)
@@ -14382,6 +15024,17 @@
 			)
 		)
 		(property "MPN" "E22-900M22S"
+			(at 134.62 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C411293"
 			(at 134.62 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -14642,6 +15295,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C5119770"
+			(at 210.82 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "29c562a5-4498-4dc2-af7e-406b2039464c")
 		)
@@ -14681,7 +15345,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DMG2305UX-7"
+		(property "Value" "AO3401A"
 			(at 39.37 227.3299 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14703,7 +15367,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15127.pdf"
 			(at 34.29 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14714,7 +15378,7 @@
 				)
 			)
 		)
-		(property "Description" "MOSFET P-Ch 20V 5A Enhancement SOT23 ¦ Diodes Inc DMG2305UX-7"
+		(property "Description" "Battery reverse-polarity protection. Right way round: body diode conducts, then VGS = -VBAT turns the channel on (85 mOhm max at 2.5 V, both directions, so charging works). Reversed: off. 1=G 2=S 3=D"
 			(at 34.29 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14725,7 +15389,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Inc"
+		(property "Manufacturer" "Alpha & Omega"
 			(at 34.29 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14736,7 +15400,18 @@
 				)
 			)
 		)
-		(property "MPN" "DMG2305UX-7"
+		(property "MPN" "AO3401A"
+			(at 34.29 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15127"
 			(at 34.29 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14844,7 +15519,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 40.64 193.04 0)
+		(at 43.18 193.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14855,7 +15530,7 @@
 		(fields_autoplaced yes)
 		(uuid "5ffdc433-ce16-4d91-bcdd-aaa463e10179")
 		(property "Reference" "#PWR014"
-			(at 40.64 199.39 0)
+			(at 43.18 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14866,7 +15541,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 40.64 198.12 0)
+			(at 43.18 198.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14876,7 +15551,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 40.64 193.04 0)
+			(at 43.18 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14887,7 +15562,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 193.04 0)
+			(at 43.18 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14898,7 +15573,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 40.64 193.04 0)
+			(at 43.18 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14998,6 +15673,17 @@
 			)
 		)
 		(property "MPN" "TPS63802DLAR"
+			(at 46.99 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2845237"
 			(at 46.99 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -15561,7 +16247,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61E106KA73L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15850.pdf"
 			(at 26.67 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -15583,7 +16269,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 26.67 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -15594,7 +16280,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 26.67 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
 			(at 26.67 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -15662,7 +16359,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23140.pdf"
 			(at 232.41 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -15684,7 +16381,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 232.41 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -15695,7 +16392,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
+			(at 232.41 267.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 232.41 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -15766,7 +16474,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23179.pdf"
 			(at 64.77 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -15788,7 +16496,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 64.77 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -15799,7 +16507,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07470RL"
+		(property "MPN" "0603WAF4700T5E"
+			(at 64.77 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23179"
 			(at 64.77 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -15944,7 +16663,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61A226ME44L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C45783.pdf"
 			(at 162.56 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -15966,7 +16685,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 162.56 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -15977,7 +16696,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 162.56 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45783"
 			(at 162.56 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -16123,7 +16853,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21189.pdf"
 			(at 232.41 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -16145,7 +16875,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 232.41 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -16156,7 +16886,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF0000T5E"
+			(at 232.41 247.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21189"
 			(at 232.41 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -16204,7 +16945,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "499k"
+		(property "Value" "510k"
 			(at 162.05 274.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16226,7 +16967,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23192.pdf"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -16237,7 +16978,7 @@
 				)
 			)
 		)
-		(property "Description" "Bottom of the EN divider: battery cutoff at 3.0 V, restart at 3.3 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
+		(property "Description" "Bottom of the EN divider: battery cutoff at 2.96 V, restart at 3.26 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -16248,7 +16989,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -16259,7 +17000,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07499KL"
+		(property "MPN" "0603WAF5103T5E"
+			(at 160.02 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23192"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -16329,7 +17081,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -16351,7 +17103,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -16362,7 +17114,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "0603WAF1004T5E"
+			(at 177.8 260.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22935"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -16508,7 +17271,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23186.pdf"
 			(at 148.59 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -16530,7 +17293,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 148.59 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -16541,7 +17304,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L"
+		(property "MPN" "0603WAF5101T5E"
+			(at 148.59 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23186"
 			(at 148.59 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -16687,7 +17461,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 27.94 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -16709,7 +17483,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 27.94 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -16720,7 +17494,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
+			(at 27.94 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 27.94 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -16791,7 +17576,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C19666.pdf"
 			(at 135.89 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -16813,7 +17598,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 135.89 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -16824,7 +17609,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "CL10A475KO8NNNC"
+			(at 135.89 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19666"
 			(at 135.89 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -16893,7 +17689,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23265.pdf"
 			(at 54.61 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -16915,7 +17711,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 54.61 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -16926,7 +17722,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0791KL"
+		(property "MPN" "0603WAF9102T5E"
+			(at 54.61 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23265"
 			(at 54.61 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -17273,6 +18080,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C668312"
+			(at 46.99 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "69221a63-dacb-4fc5-8099-7b49eda7e614")
 		)
@@ -17410,7 +18228,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 170.18 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -17432,7 +18250,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 170.18 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -17443,7 +18261,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
+			(at 170.18 217.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 170.18 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -17569,7 +18398,7 @@
 				)
 			)
 		)
-		(property "Value" "511k"
+		(property "Value" "510k"
 			(at 62.23 191.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17590,7 +18419,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23192.pdf"
 			(at 62.23 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -17601,7 +18430,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Bottom of the EN divider: battery cutoff at 2.96 V, restart at 3.26 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
 			(at 62.23 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -17612,7 +18441,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 62.23 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -17623,7 +18452,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07511KL"
+		(property "MPN" "0603WAF5103T5E"
+			(at 62.23 194.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23192"
 			(at 62.23 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -17671,7 +18511,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "3.3k"
 			(at 179.07 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17693,7 +18533,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22978.pdf"
 			(at 176.53 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -17704,7 +18544,7 @@
 				)
 			)
 		)
-		(property "Description" "Latch switch pull-up. 1M so a closed switch only draws 3.3 uA while it holds"
+		(property "Description" "Latch switch pull-up. 3.3k puts 1 mA through a closed switch, so a wet harness cannot read as latched"
 			(at 176.53 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -17715,7 +18555,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 176.53 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -17726,7 +18566,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "0603WAF3301T5E"
+			(at 176.53 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22978"
 			(at 176.53 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -17796,7 +18647,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bav99lt1-d.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2500.pdf"
 			(at 179.07 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -17818,7 +18669,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "Nexperia"
 			(at 179.07 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -17829,7 +18680,18 @@
 				)
 			)
 		)
-		(property "MPN" "BAV99LT1G"
+		(property "MPN" "BAV99,215"
+			(at 179.07 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2500"
 			(at 179.07 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -17903,7 +18765,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61A226ME44L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C45783.pdf"
 			(at 77.47 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -17925,7 +18787,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 77.47 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -17936,7 +18798,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 77.47 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45783"
 			(at 77.47 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -18393,7 +19266,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H103KA01D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C57112.pdf"
 			(at 204.47 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -18415,7 +19288,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "FH (Guangdong Fenghua)"
 			(at 204.47 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -18426,7 +19299,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H103KA01D"
+		(property "MPN" "0603B103K500NT"
+			(at 204.47 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
 			(at 204.47 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -18539,6 +19423,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C165701"
+			(at 31.75 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "7ef2a4fa-d451-4411-8391-ce0ef9288a50")
 		)
@@ -18596,7 +19491,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23140.pdf"
 			(at 232.41 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -18618,7 +19513,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 232.41 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -18629,7 +19524,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
+			(at 232.41 278.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23140"
 			(at 232.41 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -18677,7 +19583,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M 1%"
+		(property "Value" "1M"
 			(at 270.51 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18699,7 +19605,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
 			(at 267.97 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -18721,7 +19627,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 267.97 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -18732,7 +19638,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "0603WAF1004T5E"
+			(at 267.97 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22935"
 			(at 267.97 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -18955,7 +19872,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21190.pdf"
 			(at 194.31 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -18977,7 +19894,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 194.31 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -18988,7 +19905,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL"
+		(property "MPN" "0603WAF1001T5E"
+			(at 194.31 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21190"
 			(at 194.31 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -19134,7 +20062,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://gct.co/files/drawings/usb4105.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5184243.pdf"
 			(at 119.38 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -19145,7 +20073,7 @@
 				)
 			)
 		)
-		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+		(property "Description" "USB 2.0-only 16P Type-C receptacle. -120 is the same part with 1.20 mm shell stakes (plain one is 0.95 mm); same pads, board is 1.6 mm"
 			(at 115.57 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -19167,7 +20095,18 @@
 				)
 			)
 		)
-		(property "MPN" "USB4105-GF-A"
+		(property "MPN" "USB4105-GF-A-120"
+			(at 115.57 105.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5184243"
 			(at 115.57 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -19260,7 +20199,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M 1%"
+		(property "Value" "1M"
 			(at 270.51 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19282,7 +20221,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
 			(at 267.97 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -19304,7 +20243,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 267.97 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -19315,7 +20254,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "0603WAF1004T5E"
+			(at 267.97 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22935"
 			(at 267.97 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -19518,7 +20468,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DMG2305UX-7"
+		(property "Value" "AO3401A"
 			(at 99.06 269.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19540,7 +20490,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15127.pdf"
 			(at 93.98 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -19551,7 +20501,7 @@
 				)
 			)
 		)
-		(property "Description" "Battery reverse-polarity protection. Right way round: body diode conducts, then VGS = -VBAT turns the channel on (about 50 mOhm, both directions, so charging works). Reversed: off"
+		(property "Description" "Battery reverse-polarity protection. Right way round: body diode conducts, then VGS = -VBAT turns the channel on (85 mOhm max at 2.5 V, both directions, so charging works). Reversed: off. 1=G 2=S 3=D"
 			(at 93.98 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -19562,7 +20512,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Inc"
+		(property "Manufacturer" "Alpha & Omega"
 			(at 93.98 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -19573,7 +20523,18 @@
 				)
 			)
 		)
-		(property "MPN" "DMG2305UX-7"
+		(property "MPN" "AO3401A"
+			(at 93.98 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15127"
 			(at 93.98 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -19644,7 +20605,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61A226ME44L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C45783.pdf"
 			(at 67.31 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -19666,7 +20627,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 67.31 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -19677,7 +20638,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 67.31 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45783"
 			(at 67.31 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -19899,7 +20871,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C14663.pdf"
 			(at 67.31 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -19921,7 +20893,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "YAGEO"
 			(at 67.31 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -19932,7 +20904,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 67.31 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 67.31 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -20081,7 +21064,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E224KA88D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21120.pdf"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -20103,7 +21086,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -20114,7 +21097,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E224KA88D"
+		(property "MPN" "CL10B224KA8NNNC"
+			(at 154.94 273.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21120"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -20182,7 +21176,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22808.pdf"
 			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -20204,7 +21198,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -20215,7 +21209,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
+			(at 198.12 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22808"
 			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -20285,7 +21290,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C14663.pdf"
 			(at 278.13 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -20307,7 +21312,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "YAGEO"
 			(at 278.13 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -20318,7 +21323,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 278.13 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 278.13 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -20388,7 +21404,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22807.pdf"
 			(at 269.24 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -20410,7 +21426,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 269.24 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -20421,7 +21437,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150KL"
+		(property "MPN" "0603WAF1503T5E"
+			(at 269.24 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22807"
 			(at 269.24 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -20568,7 +21595,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21189.pdf"
 			(at 232.41 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -20590,7 +21617,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 232.41 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -20601,7 +21628,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF0000T5E"
+			(at 232.41 257.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21189"
 			(at 232.41 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -20834,7 +21872,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C17477.pdf"
 			(at 184.15 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -20856,7 +21894,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 184.15 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -20867,7 +21905,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805JR-070RL"
+		(property "MPN" "0805W8F0000T5E"
+			(at 184.15 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17477"
 			(at 184.15 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -21034,7 +22083,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BR61A226ME44-01.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C45783.pdf"
 			(at 153.67 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -21056,7 +22105,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 153.67 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -21067,7 +22116,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
+			(at 153.67 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45783"
 			(at 153.67 220.98 0)
 			(hide yes)
 			(show_name no)
@@ -22333,6 +23393,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C2681320"
+			(at 321.31 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d294f0f5-adb4-44d1-bbfc-90ac8b231e18")
 		)
@@ -22628,6 +23699,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C7722"
+			(at 365.76 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7850f250-c7a2-4739-9b8d-333cf1936f9d")
 		)
@@ -22857,7 +23939,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E223KA01D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21122.pdf"
 			(at 304.8 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -22879,7 +23961,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 304.8 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -22890,7 +23972,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E223KA01D"
+		(property "MPN" "CL10B223KB8NNNC"
+			(at 304.8 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21122"
 			(at 304.8 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23002,7 +24095,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E105KA12D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15849.pdf"
 			(at 316.23 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23024,7 +24117,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 316.23 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23035,7 +24128,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 316.23 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
 			(at 316.23 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23203,7 +24307,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 327.66 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23225,7 +24329,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 327.66 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23236,7 +24340,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
+			(at 327.66 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 327.66 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23404,7 +24519,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C19666.pdf"
 			(at 339.09 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23426,7 +24541,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 339.09 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23437,7 +24552,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "CL10A475KO8NNNC"
+			(at 339.09 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19666"
 			(at 339.09 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23605,7 +24731,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=NR3015T100M"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C6364790.pdf"
 			(at 350.52 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23616,7 +24742,7 @@
 				)
 			)
 		)
-		(property "Description" "10 uH, 710 mA, 276 mOhm max (above the 450 mA max switch limit). TI Table 7-2 suggests 10 uH"
+		(property "Description" "10 uH, 325 mOhm, saturation 0.73 A or more (above the 450 mA max switch limit). TI Table 7-2 suggests 10 uH"
 			(at 350.52 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23627,7 +24753,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yuden"
+		(property "Manufacturer" "APV"
 			(at 350.52 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23638,7 +24764,18 @@
 				)
 			)
 		)
-		(property "MPN" "NR3015T100M"
+		(property "MPN" "ANR3015T100M"
+			(at 350.52 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C6364790"
 			(at 350.52 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23728,7 +24865,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "MBR0530"
+		(property "Value" "B5819W"
 			(at 365.76 85.09 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23750,7 +24887,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/mbr0530t1-d.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C8598.pdf"
 			(at 361.95 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23761,7 +24898,7 @@
 				)
 			)
 		)
-		(property "Description" "Boost rectifier, 30 V 0.5 A Schottky as in TI Fig 7-1"
+		(property "Description" "Boost rectifier, 40 V 1 A Schottky. TI Fig 7-1 uses an MBR0530 (30 V 0.5 A); same SOD-123 package"
 			(at 361.95 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23772,7 +24909,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "JSCJ"
 			(at 361.95 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23783,7 +24920,18 @@
 				)
 			)
 		)
-		(property "MPN" "MBR0530T1G"
+		(property "MPN" "B5819W SL"
+			(at 361.95 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8598"
 			(at 361.95 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -23939,6 +25087,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C137773"
+			(at 304.8 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3ce1ed79-b0f8-43ce-94dc-5754d445778e")
 		)
@@ -24040,7 +25199,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1885C1H220JA01D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1653.pdf"
 			(at 317.5 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24062,7 +25221,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 317.5 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24073,7 +25232,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1885C1H220JA01D"
+		(property "MPN" "CL10C220JB8NNNC"
+			(at 317.5 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1653"
 			(at 317.5 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24185,7 +25355,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 330.2 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24207,7 +25377,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 330.2 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24218,7 +25388,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
+			(at 330.2 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 330.2 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24364,7 +25545,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF/35V"
+		(property "Value" "1uF/50V"
 			(at 345.44 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24386,7 +25567,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=GMK316BJ105KL-T"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1848.pdf"
 			(at 342.9 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24397,7 +25578,7 @@
 				)
 			)
 		)
-		(property "Description" "U7 output ceramic, TI Table 7-3 (1 uF 35 V 1206) right at D7"
+		(property "Description" "U7 output ceramic, 1 uF 50 V X7R 1206 (TI Table 7-3 asks for 1 uF), right at D7"
 			(at 342.9 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24408,7 +25589,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yuden"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 342.9 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24419,7 +25600,18 @@
 				)
 			)
 		)
-		(property "MPN" "GMK316BJ105KL-T"
+		(property "MPN" "CL31B105KBHNNNE"
+			(at 342.9 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1848"
 			(at 342.9 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24621,6 +25813,17 @@
 			)
 		)
 		(property "MPN" "EEE-FT1E102UP"
+			(at 355.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C401766"
 			(at 355.6 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -24886,7 +26089,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22775.pdf"
 			(at 373.38 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -24908,7 +26111,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 373.38 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -24919,7 +26122,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100RL"
+		(property "MPN" "0603WAF1000T5E"
+			(at 373.38 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
 			(at 373.38 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -25031,7 +26245,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
 			(at 368.3 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25053,7 +26267,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 368.3 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25064,7 +26278,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "0603WAF1004T5E"
+			(at 368.3 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22935"
 			(at 368.3 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25176,7 +26401,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 381 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25198,7 +26423,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 381 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25209,7 +26434,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
+			(at 381 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 381 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25279,7 +26515,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 400.05 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -25301,7 +26537,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 400.05 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -25312,7 +26548,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
+			(at 400.05 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25804"
 			(at 400.05 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -25480,7 +26727,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H103KA01D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C57112.pdf"
 			(at 393.7 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25502,7 +26749,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "FH (Guangdong Fenghua)"
 			(at 393.7 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25513,7 +26760,18 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H103KA01D"
+		(property "MPN" "0603B103K500NT"
+			(at 393.7 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C57112"
 			(at 393.7 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25769,7 +27027,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "DMN3404L-7"
+		(property "Value" "AO3400A"
 			(at 342.9 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25791,7 +27049,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31787.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C20917.pdf"
 			(at 337.82 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -25802,7 +27060,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-side solenoid switch. 30 V; 82 mOhm max at VGS 3 V, 42 mOhm at 4.5 V (DS31787). 1=G 2=S 3=D"
+		(property "Description" "Low-side solenoid switch. 30 V, 48 mOhm max at VGS 2.5 V, so 3.3 V gate drive is plenty (AOS AO3400A). 1=G 2=S 3=D"
 			(at 337.82 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -25813,7 +27071,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Inc"
+		(property "Manufacturer" "Alpha & Omega"
 			(at 337.82 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -25824,7 +27082,18 @@
 				)
 			)
 		)
-		(property "MPN" "DMN3404L-7"
+		(property "MPN" "AO3400A"
+			(at 337.82 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20917"
 			(at 337.82 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26016,7 +27285,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22775.pdf"
 			(at 304.8 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26038,7 +27307,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 304.8 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26049,7 +27318,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100RL"
+		(property "MPN" "0603WAF1000T5E"
+			(at 304.8 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22775"
 			(at 304.8 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26161,7 +27441,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 312.42 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26183,7 +27463,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 312.42 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26194,7 +27474,18 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
+			(at 312.42 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25803"
 			(at 312.42 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26406,6 +27697,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C165701"
+			(at 360.68 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6964bf0d-33e0-418e-9429-2260d61d2cfa")
 		)
@@ -26518,7 +27820,7 @@
 				)
 			)
 		)
-		(property "Description" "Solenoid + latch switch harness through the bulkhead. 1 SOL+ (V_CAP), 2 SOL-, 3 GND, 4 latch switch (closed = latched, to GND). 4-pin so it cannot take the 2-pin battery lead"
+		(property "Description" "Solenoid + latch switch harness through the bulkhead. 1 SOL-, 2 SOL+ (V_CAP), 3 GND, 4 latch switch (closed = latched, to GND). SOL- is at the end so no two neighbouring pins can fire the coil if they short. 4-pin so it cannot take the 2-pin battery lead"
 			(at 388.62 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26541,6 +27843,17 @@
 			)
 		)
 		(property "MPN" "B4B-PH-K-S"
+			(at 388.62 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C131334"
 			(at 388.62 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -26583,7 +27896,7 @@
 		)
 		(uuid "a6eda2b2-200c-481b-9b61-14ee39f9245f")
 	)
-	(label "V_CAP"
+	(label "SOL_N"
 		(at 381 175.26 180)
 		(effects
 			(font
@@ -26604,7 +27917,7 @@
 		)
 		(uuid "d53dbb63-58fc-4872-8290-3aa876f17bf2")
 	)
-	(label "SOL_N"
+	(label "V_CAP"
 		(at 381 177.8 180)
 		(effects
 			(font
@@ -26723,9 +28036,9 @@
 		)
 		(uuid "bfe3e51e-bbe1-42aa-a4c8-a84fe3a2ecd2")
 	)
-	(text "Fire: SOL_ARM high, wait for CAP_ADC > 1.6 V (V_CAP > 17.6 V),\nthen SOL_FIRE high for 50-100 ms. Two GPIOs must agree before\nthe coil can move. Drives the 12 V 40 Ohm JF-0530B at 0.5 A peak;\nQ2/D6/J3 take a 2 A coil if a bigger solenoid is fitted.\nWithout SOL_ARM, C19 sits at 0 V and a stray SOL_FIRE does nothing."
+	(text "Fire: SOL_ARM high, wait for CAP_ADC > 1.6 V (V_CAP > 17.6 V),\nthen SOL_FIRE high for 50-100 ms. Two GPIOs must agree before\nthe coil can move. Drives the 12 V 40 Ohm JF-0530B at 0.5 A peak;\nQ2/D6/J3 take a 2 A coil if a bigger solenoid is fitted.\nWithout SOL_ARM, C19 sits at 0 V and a stray SOL_FIRE does nothing.\nFirmware drops SOL_ARM if CAP_ADC reads above 2.1 V (V_CAP 23 V).\nJ3 pin 1 is SOL-, away from GND: a short there would fire the coil."
 		(exclude_from_sim yes)
-		(at 304.8 203.2 0)
+		(at 304.8 207.50 0)
 		(effects
 			(font
 				(size 1.27 1.27)

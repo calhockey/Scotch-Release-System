@@ -28,6 +28,11 @@ struct RxInfo {
   int16_t rssi;
   float snr;
   uint16_t batteryMv;
+  bool charged;  // the solenoid supply can fire now (boards without one: always)
+  uint8_t flags; // extra STATUS_FLAG_* to report
+
+  RxInfo(uint32_t end, int16_t rssiDbm, float snrDb, uint16_t battery)
+      : endMs(end), rssi(rssiDbm), snr(snrDb), batteryMv(battery), charged(true), flags(0) {}
 };
 
 class ReceiverLogic {
@@ -42,6 +47,9 @@ class ReceiverLogic {
 
   // Call after the pulse; returns the FIRED reply.
   Reply fired(uint32_t nowMs, uint16_t batteryBeforeMv, uint16_t batteryMinMv);
+
+  // The solenoid supply failed: disarm. A release already counting down goes ahead.
+  void supplyFault();
 
   // Long press on the local button after the latch is re-set by hand.
   void localReset();

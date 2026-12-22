@@ -1,4 +1,43 @@
 #pragma once
+// Pins for the board this build is for. BOARD_SCOTCH_RECEIVER (env receiver_board)
+// is the custom receiver board; without it, the Heltec.
+
+#if defined(BOARD_SCOTCH_RECEIVER)
+
+// Custom receiver board, ESP32-S3-WROOM-1-N8 + E22-900M22S.
+// Source: hardware/Receiver/Receiver.kicad_sch.
+namespace pins {
+
+// SX1262 inside the E22, on the same pins as the Heltec
+constexpr int LORA_NSS = 8;
+constexpr int LORA_SCK = 9;
+constexpr int LORA_MOSI = 10;
+constexpr int LORA_MISO = 11;
+constexpr int LORA_RST = 12;
+constexpr int LORA_BUSY = 13;
+constexpr int LORA_DIO1 = 14;
+constexpr int LORA_RXEN = 7;         // HIGH while listening. TXEN is tied to DIO2 on the board
+constexpr float LORA_TCXO_V = 1.8f;  // TCXO powered from SX1262 DIO3
+
+// Release. The coil only moves when both outputs have been HIGH; both have
+// 100k pull-downs, so they stay off through a reset.
+constexpr int SOL_ARM = 4;   // HIGH = 20 V boost charging C19
+constexpr int SOL_FIRE = 6;  // HIGH = C19 into the coil
+constexpr int CAP_ADC = 16;
+constexpr float CAP_DIVIDER = 11.0f;
+constexpr int LATCH_SW = 5;  // latch switch to GND, LOW = latched
+
+constexpr int VBAT_ADC = 1;
+constexpr float VBAT_DIVIDER = 2.0f;
+constexpr int USB_DET = 2;     // HIGH = USB plugged in
+constexpr int LED_GREEN = 21;  // HIGH = on
+constexpr int LED_RED = 38;    // HIGH = on
+constexpr int BUTTON_PRG = 0;  // BOOT button, active LOW
+
+}  // namespace pins
+
+#else
+
 // Heltec WiFi LoRa 32 V4.3.1 (ESP32-S3R2 + SX1262 + KCT8103L front end).
 // Sources: Heltec V4 pinout, cross-checked against Meshtastic's heltec_v4 variant
 // (variants/esp32s3/heltec_v4/variant.h and src/mesh/LoRaFEMInterface.cpp).
@@ -41,3 +80,5 @@ constexpr int OLED_SCL = 18;
 constexpr int OLED_RST = 21;
 
 }  // namespace pins
+
+#endif
