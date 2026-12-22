@@ -151,7 +151,7 @@ so x = 136 - x_latch and y = 124.5 - y_latch.
   4-9 mm in front of it, so Bluetooth/Wi-Fi range from the receiver will be poor. The design doesn't use them there.
 - **E22:** C9 is 0.4 mm and C8 4.7 mm from supply pin 9. No tracks under the module's body on either outer layer; a
   keep-out area on the back enforces it. The two LED lines cross behind its top pad row, below the GND plane. The
-  U.FL socket is at the corner nearest the SMA.
+  U.FL socket is about 45 mm from the SMA in the v7 box (at the ESP32 end, x_latch 31 to 36), and the CAB.011 cable is 95 mm.
 - 52 part references are hidden because there was no room for them; they are still on F.Fab.
 
 Boost, charger and E22 distances are pad edge to pad edge. Scripts: `hardware/tools/receiver-layout/`.
