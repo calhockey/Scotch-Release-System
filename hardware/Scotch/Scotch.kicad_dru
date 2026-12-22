@@ -1,0 +1,5 @@
+(version 1)
+# JLCPCB asks for 0.2 mm from unplated holes to copper. Planes and pours keep 0.25 mm.
+(rule "Pour to hole"
+	(constraint hole_clearance (min 0.25mm))
+	(condition "A.Type == 'Zone'"))
