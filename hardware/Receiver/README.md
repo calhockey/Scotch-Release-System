@@ -97,10 +97,13 @@ so x = 136 - x_latch and y = 124.5 - y_latch.
 **Mechanical**
 - 10 mm hole round the catch pin's rear boss at (136, 124.5). Corner notches let the board pass the four
   back-lid screw bosses on the way in; the bottom-left one is bigger, for the solenoid and latch wires.
-- Two M2 screws at (142.3, 136.6) and (157.2, 121.0), and a 2.2 mm hole at (103.5, 128.8) for a printed peg
+- Two M2 screws (3.8 mm cap heads) at (142.3, 136.6) and (153.85, 119.85), and a 2.2 mm hole at (103.5, 128.8) for a printed peg
   (no metal there, it is beside the ESP32 antenna). They are not in the schematic: leave "Delete footprints
   with no symbols" unticked in F8.
-- Stack: 2.5 mm standoffs, board, 8 mm for parts and cable plugs, then the battery. C19 is 10.2 mm tall and
+- The second screw is 5.6 mm from the hook pin's hole in the bulkhead, which leaves about 2 mm of wall beside a 3.2 mm
+  insert hole.
+- Stack: 2.5 mm standoffs, board, 8 mm for parts and cable plugs, then the battery. The mated JST-PH plugs (J3, J5) take
+  all 8 mm and sit under the battery, so the dry bay should be 1.5-2 mm deeper than `SETBACK = 0`. C19 is 10.2 mm tall and
   stands beside the battery at the USB end.
 - USB-C centre at y 125.2 (y_latch -0.7), on the right edge in KiCad (the box's left wall).
 - **Leave SW1 (RST) unfitted.** The front had room for one button. The EVQPNF05M is 5.0 mm tall and the gap behind

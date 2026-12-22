@@ -47,7 +47,7 @@ for i,(hx,hy) in enumerate(pos.HOLES,1):
     h=pcbnew.FootprintLoad('/usr/share/kicad/footprints/MountingHole.pretty','MountingHole_2.2mm_M2'); h.SetFPID(pcbnew.LIB_ID('MountingHole','MountingHole_2.2mm_M2'))
     h.SetReference('H%d'%i); h.SetValue('M2'); h.SetPosition(V(hx,hy)); h.Reference().SetVisible(False)
     for g in h.GraphicalItems():
-        if g.GetLayer()==pcbnew.F_CrtYd: g.SetEnd(V(hx+2.1,hy))      # M2 pan head, 3.8 mm
+        if g.GetLayer()==pcbnew.F_CrtYd: g.SetEnd(V(hx+1.9,hy))      # M2 cap head, 3.8 mm
     h.SetAttributes(pcbnew.FP_BOARD_ONLY|pcbnew.FP_EXCLUDE_FROM_BOM|pcbnew.FP_EXCLUDE_FROM_POS_FILES); b.Add(h)
 b.Save(out)
 # courtyard overlap report
