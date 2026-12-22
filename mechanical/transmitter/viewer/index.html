@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmitter housing 3D</title>
+<meta name="claude:search" content="Interactive 3D viewer of a landscape handheld radio remote case: a printed shell with a square e-paper window, a toggle and a red push button along the bottom, an antenna on top. Spin, zoom, explode the parts apart, hide groups and see through the shell. Like a CAD model viewer.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--chip:light-dark(#ffffff,#0d3342);--accent:#ff2e7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Inter",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:12px 16px 6px}
+h1{font:600 22px/1.1 "Space Grotesk",system-ui,sans-serif;margin:0}
+header p{margin:4px 0 0;font-size:13px;opacity:.8}
+#stage{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none}
+#msg{position:absolute;inset:0;display:grid;place-items:center;font-size:15px}
+.bar{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;align-items:center}
+button,label.chip{font:inherit;font-size:13px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 12px;min-height:36px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+button[aria-pressed=false]{opacity:.45}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input[type=range]{width:140px;accent-color:var(--accent);height:36px}
+.lab{font-size:13px;opacity:.8}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+</head>
+<body>
+<header>
+  <h1>Transmitter, landscape</h1>
+  <p id="sub">Drag to spin, pinch or scroll to zoom. Antenna end (ESP32) on the right, ARM bottom-left, FIRE bottom-right.</p>
+</header>
+<div id="stage"><canvas id="c"></canvas><div id="msg">Loading model…</div></div>
+<div class="bar" id="views">
+  <button data-v="front">Front</button><button data-v="iso">Angle</button><button data-v="back">Back</button><button data-v="top">Top</button>
+  <span class="lab">Explode</span><input id="ex" type="range" min="0" max="1" step="0.01" value="0" aria-label="Explode">
+  <button id="ghost" aria-pressed="false">See-through shell</button>
+</div>
+<div class="bar" id="groups"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const cv = document.getElementById('c'), msg = document.getElementById('msg');
+const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+const ctl = new THREE.OrbitControls(cam, cv);
+ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(80, 120, 160); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(-100, -60, -120); scene.add(fill);
+// model is in board coordinates; turn it so the antenna end is on the right (landscape, as held)
+const root = new THREE.Group(); root.rotation.z = -Math.PI / 2; scene.add(root);
+const groups = {}, hidden = new Set(['Sun cover']);
+let offsets = {}, shellMats = [];
+
+function resize() {
+  const r = cv.parentElement.getBoundingClientRect();
+  renderer.setSize(r.width, r.height, false);
+  cam.aspect = r.width / r.height; cam.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(cv.parentElement);
+
+const VIEWS = {front: [0, 0, 1], back: [0, 0, -1], top: [0, 1, 0.15], iso: [0.55, -0.45, 0.8]};
+function view(v) {
+  const d = new THREE.Vector3(...VIEWS[v]).normalize();
+  cam.position.copy(d.multiplyScalar(230)); cam.up.set(0, 1, 0);
+  ctl.target.set(0, -8, 0); ctl.update();
+}
+
+function explode(k) {
+  for (const g in groups) groups[g].position.z = (offsets[g] || 0) * k;
+}
+
+async function load() {
+  const res = await fetch('model.json');
+  const meta = await res.json();
+  offsets = meta.groups;
+  const bin = Uint8Array.from(atob(meta.bin), c => c.charCodeAt(0)).buffer;
+  for (const p of meta.parts) {
+    const pos = new Float32Array(bin, p.v[0], p.v[1] * 3);
+    const idx = new Uint32Array(bin, p.i[0], p.i[1]);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setIndex(new THREE.BufferAttribute(idx, 1));
+    geo.computeVertexNormals();
+    const glassy = p.name === 'window';
+    const mat = new THREE.MeshStandardMaterial({color: new THREE.Color(...p.color), roughness: glassy ? 0.1 : 0.6, metalness: /screw|insert|sma/.test(p.name) ? 0.6 : 0.05,
+      transparent: glassy, opacity: glassy ? 0.35 : 1, side: THREE.DoubleSide});
+    if (p.group === 'Shell' || p.group === 'Lid') shellMats.push(mat);
+    const m = new THREE.Mesh(geo, mat);
+    if (!groups[p.group]) { groups[p.group] = new THREE.Group(); root.add(groups[p.group]); }
+    groups[p.group].add(m);
+  }
+  const bar = document.getElementById('groups');
+  bar.innerHTML = Object.keys(groups).map(g => `<button data-g="${g}" aria-pressed="${!hidden.has(g)}">${g}</button>`).join('');
+  for (const g in groups) groups[g].visible = !hidden.has(g);
+  document.getElementById('sub').textContent = `${meta.size[0]} × ${meta.size[1]} × ${meta.size[2]} mm without the whip. Drag to spin, pinch to zoom. Antenna end on the right.`;
+  msg.remove();
+  view('iso');
+}
+
+document.getElementById('groups').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const g = b.dataset.g, on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on); groups[g].visible = on;
+});
+document.getElementById('views').addEventListener('click', e => {
+  const b = e.target.closest('button[data-v]'); if (b) view(b.dataset.v);
+});
+document.getElementById('ex').addEventListener('input', e => explode(+e.target.value));
+document.getElementById('ghost').addEventListener('click', e => {
+  const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';
+  b.setAttribute('aria-pressed', on); b.classList.toggle('on', on);
+  for (const m of shellMats) { m.transparent = on; m.opacity = on ? 0.18 : 1; m.depthWrite = !on; m.needsUpdate = true; }
+});
+
+(function loop() { ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
+resize();
+load().catch(err => { msg.textContent = 'Could not load the model: ' + err.message; });
+}
+</script>
+</body>
+</html>
