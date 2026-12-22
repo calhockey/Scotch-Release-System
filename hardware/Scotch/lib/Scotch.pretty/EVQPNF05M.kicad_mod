@@ -36,9 +36,9 @@
     (stroke (width 0.2) (type solid)) (layer "Eco1.User") (tstamp 041aa0da-587f-43b7-821d-e1b99a892041))
   (fp_line (start 3.804 -2.2) (end 3.804 2.1)
     (stroke (width 0.2) (type solid)) (layer "Eco1.User") (tstamp 5467adde-e706-4a05-8ea8-01c14bd0f5c1))
-  (pad "1" smd rect (at -2.25 0) (size 2.5 1.6) (layers "F.Cu" "F.Paste" "F.Mask")
+  (pad "1" smd rect (at -2.7 0) (size 2 1.6) (layers "F.Cu" "F.Paste" "F.Mask")
     (thermal_bridge_angle 45) (tstamp 7235c57c-9366-4bd0-8411-790f19909eb9))
-  (pad "2" smd rect (at 2.25 0) (size 2.5 1.6) (layers "F.Cu" "F.Paste" "F.Mask")
+  (pad "2" smd rect (at 2.7 0) (size 2 1.6) (layers "F.Cu" "F.Paste" "F.Mask")
     (thermal_bridge_angle 45) (tstamp e4640eca-707e-4b6a-b2ee-cbea75a8da37))
   (model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_SPST_EVQPE1.step"
     (offset (xyz 0 0 0))

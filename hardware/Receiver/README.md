@@ -151,42 +151,74 @@ so x = 136 - x_latch and y = 124.5 - y_latch.
   4-9 mm in front of it, so Bluetooth/Wi-Fi range from the receiver will be poor. The design doesn't use them there.
 - **E22:** C9 is 0.4 mm and C8 4.7 mm from supply pin 9. No tracks under the module's body on either outer layer; a
   keep-out area on the back enforces it. The two LED lines cross behind its top pad row, below the GND plane. The
-  U.FL socket is at the corner nearest the SMA.
+  U.FL socket is about 40 mm from where the antenna cable comes up at the USB end, and the 95 mm CAB.011 reaches with about 25 mm spare.
+- **LoRa antenna (TI.08.C.0111, inside the box since 2026-12-22):** it runs along the board's bottom edge, 13.5 mm out from it and about 8 mm
+  above it. The pours stay as they are: pulling them back a few millimetres would barely change that distance, and it would cut into the ground
+  under the charger, the coil driver and the plugs. Keep the battery, solenoid and switch leads short and out of the antenna's strip.
 - 52 part references are hidden because there was no room for them; they are still on F.Fab.
 
 Boost, charger and E22 distances are pad edge to pad edge. Scripts: `hardware/tools/receiver-layout/`.
 
 ## Ordering from JLCPCB (parts reviewed 2026-12-22)
 
-Costs and the reason for each part are in the [parts review](https://claude.ai/artifact/EAYFUrN1HQYfMaqZj57ofM): about US$147 for
-five boards on the Economic service, US$232 on Standard (parts and assembly, without bare boards, shipping or GST).
+Costs and the reason for each part are in the [parts review](https://claude.ai/artifact/EAYFUrN1HQYfMaqZj57ofM): JLCPCB fits every part,
+the ESP32 and plugs included, on the Standard service (decided 2026-12-22). **Don't order until the solenoid's pull is measured**, see
+[Before ordering](#before-ordering-and-at-bring-up).
+
+Standard only takes boards of 70 x 70 mm and up, so two receivers are joined in a 75 x 97 mm panel,
+[`panel/Receiver-panel.kicad_pcb`](panel/Receiver-panel.kicad_pcb). Rails run along the top and bottom, with three alignment marks and three
+tooling holes. Each board hangs on tabs drilled with 0.6 mm holes, two along its top edge and two along its bottom edge.
+
+The panel is generated: change `Receiver.kicad_pcb`, then rerun [`hardware/tools/jlcpcb`](../tools/jlcpcb/README.md).
+KiCad's checks give 0 errors and 0 unconnected on it, and each board's copper is the same as the single board's apart from a trim round the break holes.
+
+**On JLCPCB's order form:**
+
+| Question | Answer |
+|---|---|
+| Gerber file | [`jlcpcb/gerbers.zip`](jlcpcb/gerbers.zip), 4 layers, 75 x 97 mm |
+| Delivery format | Panel by Customer, 1 column x 2 rows |
+| PCB quantity | 5 panels (the minimum), which is 10 bare boards |
+| Board options | 1.6 mm, lead-free HASL, tented vias, regular 0.2 mm outline tolerance, no special stackup or impedance control |
+| Order number | Specify position (it is printed over `JLCJLCJLCJLC` on the bottom rail) |
+| Assembly | Standard, top side |
+| Assembly quantity | It counts panels: 2 panels make 4 receivers, 5 make 10 |
+| Edge rails, alignment marks and tooling holes | Added by customer |
+| Confirm parts placement | Yes ([US$0.45](https://jlcpcb.com/blog/reduce-pcb-assembly-cost-prototype)), JLCPCB then shows its placement for approval first |
+| Parts list and placement | [`jlcpcb/bom.csv`](jlcpcb/bom.csv) and [`jlcpcb/cpl.csv`](jlcpcb/cpl.csv). Choose "Complete File", because they list both boards: `C1` on the first is `C1_2` on the second |
+
+Parts and assembly come to about US$230 for four receivers or US$313 for ten, without bare boards, shipping or GST. The fixed part is
+US$25.56 setup, US$8.21 stencil, US$16.42 fixtures and US$1.53 per different part.
+
+**Rotations.** JLCPCB turns each part by its own library drawing, and 13 of ours are drawn differently in KiCad, so `cpl.csv` is corrected
+([`jlc-corrections.csv`](../tools/jlcpcb/jlc-corrections.csv)). In JLCPCB's preview, still check pin 1 on U1 to U7, D5, Q1 to Q3 and the three plugs, and the
+polarity of D1 to D4, D6, D7 and C19.
+
+**Snapping the boards apart.** Bend each tab a little at a time with the parts facing you, holding the board right beside the tab, and file the stubs flush so
+the board drops into the box. Do it before plugging anything in.
 
 The small parts were changed to ones JLCPCB stocks as Basic or Preferred, with the same footprints and no copper changes. Before
-that, 50 of the 51 different parts were "Extended" (US$3.07 each on the Economic service), four were out of stock and two nearly were.
+that, 50 of the 51 different parts were "Extended", four were out of stock and two nearly were.
 
-| | Economic service | Standard service |
-|---|---|---|
-| Fits the ESP32 module? | No, JLCPCB lists every ESP32-S3-WROOM-1 as "Standard Only" | Yes |
-| Board size | 10 x 10 mm and up | 70 x 70 mm and up, so ours needs a panel with rails |
-| Fixed fees | US$8.18 setup, US$1.53 stencil, US$3.07 per Extended part | US$25.56, US$8.21, US$1.53 per part of any kind, US$16.42 fixtures |
-| Files in [`jlcpcb`](jlcpcb) | `bom-economic.csv`, `cpl-economic.csv` | `bom-all.csv`, `cpl-all.csv` |
+**Via sizes and tolerances don't add cost.** Every hole is 0.3 mm or bigger, which is JLCPCB's
+[standard hole](https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra). Tracks are 0.15 mm or wider against a limit of 0.09 mm. There
+are about 74,000 holes per square metre, against 150,000 before the drilling surcharge.
 
-`economic` leaves out U1 and the sockets J3, J5 and J6 for hand soldering. Espressif says soldering the ESP32's centre pad "is not a must".
-Order with no special stackup or impedance control: Economic doesn't offer it, and nothing here needs it.
-Check every part's rotation in JLCPCB's preview, and check stock on the day.
+`Receiver.kicad_dru` holds JLCPCB's [hole-to-copper limits](https://jlcpcb.com/capabilities/pcb-capabilities): 0.2 mm from unplated holes and 0.3 mm from plated part holes.
 
-Still Extended, on purpose: E22, TPS63802 and its Murata inductor, MCP73831, TPS22917, USBLC6-2SC6, L2, C19, the GCT USB socket,
+Check stock on the day. Still Extended, on purpose: E22, TPS63802 and its Murata inductor, MCP73831, TPS22917, USBLC6-2SC6, L2, C19, the GCT USB socket,
 STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright green LED (2.1 V, so it is bright from 3.3 V) and R19 (1.5M).
 
 ## Before ordering and at bring-up
 
-1. **Before ordering:** measure the solenoid force at a 1.4 mm gap on the 19.7 V dump (at least 2 N; 4.4 N is
-   calculated), and settle which solenoid fits the box.
+1. **Before ordering:** measure the pull of the Adafruit 412 solenoid (chosen 2026-12-22, in a taller box) at a 1.4 mm gap on the
+   19.7 V dump. It needs at least 2 N; 4.4 N is calculated.
 2. **Before ordering:** check the box opening round the USB shell.
 3. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage
    can raise it by 0.2 V; if so, lower R24 and R23 together.
 4. **First power-up:** unplug USB with a cell near 3.5 V and check that the board doesn't reset.
-5. **Radio:** compare signal strength and lost packets with `SOL_ARM` on and off at the same distance.
+5. **Radio:** compare signal strength and lost packets with `SOL_ARM` on and off at the same distance, in the closed box. While the
+   board is sending, also check that the latch reading doesn't flicker: the antenna is beside J3's wires.
 6. **Latch switch:** check that `s` on the serial console follows the switch. The D2F-01L is rated for at least 1 mA at
    5 V, and this is 1 mA at 3.3 V.
 

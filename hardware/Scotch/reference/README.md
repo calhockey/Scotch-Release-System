@@ -14,12 +14,12 @@ Datasheets for the parts on the Scotch custom boards (transmitter here, receiver
 | `SSD1681_Solomon_driver_IC.pdf` | Solomon Systech SSD1681 | E-paper driver command set (firmware) |
 | `USBLC6-2_ST_USB_ESD_datasheet.pdf` | ST USBLC6-2SC6 | USB ESD protection at the connector |
 | `USB4105_GCT_USB-C_receptacle_drawing.pdf` | GCT USB4105-GF-A and -120 (longer shell stakes, same pads) | USB-C receptacle footprint and drawing |
-| `DMG2305UX_Diodes_P-FET_datasheet.pdf` | Diodes Inc DMG2305UX | Power-path P-FET. Rated −20 V V_DS, ±8 V V_GS, so fine on a 1S cell and 5 V VBUS |
+| `DMG2305UX_Diodes_P-FET_datasheet.pdf` | Diodes Inc DMG2305UX | Power-path P-FET until 2026-12-22, replaced by the AO3401A |
 | `1N5819HW_Diodes_Schottky_datasheet.pdf` | Diodes Inc 1N5819HW (1 A, 40 V, SOD-123) | Former VBUS Schottky, replaced 2026-12-21 because of reverse leakage (10-50 uA at 4 V, 25 C) |
 | `STPS1H100_ST_Schottky_datasheet.pdf` | ST STPS1H100A (1 A, 100 V, SMA) | D2, VBUS to V_SYS power-path Schottky. IR max 4 uA at 100 V, 25 C |
 | `Si1308EDL_Vishay_N-FET_datasheet.pdf` | Vishay Si1308EDL (SC-70) | E-paper boost MOSFET. Rated 30 V V_DS, ±12 V V_GS |
 | `MBR0530_onsemi_Schottky_datasheet.pdf` | onsemi MBR0530 | Transmitter: e-paper boost Schottky diodes |
-| `BAV99_onsemi_dual_diode_datasheet.pdf` | onsemi BAV99L (SOT-23) | ARM/FIRE input clamps, receiver latch input clamp (Hayes Fig 5.6). Pin 1 anode, 2 cathode, 3 common |
+| `BAV99_onsemi_dual_diode_datasheet.pdf` | onsemi BAV99L (SOT-23) | Clamp diodes until 2026-12-22 (Hayes Fig 5.6). Pin 1 anode, 2 cathode, 3 common |
 | `TPS61040_TI_boost_datasheet.pdf` | TI TPS61040 (SLVS413L) | Receiver: 20 V solenoid boost U7. Fig 7-1 values, eq 5 FB divider, Table 7-2/7-3 parts |
 | `TPS22917_TI_load_switch_datasheet.pdf` | TI TPS22917 (SLVSDW8B) | Receiver: U6 soft-start switch in front of the boost. CT slew (eq 5-6), QOD |
 | `DMN3404L_Diodes_N-FET_datasheet.pdf` | Diodes Inc DMN3404L (DS31787) | Receiver Q2 until 2026-12-22, replaced by the AO3400A |
@@ -30,33 +30,32 @@ Datasheets for the parts on the Scotch custom boards (transmitter here, receiver
 | `TI.92.2113_Taoglas_antenna_datasheet.pdf` | Taoglas TI.92.2113 | 915 MHz whip, both units |
 | `CAB.011_Taoglas_UFL-SMA_cable_datasheet.pdf` | Taoglas CAB.011 | U.FL to SMA bulkhead cable, both units |
 | `SX1261-2_Semtech_radio_datasheet_rev1.1.pdf` | Semtech SX1262, rev 1.1 (2017) | Radio chip inside the E22: registers and IRQs. A newer revision exists at Semtech |
-| `AO3401A_AOS_P-FET_datasheet.pdf` | Alpha & Omega AO3401A | Receiver Q1, Q3. 30 V, VGS 12 V max, 85 mOhm at 2.5 V |
+| `AO3401A_AOS_P-FET_datasheet.pdf` | Alpha & Omega AO3401A | Q1, Q3, both boards. 30 V, VGS 12 V max, 85 mOhm at 2.5 V |
 | `AO3400A_AOS_N-FET_datasheet.pdf` | Alpha & Omega AO3400A | Receiver Q2 solenoid switch. 30 V, 48 mOhm at 2.5 V |
 | `B5819W_JSCJ_Schottky_datasheet.pdf` | JSCJ B5819W | Receiver D7 boost rectifier. 40 V, 1 A |
-| `BAV99_Nexperia_dual_diode_datasheet.pdf` | Nexperia BAV99 | Receiver D5 latch input clamp |
-| `KT-0603R_Kento_red_LED_datasheet.pdf` | Kento KT-0603R | Receiver D1, D3 |
+| `BAV99_Nexperia_dual_diode_datasheet.pdf` | Nexperia BAV99 | Transmitter D5, D6 (ARM and FIRE) and receiver D5 (latch) input clamps |
+| `KT-0603R_Kento_red_LED_datasheet.pdf` | Kento KT-0603R | D1, D3, both boards |
 | `APT1608CGCK_Kingbright_green_LED_datasheet.pdf` | Kingbright APT1608CGCK | D4, both boards |
-| `APT1608SURCK_Kingbright_red_LED_datasheet.pdf` | Kingbright APT1608SURCK | Transmitter D1, D3 |
+| `APT1608SURCK_Kingbright_red_LED_datasheet.pdf` | Kingbright APT1608SURCK | D1, D3 until 2026-12-22, replaced by the KT-0603R |
 | `EEE-FT_Panasonic_electrolytic_datasheet_Chinese.pdf` | Panasonic FT series, EEE-FT1E102UP | Receiver C19. Text is Chinese; size G in the drawing on page 1 |
-| `ANR3015_APV_inductor_series_datasheet.pdf` | APV ANR series, ANR3015T100M | Receiver L2 |
+| `ANR3015_APV_inductor_series_datasheet.pdf` | APV ANR series, ANR3015T100M and ANR3015T470M | L2: 10 uH on the receiver, 47 uH on the transmitter |
 | `DFE201612E_Murata_inductor_datasheet.pdf` | Murata DFE201612E-R47M | L1, both boards |
-| `NR_Taiyo-Yuden_inductor_series_datasheet.pdf` | Taiyo Yuden NR series, NR3015T470M | Transmitter L2 |
+| `NR_Taiyo-Yuden_inductor_series_datasheet.pdf` | Taiyo Yuden NR series, NR3015T470M | Transmitter L2 until 2026-12-22, replaced by the ANR3015T470M |
 | `PH_JST_connector_datasheet.pdf` | JST PH: B2B, B3B and B4B-PH-K-S | J3, J5. 2 A, 24 AWG max |
 | `ZH_JST_connector_datasheet.pdf` | JST ZH: B2B-ZR | J6 |
 | `AFC07-S24FCA-00_Jushuo_FPC_connector_drawing.pdf` | Jushuo AFC07-S24FCA-00 | Transmitter J1. The "F" means lower contacts |
-| `EVQPN_Panasonic_button_datasheet.pdf` | Panasonic EVQPNF05M | RESET and BOOT buttons |
-| `UNI-ROYAL_chip_resistor_datasheet.pdf` | UNI-ROYAL thick film | Receiver resistors except R19 |
-| `RC_L_Yageo_resistor_datasheet.pdf` | Yageo RC_L series | Transmitter resistors, receiver R19 |
-| `CL_Samsung_capacitor_catalogue_2015.pdf` | Samsung CL series | Receiver ceramics except C2, C11, C12, C13, C20 |
-| `CC_X7R_Yageo_capacitor_datasheet.pdf` | Yageo CC X7R, CC0603KRX7R9BB104 | Receiver C2, C11, C12 |
-| `0603B103K500NT_Fenghua_capacitor_datasheet.pdf` | Fenghua 0603B103K500NT | Receiver C13, C20 |
-| `GRM_Murata_capacitor_catalogue_C02E-19.pdf` | Murata GRM series (2014) | Transmitter ceramics except C20, C22 |
+| `EVQPN_Panasonic_button_datasheet.pdf` | Panasonic EVQPE1, EVQPN and EVQ5P | Transmitter SW1, SW2: EVQPE104K. Not fitted on the receiver |
+| `UNI-ROYAL_chip_resistor_datasheet.pdf` | UNI-ROYAL thick film | All resistors except receiver R19 |
+| `RC_L_Yageo_resistor_datasheet.pdf` | Yageo RC_L series | Receiver R19 |
+| `CL_Samsung_capacitor_catalogue_2015.pdf` | Samsung CL series | Most ceramics on both boards, including transmitter C20, C22 (CL21B105KBFNNNE) and C23, C24 (CL21A475KAQNNNE) |
+| `CC_X7R_Yageo_capacitor_datasheet.pdf` | Yageo CC X7R, CC0603KRX7R9BB104 | 100 nF, both boards: transmitter C2, C9, C11, C12; receiver C2, C11, C12 |
+| `0603B103K500NT_Fenghua_capacitor_datasheet.pdf` | Fenghua 0603B103K500NT | 10 nF, both boards: transmitter C13, C14; receiver C13, C20 |
+| `GRM_Murata_capacitor_catalogue_C02E-19.pdf` | Murata GRM series (2014) | Transmitter ceramics until 2026-12-22 |
 
 ## Still to add
 
 | Part | Maker | Role | Why it is missing |
 |---|---|---|---|
-| GRM21BR71H105KA12L | Murata | Transmitter C20, C22 | Not in the catalogue above; Murata's own page is blocked from the cloud |
-| 61300811121 | Würth | J4 header, not fitted on the receiver | Würth's site is blocked from the cloud: [datasheet](https://www.we-online.com/components/products/datasheet/61300811121.pdf) |
+| 61300811121 | Würth | J4 header, not fitted on either board | Würth's site is blocked from the cloud: [datasheet](https://www.we-online.com/components/products/datasheet/61300811121.pdf) |
 
-Before layout, check the pin order of the DMG2305UX (SOT-23) footprint (Si1308EDL symbol checked 2026-12-21: 1=G 2=S 3=D) against the package drawings in their datasheets.
+Pin orders checked: AO3401A and Si1308EDL are 1=G 2=S 3=D.

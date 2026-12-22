@@ -5,6 +5,7 @@ Two boards, two KiCad projects (Cal, 2026-12-21): this project is the **transmit
 - KiCad 10 project: `Scotch.kicad_pro` / `.kicad_sch` / `.kicad_pcb`
 - Project libraries: `lib/Scotch.kicad_sym` and `lib/Scotch.pretty`, loaded through `${KIPRJMOD}` so the project opens on any clone
 - Progress and the to-do list: [`STATUS.md`](STATUS.md)
+- JLCPCB order files: [Ordering from JLCPCB](#ordering-from-jlcpcb-2026-12-22)
 - Power path sketch: [`docs/power_path.png`](docs/power_path.png)
 - Datasheets and the ENCE461 notes: [`reference/`](reference/README.md)
 
@@ -43,9 +44,9 @@ USB-C ──USBLC6── VBUS ──┬── MCP73831 charger ── V_BATT (1S
 | Radio | Ebyte E22-900M22S | SX1262 like the Heltec, 22 dBm, cheap, on LCSC. Antenna through the module's IPX connector so no 50 Ω trace is needed on a 2-layer board; ANT pin 21 is soldered but unrouted (a trace would be a stub, Hayes Ch 15 p123) | 2026-12-19 |
 | 3.3 V supply | TI TPS63802 buck-boost, fed from V_SYS | Holds 3.3 V to a nearly flat cell (an LDO such as the TLV775 drops out below about 3.6 V at 500 mA) and gives about 2 A of headroom for radio and Wi-Fi peaks. Cal chose it over the LDO | 2026-12-19 |
 | Charger | Microchip MCP73831T-2ACI/OT, PROG 2.2 k (about 450 mA) | Single-cell, SOT-23-5, stock KiCad part. 2.2 k rather than 2.0 k keeps the SOT-23 out of thermal foldback. Charge LED from VBUS (on while charging) | 2026-12-19 |
-| Power path | VBUS through a 1 A low-leakage Schottky (STPS1H100A) to V_SYS; DMG2305UX P-FET with S on V_SYS, D on V_BATT, gate on VBUS with 100 k to GND | Board runs from USB with no battery, and the charger is not loaded by the system while charging. Body diode must point from V_BATT to V_SYS, otherwise USB charges the cell around the charger | 2026-12-19, wiring fixed 2026-12-21 |
+| Power path | VBUS through a 1 A low-leakage Schottky (STPS1H100A) to V_SYS; P-FET (AO3401A since 2026-12-22) with S on V_SYS, D on V_BATT, gate on VBUS with 10 k to GND | Board runs from USB with no battery, and the charger is not loaded by the system while charging. Body diode must point from V_BATT to V_SYS, otherwise USB charges the cell around the charger | 2026-12-19, wiring fixed 2026-12-21 |
 | Battery | 1S LiPo 1500 mAh 3.7 V with protection PCB, same cell as the receivers (Cal, 2026-12-21) on J5 (JST-PH 2-pin, pin 1 = BAT+), Q3 P-FET reverse-polarity protection | Awake time dominates, not the screen. Margin for multi-day use and cold | 2026-12-21 |
-| On/off | Sealed SPST panel switch in the housing on J6 (JST-ZH 2-pin): V_SYS via 1 M to the switch, back via 1 k to TPS63802 EN, 499 k pull-down + 220 nF at EN (also a 3.0 V low-battery cutoff, 3.3 V restart) | Housing stays sealed for outdoor use, true off for transport at a few uA, switch carries only uA, charging still works when off. JST-ZH so it can't be confused with the JST-PH battery lead | 2026-12-21 (Cal) |
+| On/off | Sealed SPST panel switch in the housing on J6 (JST-ZH 2-pin): V_SYS via 1 M to the switch, back via 1 k to TPS63802 EN, 510 k pull-down + 220 nF at EN (also a 2.96 V low-battery cutoff, 3.26 V restart) | Housing stays sealed for outdoor use, true off for transport at a few uA, switch carries only uA, charging still works when off. JST-ZH so it can't be confused with the JST-PH battery lead | 2026-12-21 (Cal) |
 | USB | USB-C 16P (GCT USB4105), CC1 and CC2 each 5.1 k to GND, SBU no-connect, USBLC6-2SC6 at the connector | Native USB on IO19/IO20 for flashing and serial. Separate CC resistors so C-to-C chargers supply 5 V. TVS at the connector for an external cable (Hayes Ch 5 Fig 5.7, p33) | 2026-12-19 |
 | Boot / reset | BOOT button on IO0 with 10 k pull-up; RESET on EN with 10 k / 1 µF | Carried over from the FYP (Hayes Ch 1, p7) | 2026-12-19 |
 | Battery sense | 1 M / 1 M divider from V_BATT to IO1 (ADC1_CH0), 100 nF at the pin | About 2 µA drain. IO1 matches the Heltec firmware. PG on the TPS63802 is not a charge indicator and is left unconnected | 2026-12-19 |
@@ -89,7 +90,7 @@ Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E2
 | LORA_RXEN | IO7 | 7 | Firmware drives it high while listening |
 | LORA_TXEN | – | – | Tied to the E22's DIO2 on the module side (Ebyte §4.1) |
 | LED_GREEN | IO21 | 23 | 150 Ω, Kingbright APT1608CGCK (50 mcd at 20 mA, Vf about 2.1 V), about 8 mA for daylight |
-| LED_RED | IO38 | 31 | 150 Ω, Kingbright APT1608SURCK (Vf about 1.95 V), about 9 mA for daylight. GPIO drives high to light, Hayes Fig 6.16 / eq 6.2 p45 |
+| LED_RED | IO38 | 31 | 150 Ω, Kento KT-0603R (Kingbright APT1608SURCK before 2026-12-22), about 9 mA for daylight. GPIO drives high to light, Hayes Fig 6.16 / eq 6.2 p45 |
 
 **Receiver only**
 
@@ -129,6 +130,44 @@ IO6 differs between the roles. Either one schematic with both variants populated
 Rough parts cost for one transmitter board is US$18 to 23 (ESP32 module about $3.50 to 5, E22 about $5 to 8, e-paper about $5.40, the rest a few dollars). A finished transmitter with PCB, cell, antenna, switches and enclosure is about $30 to 40; a receiver is similar, trading the screen for the solenoid and driver. These are estimates from 2026-12-19 listings, not quotes.
 
 Buy the ICs and modules (ESP32, E22, TPS63802, MCP73831, inductor) from LCSC or through JLCPCB assembly, because AliExpress listings for these are often fake or relabelled. Connectors, diodes, LEDs and passives are fine from AliExpress.
+
+## Ordering from JLCPCB (2026-12-22)
+
+JLCPCB fits every part except the J4 header, on the Standard service, as for the [receiver](../Receiver/README.md#ordering-from-jlcpcb-parts-reviewed-2026-12-22).
+The e-paper panel, battery, switches, antenna and cable are bought separately and plug in.
+
+Standard only takes boards of 70 x 70 mm and up, so two transmitters sit side by side in a 112 x 102 mm panel,
+[`panel/Scotch-panel.kicad_pcb`](panel/Scotch-panel.kicad_pcb), with rails along the top and bottom. It is generated: change `Scotch.kicad_pcb`, then
+rerun [`hardware/tools/jlcpcb`](../tools/jlcpcb/README.md). KiCad's checks give 0 errors and 0 unconnected on it, and each board's copper is the
+same as the single board's apart from a trim round the break holes.
+
+**Before ordering:** plug a real e-paper panel into an AFC07-S24FCA-00 socket, or at least check its contacts face down as it folds in. The contact side is only checked on paper.
+
+**On JLCPCB's order form:**
+
+| Question | Answer |
+|---|---|
+| Gerber file | [`jlcpcb/gerbers.zip`](jlcpcb/gerbers.zip), 4 layers, 112 x 102 mm |
+| Delivery format | Panel by Customer, 2 columns x 1 row |
+| PCB quantity | 5 panels (the minimum), which is 10 bare boards |
+| Board options | 1.6 mm, lead-free HASL, tented vias, regular 0.2 mm outline tolerance, no special stackup or impedance control |
+| Order number | Specify position (it is printed over `JLCJLCJLCJLC` on the bottom rail) |
+| Assembly | Standard, top side |
+| Assembly quantity | It counts panels: 2 panels make 4 transmitters, 5 make 10 |
+| Edge rails, alignment marks and tooling holes | Added by customer |
+| Confirm parts placement | Yes (US$0.45), JLCPCB then shows its placement for approval first |
+| Parts list and placement | [`jlcpcb/bom.csv`](jlcpcb/bom.csv) and [`jlcpcb/cpl.csv`](jlcpcb/cpl.csv). Choose "Complete File", because they list both boards: `C1` on the first is `C1_2` on the second |
+
+Parts and assembly come to about US$210 for four transmitters or US$300 for ten at 2026-12-22 prices, without bare boards, shipping, GST or the e-paper
+panels. The fixed part is US$25.56 setup, US$8.21 stencil, US$16.42 fixtures and US$1.53 for each of the 44 different parts. Check stock on the day. The thinnest
+are the ESP32 (769) and the radio module (1,061).
+
+**Rotations.** `cpl.csv` is corrected for the parts JLCPCB draws turned round ([`jlc-corrections.csv`](../tools/jlcpcb/jlc-corrections.csv)). In JLCPCB's preview,
+check pin 1 on U1 to U5, Q1 to Q3, D5, D6, J1 and the three plugs, and the polarity of D1 to D4 and D7 to D9. JLCPCB has no drawing of L2, so check it sits on its
+pads; it works either way round.
+
+**Snapping the boards apart.** Bend each tab a little at a time with the parts facing you, holding the board right beside the tab, and file the stubs flush.
+Do it before plugging anything in.
 
 ## Open questions
 
