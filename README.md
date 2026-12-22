@@ -45,7 +45,7 @@ It has three parts:
 | Part | Status | Where |
 |---|---|---|
 | Firmware for the Heltec boards | Written, all unit tests pass. Bench test of the full arm/fire flow still to do | [Firmware](#firmware), `lib/`, `src/`, `test/` |
-| Firmware for the custom receiver board | Written, unit tests pass, but **not yet compiled for the ESP32** or run on a board | `receiver_board` in `platformio.ini` |
+| Firmware for the custom receiver board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board** | `receiver_board` in `platformio.ini` |
 | Firmware for the custom transmitter board | Not started | |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
 | Receiver latch | **Under review.** The model is a laser-cut steel latch, which can't be made now that laser cutting is ruled out. The replacement waits on home tests of a forged carbon hook, a thick PETG hook and a three-ring release | [`mechanical/latch/`](mechanical/latch/README.md) |
@@ -313,11 +313,12 @@ PlatformIO (VS Code extension or `pip install platformio`), Arduino framework, R
 ```sh
 pio run -e receiver               # compile one build, flash nothing
 pio run -e bringup -t upload      # build and flash the bring-up firmware
+pio run -e receiver_board -t upload   # build and flash the custom receiver board
 pio device monitor                # serial console, 115200 baud
 pio test -e native                # unit tests on the laptop
 ```
 
-`pio run` compiles the firmware into `.pio/build/` and, the first time, downloads the ESP32 compiler and libraries. It only touches a board if you add `-t upload`. With no `-e` it compiles `bringup` alone, the default in `platformio.ini`. `remote`, `receiver` and `receiver_board` also need `include/secrets.h`, see [Setting up a kit](#setting-up-a-kit).
+`pio run` compiles the firmware into `.pio/build/` and, the first time, downloads the ESP32 compiler and libraries. It only touches a board if you add `-t upload`. With no `-e` it uses `bringup` alone, the default in `platformio.ini`, so always name the build you want. `remote`, `receiver` and `receiver_board` also need `include/secrets.h`, see [Setting up a kit](#setting-up-a-kit).
 
 If upload can't find the board, hold PRG, tap RST, release PRG to enter the bootloader, then upload again.
 
@@ -328,7 +329,7 @@ If upload can't find the board, hold PRG, tap RST, release PRG to enter the boot
 | `bringup` | Board check and link test. Same build on every board. |
 | `remote` | The transmitter |
 | `receiver` | A receiver on the curtain line (Heltec) |
-| `receiver_board` | A receiver on the custom board in `hardware/Receiver`: charges the 20 V solenoid supply on ARM, no screen. Not yet compiled for the ESP32 or run on hardware |
+| `receiver_board` | A receiver on the custom board in `hardware/Receiver`: charges the 20 V solenoid supply on ARM, no screen. Compiles, not yet run on hardware |
 | `native` | Unit tests on the laptop |
 
 Every build checks which board it is on before it drives or pulls any pin (flash size, then the resistors on GPIO4 and GPIO6). On the wrong one it stops and prints `STOPPED: this firmware is for the ...`. This matters because GPIO4 and GPIO6 are switches on the transmitter but turn on the solenoid supply and the coil on the custom receiver board.
@@ -388,7 +389,6 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 - Write the firmware build for the custom transmitter board.
 
 **Firmware and radio**
-- Compile `receiver_board` for the ESP32 (`pio run -e receiver_board`).
 - Bench test the arm/fire flow on three Heltec boards, including the synchronised release (needs a scope or logic analyser on two receiver outputs, which Cal doesn't have).
 - Compare signal strength with the stub inside the printed receiver box and in free air.
 - Range test mode on the transmitter, then a field test at 1 km and beyond.

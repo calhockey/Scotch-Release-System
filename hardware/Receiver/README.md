@@ -77,8 +77,8 @@ V_CAP -> C18 1 uF + C19 1000 uF -> J3.1 coil J3.2 -> Q2 AO3400A -> GND, D6 flyba
 Peak current into the 12 V 40 Ohm solenoid (Adafruit 412) is about 0.5 A. Q2, D6 and the JST-PH contacts
 (2 A) also cover a larger coil down to about 10 Ohm at 20 V.
 
-**Firmware:** build `receiver_board` (see the [main README](../../README.md#custom-receiver-board-how-it-arms)). It has
-not been run on a board yet.
+**Firmware:** build `receiver_board` (see the [main README](../../README.md#custom-receiver-board-how-it-arms)). It compiles for
+the ESP32 but has not been run on a board yet. Flash it with `pio run -e receiver_board -t upload`.
 
 - ARM drives `SOL_ARM` (IO4) high. The receiver answers "armed" only once `CAP_ADC` passes 1.6 V (V_CAP 17.6 V).
   Over 1 s without charging is a fault, which also catches a shorted coil wire or a failed Q2.
@@ -224,13 +224,12 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
    19.7 V dump. It needs at least 2 N; 4.4 N is calculated.
 3. **Before ordering:** add this board's mounts to the box model and check the opening round the USB shell. The inspection found
    that the shell catches the side wall going in.
-4. **Before ordering:** compile the firmware, `pio run -e receiver_board`. It passes its unit tests but has never been compiled for the ESP32.
-5. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage
+4. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage
    can raise it by 0.2 V; if so, lower R24 and R23 together.
-6. **First power-up:** unplug USB with a cell near 3.5 V and check that the board doesn't reset.
-7. **Radio:** compare signal strength and lost packets with `SOL_ARM` on and off at the same distance, in the closed box. While the
+5. **First power-up:** unplug USB with a cell near 3.5 V and check that the board doesn't reset.
+6. **Radio:** compare signal strength and lost packets with `SOL_ARM` on and off at the same distance, in the closed box. While the
    board is sending, also check that the latch reading doesn't flicker: the antenna is beside J3's wires.
-8. **Latch switch:** check that `s` on the serial console follows the switch. The D2F-01L is rated for at least 1 mA at
+7. **Latch switch:** check that `s` on the serial console follows the switch. The D2F-01L is rated for at least 1 mA at
    5 V, and this is 1 mA at 3.3 V.
 
 ## Still to do
