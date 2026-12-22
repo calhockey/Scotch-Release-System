@@ -169,9 +169,19 @@ that, 50 of the 51 different parts were "Extended" (US$3.07 each on the Economic
 | Fits the ESP32 module? | No, JLCPCB lists every ESP32-S3-WROOM-1 as "Standard Only" | Yes |
 | Board size | 10 x 10 mm and up | 70 x 70 mm and up, so ours needs a panel with rails |
 | Fixed fees | US$8.18 setup, US$1.53 stencil, US$3.07 per Extended part | US$25.56, US$8.21, US$1.53 per part of any kind, US$16.42 fixtures |
-| Files in [`jlcpcb`](jlcpcb) | `bom-economic.csv`, `cpl-economic.csv` | `bom-all.csv`, `cpl-all.csv` |
+| Files in [`jlcpcb`](jlcpcb) | `gerbers-`, `bom-` and `cpl-economic` | `gerbers-`, `bom-` and `cpl-all` |
 
-`economic` leaves out U1 and the sockets J3, J5 and J6 for hand soldering. Espressif says soldering the ESP32's centre pad "is not a must".
+`economic` leaves out U1 and the sockets J3, J5 and J6 for hand soldering, and prints no solder paste on U1's pads, so the module
+sits flat. Espressif says soldering the ESP32's centre pad "is not a must": it only carries heat, and here the chip runs cool because
+Wi-Fi is off. The tight part is access. About 20 small parts sit 0.9 mm from U1's pads, so the iron needs a tip of 1 mm or less.
+
+**Via sizes and tolerances don't add cost.** Every hole is 0.3 mm or bigger, which is JLCPCB's
+[standard hole](https://jlcpcb.com/help/article/in-what-cases-will-there-be-charged-extra). Tracks are 0.15 mm or wider against a limit of 0.09 mm. There
+are about 74,000 holes per square metre, against 150,000 before the drilling surcharge. Choose the regular 0.2 mm outline tolerance,
+1.6 mm thickness, lead-free HASL and tented vias.
+
+`Receiver.kicad_dru` holds JLCPCB's [hole-to-copper limits](https://jlcpcb.com/capabilities/pcb-capabilities): 0.2 mm from unplated holes and 0.3 mm from plated part holes.
+
 Order with no special stackup or impedance control: Economic doesn't offer it, and nothing here needs it.
 Check every part's rotation in JLCPCB's preview, and check stock on the day.
 
