@@ -23,7 +23,7 @@ A 3D-printed case (PETG or ASA) for the transmitter PCB (`hardware/Scotch`, layo
 Landscape (Cal, 2026-12-22). The PCB lies on its side: its antenna edge is the case's right end, and its left edge, where USB-C is, is the case's top. The square e-paper image is rotated 90° in firmware. In the CAD files everything stays in board coordinates (+Y = antenna end = right as held, +X = down as held); only the renders are turned.
 
 - **Right end (ESP32 antenna) is plastic only.** Nothing metal, no battery and no e-paper within 15 mm of the WROOM-1 antenna strip (Espressif keep-out). The lid's edge there is held by two printed hooks instead of screws and inserts.
-- **Top face: SMA and USB-C.** The SMA bulkhead is in the middle of the top, beside the E22's IPEX socket, so the whip stands straight up. USB-C is to its right (KiCad y 121.8, which keeps the USB pair to about 25 mm), with a tethered TPU bung. A D-flat hole stops the SMA turning.
+- **Top face: SMA and USB-C.** The SMA bulkhead is on the top face, 27 mm left of centre as held (below the screen in board coordinates, y −27), so the antenna stands straight up. It's the Taoglas TI.08.C.0111 54 mm stub, the same as the receiver (Cal, 2026-12-23). It moved there from the middle (2026-12-23) because the CAB.011 bulkhead's real body (8 mm hex, crimp ferrule and a 17 mm heat-shrink tail behind it) ran into the light tunnel and screen frame. It now clears the frame and the H1 boss by about 1 mm whichever way its hex sits. The 95 mm pigtail bends back from the end of the tail and runs up the strip between the wall and the screen frame to the E22's IPEX socket (about board (−17.5, 6.6)), about 75 mm of route. USB-C is to the right of the SMA (KiCad y 121.8, which keeps the USB pair to about 25 mm), with a tethered TPU bung. A D-flat hole stops the SMA turning.
 - **E-paper in the middle**, lying 3.6 mm above the board (it clears the 3.0 mm E22) with its FPC folding back into J1, as the layout assumes. A light tunnel with 1.2 mm walls runs from the window down to the glass. A printed **screen frame** presses over the end of the tunnel and holds the glass by its edges (open on the FPC side, notched round J3), and a 0.5 mm foam ring between tunnel and glass takes up tolerance. The glass sits 0.3 mm left of J1's centre so its edge clears the J3 header body. The window is 1.5 mm UV-stabilised polycarbonate bonded into a pocket in the front face, so it is flush and easy to replace.
 - **Status LED light pipe**: a 3 mm clear rod over D3/D4, to the right of the screen.
 - **LiPo behind the board**, at the end away from the antenna, 28 mm from it. It sits between the four screw standoffs on 1 mm of foam. Its lead goes round the end of the board to J5.
@@ -53,7 +53,7 @@ Tools: soldering iron with an M3 insert tip, 2 mm hex key, craft knife.
 1. **Inserts:** heat-set 6 brass M3 × 5.7 inserts: 4 into the PCB bosses (they open toward the back) and 2 into the control-strip bosses at the rim.
 2. **Window:** clean the pocket and the PC with IPA. Stick the VHB ring into the pocket, press the window in and hold it for 30 s. (Or use a bead of clear neutral-cure silicone and leave it 24 h.) Stick a 0.5 mm closed-cell foam ring on the end of the tunnel.
 3. **Light pipe:** push the 3 mm rod in from the front so it is flush, and seal it from inside with a dot of clear silicone or UV glue.
-4. **Controls:** fit ARM (lever up = ARMED) and FIRE with their O-rings on the outside and nuts inside. Snap the POWER rocker in from outside (solder its leads first, or use one with 4.8 mm tabs and crimp receptacles). Fit the SMA bulkhead from outside with its O-ring. Solder the ARM/FIRE harness to the JST-PH 3-pin plug and the POWER harness to the JST-ZH 2-pin plug.
+4. **Controls:** fit ARM (lever up = ARMED) and FIRE with their O-rings on the outside and nuts inside. Snap the POWER rocker in from outside (solder its leads first, or use one with 4.8 mm tabs and crimp receptacles). Fit the CAB.011 bulkhead from inside: hex against the wall, flat on the thread lined up with the hole's flat. Outside, put on the O-ring, then the washer and nut, and tighten the nut. That leaves about 5.5 mm of thread for the antenna's nut (it needs about 4.6). Screw the antenna on finger tight. Solder the ARM/FIRE harness to the JST-PH 3-pin plug and the POWER harness to the JST-ZH 2-pin plug.
 5. **Screen frame and e-paper:** stick the 0.5 mm foam ring on the end of the light tunnel and press the printed screen frame over the tunnel until it bottoms on the foam (four crush ribs grip it; add a dot of CA if it's loose). On the board, put a 0.5 mm foam pad on top of the E22 and two thin double-sided foam pads under the right half of the glass. Fold the FPC into J1 and lock it, then press the glass onto the pads so it rides with the board.
 6. **PCB:** plug in J3 (ARM/FIRE), J6 (POWER), the IPEX pigtail and the battery on J5 **while the board is still in your hand**. J5 is on the front of the board and can't be reached once the board is in. Lower the board face down onto the four bosses, with the battery lead going round the end of the board. The glass drops into the frame's pocket on the way down (the pocket has a 0.6 mm lead-in), so it ends up located by its edges, pressed onto the foam ring from behind by the board, and its FPC leaves through the frame's open side.
 7. **Battery:** lay the LiPo on the back of the board, lead end toward the left end (away from the antenna). Stick 1 mm foam inside the lid's battery ribs. Put a 1 g silica gel sachet in the space above the battery.
@@ -102,7 +102,7 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 | 1 | POWER rocker | SPST snap-in mini rocker, IP65 sealed (KCD11-size), 19.2 × 12.9 mm cutout, panel 0.8-2.5 mm (the case gives 1.8 mm), body ≤ 18.8 × 12.6 × 18 mm behind the panel. Check the cutout on the one you buy and set `PWR_CUT` to match |
 | 1 | Pigtail + SMA bulkhead | Taoglas CAB.011: U.FL (I-PEX MHF I) to SMA female rear-mount bulkhead, 95 mm of 1.13 mm coax, brass nut and washer. 1/4-36 UNS thread in the 6.5 mm D-flat hole (5.8 mm across the flat), 2.5 mm wall |
 | 1 | O-ring | nitrile, about 6 mm ID × 1.5 mm, on the outside under the SMA's outer nut/antenna (not supplied with the CAB.011) |
-| 1 | Antenna | Taoglas TI.92.2113: 915 MHz half-wave dipole, SMA male, hinged, 198 mm long, 13 mm base, 22.5 g. Stands straight up from the top face |
+| 1 | Antenna | Taoglas TI.08.C.0111: 868/915 MHz stub, SMA male straight, 54 mm × 7 mm, the same part as the receiver. Stands straight up from the top face. It's about 3 dB down on a half-wave whip (25-39 % efficient in free space), so it costs range. A Taoglas TI.92.2113 198 mm whip screws onto the same SMA if more range is ever needed |
 | 1 | Light pipe | 3 mm clear PC or acrylic rod, 13 mm |
 | — | Foam | 0.5 mm foam ring (e-paper), 1 mm foam (battery), small foam pads |
 | 1 | Silica gel | 1 g sachet |
@@ -114,7 +114,7 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 |---|---|
 | `params.py` | Every dimension, in board coordinates (origin at the PCB centre, +Y toward the antenna, +Z toward the screen). Change things here |
 | `housing.py` | CadQuery model of the shell, lid, screen frame, window, gasket, bung and sun cover |
-| `electronics.py` | Stand-ins for the PCB and its parts, the battery, e-paper, switches, SMA and whip, for clearance checks |
+| `electronics.py` | Stand-ins for the PCB and its parts, the battery, e-paper, switches, SMA and antenna, for clearance checks |
 | `pcb_envelope.py` / `pcb_envelope.json` | Reads the `.kicad_pcb` and stores each footprint's courtyard and an assumed height. Re-run it after a layout change: `python3 pcb_envelope.py ../../hardware/Scotch/Scotch.kicad_pcb` |
 | `export.py` | Writes `out/transmitter_housing_assembly.step` (editable, every part a named solid in groups housing / fasteners / electronics), `out/parts/*.step`, `out/stl/*.stl`, `out/window_pc_1.5mm.dxf` |
 | `render.py`, `raster.py` | PNG renders in `renders/` |
@@ -122,11 +122,12 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 
 The STEP files are B-rep solids with no feature history. They open as components in Fusion, Onshape, SolidWorks and FreeCAD. For history, edit `params.py` and run `python3 export.py && python3 render.py` (needs `pip install cadquery`).
 
-Clearance check against the PR 12 layout (7111e9c): no part intersects the shell or lid, except the SMA's round stand-in against its D-flat, which is intended.
+Clearance check against the PR 12 layout (7111e9c): no part intersects the shell, lid or screen frame. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm).
 
 ## Open points
 
 - Check the switches you buy against the body limits in the BOM before printing.
 - Mated JST heights are estimates (10.5 mm PH, 8 mm ZH). If your plugs and wires need more room, raise `FRONT_CLR`.
-- USB-C sits 20 mm from the SMA on the top face. The whip's 13 mm hinge base leaves about 7 mm to the edge of the USB opening, so a fat cable overmold can touch it. Use a slim plug, or fold the whip away while charging.
+- USB-C sits 47 mm from the SMA on the top face, so a cable plug no longer touches the antenna.
+- The E22's IPEX socket is right at the screen frame's edge. Check the mated U.FL plug (about 2.5 mm tall) clears the frame when the board goes in; if it doesn't, plug the pigtail in before the glass and frame meet.
 - BOOT/RESET (SW1/SW2) are inside and face the front, so they can only be reached with the board out. Flashing over native USB doesn't need them.

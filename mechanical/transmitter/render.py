@@ -44,15 +44,15 @@ def main():
 
     closed = [("shell", shell, ex.ASA, 1.0), ("lid", lid, ex.ASA_LID, 1.0), win, bung] + \
         [q for q in inside if q[0] in ("fire_button_cap", "arm_toggle_lever", "power_rocker_cap",
-                                       "antenna_915MHz", "sma_bulkhead", "light_pipe", "epaper_active_area")]
+                                       "antenna_915MHz", "sma_bulkhead_CAB011", "sma_oring_washer_nut", "light_pipe", "epaper_active_area")]
     render(closed, os.path.join(RENDERS, "front_iso.png"), view=(-30, 25),
-           title=f"Transmitter, landscape, {W:.0f} x {H:.0f} x {D:.0f} mm (without the whip), ASA shell",
+           title=f"Transmitter, landscape, {W:.0f} x {H:.0f} x {D:.0f} mm (without the antenna)",
            labels=[("e-paper behind UV polycarbonate", (wx + 10, wy + 10, zf)),
                    ("FIRE (guard well)", (p.FIRE_XY[0], p.FIRE_XY[1], zf)),
                    ("ARM toggle (slot well)", (p.ARM_XY[0], p.ARM_XY[1] - 8, zf)),
                    ("status LED light pipe", (p.LED_XY[0], p.LED_XY[1], zf)),
                    ("magnets for sun cover", (p.MAG_XY[1][0], p.MAG_XY[1][1], zf)),
-                   ("SMA, 915 MHz whip", (-hs.XO - 30, p.SMA_Y, p.SMA_Z)),
+                   ("Taoglas TI.08.C.0111 stub, 54 mm", (-hs.XO - 35, p.SMA_Y, p.SMA_Z)),
                    ("USB-C + bung", (-hs.XO, p.USB_Y, p.USB_Z)),
                    ("ESP32 antenna end: plastic only", (-10, hs.Y_TOP_O, zf - 4))])
     render(closed, os.path.join(RENDERS, "back_iso.png"), view=(-150, -28),
@@ -119,7 +119,7 @@ def main():
                    ("J5 battery, J6 power", (14, -39, 10)),
                    ("ARM", (*p.ARM_XY, 12)), ("FIRE", (*p.FIRE_XY, 12))])
 
-    # section through board y = 0 (window, e-paper, SMA, power toggle), seen from the right end
+    # section through board y = 0 (window, e-paper, power toggle), seen from the right end
     cut = cq.Workplane("XY").box(200, 300, 200).translate((0, 150, 0)).val()
     sec = []
     for n, s, c, a in [("shell", shell, ex.ASA, 1.0), ("lid", lid, ex.ASA_LID, 1.0), win] + inside:
@@ -135,7 +135,7 @@ def main():
            title="Section through the middle, seen from the right end (front face on the left)",
            labels=[("UV PC window", (6, 0, zf)), ("e-paper", (-10, 0, p.EPD_Z + 1)),
                    ("PCB", (-22, 0, -0.8)), ("LiPo", (5, 0, -6)), ("lid + gasket", (20, 0, p.Z_BACK_OUT + 1)),
-                   ("SMA", (-hs.XO, 0, p.SMA_Z)), ("POWER rocker", (hs.X1_O - 4, 0, p.PWR_Z)),
+                   ("POWER rocker", (hs.X1_O - 4, 0, p.PWR_Z)),
                    ("ARM/FIRE deck", (p.DECK_CX, 0, p.Z_FRONT_IN))])
 
 
