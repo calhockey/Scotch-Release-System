@@ -30,6 +30,16 @@ Z_CATCH = BASE_T + GAP
 Z_COVER = Z_CATCH + CATCH_T + GAP
 STACK_T = Z_COVER + COVER_T
 
+# catch pin: 4 mm dowel (4 x 36), carrying 0.77 x the line load. It sits in a
+# boss behind the bulkhead (in the dry bay) and a taller boss on the front
+# cover, so printed PETG bears it at about 12 / 16 MPa at 1 kN
+CATCH_PIN_D = 4.0
+CATCH_PIN_L = 36.0
+CATCH_REAR_BOSS = 5.0      # boss depth behind the bulkhead (z -5..0)
+CATCH_BOSS_D = 9.0
+CATCH_COVER_BOSS = 5.0     # boss height on the front of the cover (was 2.0)
+CATCH_COVER_BOSS_D = 8.0   # inside the catch spring's leg slot (r 4.15), so the leg runs beside it
+
 # --- Rotary catch ------------------------------------------------------------
 CATCH_R = 13.0          # catch outer radius = radius of the locking notch (r_c)
 CHANNEL_X = -8.0        # throat centreline offset from the catch pivot
@@ -83,14 +93,48 @@ PAWL_RELEASE_ROT = None # set below from NOTCH_DEPTH: tip lifts 0.4 mm clear of 
 MAN_L = 26.0            # pawl pivot to finger tab centre (handle points -X)
 MAN_W = 6.0             # lever width
 MAN_T = 2.0             # 2 mm 420 stainless (magnetic, for the detent magnet), laser cut with the hook
-MAN_DRIVE_R = 9.0       # pawl pivot to drive pin, along the pawl tail (+X)
-MAN_TRAVEL = 18.0       # deg the pocket allows (release needs PAWL_RELEASE_ROT, 16.9); more would cut into the hook pin hole
+MAN_DRIVE_R = 9.0       # pawl pivot to the dowel that couples the twin pawls, along the tail (+X)
+MAN_TRAVEL = 8.0        # deg the pocket allows. Since the sear stage (2026-12-21) the lever only trips the sear (about 6 deg)
 MAN_MAG_D, MAN_MAG_T = 5.0, 1.0  # N52 disc magnet, push fit in the pocket floor (0.8 mm skin left)
 MAN_POCKET_D = 2.2      # pocket depth in the 4 mm cover; lever face 0.2 mm below the cover face
 
 SOL_BODY = (13.0, 20.0, 11.0)  # x, y, z of frame
-SOL_GAP = 5.0                  # tail pin to top of frame
 SOL_PLUNGER_D = 4.5
+SOL_X = 22.8            # plunger axis: under the sear's trip arm (since 2026-12-21)
+SOL_TOP_Y = 5.3         # top of the frame; the frame stands on the floor of the latch bay
+SOL_PREGAP = 0.3        # plunger tip to the nub under the sear's trip arm, at rest
+SOL_STOP = 1.7          # plunger travel from rest to closed (set the rest position with the collar on
+                        # the return-spring end): the sear has tripped after about 1.1 mm
+
+# --- Sear stage (Cal, 2026-12-21: "add the sear stage, small solenoid") ---------
+# The pawl is now LOAD-OPENING: the notch face is turned back NOTCH_FACE_TILT so
+# the line load pushes the pawl out. A small sear holds the pawl's tail down: a
+# roller on the sear sits on a ledge at the square end of the tail. The sear is
+# a tie from its pin below the tail, leaning SEAR_LOCK past dead centre so the
+# load holds it shut. The solenoid (or the manual lever) only has to roll the
+# sear off the ledge; then the line load does the rest.
+NOTCH_FACE_TILT = 22.0  # deg the notch face's outer end is turned back from radial
+NOSE_F = 0.75           # where the pawl tip bears on that face: 0 = notch floor, 1 = rim.
+                        # The tip face is relieved NOSE_RELIEF deg inboard of this point, so the
+                        # contact (and so the pawl's lean) is set by the drawing, not by tolerances
+NOSE_RELIEF = 3.0
+TAIL_END = 2.8          # square tail end, this far past T
+LEDGE_L = 3.5           # ledge cut into the top of the tail end, measured from the corner
+SEAR_S = (29.5, 9.0)    # sear pivot (3 mm pin), below the tail
+SEAR_E = 1.0            # roller contact this far inboard of the tail corner (engagement)
+SEAR_CLEAR = 0.3        # extra roll past the corner before the tail is free to push the roller aside
+SEAR_LOCK = 2.0         # deg the sear leans past dead centre (self-locking)
+SEAR_ROLLER_D = 4.0     # roller = 681X-2Z stainless ball bearing, 1.5 x 4 x 2 mm, on a 1.5 mm pin pressed into the sear
+SEAR_ROLLER_PIN = 1.5
+SEAR_ROLLER_W = 2.0
+SEAR_ROLLER_MU = 0.01   # ball-bearing friction referred to the bore (SKF gives ~0.0015 for deep-groove bearings; x6 for shields, grease and grit)
+SEAR_T = 3.0            # 3 mm hardened stainless, in front of the rear pawl
+SEAR_ARM_Y = (7.0, 11.0)  # trip arm (left of the pivot): the plunger pushes its lower edge up
+SEAR_ARM_X0 = 19.6      # left end of the trip arm
+SEAR_NUB_Y = 6.4        # lowest point of the round nub under the trip arm, over the plunger axis
+SEAR_DOWEL_Y = 9.5      # 3 mm dowel in the trip arm, above the plunger, standing forward for the manual lever
+SEAR_DOWEL_TOP = 19.0   # z top of that dowel
+SSPRING_R, SSPRING_WIRE, SSPRING_TURNS = 2.4, 0.5, 3   # sear spring, on the sear pin in front of the sear
 
 # --- Plate outline -------------------------------------------------------------
 PLATE_X = (-31.0, 35.0)   # left part is the hook pivot and its swing room
@@ -211,3 +255,80 @@ def pawl_pivot():
 def pawl_tail():
     px, py = pawl_pivot()
     return (px + PAWL_TAIL, py)
+
+
+def _rot(v, deg):
+    a = math.radians(deg)
+    return (v[0] * math.cos(a) - v[1] * math.sin(a), v[0] * math.sin(a) + v[1] * math.cos(a))
+
+
+def notch_face():
+    """The catch's locking face, latched: inner end (on the notch floor), unit
+    direction outward along the face, length to the rim, and the unit normal
+    pointing out of the catch into the pawl tip."""
+    a = math.radians(NOTCH_ANGLE)
+    r0 = CATCH_R - NOTCH_DEPTH
+    fin = (r0 * math.cos(a), r0 * math.sin(a))
+    uf = (math.cos(a - math.radians(NOTCH_FACE_TILT)), math.sin(a - math.radians(NOTCH_FACE_TILT)))
+    b = fin[0] * uf[0] + fin[1] * uf[1]
+    L = -b + math.sqrt(b * b - (r0 * r0 - CATCH_R ** 2))
+    return fin, uf, L, (-uf[1], uf[0])
+
+
+def nose_point():
+    """Where the pawl tip bears on the notch face when latched."""
+    fin, uf, L, _ = notch_face()
+    return (fin[0] + NOSE_F * L * uf[0], fin[1] + NOSE_F * L * uf[1])
+
+
+def pawl_lean():
+    """Deg the contact normal leans past the pawl strut at the nose: negative
+    means the line load pushes the pawl OPEN (needs the sear to hold it)."""
+    C = nose_point()
+    _, _, _, nf = notch_face()
+    px, py = pawl_pivot()
+    s = (px - C[0], py - C[1])
+    return math.degrees(math.atan2(s[0] * nf[1] - s[1] * nf[0], s[0] * nf[0] + s[1] * nf[1]))
+
+
+def tail_corner():
+    px, py = pawl_pivot()
+    return (px + PAWL_TAIL + TAIL_END, py + PAWL_W / 2)
+
+
+def sear_geometry():
+    """Ledge angle (deg, rising toward the corner), unit ledge direction (toward
+    the corner), unit ledge normal (out of the tail), roller contact point and
+    roller centre, all latched. The roller's load line runs from the contact
+    through the roller centre and passes SEAR_LOCK past the sear pivot, on the
+    side that turns the sear shut (anticlockwise)."""
+    cx, cy = tail_corner()
+    sx, sy = SEAR_S
+    r = SEAR_ROLLER_D / 2
+    phi = 0.0
+    for _ in range(40):
+        ul = (math.cos(math.radians(phi)), math.sin(math.radians(phi)))
+        nl = (-ul[1], ul[0])
+        C0 = (cx - SEAR_E * ul[0], cy - SEAR_E * ul[1])
+        Q = (C0[0] + r * nl[0], C0[1] + r * nl[1])
+        d = math.hypot(Q[0] - sx, Q[1] - sy)
+        n0 = ((Q[0] - sx) / d, (Q[1] - sy) / d)
+        ns = _rot(n0, SEAR_LOCK)
+        phi = math.degrees(math.atan2(ns[1], ns[0])) - 90.0
+    return phi, ul, nl, C0, Q
+
+
+def sear_trip_rot():
+    """Deg the sear turns (clockwise) to roll the roller off the corner."""
+    _, _, _, _, Q = sear_geometry()
+    return math.degrees((SEAR_E + SEAR_CLEAR) / math.hypot(Q[0] - SEAR_S[0], Q[1] - SEAR_S[1]))
+
+
+def sear_max_rot():
+    """Deg (clockwise) the plunger turns the sear to by the end of its stroke."""
+    return math.degrees(math.asin((SOL_STOP - SOL_PREGAP) / (SEAR_S[0] - SOL_X)))
+
+
+def sear_trip_travel():
+    """Plunger travel from rest until the sear has tripped (mm)."""
+    return SOL_PREGAP + (SEAR_S[0] - SOL_X) * math.sin(math.radians(sear_trip_rot()))
