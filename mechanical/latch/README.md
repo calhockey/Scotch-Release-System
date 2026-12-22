@@ -28,7 +28,7 @@ From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7
 
 | Fault | Suggested fix |
 |---|---|
-| **The solenoid margin is about 2.2× at 300 N, not 3.3×.** The force needed rises from 1.3 N at the first push to 3.3 N just before the trip, because the roller's leverage grows as it crosses the ledge. `analysis.py` ignores this, so it and its charts still give the old numbers | A smaller lock angle or ledge overlap |
+| **The solenoid margin at 300 N is about 2.3× as designed, not 3.3×**, and about 1.3 to 1.4× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch), where it can release only about 410 to 420 N. The force needed rises from 1.3 N at the first push to 3.3 N just before the trip, because the roller's leverage grows as it crosses the ledge. `analysis.py` ignores this, so it and its charts still give the old numbers | A smaller lock angle or ledge overlap |
 | **The steel hook starts to bend at about 570 N** (annealed 316), so it doesn't hold the 1 kN target without a permanent bend | A deeper back wall and bigger inside corners |
 | **The sear may not click back when re-latched.** The pawl tip has only 0.15 mm to spare; with 0.2 mm of print error, about 1 build in 4 fails | 0.40 mm of clearance (about 1 in 80 fail) |
 | **The latch switch can't tell** whether the sear has re-armed, because it reads the catch | A sensor on the sear |
@@ -111,8 +111,8 @@ Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather tha
 | **Solenoid force needed**, at the first push (1.4 mm gap) | **1.3 N** with the sear pin greased, 1.6 N dry. 3.3 N if the bearing is swapped for a plain roller |
 | **Solenoid force needed just before the trip** (corrected 2026-12-22) | **3.3 N**, where the 19.7 V dump gives about 7.3 N |
 | Available from the Adafruit 412 at 12 V | 1.6 N at the first push: not enough, it would release only about 245 N |
-| **Available on the receiver board's 19.7 V, 1000 µF dump** | 4.4 N at the first push. **Worst margin over the stroke: 2.2× (2.1× dry)**, or 1.7× (1.5× dry) with the coil at 60 °C |
-| Highest line load it can release on the dump | **about 650 to 700 N**, or 520 N with the coil at 60 °C (was given as 1.1 kN) |
+| **Available on the receiver board's 19.7 V, 1000 µF dump** | 4.4 N at the first push. **Margin at the hardest point of the stroke: about 2.3×** (2.1× dry), or 1.7× (1.5× dry) with the coil at 60 °C. **Worst case about 1.3 to 1.4×**: hot, dry, and the pawl tip bearing at the edge of the notch |
+| Highest line load it can release on the dump | **about 700 N**, 520 N with the coil at 60 °C, or **about 410 to 420 N in the worst case** (was given as 1.1 kN) |
 | Solenoid stroke | 1.7 mm rest gap: 0.3 mm free, the sear trips at 1.24 mm, stop at 1.7 mm |
 | Manual lever pull at the tab | about 2 N at the first push, including the magnet, and more just before the trip (not worked out). The sear trips after 3.4° of the lever's 8° |
 | Box | the latch stands on its end since 2026-12-22 (see [`HISTORY.md`](HISTORY.md)) |
@@ -231,7 +231,7 @@ solenoid       F   = M_t / 8.5 mm                 (λ = 2° lock, ρ = 11 mm to 
 | B: this model, sliding pawl (μ 0.15, β 3°) | 5.2 mm | 10.6 N | 0.54 N | 1.5 N | 0 | 15 N |
 | C: B + roller on the pawl tip (μ 0.02) | 5.2 mm | 4.4 N | 0.54 N | 1.5 N | 0 | 43 N |
 | D: B + 3-ring stage, 1:15 | 5.2 mm | 1.6 N | 0.54 N | 1.5 N | 0 | 231 N |
-| **E: sear stage (this model), bearing roller, sear pin greased** | **1.4 mm** | **1.33 N, rising to 3.35 N** | **1.62 N** | **4.37 N** | **about 245 N** | **about 650-700 N** |
+| **E: sear stage (this model), bearing roller, sear pin greased** | **1.4 mm** | **1.33 N, rising to 3.35 N** | **1.62 N** | **4.37 N** | **about 245 N** | **about 700 N** (worst case 410-420 N) |
 | E: same, sear pin dry | 1.4 mm | 1.59 N at first | 1.62 N | 4.37 N | lower | lower |
 | E: fallback, plain roller on a dry pin | 1.4 mm | 3.26 N at first | 1.62 N | 4.37 N | under 137 N | under 409 N |
 
@@ -245,7 +245,7 @@ What the numbers say:
 
 - **An off-the-shelf cabinet lock will stall under load.** It releases a couple of kg at most. That matches how those locks behave when a door is pushed against them.
 - **Driving the pawl directly with the small solenoid doesn't work.** Even with good geometry and a roller (C), it needs 4.4 N at a 5.2 mm stroke, and this solenoid only gives about 1.5 N there when overdriven. An earlier version of this README assumed 5 N at 5 mm, which was too optimistic.
-- **Done: the sear stage (E).** The solenoid now only trips a sear, over a short stroke where it is strong, and the load opens the pawl. It needs 1.3 N at the first push at 300 N, rising to 3.3 N at the trip. The receiver board's 19.7 V dump covers that with a 2.2× margin (1.7× with a hot coil). A plain 12 V isn't enough, so **keep the boost and the dump** if this latch stays. The ball-bearing roller matters: a plain roller roughly doubles the force needed.
+- **Done: the sear stage (E).** The solenoid now only trips a sear, over a short stroke where it is strong, and the load opens the pawl. It needs 1.3 N at the first push at 300 N, rising to 3.3 N at the trip. The receiver board's 19.7 V dump covers that with a margin of about 2.3×, or 1.3 to 1.4× in the worst case. A plain 12 V isn't enough, so **keep the boost and the dump** if this latch stays. The ball-bearing roller matters: a plain roller roughly doubles the force needed.
 - **A 3-ring stage (D)** would also work, but it puts more parts on the highline side. The sear does the same job inside the box.
 - Don't set the pawl or sear angle β to zero or negative to save force. With zero or negative β, tolerance or wear can let the load push them open by themselves.
 - **Keep springs light.** The sear spring (about 2 N·mm) adds 0.3 N at the plunger. The pawl spring (about 3 N·mm) sets the lowest line load at which the pawl still opens after the trip, about 9 N.

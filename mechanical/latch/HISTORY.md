@@ -1,6 +1,6 @@
 # Receiver latch: design history
 
-Notes on earlier versions, kept for the reasoning. **The current design and its known faults are in [`README.md`](README.md).** Numbers here are as written at the time. In particular, the 3.3× solenoid margin and 1.1 kN release load below were corrected on 2026-12-22 to about 2.2× and 650 to 700 N, and laser cutting was ruled out on 2026-12-23.
+Notes on earlier versions, kept for the reasoning. **The current design and its known faults are in [`README.md`](README.md).** Numbers here are as written at the time. In particular, the 3.3× solenoid margin and 1.1 kN release load below were corrected on 2026-12-22 to about 2.3× and 700 N (1.3 to 1.4× and 410 to 420 N in the worst case), and laser cutting was ruled out on 2026-12-23.
 
 "Scotch" means a receiver. "The notes at the top" and "the top note" mean the first notes on this page.
 

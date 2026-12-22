@@ -4,7 +4,7 @@
 
 This is the list for one **receiver** as modelled in this folder: the hook jaw that grips the two soft shackles at a highline joint, with the sear stage and an Adafruit 412 solenoid, in the box that hangs symmetrically (65 wide × 74 tall × 55 mm deep).
 
-By calculation the solenoid has about a 2.2× margin at 300 N on the receiver board's 19.7 V dump, and should release up to about 650 to 700 N. The steel hook starts to bend at about 570 N. None of this has been measured. The model's [known faults](README.md#known-faults) are not fixed in the STLs. How the design changed is in [`HISTORY.md`](HISTORY.md).
+By calculation the solenoid has a margin at 300 N of about 2.3× as designed on the receiver board's 19.7 V dump, and about 1.3 to 1.4× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch). It should release up to about 700 N, or about 410 to 420 N in that worst case. The steel hook starts to bend at about 570 N. None of this has been measured. The model's [known faults](README.md#known-faults) are not fixed in the STLs. How the design changed is in [`HISTORY.md`](HISTORY.md).
 
 ## 1. Printed and cut parts (STLs and DXFs in `out/`)
 

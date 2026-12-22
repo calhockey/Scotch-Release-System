@@ -97,12 +97,14 @@ Both GPIOs have pull-downs, so nothing moves during reset.
 
 ## Is the solenoid strong enough?
 
-**This section applies only if the solenoid latch is kept.** By calculation it is, with about **2.2x** to spare at 300 N, not the 3.3x first worked out.
+**This section applies only if the solenoid latch is kept.** By calculation it is, but the margin at 300 N is about **2.3x** as designed
+and only about **1.3 to 1.4x** in the worst case (coil at 60 C, dry sear pin, pawl tip bearing at the edge of its notch), not the 3.3x first worked out.
 
 The sear in the latch (`mechanical/latch`) needs 1.3 N at the first push, with a 1.4 mm gap, but the need rises to about 3.3 N just before it trips.
 The Adafruit 412 is a Chaocheng TAU0730TM-14. Its [datasheet](../Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_datasheet.pdf) gives about 0.5 N at 4 mm
 and at least 5 N closed, at 12 V. A curve through those two points gives 1.6 N at 1.4 mm on 12 V, and about 4.4 N on the 19.7 V dump, rising to about 7.3 N
-where the sear trips. A 60 C coil cuts the margin to about 1.7x. The most line load it should release is about 650 to 700 N (520 N with a hot coil).
+where the sear trips. The most line load it should release is about 700 N, or about 410 to 420 N
+in the worst case.
 On 12 V alone it would not release 300 N, so the 19.7 V supply is needed.
 
 These are estimates. **Measure the pull on the bench before ordering:** at least 2 N at a 1.4 mm gap on the 19.7 V dump, and then a real release at 300 N with a warm coil.
