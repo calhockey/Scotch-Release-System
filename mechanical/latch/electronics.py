@@ -4,11 +4,15 @@ Parts (envelopes only):
 - Heltec WiFi LoRa 32 V4: 51.7 x 25.4 x 10.7 mm (heltec.org)
 - 1S LiPo pouch, about 1500 mAh (803450 size): 50 x 34 x 8 mm. The design doc
   estimates about 975 mAh a week with the LNA bypassed
-- 915 MHz whip outside: Taoglas TI.92.2113 (half-wave dipole, SMA male,
-  hinged, 198 mm, 13 mm dia at the base) on a Taoglas CAB.011 pigtail (U.FL to
-  SMA female rear-mount bulkhead, 95 mm of 1.13 coax). The bulkhead's size
-  behind the panel is an envelope (9 mm flange, 5 mm body, 7 mm long) until
-  the real part is measured
+- 915 MHz antenna inside the box (Cal, 2026-12-22: nothing outside that can
+  snag): Taoglas TI.08.C.0111, a 54.5 x 7 mm stub (868/915 MHz, SMA male,
+  39 % efficient with no ground plane). It stands upright in the free strip
+  beside the board, on a Taoglas CAB.011 pigtail (U.FL to SMA female
+  rear-mount bulkhead, 95 mm of 1.13 coax) whose bulkhead sits in a shelf
+  inside the tub. The bulkhead and its stiff crimp-and-heat-shrink tail are in
+  line with the antenna, so the whole stack is about 84 mm and the box is
+  70 mm tall inside: the antenna's top 15 mm stands in a chimney on the top
+  face, closed by a printed cap. Sizes are from the Taoglas drawings
 - Boost converter board: about 15 x 11 x 3 mm (TPS61040 class)
 - 1000 uF 25 V electrolytic: 10 mm dia x 16 mm
 - MOSFET, diode and latch-switch parts on the boost board
@@ -20,9 +24,9 @@ Layout (box hangs from the dogbone, Y up):
 - the board sits SETBACK mm behind the bulkhead, clear of the catch pin's rear
   boss (the Heltec has no room for a hole there; a custom board with a hole
   round the boss can sit at SETBACK = 0 and the box gets that much shallower)
-- the whip stands up from a turret on the top face, left and at the back,
-  behind the dogbone tab: about 30 mm or more from the steel catch, hook and
-  pins (the right of the box has the pawl, sear and solenoid)
+- the antenna stands upright in the strip beside the board and battery (core
+  y -36..-15, the right of the box as it hangs), 11 to 13 mm from them and
+  about 11 mm behind the solenoid's frame (through the bulkhead)
 """
 
 import cadquery as cq
@@ -41,55 +45,85 @@ BOARD_DIM = (51.7, 25.4, 10.7)
 BATT_DIM = (50.0, 34.0, 8.0)
 SETBACK = p.CATCH_REAR_BOSS   # board behind the catch pin's rear boss (0 for a custom board with a hole round it)
 
-X0, X1 = p.PLATE_X[0] - 3.0, p.PLATE_X[1] + 1.0   # inner box
+X0, X1 = p.PLATE_X[0] - 3.0, p.PLATE_X[1] + 1.0   # inner box (core coordinates: X1 is the top when it hangs)
 Y0, Y1 = p.PLATE_Y[0], p.PLATE_Y[1] + 0.5
-BOARD = (X0 + 1.5, Y0 + 1.0, -0.5 - SETBACK - BOARD_DIM[2])   # board behind the bulkhead, OLED facing back, USB-C against the left wall
+BAY_Y0 = -15.0      # where the board and battery start (the box's floor before it hung symmetrically, 2026-12-22):
+                    # the receiver board's outline is drawn to these numbers, so they stay put
+BOARD = (X0 + 1.5, BAY_Y0 + 1.0, -0.5 - SETBACK - BOARD_DIM[2])   # board behind the bulkhead, OLED facing back, USB-C against the left wall (the floor, hanging)
 CAP_X = X0 + 14.5   # left end of the 1000 uF cap, lying along X above the board (boost board right of it)
-BATT = (-21.0, Y0 + 2.0, BOARD[2] - 1.0 - BATT_DIM[2])
+BATT = (-21.0, BAY_Y0 + 2.0, BOARD[2] - 1.0 - BATT_DIM[2])
 Z0, Z1 = BATT[2] - 0.5, p.STACK_T + 0.5
 
-# external whip on an SMA bulkhead through a turret on the top face
-TOP = Y1 + WALL                 # outside of the top wall
-TURRET_D, TURRET_H, TURRET_CAP, TURRET_BORE = 15.0, 5.0, 3.0, 10.0
-SMA_XZ = (-24.0, Z0 + 8.0)      # behind the tab, left of the battery, clear of the back-left screw boss
-SMA_HOLE, SMA_FLAT = 6.5, 5.8   # 1/4-36 UNS thread: 6.5 mm hole with a D-flat 5.8 mm across, so it can't turn
-SMA_FLANGE = (9.0, 2.0)         # dia, thick: the bulkhead's flange, under the turret cap
-SMA_BODY = (5.0, 7.0)           # dia, long: crimp body behind the flange; the coax leaves its end
-SMA_THREAD = 9.5                # 1/4-36 thread from the flange face
-WHIP_L, WHIP_BASE_D = 198.0, 13.0
+# Antenna inside the box (2026-12-22). Everything here is in core coordinates: the
+# antenna's axis runs along core +X (up, as it hangs) at core (y, z) = ANT_YZ.
+TOP = p.to_hang((X1 + WALL, 0.0))[1]   # hang y of the outside of the top wall (core right wall)
+ANT_YZ = (-28.0, -12.0)    # in the free strip beside the board (core y -36.1..-15), clear of the
+                           # back lid's bosses (z <= -17.7) and 1.7 mm in front of a SETBACK 0 lid
+ANT_L, ANT_D, ANT_L_TOL = 54.5, 7.0, 3.0     # Taoglas TI.08.C.0111: 54.5 +-3 long, 7 +-1 dia
+ANT_HEX = (8.0, 5.0)       # its SMA plug: 8 mm hex, about 5 mm long
+SMA_HEX = (8.0, 3.4)       # CAB.011 bulkhead: 8 mm hex, 3.4 thick (the panel seats on it)
+SMA_THREAD = (6.35, 11.4)  # 1/4-36 UNS thread, 11.4 long from the hex face, with a flat 5.8 across
+SMA_HOLE, SMA_FLAT = 6.5, 5.8
+SMA_FERRULE = (3.8, 5.0)   # crimp ferrule behind the hex (length estimated from the drawing)
+SMA_TAIL = (2.33, 17.0)    # heat-shrink strain relief, 17 +-5 from the hex's back face: kept straight
+SMA_WASHER = (10.2, 0.45)
+SMA_NUT = (8.0, 1.8)
+SMA_ENGAGE = 4.6           # thread the antenna's coupling nut takes up
+CABLE_BEND = 3.9           # under the heat-shrink: 0.3 clear + the 1.13 coax bending away on a 3 mm radius
+SHELF_T = 2.0
 
 
-def sma_y():
-    """Outer face of the turret cap: the O-ring, washer and nut sit on it."""
-    return TOP + TURRET_H
+def shelf_x0():
+    """Core x of the underside of the shelf the bulkhead's hex seats against."""
+    return X0 + CABLE_BEND + SMA_TAIL[1] + SMA_HEX[1]
 
 
-def sma_parts(whip=True):
-    """SMA bulkhead (flange under the cap, body inside), O-ring, washer, nut,
-    and the whip (its base only when whip is False, to keep renders framed
-    on the box)."""
-    x, z = SMA_XZ
-    yc = sma_y()
-    yf = yc - TURRET_CAP                     # flange face, under the cap
-    cyl = lambda d, y0, h: cq.Workplane("XZ", origin=(0, y0, 0)).center(x, z).circle(d / 2).extrude(-h)
-    hexa = lambda af, y0, h: cq.Workplane("XZ", origin=(0, y0, 0)).center(x, z).polygon(6, af / 0.866).extrude(-h)
-    sma = cyl(SMA_FLANGE[0], yf - SMA_FLANGE[1], SMA_FLANGE[1]).union(cyl(SMA_BODY[0], yf - SMA_FLANGE[1] - SMA_BODY[1], SMA_BODY[1]))
-    sma = sma.union(cyl(6.35, yf, SMA_THREAD))
-    sma = sma.cut(box(x - 5, x + 5, yf, yf + SMA_THREAD + 1, z + SMA_FLAT - SMA_HOLE / 2, z + 5))   # flat on the thread, for the D-hole
+def ant_base_x():
+    """Core x of the bottom of the antenna's coupling nut, screwed home."""
+    return shelf_x0() + SMA_THREAD[1] - SMA_ENGAGE
+
+
+def ant_tip_x(tol=0.0):
+    return ant_base_x() + ANT_L + tol
+
+
+def _rod(d, x0, h):
+    y, z = ANT_YZ
+    return cq.Workplane("YZ", origin=(x0, 0, 0)).center(y, z).circle(d / 2).extrude(h)
+
+
+def _hex(af, x0, h):
+    y, z = ANT_YZ
+    return cq.Workplane("YZ", origin=(x0, 0, 0)).center(y, z).polygon(6, af / 0.866).extrude(h)
+
+
+def antenna_parts():
+    """CAB.011 bulkhead (hex under the shelf, thread up through it, crimp
+    ferrule and heat-shrink tail below), washer and nut on top, and the
+    TI.08.C.0111 screwed on."""
+    y, z = ANT_YZ
+    xs = shelf_x0()
+    sma = _hex(SMA_HEX[0], xs - SMA_HEX[1], SMA_HEX[1])
+    thread = _rod(SMA_THREAD[0], xs, SMA_THREAD[1])
+    flat = SMA_FLAT - SMA_HOLE / 2
+    thread = thread.cut(box(xs - 1, xs + SMA_THREAD[1] + 1, y - 5, y + 5, z + flat, z + 5))
+    sma = sma.union(thread).union(_rod(SMA_FERRULE[0], xs - SMA_HEX[1] - SMA_FERRULE[1], SMA_FERRULE[1]))
+    sma = sma.union(_rod(SMA_TAIL[0], xs - SMA_HEX[1] - SMA_TAIL[1], SMA_TAIL[1] - SMA_FERRULE[1]))
     out = [("sma_bulkhead_CAB011", sma, (0.85, 0.7, 0.3))]
-    out.append(("sma_oring_6x1.5", cyl(9.0, yc, 1.0).cut(cyl(6.4, yc - 1, 3)), (0.1, 0.1, 0.1)))
-    out.append(("sma_nut_washer", cyl(9.5, yc + 1.0, 0.5).union(hexa(8.0, yc + 1.5, 2.0)).cut(cyl(6.4, yc, 5)), (0.85, 0.7, 0.3)))
-    yb = yc + 3.5                            # whip's coupling nut down to the bulkhead nut (its envelope covers the thread's end)
-    base = cyl(WHIP_BASE_D, yb, 30.0)
-    if whip:
-        rod = (cq.Workplane("XZ", origin=(0, yb + 30.0, 0)).center(x, z).circle(5.0)
-               .workplane(offset=-(WHIP_L - 30.0)).circle(3.0).loft())
-        base = base.union(rod)
-    out.append(("whip_TI.92.2113_915MHz", base, (0.12, 0.12, 0.13)))
+    xw = xs + SHELF_T
+    nut = _rod(SMA_WASHER[0], xw, SMA_WASHER[1]).union(_hex(SMA_NUT[0], xw + SMA_WASHER[1], SMA_NUT[1]))
+    out.append(("sma_nut_washer", nut.cut(_rod(6.4, xw - 1, 5)), (0.85, 0.7, 0.3)))
+    xb = ant_base_x()
+    ant = _hex(ANT_HEX[0], xb, ANT_HEX[1])
+    ant = ant.union(cq.Workplane("YZ", origin=(xb + ANT_HEX[1], 0, 0)).center(y, z).circle(4.0)
+                    .workplane(offset=4.0).circle(ANT_D / 2).loft())
+    body = _rod(ANT_D, xb + ANT_HEX[1] + 4.0, ANT_L - ANT_HEX[1] - 4.0 - ANT_D / 2)
+    body = body.union(cq.Workplane("XY").sphere(ANT_D / 2).translate((xb + ANT_L - ANT_D / 2, y, z)))
+    out.append(("antenna_TI.08.C.0111_915MHz", ant.union(body), (0.12, 0.12, 0.13)))
     return out
 
 
-def parts(whip=True):
+def parts():
     out = []
     bx, by, bz = BOARD
     w, h, t = BOARD_DIM
@@ -105,11 +139,10 @@ def parts(whip=True):
     # cap and boost board in the strip above the Heltec, same layer
     ly = BOARD[1] + BOARD_DIM[1] + 1.0
     zc = BOARD[2] + BOARD_DIM[2] / 2
-    # (right of the SMA bulkhead's body, which comes down at the left)
     cap = cq.Workplane("YZ").circle(5.0).extrude(16).translate((CAP_X, ly + 5.5, zc))
     out.append(("cap_1000uF", cap, (0.15, 0.25, 0.6)))
     out.append(("boost_driver_board", box(CAP_X + 20, CAP_X + 35, ly + 0.5, ly + 11.5, zc - 1.5, zc + 1.5), (0.1, 0.45, 0.2)))
-    return out + sma_parts(whip)
+    return out + antenna_parts()
 
 
 def shell():
@@ -133,12 +166,15 @@ def outer_size():
 
 
 def clearances():
-    """Clearances (mm) round the SMA bulkhead's body inside the dry bay."""
-    x, z = SMA_XZ
-    r = SMA_BODY[0] / 2
+    """Clearances (mm) round the antenna inside the dry bay (core coordinates)."""
+    y, z = ANT_YZ
+    r = ANT_D / 2 + 0.5           # 7 +-1 mm
     return {
-        "body to the battery's left side": round(BATT[0] - (x + r), 1),
-        "body to the back-left screw boss": round((x - r) - (X0 + 2.5 + 7.5 / 2), 1),
+        "antenna to the battery's edge": round(BATT[1] - (y + r), 1),
+        "antenna to the board's edge": round(BOARD[1] - (y + r), 1),
+        "antenna to the side wall": round((y - r) - Y0, 1),
+        "heat-shrink tail's end above the floor": round(shelf_x0() - SMA_HEX[1] - SMA_TAIL[1] - X0, 1),
+        "antenna base, tip (core x)": (round(ant_base_x(), 1), round(ant_tip_x(), 1)),
     }
 
 

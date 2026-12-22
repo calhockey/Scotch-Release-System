@@ -112,7 +112,7 @@ def sear_numbers(F_line, mu_rp=p.SEAR_ROLLER_MU, mu_sp=0.15, f=None):
     Fs = max(M, 0.0) / arm
     rho = math.hypot(Q[0] - p.SEAR_S[0], Q[1] - p.SEAR_S[1])
     Mt = Fs * (rho * (math.sin(math.radians(p.SEAR_LOCK)) + mu_rp * (p.SEAR_ROLLER_PIN / 2) / (p.SEAR_ROLLER_D / 2)) + mu_sp * 1.5) + SSPRING_NMM
-    return dict(N=N, M_open=M, F_sear=Fs, arm=arm, rho=rho, M_trip=Mt, F_sol=Mt / (p.SEAR_S[0] - p.SOL_X))
+    return dict(N=N, M_open=M, F_sear=Fs, arm=arm, rho=rho, M_trip=Mt, F_sol=Mt / p.sol_arm(0.0))
 
 
 MAGNET_N = 1.5  # 5 x 1 mm N52 disc on 2 mm 420 through the 0.8 mm pocket skin: about 1-2 N breakaway (estimate)
@@ -147,11 +147,11 @@ def min_opening_load(mu_tip=MU_TIP, f=None):
     m = pawl_open_moment(1.0, mu_tip, f, MU_PIVOT)[0]
     return PSPRING_NMM / m if m > 0 else float("inf")
 
-# Solenoid: JF-0530B class (Adafruit 412 is one): 12 V, 40 ohm, 0.3 A, 5.5 mm stroke,
-# 0.5 N at full stroke, 5 N when closed (core-electronics.com.au listing of ADA412).
+# Solenoid: Adafruit 412 = Chaocheng TAU0730TM-14 (maker's spec and drawing, 2026-12-22):
+# 12 V, 40 ohm, 0.3 A, 4.9 mm stroke, about 0.5 N at 4 mm and at least 5 N closed.
 # Force vs air gap x fitted as F0 * (x0 / (x + x0))^2 through those two points.
 SOL_F0 = 5.0
-SOL_X0 = 5.5 / (math.sqrt(SOL_F0 / 0.5) - 1)  # 2.54 mm
+SOL_X0 = 4.0 / (math.sqrt(SOL_F0 / 0.5) - 1)  # 1.85 mm
 SOL_OVERDRIVE = (19.7 / 12.0) ** 2  # force ~ I^2: the receiver board's 19.7 V, 1000 uF dump into the 12 V coil (optimistic near closed)
 
 
@@ -207,7 +207,7 @@ def bend_strain(radius_mm, plies=1):
 
 
 # ----------------------------------------------------------------------------- 4. drive energy
-COIL_R = 40.0      # ohm, Adafruit 412 / JF-0530B 12 V coil (0.3 A)
+COIL_R = 40.0      # ohm, Adafruit 412 (TAU0730TM-14) 12 V coil (0.3 A)
 CAP_F = 1000e-6
 CAP_V = 19.7       # receiver board (PR 11): TPS61040 boost to 19.7 V
 BOOST_EFF = 0.8
@@ -239,15 +239,18 @@ PETG_SHORT, PETG_SUSTAINED = 40.0, 12.0
 
 def pin_reactions():
     """Loads the pins put into the housing, per newton of line load (statics in
-    the front view, latched). Hook: the line load sits 6 mm from the hook pivot
-    and the tail roller 13 mm out, so the roller takes 0.46 and the pivot the
-    rest. Catch: the roller pushes down 8 mm from the catch pin; the pawl nose
-    holds it along the notch face's normal."""
+    the front view, latched, core coordinates). Hook: the line load sits 6 mm
+    from the hook pivot and the tail roller 13 mm out, so the roller takes
+    0.46. Since the latch stands on its end (2026-12-22) the roller's push is
+    square to the line load, so the hook pin takes the whole load plus that
+    push: about 1.1 (it was 0.54). Catch: the roller pushes 8 mm from the
+    catch pin; the pawl nose holds it along the notch face's normal."""
     import numpy as np
     a_seat = p.HOOK_PIVOT[0] - p.JAW_C[0]
     a_roll = p.bar_closed()[0] - p.HOOK_PIVOT[0]
     roll = abs(a_seat) / a_roll
-    hook = 1.0 - roll
+    L = p.vec_to_core((0.0, -1.0))                     # the line load, in core coordinates
+    hook = math.hypot(-L[0], -L[1] - roll)            # pin force on the hook = -(load + roller force)
     E = np.array(p.nose_point())
     nf = np.array(p.notch_face()[3])
     R = np.array([0.0, -roll])
@@ -271,7 +274,7 @@ def housing_strength(F):
     r = pin_reactions()
     rows = []
     zh = lm.z_hook() + p.HOOK_T / 2
-    hr, hf = (hs.HOOK_PIN_Z0, lm.z_hook() - 0.5), (hs.ZF, hs.ZF + 5.0)
+    hr, hf = (hs.HOOK_PIN_Z0, lm.z_hook() - 0.5), (hs.ZF, hs.HOOK_PIN_Z0 + hs.HOOK_PIN_L)
     s = _split(zh, sum(hr) / 2, sum(hf) / 2)
     rows.append(("Hook pin (4 mm) in the bulkhead boss", r["hook"] * F * s / (4.0 * (hr[1] - hr[0]))))
     rows.append(("Hook pin (4 mm) in the front cover", r["hook"] * F * (1 - s) / (4.0 * (hf[1] - hf[0]))))
@@ -413,7 +416,7 @@ def charts(rows):
     ax.set_xlim(0, 600)
     ax.set_xlabel("Line load on the hook (N)")
     ax.set_ylabel("Solenoid force available / needed (log)")
-    ax.set_title("Small solenoid, 19.7 V capacitor dump: only the sear stage releases at 300 N", loc="left", color=text)
+    ax.set_title("Adafruit 412 on the 19.7 V capacitor dump: only the sear stage releases at 300 N", loc="left", color=text)
     ax.grid(color=grid, lw=0.8, which="major")
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, loc="upper right", fontsize=8.5, ncol=2)

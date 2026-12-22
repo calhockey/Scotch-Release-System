@@ -29,6 +29,16 @@ def rot_z(shape, deg, centre=(0, 0)):
     return shape.rotate((centre[0], centre[1], 0), (centre[0], centre[1], 1), deg)
 
 
+def to_core(shape):
+    """A shape drawn upright in hang coordinates, turned into core coordinates."""
+    return rot_z(shape, -p.HANG, p.HOOK_PIVOT)
+
+
+def to_hang(shape):
+    """A shape in core coordinates, turned to hang (as the box hangs, Y up)."""
+    return rot_z(shape, p.HANG, p.HOOK_PIVOT)
+
+
 def slot2d(wp, a, b, w):
     """Stadium (rounded slot) from point a to b, width w, on a workplane."""
     ax, ay = a
@@ -106,19 +116,25 @@ def cover_plate():
     return plate.cut(cq.Workplane("XY").center(*p.HOOK_PIVOT).circle(2.05).extrude(p.STACK_T + 1))
 
 
-HOOK_SLOT_X = (-35.0, -9.0)   # floor slot the hook's lower arm swings in
+HOOK_SLOT_X = (-48.0, -13.4)   # hang x: floor slot the hook's lower arm and jaw swing through (housing.HOOK_SLOT_Y)
+
+
+def floor_y():
+    """Hang y of the box's inner floor (the core left wall)."""
+    return p.to_hang((p.PLATE_X[0] - 3.0, 0.0))[1]
 
 
 def bottom_wall():
-    """Wall along the bottom of the box (render stand-in for the tub floor),
-    with the slot the hook swings in, plus the keeper."""
-    x0, x1 = p.PLATE_X
-    y0 = p.PLATE_Y[0]
+    """Floor of the hanging box (render stand-in for the tub's left wall in core
+    coordinates), with the slot the hook swings in, plus the keeper. Drawn in
+    hang coordinates and turned into core."""
+    y0 = floor_y()
     wp = cq.Workplane("XY").workplane(offset=p.BASE_T)
     h = 1.6
     a, b = HOOK_SLOT_X
-    right = wp.center((b + x1 - 1) / 2, y0 + h / 2).rect(x1 - 1 - b, h).extrude(p.Z_COVER - p.BASE_T)
-    return right.union(keeper(y0))
+    x1 = p.to_hang((0.0, p.PLATE_Y[0]))[0] - 3.0
+    right = wp.center((b + x1) / 2, y0 + h / 2).rect(x1 - b, h).extrude(p.Z_COVER - p.BASE_T)
+    return to_core(right.union(keeper(y0)))
 
 
 def z_hook():
@@ -128,7 +144,8 @@ def z_hook():
 def keeper(y_floor):
     """Fixed keeper under the floor: a roof over the jaw and a finger down its
     open side, as two cheeks either side of the hook plate (the hook passes
-    between them). With the hook shut it closes the jaw into an eye."""
+    between them). With the hook shut it closes the jaw into an eye. In hang
+    coordinates (y_floor is a hang y); to_core() it for the housing."""
     jx, jy = p.JAW_C
     x_in = jx + p.JAW_RI + 0.8          # finger's inner face, just outside the jaw's inside
     roof_y = jy + p.JAW_RI + 0.3
@@ -300,12 +317,13 @@ def coupling_dowel():
 
 
 def sear_dowel_xy():
-    return (p.SOL_X, p.SEAR_DOWEL_Y)
+    return p.SEAR_DOWEL_XY
 
 
 def trip_pin_xy():
     """The manual lever's trip pin, just under the sear's standing dowel."""
-    return (p.SOL_X, p.SEAR_DOWEL_Y - 1.5 - 0.3 - 1.5)
+    x, y = p.SEAR_DOWEL_XY
+    return (x, y - p.SEAR_DOWEL_D / 2 - 0.3 - 1.5)
 
 
 def manual_lever():
@@ -332,7 +350,7 @@ def trip_pin():
     cover to just in front of the solenoid."""
     import housing as hs
     top = hs.ZF + p.COVER_T - p.MAN_POCKET_D + p.MAN_T
-    z0 = p.BASE_T + p.SOL_BODY[2] + 1.0
+    z0 = p.TRIP_PIN_Z0
     return cq.Workplane("XY").workplane(offset=z0).center(*trip_pin_xy()).circle(1.5).extrude(top - z0)
 
 
@@ -343,26 +361,32 @@ def z_sear():
 def sear():
     """Sear, latched: 3 mm hardened stainless in front of the rear pawl. Pivot
     below the tail; upper arm over the tail end carries the roller pin; trip arm
-    to the left is pushed up by the plunger; ear to the right rests up against
-    the stop block (the load and the sear spring both turn it anticlockwise)."""
+    to the left of the roller is pushed up by the plunger (a nub on its lower
+    edge); a short stub left of the pivot takes the sear spring's leg; ear to
+    the right rests up against the stop block (the load and the sear spring
+    both turn it anticlockwise). The push cap comes up between the stub and the
+    trip arm."""
     S = p.SEAR_S
     _, _, _, _, Q = p.sear_geometry()
     wp = cq.Workplane("XY").workplane(offset=z_sear())
     y0, y1 = p.SEAR_ARM_Y
+    sy0 = p.SEAR_STOP_Y0
     body = wp.center(*S).circle(3.2).extrude(p.SEAR_T)
     body = body.union(slot2d(wp, S, Q, 5.0).extrude(p.SEAR_T))
     body = body.union(wp.center(*Q).circle(2.8).extrude(p.SEAR_T))
-    body = body.union(wp.center((p.SEAR_ARM_X0 + S[0]) / 2, (y0 + y1) / 2).rect(S[0] - p.SEAR_ARM_X0, y1 - y0).extrude(p.SEAR_T).edges("|Z").fillet(1.0))
-    body = body.union(wp.center(S[0] + 2.55, y0 + 1.45).rect(5.1, 2.9).extrude(p.SEAR_T).edges("|Z").fillet(0.8))  # stop ear
-    body = body.union(wp.center(p.SOL_X, p.SEAR_NUB_Y + 1.0).circle(1.0).extrude(p.SEAR_T))  # nub the plunger pushes: keeps the push on its axis
+    arm = wp.center((p.SEAR_ARM_X0 + Q[0]) / 2, (y0 + y1) / 2).rect(Q[0] - p.SEAR_ARM_X0, y1 - y0).extrude(p.SEAR_T).edges("|Z").fillet(1.0)
+    body = body.union(arm.cut(wp.polyline([(p.SEAR_ARM_X0 - 1, y1 - 1.6), (p.SEAR_ARM_X0 + 1.6, y1 + 1), (p.SEAR_ARM_X0 - 1, y1 + 1)]).close().extrude(p.SEAR_T)))  # corner off, clear of the top wall
+    body = body.union(wp.center((p.SEAR_STUB_X0 + S[0]) / 2, sy0 + 2.0).rect(S[0] - p.SEAR_STUB_X0, 4.0).extrude(p.SEAR_T).edges("|Z").fillet(0.6))  # spring stub
+    body = body.union(wp.center(S[0] + 2.55, sy0 + 1.45).rect(5.1, 2.9).extrude(p.SEAR_T).edges("|Z").fillet(0.8))  # stop ear
+    body = body.union(wp.center(p.SOL_X, p.SEAR_NUB_Y + 1.0).circle(1.0).extrude(p.SEAR_T))  # nub the plunger pushes: keeps the push on the cap's flat
     body = body.cut(wp.center(*S).circle(1.6).extrude(p.SEAR_T))
     body = body.cut(wp.center(*Q).circle(p.SEAR_ROLLER_PIN / 2 - 0.02).extrude(p.SEAR_T))
-    body = body.cut(wp.center(*sear_dowel_xy()).circle(1.48).extrude(p.SEAR_T))
+    body = body.cut(wp.center(*sear_dowel_xy()).circle(p.SEAR_DOWEL_D / 2 - 0.02).extrude(p.SEAR_T))
     return body.cut(wp.center(*sspring_hole_xy()).circle(0.5).extrude(p.SEAR_T))  # sear spring leg
 
 
 def sspring_hole_xy():
-    return (p.SEAR_S[0] - 3.6, 10.0)
+    return (p.SEAR_S[0] - 3.3, p.SEAR_STOP_Y0 + 2.2)
 
 
 def sear_roller():
@@ -381,46 +405,83 @@ def sear_roller():
 
 
 def sear_dowel():
-    """3 x 11 mm dowel pressed in the sear's trip arm, standing forward: the
+    """2 x 11 mm dowel pressed in the sear's trip arm, standing forward: the
     manual lever's trip pin lifts it."""
     z0 = z_sear()
-    return cq.Workplane("XY").workplane(offset=z0).center(*sear_dowel_xy()).circle(1.5).extrude(p.SEAR_DOWEL_TOP - z0)
+    return cq.Workplane("XY").workplane(offset=z0).center(*sear_dowel_xy()).circle(p.SEAR_DOWEL_D / 2).extrude(p.SEAR_DOWEL_TOP - z0)
 
 
 def solenoid():
-    """JF-0530B-class open-frame solenoid, standing on the floor of the latch
-    bay under the sear's trip arm, pushing up."""
-    sx, sy, sz = p.SOL_BODY
-    y_top = p.SOL_TOP_Y
-    yc = y_top - sy / 2
-    frame = (
-        cq.Workplane("XY").workplane(offset=p.BASE_T)
-        .center(p.SOL_X, yc).rect(sx, sy).extrude(sz)
-    )
-    win = (
-        cq.Workplane("XY").workplane(offset=p.BASE_T + 1.2)
-        .center(p.SOL_X, yc).rect(sx + 2, sy - 2.4).extrude(sz - 2.4)
-    )
-    frame = frame.cut(win)
+    """Adafruit 412 (Chaocheng TAU0730TM-14), standing under the sear's trip arm
+    with its brass push cap up (core coordinates). Frame 14 wide, 29.7 tall, 17
+    front to back, open at the sides; the back plate carries the two mounting
+    ears and sits in a pocket in the bulkhead, the front plate is clamped by a
+    pad on the front cover. The armature, rod and cap are in plunger(). The
+    return spring under the tail's e-clip is not drawn."""
+    ax, az = p.SOL_AXIS
+    fw, fh, fd = p.SOL_FRAME
+    top = p.sol_frame_top()
+    bot = top - fh
+    t = p.SOL_PLATE_T
+    frame = cq.Workplane("XY").workplane(offset=az - fd / 2).center(ax, top - fh / 2).rect(fw, fh).extrude(fd)
+    frame = frame.cut(cq.Workplane("XY").workplane(offset=az - fd / 2 + t).center(ax, top - fh / 2).rect(fw + 1, fh - 2 * t).extrude(fd - 2 * t))
+    zf = az - fd / 2
+    for (hx, hy), side in sol_ears():
+        wp = cq.Workplane("XY").workplane(offset=zf)
+        x_edge = ax + side * fw / 2
+        ear = wp.center(hx, hy).circle(p.SOL_EAR_R).extrude(t)
+        ear = ear.union(cq.Workplane("XY").workplane(offset=zf).center((x_edge + hx) / 2, hy).rect(abs(hx - x_edge), 2 * p.SOL_EAR_R).extrude(t))
+        ear = ear.cut(cq.Workplane("XY").workplane(offset=zf - 0.1).center(hx, hy).slot2D(p.SOL_EAR_SLOT[1], p.SOL_EAR_SLOT[0], 90).extrude(t + 0.2))
+        frame = frame.union(ear)
     coil = (
-        cq.Workplane("XZ", origin=(0, y_top - 1.2, 0))
-        .center(p.SOL_X, p.BASE_T + sz / 2)
-        .circle(min(sx, sz) / 2 - 0.6)
-        .extrude(sy - 2.4)
+        cq.Workplane("XZ", origin=(0, top - t, 0))
+        .center(ax, az)
+        .circle(min(fw, fd) / 2 - 0.8)
+        .extrude(fh - 2 * t)
     )
     return frame, coil
 
 
+def sol_ears():
+    """Ear hole centres (x, y) and which side of the frame each is on. The ears
+    are on the back plate, so seen from the front the cap-end ear is on the
+    right and the head-end ear on the left (the maker's drawing is seen from
+    the ear side)."""
+    ax = p.SOL_AXIS[0]
+    fw, fh, _ = p.SOL_FRAME
+    top = p.sol_frame_top()
+    return [((ax + fw / 2 + p.SOL_EAR_OFF, top - p.SOL_EAR_CAP), +1),
+            ((ax - fw / 2 - p.SOL_EAR_OFF, top - fh + p.SOL_EAR_HEAD), -1)]
+
+
 def plunger(lift=0.0):
-    """Push rod, lifted `lift` mm from rest. At rest its tip is SOL_PREGAP under
-    the sear's trip arm; a collar stops it at SOL_STOP."""
-    zc = p.BASE_T + p.SOL_BODY[2] / 2
-    y_tip = p.SEAR_NUB_Y - p.SOL_PREGAP + lift
+    """Armature, rod and brass cap, lifted `lift` mm from rest. At rest the cap is
+    SOL_PREGAP under the nub on the sear's trip arm and SOL_STOP short of closed,
+    held there by the stroke spacer; the tail sticks out the bottom with its e-clip."""
+    ax, az = p.SOL_AXIS
+    top = p.sol_frame_top()
+    bot = top - p.SOL_FRAME[1]
+    cap_top = p.SEAR_NUB_Y - p.SOL_PREGAP + lift
+    cap_bot = cap_top - p.SOL_CAP_L
+    y = lambda v: cq.Workplane("XZ", origin=(0, v, 0)).center(ax, az)
+    cap = y(cap_top).circle(p.SOL_CAP_D / 2).extrude(p.SOL_CAP_L).edges(">Y").chamfer(0.4)
+    rod = y(cap_bot + 0.1).circle(p.SOL_ROD_D / 2).extrude(cap_bot + 0.1 - (top - 4.0))
+    tail_out = p.SOL_HEAD_OUT + p.SOL_STOP - lift
+    head = y(bot + 3.0).circle(p.SOL_HEAD_D / 2).extrude(3.0 + tail_out)
+    clip = cq.Workplane("XZ", origin=(0, bot - tail_out + 2.8, 0)).center(ax, az).rect(p.SOL_CLIP_W, p.SOL_HEAD_D - 1.0).extrude(0.6)
+    return cap.union(rod).union(head).union(clip)
+
+
+def sol_spacer():
+    """Stroke spacer: a 3.4 x 4.6 mm tube on the rod between the frame and the
+    cap, so the return stroke stops SOL_STOP from closed. Cut it to (gap measured
+    with the coil energised) - SOL_STOP."""
+    ax, az = p.SOL_AXIS
+    top = p.sol_frame_top()
+    cap_bot = p.SEAR_NUB_Y - p.SOL_PREGAP - p.SOL_CAP_L
     return (
-        cq.Workplane("XZ", origin=(0, y_tip, 0))
-        .center(p.SOL_X, zc)
-        .circle(p.SOL_PLUNGER_D / 2)
-        .extrude(y_tip - (p.SOL_TOP_Y - 8.0))
+        cq.Workplane("XZ", origin=(0, cap_bot - 0.05, 0)).center(ax, az)
+        .circle(2.3).circle(1.7).extrude(cap_bot - 0.05 - top - 0.05)
     )
 
 
@@ -514,7 +575,7 @@ def hspring_boss_contact():
     it lies just clockwise of the boss, touching it."""
     import housing as hs
     H = p.HOOK_PIVOT
-    bx, by = hs.FRONT_SCREWS[3]
+    bx, by = hs.HOOK_SPRING_BOSS
     dist = math.hypot(bx - H[0], by - H[1])
     a = math.atan2(by - H[1], bx - H[0]) - math.asin((hs.BOSS_D / 2 + p.HSPRING_WIRE / 2) / dist)
     L = math.sqrt(dist ** 2 - (hs.BOSS_D / 2 + p.HSPRING_WIRE / 2) ** 2)
@@ -558,8 +619,9 @@ def microswitch():
 
 def hook(phi=0.0):
     """Stainless hook in its latched pose, then turned phi deg clockwise
-    (open) about its pivot. One 5 mm plate: boss on the 4 mm pivot pin, tail
-    arm to the catch, lower arm down through the floor to the jaw ring."""
+    (open) about its pivot. One 5 mm plate, bent at the pivot like an L: boss
+    on the 4 mm pivot pin, tail arm up to the catch (core +x), lower arm down
+    through the floor to the jaw (drawn in hang coordinates)."""
     H = p.HOOK_PIVOT
     B = p.bar_closed()
     jx, jy = p.JAW_C
@@ -569,7 +631,8 @@ def hook(phi=0.0):
     wp = cq.Workplane("XY").workplane(offset=z_hook())
     body = wp.center(*H).circle(5.5).extrude(p.HOOK_T)
     body = body.union(slot2d(wp, H, B, p.HOOK_W).extrude(p.HOOK_T))
-    body = body.union(slot2d(wp, H, A, 7.0).extrude(p.HOOK_T))
+    # the lower arm and jaw are drawn upright in hang coordinates, then turned into core
+    lower = slot2d(wp, H, A, 7.0).extrude(p.HOOK_T)
     # angular jaw: top bar, back wall, sloped flat floor with a square end
     t = p.JAW_W
     bxi, fy = p.JAW_BACK_X, p.JAW_FLOOR_Y
@@ -583,7 +646,8 @@ def hook(phi=0.0):
         (p.JAW_END_X, fy_end), (bxi + 2.5, fy + 2.5 * k),                  # floor top (the ramp)
         (bxi, fy + 2.5), (bxi, y0), (A[0] + 3.0, y0),                      # back face and top bar underside
     ]
-    body = body.union(wp.polyline(jaw).close().extrude(p.HOOK_T).edges("|Z").fillet(0.8))  # no sharp edges on the Dyneema
+    lower = lower.union(wp.polyline(jaw).close().extrude(p.HOOK_T).edges("|Z").fillet(0.8))  # no sharp edges on the Dyneema
+    body = body.union(to_core(lower))
     body = body.cut(wp.pushPoints([H]).circle(2.05).extrude(p.HOOK_T))   # 4 mm pivot pin
     body = body.cut(wp.pushPoints([B]).circle(2.05).extrude(p.HOOK_T))   # 4 mm tail pin
     return rot_z(body, -phi, H)
@@ -602,10 +666,10 @@ def tail_roller(phi=0.0):
 
 def shackle_on_floor(phi, slide):
     """Shackle bundle slid 'slide' mm along the jaw floor toward the mouth,
-    with the hook turned phi deg open."""
+    with the hook turned phi deg open (core coordinates)."""
     k = math.radians(p.JAW_FLOOR_RISE)
-    sx, sy = shackle_seat(0.0)
-    sx, sy = sx + slide * math.cos(k), sy + slide * math.sin(k)
+    sx, sy = _seat_hang()
+    sx, sy = p.to_core((sx + slide * math.cos(k), sy + slide * math.sin(k)))
     hx, hy = p.HOOK_PIVOT
     a = -math.radians(phi)
     dx, dy = sx - hx, sy - hy
@@ -615,13 +679,17 @@ def shackle_on_floor(phi, slide):
 SLIDE_OFF = None  # set below: slide distance at which the bundle leaves the floor end
 
 
-def shackle_seat(phi=0.0):
-    """Where the shackle bundle sits in the jaw: resting on the bottom of the
-    jaw's inside, turned with the hook."""
+def _seat_hang():
     w, h = p.SHACKLE_BUNDLE
     k = math.tan(math.radians(p.JAW_FLOOR_RISE))
     sx = p.JAW_BACK_X + w / 2 + 0.3
-    sy = p.JAW_FLOOR_Y + (sx - p.JAW_BACK_X) * k + h / 2 + 0.3
+    return sx, p.JAW_FLOOR_Y + (sx - p.JAW_BACK_X) * k + h / 2 + 0.3
+
+
+def shackle_seat(phi=0.0):
+    """Where the shackle bundle sits in the jaw (core coordinates): resting on
+    the bottom of the jaw's inside, turned with the hook."""
+    sx, sy = p.to_core(_seat_hang())
     hx, hy = p.HOOK_PIVOT
     a = -math.radians(phi)
     dx, dy = sx - hx, sy - hy
@@ -629,14 +697,15 @@ def shackle_seat(phi=0.0):
 
 
 def slide_off():
-    return p.JAW_END_X - shackle_seat(0.0)[0] + p.SHACKLE_BUNDLE[0] / 2
+    return p.JAW_END_X - _seat_hang()[0] + p.SHACKLE_BUNDLE[0] / 2
 
 
 def shackles_and_webbing(centre=None):
     """The highline joint: two soft shackles (shown as one 12 x 8 mm bundle)
     running along the line (Z) through the jaw, joining the end loops of two
-    webbing sections."""
-    cx, cy = centre if centre is not None else shackle_seat(0.0)
+    webbing sections. centre is in core coordinates; the bundle and webbing
+    lie flat as they hang (drawn in hang coordinates, turned into core)."""
+    cx, cy = p.to_hang(centre if centre is not None else shackle_seat(0.0))
     w, h = p.SHACKLE_BUNDLE
     zc = z_hook() + p.HOOK_T / 2
     L = 26.0
@@ -644,7 +713,7 @@ def shackles_and_webbing(centre=None):
     web_w, web_t = 25.0, 2.0
     a = cq.Workplane("XY").workplane(offset=zc - L / 2 - 45).center(cx, cy).rect(web_w, web_t).extrude(45 + 4)
     b = cq.Workplane("XY").workplane(offset=zc + L / 2 - 4).center(cx, cy).rect(web_w, web_t).extrude(45 + 4)
-    return bundle, a.edges("|Z").fillet(0.8), b.edges("|Z").fillet(0.8)
+    return to_core(bundle), to_core(a.edges("|Z").fillet(0.8)), to_core(b.edges("|Z").fillet(0.8))
 
 
 def sear_follow(pawl_rot, margin=0.3, floor=None):
@@ -692,8 +761,7 @@ def sear_rest(pawl_rot):
 
 def sear_from_plunger(lift):
     """Sear angle for a plunger lifted lift mm from rest (pushing the nub)."""
-    u = (lift - p.SOL_PREGAP) / (p.SEAR_S[0] - p.SOL_X)
-    return math.degrees(math.asin(min(1.0, u))) if u > 0 else 0.0
+    return p.sear_for_lift(lift)
 
 
 def sear_from_lever(lam):
@@ -763,6 +831,7 @@ def build(state="latched", with_cover=False, with_tape=True):
     add("solenoid_frame", frame, steel)
     add("solenoid_coil", coil, (0.15, 0.3, 0.85))
     add("plunger", plunger(0.0), (0.75, 0.76, 0.78))
+    add("sol_spacer", sol_spacer(), (0.8, 0.65, 0.3))
     sw, lever = microswitch()
     add("microswitch", sw, (0.1, 0.1, 0.1))
     add("switch_lever", lever, steel)
@@ -771,7 +840,8 @@ def build(state="latched", with_cover=False, with_tape=True):
     add("tail_roller", tail_roller(phi), (0.75, 0.76, 0.8))
     if with_tape:
         s0 = shackle_seat(0.0)
-        centre = (s0[0] + 14, s0[1] - 30) if released else s0
+        d = p.vec_to_core((14.0, -30.0))   # fallen clear, down and away (hang)
+        centre = (s0[0] + d[0], s0[1] + d[1]) if released else s0
         bundle, web_a, web_b = shackles_and_webbing(centre)
         add("shackles", bundle, (0.35, 0.37, 0.4))
         add("webbing_a", web_a, (0.93, 0.95, 0.97))
@@ -823,6 +893,9 @@ def printable_parts():
         "housing_tub": housing.tub(),
         "housing_front_cover": housing.front_cover(),
         "housing_back_lid": housing.back_lid(),
+        # antenna cap stood dome up for printing
+        "housing_antenna_cap": housing.antenna_cap().translate((0, -housing.el.ANT_YZ[0], -housing.el.ANT_YZ[1]))
+                                                    .rotate((0, 0, 0), (0, 1, 0), -90),
     }
 
 
@@ -839,7 +912,7 @@ def export():
     os.makedirs(OUT, exist_ok=True)
     asm = cq.Assembly(name="scotch_latch")
     for name, shape, rgb, a in build("latched", with_cover=True):
-        asm.add(shape, name=name, color=cq.Color(*rgb, a))
+        asm.add(to_hang(shape), name=name, color=cq.Color(*rgb, a))   # as it hangs
     asm.save(os.path.join(OUT, "scotch_latch_latched.step"))
     for old in ("catch.stl", "base_plate.stl"):
         if os.path.exists(os.path.join(OUT, old)):

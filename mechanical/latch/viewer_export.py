@@ -1,5 +1,7 @@
 """Export the whole Scotch (housing, latch, electronics, tape) as a compact
 mesh pack for the browser viewer: viewer/model.json (meshes base64-packed).
+Meshes and kinematics are in core coordinates; the viewer turns the whole
+model by K.hang about the hook pivot so it hangs.
 
 python3 viewer_export.py [outdir]
 """
@@ -20,7 +22,7 @@ import params as p
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "viewer")
 
 GROUPS = {
-    "Housing": ["tub", "back_lid"],
+    "Housing": ["tub", "back_lid", "antenna_cap"],
     "Front cover": ["front_cover"],
     "Hook and catch": ["hook", "tail_roller", "catch", "pawl", "pawl_front", "coupling_dowel", "microswitch", "switch_lever", "pins",
                        "pawl_spring", "pawl_spring_leg", "hook_spring", "hook_spring_leg", "catch_spring", "catch_spring_leg"],
@@ -28,7 +30,7 @@ GROUPS = {
                           "solenoid_frame", "solenoid_coil", "plunger"],
     "Manual release": ["manual_lever", "trip_pin", "lever_magnet"],
     "Electronics": ["heltec_pcb", "heltec_module", "heltec_oled", "usb_c", "lipo_1500mAh", "cap_1000uF", "boost_driver_board"],
-    "Antenna": ["sma_bulkhead_CAB011", "sma_oring_6x1.5", "sma_nut_washer", "whip_TI.92.2113_915MHz"],
+    "Antenna": ["sma_bulkhead_CAB011", "sma_nut_washer", "antenna_TI.08.C.0111_915MHz"],
     "Shackles and webbing": ["shackles", "webbing_a", "webbing_b"],
     "Inserts": ["inserts"],
 }
@@ -60,7 +62,7 @@ def collect():
     parts += [("pins", hs.pins().val(), (0.62, 0.64, 0.68)), ("inserts", hs.inserts().val(), (0.8, 0.6, 0.25))]
     asa_light = (0.93, 0.93, 0.9)
     parts += [("tub", hs.tub().val(), (0.24, 0.27, 0.32)), ("front_cover", hs.front_cover().val(), asa_light),
-              ("back_lid", hs.back_lid().val(), (0.24, 0.27, 0.32))]
+              ("back_lid", hs.back_lid().val(), (0.24, 0.27, 0.32)), ("antenna_cap", hs.antenna_cap().val(), asa_light)]
     return parts
 
 
@@ -84,16 +86,19 @@ def main():
                rel_rot=p.PAWL_RELEASE_ROT, man_travel=p.MAN_TRAVEL, pawl_tail=p.PAWL_TAIL, pawl_pivot=list(p.pawl_pivot()),
                sear=list(p.SEAR_S), sear_trip=p.sear_trip_rot(), sear_fire=p.sear_max_rot(),
                sol_stop=p.SOL_STOP, sol_pregap=p.SOL_PREGAP, sol_x=p.SOL_X, sear_trip_travel=p.sear_trip_travel(),
+               plunger_curve=[[round(x, 3), round(p.sear_for_lift(x), 2)] for x in [k * p.SOL_STOP / 34 for k in range(35)]],
+               hang=p.HANG,
                rest_curve=[[round(a, 2), round(lm.sear_rest(a), 2)] for a in [0.0, 0.02, 0.1, 0.25, 0.5] + [k * p.PAWL_RELEASE_ROT / 24 for k in range(1, 25)]],
                lever_curve=[[round(l, 2), round(lm.sear_from_lever(l), 2)] for l in [k * p.MAN_TRAVEL / 16 for k in range(17)]],
-               seat=list(anim.S0), far=list(anim.FAR), rise=p.JAW_FLOOR_RISE, slide_off=lm.slide_off(), open_rot=p.catch_open_rot(), size=[round(x, 1) for x in hs.outer_size()])
+               seat=list(anim.S0), far=list(anim.FAR), rise=p.JAW_FLOOR_RISE - p.HANG,   # jaw floor direction, in core coordinates
+               slide_off=lm.slide_off(), open_rot=p.catch_open_rot(), size=[round(x, 1) for x in hs.outer_size()])
     with open(os.path.join(OUT, "model.json"), "w") as f:
         json.dump(dict(parts=meta, kin=kin, bin=data), f)
     print("wrote", OUT, off // 1024, "KB")
     import cadquery as cq
     asm = cq.Assembly(name="scotch_full")
     for name, shape, rgb in collect():
-        asm.add(shape, name=name, color=cq.Color(*rgb, 1.0))
+        asm.add(lm.to_hang(shape), name=name, color=cq.Color(*rgb, 1.0))   # as it hangs
     step = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "scotch_full_assembly.step")
     asm.save(step)
     print("wrote", step)

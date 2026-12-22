@@ -10,10 +10,13 @@ Writes to out/step/:
                                   own, in assembly coordinates, so a part
                                   edited in CAD drops straight back in place.
 
-Coordinates (mm): origin on the catch pivot, +X right, +Y up (the lug is at
-the top, the highline hangs below), +Z out of the front cover. The STEP is
-B-rep: solids with no feature history. For history, edit params.py and run
-this script again (python3 step_export.py).
+Coordinates (mm), as the box hangs: +X right, +Y up (the tab is at the top,
+the highline hangs below), +Z out of the front cover. The hook pivot is at
+(-21, 0) and the catch pivot 21 mm straight above it, at (-21, 21). (The
+Python model works in "core" coordinates, the same turned 90 deg clockwise
+about the hook pivot, with the catch pivot at the origin; see params.py.)
+The STEP is B-rep: solids with no feature history. For history, edit
+params.py and run this script again (python3 step_export.py).
 """
 
 import os
@@ -57,23 +60,24 @@ def latch_parts():
         ("catch_spacer_sleeve", (place(spacer, gap0 + 0.1, lm.SPACER_XY), orange)),
         ("pawl", built["pawl"]),
         ("pawl_front", built["pawl_front"]),
-        ("solenoid_frame", built["solenoid_frame"]),
-        ("solenoid_coil", built["solenoid_coil"]),
-        ("solenoid_plunger", built["plunger"]),
+        ("solenoid_adafruit412_frame", built["solenoid_frame"]),
+        ("solenoid_adafruit412_coil", built["solenoid_coil"]),
+        ("solenoid_adafruit412_armature_and_cap", built["plunger"]),
+        ("solenoid_stroke_spacer", built["sol_spacer"]),
         ("microswitch", built["microswitch"]),
         ("microswitch_lever", built["switch_lever"]),
     ]
     out += [("pawl_coupling_dowel_3x18.5", built["coupling_dowel"]),
             ("sear", built["sear"]), ("sear_roller_bearing_681X_1.5x4x2", built["sear_roller"]), ("sear_roller_pin_1.5x6", built["sear_roller_pin"]),
             ("sear_roller_spacer_2x1.5x1.3", built["sear_roller_spacer"]),
-            ("sear_dowel_3x11", built["sear_dowel"]),
+            ("sear_dowel_2x11", built["sear_dowel"]),
             ("manual_release_lever", built["manual_lever"]), ("manual_trip_pin_3x11", built["trip_pin"])]
     out += [(n, built[n]) for n in ("pawl_spring", "hook_spring", "catch_spring", "sear_spring")]
     return [(n, _solid(s), c) for n, (s, c) in out]
 
 
 def fasteners():
-    by_x = {0.0: "pin_catch_4x36", p.pawl_pivot()[0]: "pin_pawl_3x28_eclip", p.HOOK_PIVOT[0]: "pin_hook_4x28", p.SEAR_S[0]: "pin_sear_3x26"}
+    by_x = {0.0: "pin_catch_4x36", p.pawl_pivot()[0]: "pin_pawl_3x28_eclip", p.HOOK_PIVOT[0]: "pin_hook_4x30", p.SEAR_S[0]: "pin_sear_3x26"}
     out = [(by_x[min(by_x, key=lambda k: abs(k - s.Center().x))], s, STEEL) for s in hs.pins().val().Solids()]
     mx, my = hs.manual_magnet_xy()
     z = hs.ZF + p.COVER_T - p.MAN_POCKET_D - p.MAN_MAG_T
@@ -84,9 +88,16 @@ def fasteners():
 
 
 def groups():
+    """Every part, turned to hang (see the coordinates above)."""
+    g = _groups()
+    return {k: [(n, lm.to_hang(s), c) for n, s, c in v] for k, v in g.items()}
+
+
+def _groups():
     return {
         "housing": [("tub", hs.tub().val(), ASA_DARK), ("front_cover", hs.front_cover().val(), ASA_LIGHT),
-                    ("back_lid", hs.back_lid().val(), ASA_DARK)],
+                    ("back_lid", hs.back_lid().val(), ASA_DARK),
+                    ("antenna_cap", hs.antenna_cap().val(), ASA_LIGHT)],
         "latch": latch_parts(),
         "fasteners": fasteners(),
         "electronics": [(n, s.val(), c) for n, s, c in el.parts()],
@@ -95,8 +106,9 @@ def groups():
 
 
 # Parts you make. Everything else is bought (or is reference geometry).
-MADE = ["tub", "front_cover", "back_lid", "hook", "hook_tail_roller", "catch_plate_rear", "catch_plate_front",
-        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "pawl_front", "sear", "manual_release_lever"]
+MADE = ["tub", "front_cover", "back_lid", "antenna_cap", "hook", "hook_tail_roller", "catch_plate_rear", "catch_plate_front",
+        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "pawl_front", "sear", "manual_release_lever",
+        "solenoid_stroke_spacer"]
 
 
 def main():
