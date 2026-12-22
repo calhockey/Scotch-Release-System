@@ -8,9 +8,4 @@ The board file is now the source of truth: part numbers, via sizes and hole clea
 - Freerouting 1.9.0 does the slow signals; `routed.ses` is its result. `finish.py` imports it, stitches the ground pours and adds labels (`labels.py`) and the stackup.
 - `check.py`: plane gaps, track widths and part-to-pin distances. `run.sh`: the order to run them.
 
-These are safe to rerun, and needed after any board change, in this order. How to run each is at the top of its file.
-
-1. `panel.py`: joins two boards in the panel JLCPCB's Standard assembly needs, `hardware/Receiver/panel`.
-2. `gerbers.py`: the panel's gerbers and drill files, `hardware/Receiver/jlcpcb/gerbers.zip`.
-3. `jlc_match.py`: compares our footprints with JLCPCB's own and writes `jlc-corrections.csv`, the parts it turns or centres differently. Only needed when a part changes.
-4. `jlc.py`: the parts list and placement file for the panel, `bom.csv` and `cpl.csv`.
+After any board change, remake the JLCPCB panel and order files with [`../jlcpcb`](../jlcpcb/README.md).

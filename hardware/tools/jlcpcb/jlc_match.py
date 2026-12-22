@@ -2,13 +2,13 @@
 
 JLCPCB places a part by the rotation and centre in its own library, the one
 EasyEDA uses, and those often differ from KiCad's. This fetches each part's
-JLCPCB footprint, lines its pads up with the pads on our board, and writes the
-parts that need a correction to jlc-corrections.csv for jlc.py to use. The
+JLCPCB footprint, lines its pads up with the pads on our boards, and writes the
+parts that need a correction to jlc-corrections.csv for order_files.py. The
 downloads are kept in jlc-parts beside pads.json; delete that folder to refresh.
 
 Run from the repo root (pads.json comes from inside KiCad 10's Python):
-  python3 hardware/tools/receiver-layout/jlc_match.py pads hardware/Receiver/Receiver.kicad_pcb pads.json
-  python3 hardware/tools/receiver-layout/jlc_match.py match pads.json hardware/tools/receiver-layout/jlc-corrections.csv
+  python3 hardware/tools/jlcpcb/jlc_match.py pads pads.json hardware/Receiver/Receiver.kicad_pcb hardware/Scotch/Scotch.kicad_pcb
+  python3 hardware/tools/jlcpcb/jlc_match.py match pads.json hardware/tools/jlcpcb/jlc-corrections.csv
 """
 import csv
 import json
@@ -32,31 +32,34 @@ def turn(points, degrees):
     return [(n, x * c + y * s, y * c - x * s) for n, x, y in points]
 
 
-def dump_pads(pcb, out):
+def dump_pads(out, *pcbs):
     import pcbnew
-    board = pcbnew.LoadBoard(pcb)
     parts = {}
-    for fp in board.GetFootprints():
-        if fp.IsDNP() or not fp.HasField("LCSC") or not fp.GetFieldText("LCSC"):
-            continue
-        at = fp.GetPosition()
-        pads = [(p.GetNumber(), pcbnew.ToMM(p.GetPosition().x - at.x), pcbnew.ToMM(p.GetPosition().y - at.y)) for p in fp.Pads() if p.GetNumber()]
-        parts.setdefault(fp.GetFieldText("LCSC"), {
-            "ref": fp.GetReference(),
-            "footprint": str(fp.GetFPID().GetLibItemName()),
-            "pads": turn(pads, -fp.GetOrientationDegrees()),
-        })
+    for pcb in pcbs:
+        for fp in pcbnew.LoadBoard(pcb).GetFootprints():
+            if fp.IsDNP() or not fp.HasField("LCSC") or not fp.GetFieldText("LCSC"):
+                continue
+            at = fp.GetPosition()
+            pads = [(p.GetNumber(), pcbnew.ToMM(p.GetPosition().x - at.x), pcbnew.ToMM(p.GetPosition().y - at.y)) for p in fp.Pads() if p.GetNumber()]
+            part = {
+                "ref": fp.GetReference(),
+                "footprint": str(fp.GetFPID().GetLibItemName()),
+                "pads": turn(pads, -fp.GetOrientationDegrees()),
+            }
+            known = parts.setdefault(fp.GetFieldText("LCSC"), part)
+            if known["footprint"] != part["footprint"]:
+                sys.exit(f"{part['ref']} in {pcb}: the same JLCPCB part has two different footprints")
     json.dump(parts, open(out, "w"))
 
 
 def jlc_part(code, cache):
     file = cache / f"{code}.json"
     if not file.exists():
-        time.sleep(1)  # the site refuses requests that come too fast
+        time.sleep(2)  # the site refuses requests that come too fast
         request = urllib.request.Request(API.format(code), headers={"User-Agent": "jlc-match/1.0"})
         with urllib.request.urlopen(request, timeout=30) as r:
             file.write_bytes(r.read())
-    return json.loads(file.read_text())["result"]
+    return json.loads(file.read_text()).get("result")
 
 
 def jlc_pads(part, code, polarised):
@@ -104,8 +107,12 @@ def match(pads, out):
     cache = Path(pads).with_name("jlc-parts")
     cache.mkdir(exist_ok=True)
     for code, part in sorted(json.load(open(pads)).items(), key=lambda p: p[1]["ref"]):
+        theirs = jlc_part(code, cache)
+        if not theirs:
+            print(f"{part['ref']} ({code}): JLCPCB has no drawing of this part, so check it in their preview")
+            continue
         polarised = part["footprint"].startswith(("LED_", "D_"))
-        error, rotation, dx, dy = fit(part["pads"], jlc_pads(jlc_part(code, cache), code, polarised))
+        error, rotation, dx, dy = fit(part["pads"], jlc_pads(theirs, code, polarised))
         if error > CLOSE:
             sys.exit(f"{part['ref']} ({code}): the pads don't line up, {error:.2f} mm out")
         right, down = (round(-d, 2) + 0.0 if math.hypot(dx, dy) >= SHIFT else 0.0 for d in (dx, dy))
@@ -119,4 +126,4 @@ def match(pads, out):
 
 
 if __name__ == "__main__":
-    {"pads": dump_pads, "match": match}[sys.argv[1]](*sys.argv[2:4])
+    {"pads": dump_pads, "match": match}[sys.argv[1]](*sys.argv[2:])

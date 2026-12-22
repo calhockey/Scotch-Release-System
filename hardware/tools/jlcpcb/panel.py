@@ -1,7 +1,8 @@
-"""Join two receiver boards in the panel JLCPCB's Standard assembly needs.
+"""Join two boards in the panel JLCPCB's Standard assembly needs.
 
-Run inside KiCad 10's Python:
-  python3 panel.py hardware/Receiver/Receiver.kicad_pcb hardware/Receiver/panel/Receiver-panel.kicad_pcb
+order_files.py runs this. On its own, inside KiCad 10's Python from the repo root:
+  python3 hardware/tools/jlcpcb/panel.py Receiver
+  python3 hardware/tools/jlcpcb/panel.py Scotch
 
 The panel is generated: change the board, then run this again. JLCPCB's rules
 it follows: at least 70 x 70 mm, rails at least 5 mm wide with 3 fiducials
@@ -15,10 +16,16 @@ from pathlib import Path
 
 import pcbnew
 
+# Tab centres along each board's top and bottom edge. They stay clear of ceramic
+# capacitors, mounting holes and parts that hang over the edge.
+BOARDS = {
+    "Receiver": {"title": "SCOTCH RECEIVER v0.2", "side_by_side": False, "top": (114.0, 147.5), "bottom": (114.0, 147.5)},
+    "Scotch": {"title": "SCOTCH TRANSMITTER v0.1", "side_by_side": True, "top": (108.5, 143.5), "bottom": (112.5, 127.0)},
+}
+
 GAP = 2.0              # between boards and rails, cut with a 2 mm router bit
 RAIL = 7.0             # rail height
-WIDTH = 75.0           # panel width; the board is 69
-TABS = (114.0, 147.5)  # tab centres: at the plugs along one edge, clear of ceramic capacitors on the other
+MARGIN = 3.0           # the rails reach this far past the boards at each end
 TAB = 5.0              # tab width at its narrowest; the round slot ends widen it to 7 at the boards
 HOLE, PITCH, HOLES = 0.6, 1.0, 7
 FIDUCIAL_IN = 4.4      # fiducial centre to the panel's outer edge
@@ -63,8 +70,8 @@ def straight_edges(board):
     return flat
 
 
-def copy_board(board, dy):
-    """Add a second copy of everything on the board, dy lower, on its own nets."""
+def copy_board(board, dx, dy):
+    """Add a second copy of everything on the board, dx right and dy down, on its own nets."""
     nets = {}
     for name, net in list(board.GetNetsByName().items()):
         if str(name):
@@ -75,7 +82,7 @@ def copy_board(board, dy):
     for item in items:
         grouped = isinstance(item, (pcbnew.FOOTPRINT, pcbnew.ZONE))  # these two want a "keep in group" argument
         twin = (item.Duplicate(False) if grouped else item.Duplicate()).Cast()
-        twin.Move(at(0, dy))
+        twin.Move(at(dx, dy))
         board.Add(twin)
         targets = twin.Pads() if isinstance(twin, pcbnew.FOOTPRINT) else [twin]
         for t in targets:
@@ -83,20 +90,20 @@ def copy_board(board, dy):
                 t.SetNet(nets[t.GetNetCode()])
 
 
-def gap(cut, y0, y1, upper, lower):
+def slot(cut, y0, y1, upper, lower, tabs):
     """Cut the slot between y0 and y1, leaving the tabs. upper and lower are the x ranges of its two sides."""
     r = (y1 - y0) / 2
-    mid = (y0 + y1) / 2
     half = TAB / 2 + r
-    left, right = TABS[0] - half, TABS[-1] + half
-    for y, (x0, x1) in ((y0, upper), (y1, lower)):
-        cut.line((x0, y), (left, y))
-        cut.line((right, y), (x1, y))
-        for a, b in zip(TABS, TABS[1:]):
-            cut.line((a + half, y), (b - half, y))
-    for x in TABS:
-        cut.arc((x - half, y0), (x - half + r, mid), (x - half, y1))
-        cut.arc((x + half, y0), (x + half - r, mid), (x + half, y1))
+    for y, sides in ((y0, upper), (y1, lower)):
+        for x0, x1 in sides:
+            x = x0
+            for tab in sorted(t for t in tabs if x0 < t < x1):
+                cut.line((x, y), (tab - half, y))
+                x = tab + half
+            cut.line((x, y), (x1, y))
+    for tab in tabs:
+        cut.arc((tab - half, y0), (tab - half + r, y0 + r), (tab - half, y1))
+        cut.arc((tab + half, y0), (tab + half - r, y0 + r), (tab + half, y1))
 
 
 def holes(board, ref, x, y, size, count=1):
@@ -133,8 +140,10 @@ def text(board, words, x, y):
     board.Add(t)
 
 
-def main(source, target):
-    source, target = Path(source), Path(target)
+def main(name):
+    shape = BOARDS[name]
+    folder = Path("hardware") / name
+    source, target = folder / f"{name}.kicad_pcb", folder / "panel" / f"{name}-panel.kicad_pcb"
     target.parent.mkdir(exist_ok=True)
 
     # The second board's nets need the same net classes, or its planes would fill differently.
@@ -153,38 +162,47 @@ def main(source, target):
     board = pcbnew.LoadBoard(str(target))
     (top, tx0, tx1, y0), (bottom, bx0, bx1, y1) = straight_edges(board)
     box = board.GetBoardEdgesBoundingBox()
-    centre = pcbnew.ToMM(box.GetCenter().x)
+    left, right = (round(pcbnew.ToMM(v), 2) for v in (box.GetCenter().x - box.GetWidth() / 2, box.GetCenter().x + box.GetWidth() / 2))
+    left, right = left + 0.05, right - 0.05  # the box includes the width of the edge line
     board.Remove(top); board.Remove(bottom)
-    step = y1 - y0 + GAP
-    copy_board(board, step)
+    dx, dy = (right - left + GAP, 0) if shape["side_by_side"] else (0, y1 - y0 + GAP)
+    copy_board(board, dx, dy)
 
     cut = Cutter(board)
-    x0, x1 = centre - WIDTH / 2, centre + WIDTH / 2
-    head, foot = y0 - GAP - RAIL, y1 + step + GAP + RAIL
-    gap(cut, y0 - GAP, y0, (x0, x1), (tx0, tx1))
-    gap(cut, y1, y1 + GAP, (bx0, bx1), (tx0, tx1))
-    gap(cut, y1 + step, y1 + step + GAP, (bx0, bx1), (x0, x1))
+    x0, x1 = left - MARGIN, right + dx + MARGIN
+    head, foot = y0 - GAP - RAIL, y1 + dy + GAP + RAIL
+    copies = (0, dx) if dx else (0,)
+    top_edges, bottom_edges = ([(a + d, b + d) for d in copies] for a, b in ((tx0, tx1), (bx0, bx1)))
+    top_tabs, bottom_tabs = ([t + d for d in copies for t in shape[side]] for side in ("top", "bottom"))
+    slot(cut, y0 - GAP, y0, [(x0, x1)], top_edges, top_tabs)
+    if dy:
+        assert top_tabs == bottom_tabs, "stacked boards share their tabs"
+        slot(cut, y1, y1 + GAP, bottom_edges, top_edges, top_tabs)
+    slot(cut, y1 + dy, y1 + dy + GAP, bottom_edges, [(x0, x1)], bottom_tabs)
     for far, near in ((head, y0 - GAP), (foot, foot - RAIL)):
         cut.line((x0, far), (x1, far)); cut.line((x0, far), (x0, near)); cut.line((x1, far), (x1, near))
 
     # Break holes sit on each board's edge, so a tab snaps off almost flush.
-    rows = [y0, y1, y0 + step, y1 + step]
-    for i, y in enumerate(rows):
-        for j, x in enumerate(TABS):
-            holes(board, f"MB{i * len(TABS) + j + 1}", x, y, HOLE, HOLES)
+    rows = [(y0, top_tabs), (y1, bottom_tabs)]
+    if dy:
+        rows += [(y0 + dy, top_tabs), (y1 + dy, bottom_tabs)]
+    spots = [(x, y) for y, tabs in rows for x in tabs]
+    for i, (x, y) in enumerate(spots):
+        holes(board, f"MB{i + 1}", x, y, HOLE, HOLES)
 
     for i, (x, y) in enumerate(((x0 + 6, head + FIDUCIAL_IN), (x1 - 6, head + FIDUCIAL_IN), (x0 + 10, foot - FIDUCIAL_IN))):
         fiducial(board, f"FID{i + 1}", x, y)
     for i, (x, y) in enumerate(((x0 + 12, head + RAIL / 2), (x1 - 12, head + RAIL / 2), (x0 + 16, foot - RAIL / 2))):
         holes(board, f"TH{i + 1}", x, y, 2.0)
-    text(board, "SCOTCH RECEIVER v0.2  PANEL OF 2", centre, head + RAIL / 2)
-    text(board, "JLCJLCJLCJLC", centre, foot - RAIL / 2)
+    text(board, f"{shape['title']}  PANEL OF 2", (x0 + x1) / 2, head + RAIL / 2)
+    text(board, "JLCJLCJLCJLC", (x0 + x1) / 2, foot - RAIL / 2)
 
     board.BuildConnectivity()
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(str(target))
-    print(f"panel {x1 - x0:g} x {foot - head:g} mm, boards {step:g} mm apart")
+    print(f"{target}: {x1 - x0:g} x {foot - head:g} mm")
+    return target
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(sys.argv[1])

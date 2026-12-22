@@ -80,6 +80,17 @@ Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) sta
 - Cell: 803450 3.7 V 1500 mAh LiPo with its own protection PCB (Cal confirmed), so no protection IC on the board. Standard 4.2 V chemistry matches the MCP73831-2 (4.20 V); the cell's protection trips above that (about 4.25-4.3 V).
 - USB detect added: VBUS - R30 100 k - USB_DET (IO5) - R31 150 k - GND. 4.5-5.5 V VBUS gives 2.7-3.3 V, above the ESP32 VIH of 0.75 x VDD. Testable with a multimeter: about 3.0 V at R31 with USB in, 0 V without. Adds 20 uA load on VBUS only.
 
+## JLCPCB parts and order files (2026-12-22)
+Where this differs from anything above, this section is current. How to order: [`README.md`](README.md#ordering-from-jlcpcb-2026-12-22).
+- **Parts:** every fitted part has an `LCSC` field and was in stock at JLCPCB on 2026-12-22. Wherever both boards use the same part, this one now uses the receiver's choice: UNI-ROYAL resistors, Samsung/Yageo/Fenghua capacitors, AO3401A for Q1 and Q3, Nexperia BAV99, Kento red LEDs, USB4105-GF-A-120.
+- **Only on this board:** C20/C22 Samsung CL21B105KBFNNNE (1 uF 50 V X7R), C23/C24 CL21A475KAQNNNE (4.7 uF 25 V), and L2 APV ANR3015T470M (47 uH, 440 mA; the NR3015T470M it replaces is 320 mA and out of stock).
+- **Battery cutoff:** R4 and R23 are 510k, so 3V3 stays 3.30 V and the cutoff is 2.96 V, back on at 3.26 V.
+- **Buttons:** SW1/SW2 are Panasonic EVQPE104K, the same flat push button as before but in stock, 0.7 mm lower (4.3 mm) and lighter to press (1.0 N). Their pads now match Panasonic's drawing (EVQPN datasheet p2): 7.4 mm over the outside, where they were 7.0 mm and the legs can reach 7.2 mm.
+- **J4** (spare GPIO header) is marked "do not populate". Solder one in if you need it.
+- **Holes:** every via and thermal hole is now drilled 0.3 mm (20 were 0.2 mm), JLCPCB's standard size. J6 pads are 1.12 mm wide to keep the ring round its holes.
+- **Stackup:** JLC04161H-7628 is now in the board file. `Scotch.kicad_dru` has the receiver's hole clearances: 0.2 mm from unplated holes, 0.3 mm from plated part holes.
+- Nothing else moved. DRC: 0 errors, 0 unconnected. ERC: 0 errors. The board matches the schematic apart from the four mounting holes.
+
 ## Still to do
 - After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29, TP1-TP3, R30/R31 (USB detect), TP4-TP11, R32/R33 and C26.
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).

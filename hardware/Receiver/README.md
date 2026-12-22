@@ -169,7 +169,7 @@ Standard only takes boards of 70 x 70 mm and up, so two receivers are joined in 
 [`panel/Receiver-panel.kicad_pcb`](panel/Receiver-panel.kicad_pcb). Rails run along the top and bottom, with three alignment marks and three
 tooling holes. Each board hangs on tabs drilled with 0.6 mm holes, two along its top edge and two along its bottom edge.
 
-The panel is generated: change `Receiver.kicad_pcb`, then rerun the scripts in [`hardware/tools/receiver-layout`](../tools/receiver-layout).
+The panel is generated: change `Receiver.kicad_pcb`, then rerun [`hardware/tools/jlcpcb`](../tools/jlcpcb/README.md).
 KiCad's checks give 0 errors and 0 unconnected on it, and each board's copper is the same as the single board's apart from a trim round the break holes.
 
 **On JLCPCB's order form:**
@@ -191,7 +191,7 @@ Parts and assembly come to about US$230 for four receivers or US$313 for ten, wi
 US$25.56 setup, US$8.21 stencil, US$16.42 fixtures and US$1.53 per different part.
 
 **Rotations.** JLCPCB turns each part by its own library drawing, and 13 of ours are drawn differently in KiCad, so `cpl.csv` is corrected
-(`jlc-corrections.csv` in the tools folder). In JLCPCB's preview, still check pin 1 on U1 to U7, D5, Q1 to Q3 and the three plugs, and the
+([`jlc-corrections.csv`](../tools/jlcpcb/jlc-corrections.csv)). In JLCPCB's preview, still check pin 1 on U1 to U7, D5, Q1 to Q3 and the three plugs, and the
 polarity of D1 to D4, D6, D7 and C19.
 
 **Snapping the boards apart.** Bend each tab a little at a time with the parts facing you, holding the board right beside the tab, and file the stubs flush so
