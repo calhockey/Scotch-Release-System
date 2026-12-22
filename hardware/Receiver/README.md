@@ -158,8 +158,9 @@ Boost, charger and E22 distances are pad edge to pad edge. Scripts: `hardware/to
 
 ## Ordering from JLCPCB (parts reviewed 2026-12-22)
 
-Costs and the reason for each part are in the [parts review](https://claude.ai/artifact/EAYFUrN1HQYfMaqZj57ofM): about US$147 for
-five boards on the Economic service, US$232 on Standard (parts and assembly, without bare boards, shipping or GST).
+Costs and the reason for each part are in the [parts review](https://claude.ai/artifact/EAYFUrN1HQYfMaqZj57ofM): JLCPCB fits every part,
+the ESP32 and plugs included, on the Standard service (decided 2026-12-22). That is about US$244 for five boards or US$313 for ten, for parts
+and assembly without bare boards, shipping or GST. Use the `all` files. **Still to draw:** the panel Standard needs, once the solenoid is settled.
 
 The small parts were changed to ones JLCPCB stocks as Basic or Preferred, with the same footprints and no copper changes. Before
 that, 50 of the 51 different parts were "Extended" (US$3.07 each on the Economic service), four were out of stock and two nearly were.
@@ -171,7 +172,7 @@ that, 50 of the 51 different parts were "Extended" (US$3.07 each on the Economic
 | Fixed fees | US$8.18 setup, US$1.53 stencil, US$3.07 per Extended part | US$25.56, US$8.21, US$1.53 per part of any kind, US$16.42 fixtures |
 | Files in [`jlcpcb`](jlcpcb) | `gerbers-`, `bom-` and `cpl-economic` | `gerbers-`, `bom-` and `cpl-all` |
 
-`economic` leaves out U1 and the sockets J3, J5 and J6 for hand soldering, and prints no solder paste on U1's pads, so the module
+The `economic` files are the fallback. They leave out U1 and the sockets J3, J5 and J6 for hand soldering, and print no solder paste on U1's pads, so the module
 sits flat. Espressif says soldering the ESP32's centre pad "is not a must": it only carries heat, and here the chip runs cool because
 Wi-Fi is off. The tight part is access. About 20 small parts sit 0.9 mm from U1's pads, so the iron needs a tip of 1 mm or less.
 
