@@ -21,9 +21,9 @@ Sheet is now A3. ERC: see the latest run in PR 9.
 - TPS63802 buck-boost 3V3 from V_SYS; MCP73831 charger; load-sharing power path.
 - Power path fix (2026-12-21 review): Q1 DMG2305UX was drawn with S on V_BATT and D on V_SYS, so with USB in, V_SYS (~4.7 V) charged the cell through the body diode and bypassed the MCP73831. Now S = V_SYS, D = V_BATT, G = VBUS (symbol mirrored top to bottom). Pinout 1 = G, 2 = S, 3 = D per Diodes DMG2305UX datasheet.
 - Battery connector J5 (added 2026-12-21, was missing): JST-PH 2-pin B2B-PH-K, pin 1 = V_BATT, pin 2 = GND. 1S LiPo with its own protection PCB; there is no reverse-polarity protection, so check the lead order.
-- Power switch (Cal chose 2026-12-21: sealed panel switch, replaces the on-board PCM12 SW3): J6 JST-ZH 2-pin (B2B-ZR, deliberately not PH so it can't be swapped with the J5 battery lead) to a sealed SPST toggle/rocker in the housing. V_SYS -> R24 1M -> J6.1; J6.2 -> net PWR_SW -> R25 1k -> PWR_EN (TPS63802 EN); R23 499k pull-down and C25 10 nF at EN (low-battery cutoff 3.0 V off / 3.3 V on). Closed = on (about 2.5 uA through the divider), open = off (about 2-4 uA from the cell: battery divider plus MCP73831 leakage). R24 limits current if the harness shorts; R25 + C25 per Hayes Fig 5.6 p33. USB charging works when off.
+- Power switch (Cal chose 2026-12-21: sealed panel switch, replaces the on-board PCM12 SW3): J6 JST-ZH 2-pin (B2B-ZR, deliberately not PH so it can't be swapped with the J5 battery lead) to a sealed SPST toggle/rocker in the housing. V_SYS -> R24 1M -> J6.1; J6.2 -> net PWR_SW -> R25 1k -> PWR_EN (TPS63802 EN); R23 499k pull-down and C25 220 nF at EN (low-battery cutoff 3.0 V off / 3.3 V on). Closed = on (about 2.5 uA through the divider), open = off (about 2-4 uA from the cell: battery divider plus MCP73831 leakage). R24 limits current if the harness shorts; R25 + C25 per Hayes Fig 5.6 p33. USB charging works when off.
 - BATT_ADC on IO1: R12/R13 1M 1% divider from V_BATT, C12 100 nF.
-- Status LEDs: IO38 -> 680R -> red APT1608SURCK, IO21 -> 680R -> green APT1608SGC, about 2 mA (Hayes Fig 6.16, eq 6.2 p45).
+- Status LEDs: IO38 -> 150R -> red APT1608SURCK, IO21 -> 150R -> green APT1608CGCK, about 8-9 mA so they show in daylight (Hayes Fig 6.16, eq 6.2 p45).
 - ARM (IO4) / FIRE (IO6): J3 JST-PH 3-pin (ARM_SW, FIRE_SW, GND). Each input has a 10k pull-up, BAV99 clamp to the rails at the connector, 1k series and 10 nF at the pin (Hayes Ch 5 Fig 5.6, p33).
 - E-paper J1 (GDEM0154D67WT, Jushuo AFC07-S24FCA-00 FPC): CS IO15 (R20 10k pull-up), DC IO16, RST IO17, BUSY IO18, BS1 to GND (4-wire SPI), VCI/VDDIO on 3V3. Caps C15-C21 1uF/25V per Good Display spec section 9.
 - E-paper boost per Good Display spec section 9: L2 47 uH (NR3015), Q2 Si1308EDL, R21 1M gate pull-down, R22 2.2R sense, D7 to PREVGH (C22 1uF), C24 4.7uF pump with D8/D9 to PREVGL, C23 4.7uF input. Pinouts checked: Si1308EDL 1=G 2=S 3=D (Vishay p1), BAV99 1=A 2=K 3=common (onsemi), USBLC6 (ST).
@@ -62,8 +62,8 @@ Added:
 - TP1 UART0_TX, TP2 UART0_RX, TP3 GND test pads (Espressif Fig 9-1 brings UART0 out for download/recovery).
 Checked, no change needed:
 - Ch1 reset/power: EN 10k / 1 uF matches Espressif's recommendation; IO0 pull-up, IO3/IO45/IO46 floating as allowed (IO45 must not be pulled high on N8).
-- Ch4 p28 / Ch5: no input driven above 3.3 V; ARM/FIRE get 1k + BAV99 clamp + 10 nF (Fig 5.6 p33); J6 switch line 1k + 10 nF with 1M feed; USB has USBLC6. E22 and e-paper share the 3V3 rail with the ESP32, so no back-powering through I/O (Ch5 exercises).
-- Ch6 eq 6.2: LEDs about 2 mA at 680R; charge LED about 6 mA from VBUS (MCP73831 STAT sinks 25 mA max).
+- Ch4 p28 / Ch5: no input driven above 3.3 V; ARM/FIRE get 1k + BAV99 clamp + 10 nF (Fig 5.6 p33); J6 switch line 1k + 220 nF with 1M feed; USB has USBLC6. E22 and e-paper share the 3V3 rail with the ESP32, so no back-powering through I/O (Ch5 exercises).
+- Ch6 eq 6.2: LEDs about 8-9 mA at 150R (changed from 680R on 2026-12-22); charge LED about 6 mA from VBUS (MCP73831 STAT sinks 25 mA max).
 - Ch10/11: 100 nF + bulk at every IC (U1 C2/C3, U2 C9/C8, U3 C4/C5 per TI, U4 C7/C6, e-paper per Good Display section 9). VBUS hot-plug capacitance about 10 uF effective (C7 + C4 through D2), at the USB limit; no ferrite bead needed.
 - Ch12/13/17: layout items (ground plane under E22, short USB pair, no slots) are in the layout reminders.
 - Good Display section 9: every booster part matches; TSCL/TSDA/VPP left open as in the reference circuit and SSD1681 pin table.
@@ -126,4 +126,4 @@ Accepted, with reasons:
 - **Layer changes on fast nets (Ch 13 §11 p111):** SPI and USB_D+ change layers 2-3 times. B.Cu references In2 (3V3), so the return current crosses through decoupling caps rather than a return via. That's fine at SPI's 10 MHz with 33R source termination (Ch 16 p139) and at 12 Mbps full-speed USB.
 - **ARM_SW / EPD_CS run 8 mm together:** ARM_SW is filtered by R17 1k + C13 10 nF (10 us) before the MCU, so ns-long crosstalk pulses can't trip it.
 - **C13/C14 sit 9 mm from the ESP32 pins** because the left strip is full. They still filter; moving them is a nice-to-have.
-- **Stackup:** 4-layer sig/GND/3V3/sig matches Hayes Table 13.2 p109 (each signal layer next to a plane, and the 3V3/GND pair gives interplane decoupling, Rule 2).
+- **Stackup:** 4-layer sig/GND/3V3/sig matches Hayes Table 13.2 p109 (each signal layer next to a plane). The 3V3/GND pair is about 1 mm apart, so it gives no useful interplane decoupling (corrected 2026-12-22): the capacitors do that job.
