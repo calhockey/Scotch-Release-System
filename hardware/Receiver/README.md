@@ -151,7 +151,10 @@ so x = 136 - x_latch and y = 124.5 - y_latch.
   4-9 mm in front of it, so Bluetooth/Wi-Fi range from the receiver will be poor. The design doesn't use them there.
 - **E22:** C9 is 0.4 mm and C8 4.7 mm from supply pin 9. No tracks under the module's body on either outer layer; a
   keep-out area on the back enforces it. The two LED lines cross behind its top pad row, below the GND plane. The
-  U.FL socket is about 45 mm from the SMA in the v7 box (at the ESP32 end, x_latch 31 to 36), and the CAB.011 cable is 95 mm.
+  U.FL socket is about 40 mm from where the antenna cable comes up at the USB end, and the 95 mm CAB.011 reaches with about 25 mm spare.
+- **LoRa antenna (TI.08.C.0111, inside the box since 2026-12-22):** it runs along the board's bottom edge, 13.5 mm out from it and about 8 mm
+  above it. The pours stay as they are: pulling them back a few millimetres would barely change that distance, and it would cut into the ground
+  under the charger, the coil driver and the plugs. Keep the battery, solenoid and switch leads short and out of the antenna's strip.
 - 52 part references are hidden because there was no room for them; they are still on F.Fab.
 
 Boost, charger and E22 distances are pad edge to pad edge. Scripts: `hardware/tools/receiver-layout/`.
@@ -214,7 +217,8 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 3. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage
    can raise it by 0.2 V; if so, lower R24 and R23 together.
 4. **First power-up:** unplug USB with a cell near 3.5 V and check that the board doesn't reset.
-5. **Radio:** compare signal strength and lost packets with `SOL_ARM` on and off at the same distance.
+5. **Radio:** compare signal strength and lost packets with `SOL_ARM` on and off at the same distance, in the closed box. While the
+   board is sending, also check that the latch reading doesn't flicker: the antenna is beside J3's wires.
 6. **Latch switch:** check that `s` on the serial console follows the switch. The D2F-01L is rated for at least 1 mA at
    5 V, and this is 1 mA at 3.3 V.
 
