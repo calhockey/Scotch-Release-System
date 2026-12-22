@@ -21,12 +21,13 @@ two separate projects), with these changes:
 - `USB_DET` moved from IO5 to IO2 (still an RTC pin, so USB-in can still wake the chip).
 - Spare header J4: IO2 replaced by IO15.
 - Library is a copy of `../Scotch/lib` (so `${KIPRJMOD}/lib/3d` model paths work). Keep the two in step.
-- Datasheets stay in [`../Scotch/reference`](../Scotch/reference/README.md); the three new ones are there too.
+- Datasheets stay in [`../Scotch/reference`](../Scotch/reference/README.md): one for every part on this board, plus the solenoid,
+  latch switch, antenna and cable.
 
 The board is laid out (v0.2, 2026-12-22), see [Layout](#layout-v02-2026-12-22). The full schematic and PCB
 review is in [`../reviews`](../reviews/receiver-schematic-and-pcb-review-2026-12-22.pdf). Its fixes are in v0.2;
 [what is left](#before-ordering-and-at-bring-up) is listed at the end. Every part has an `LCSC` field for JLCPCB
-assembly; check stock when ordering.
+assembly, see [Ordering from JLCPCB](#ordering-from-jlcpcb-parts-reviewed-2026-12-22).
 
 ## Pin map changes from the transmitter
 
@@ -49,7 +50,7 @@ doesn't reset the board on a low cell; LEDs at 8-9 mA (R14/R15 150R) with a brig
 
 ```
 V_SYS -> U6 TPS22917 (soft start) -> BOOST_IN -> U7 TPS61040 + L2 10 uH + D7 -> V_CAP 19.7 V
-V_CAP -> C18 1 uF + C19 1000 uF -> J3.1 coil J3.2 -> Q2 DMN3404L -> GND, D6 flyback across the coil
+V_CAP -> C18 1 uF + C19 1000 uF -> J3.1 coil J3.2 -> Q2 AO3400A -> GND, D6 flyback across the coil
 ```
 
 | Part | Value | Why |
@@ -58,18 +59,18 @@ V_CAP -> C18 1 uF + C19 1000 uF -> J3.1 coil J3.2 -> Q2 DMN3404L -> GND, D6 flyb
 | U7 TPS61040DBVR | EN tied to VIN | Runs whenever U6 is on. TI Fig 7-1 values |
 | R19 / R20 | 1.5M / 100k | VOUT = 1.233 x (1 + 15) = 19.7 V (eq 5; TI: R2 <= 200k, R1 <= 2.2M) |
 | C17 | 22 pF | Feed-forward across R19, as Fig 7-1 |
-| L2 | NR3015T100M 10 uH | 710 mA rating > 450 mA max switch limit. Same footprint as the transmitter's e-paper inductor |
-| D7 | MBR0530 | TI's own pick, 30 V 0.5 A |
-| C16 / C18 | 4.7 uF / 1 uF 35 V 1206 (GMK316B7105KLHT) | TI CIN and COUT (Table 7-3) |
-| C19 | 1000 uF 25 V Panasonic EEE-FT1E102UP, 10 x 10.2 mm, 60 mOhm | 0.19 J store, as in the latch README drive table. KiCad CP_Elec_10x10 footprint; check against Panasonic size G at layout |
-| Q2 | DMN3404L-7 | 30 V; 82 mOhm max at VGS 3 V (DS31787), so 3.3 V gate drive is fine to 2 A |
+| L2 | ANR3015T100M 10 uH (APV) | Saturates at 730 mA or more, above the 450 mA max switch limit. Same 3 x 3 mm footprint as the Taiyo Yuden NR3015T100M it replaces (none in stock at JLCPCB) |
+| D7 | B5819W | 40 V 1 A Schottky, SOD-123. TI's own pick is the MBR0530 (30 V 0.5 A) |
+| C16 / C18 | 4.7 uF / 1 uF 50 V X7R 1206 (CL31B105KBHNNNE) | TI CIN and COUT (Table 7-3) |
+| C19 | 1000 uF 25 V Panasonic EEE-FT1E102UP, 10 x 10.2 mm, 60 mOhm | 0.19 J store, as in the latch README drive table. KiCad CP_Elec_10x10 footprint, checked against Panasonic's size G drawing: the leads reach 2.3 to 5.8 mm from centre, the pads 2.0 to 6.0 mm |
+| Q2 | AO3400A | 30 V; 48 mOhm max at VGS 2.5 V, so 3.3 V gate drive is fine to 2 A |
 | R33 / R34 | 100 R / 100k | Gate resistor; pull-down holds Q2 off through boot |
 | D6 | STPS1H100A | Flyback, same part as D2 |
 | R21 / R22 / C20 | 1M / 100k / 10 nF | `CAP_ADC` = V_CAP / 11: 19.7 V reads 1.79 V. |
 | R36 | 10k | Bleeds C19 after disarm: 19.7 V to under 5 V in about 14 s and under 1 V in about 30 s (tau about 10 s). Costs 2 mA / 39 mW, only while armed. Without it C19 only drained through R19-R22 (tau about 11 min) |
 | TP12 | V_CAP | Multimeter check: about 19.7 V when armed, under 1 V about 30 s after disarm |
 
-Peak current into the 12 V 40 Ohm JF-0530B is about 0.5 A. Q2, D6 and the JST-PH contacts
+Peak current into the 12 V 40 Ohm solenoid (Adafruit 412) is about 0.5 A. Q2, D6 and the JST-PH contacts
 (2 A) also cover a larger coil down to about 10 Ohm at 20 V.
 
 **Firmware:** build `receiver_board` (see the [main README](../../README.md#custom-receiver-board-how-it-arms)). It has
@@ -92,10 +93,16 @@ Both GPIOs have pull-downs, so nothing moves during reset.
 
 ## Is the solenoid strong enough?
 
-By calculation, yes, with the sear-stage latch (chosen 2026-12-21, `mechanical/latch`): the sear needs
-1.7 to 2.0 N at a 1.4 mm gap with 300 N on the line, and the JF-0530B gives about 5.6 N there on the
-19.7 V dump. **Measure it on the bench before ordering:** it must be at least 2 N. The earlier
-direct-drive pawl needed about 10.6 N and would not have worked with this solenoid.
+By calculation, yes, but with less margin than first thought. The sear-stage latch (`mechanical/latch`)
+needs 1.7 to 2.0 N at a 1.4 mm gap with 300 N on the line. The Adafruit 412 is a Chaocheng TAU0730TM-14, and its
+[datasheet](../Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_datasheet.pdf) gives about 0.5 N at **4 mm** and at least
+5 N closed, at 12 V. The shop listing had led us to put the 0.5 N at 5.5 mm. The same curve through the datasheet's two points
+gives 1.6 N at 1.4 mm on 12 V and about **4.4 N** on the 19.7 V dump (it was 5.6 N), so 2.2 to 2.6 times what the sear needs.
+**Measure it on the bench before ordering:** it must be at least 2 N.
+
+The [drawing](../Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf) also shows a 29.7 x 17 x 14 mm frame, 51.9 mm long over the
+plunger. The latch model draws a 20 x 13 x 11 mm frame, so this solenoid does not fit the box as modelled. The datasheet rates
+it for -5 to 60 C, half-time duty and 50,000 cycles.
 
 ## Layout, v0.2 (2026-12-22)
 
@@ -125,8 +132,9 @@ so x = 136 - x_latch and y = 124.5 - y_latch.
 - **Bond C19 to the board with neutral-cure silicone** at assembly. It is a 10 mm can on two solder pads, in a unit
   that gets dropped. The note is on the F.Fab layer.
 - D3 (red) and D4 (green) sit side by side, 3 mm apart, beside C19, for one light pipe to the back lid.
-- **Leave SW1 (RST) unfitted.** The front had room for one button. The EVQPNF05M is 5.0 mm tall and the gap behind
-  the board is 2.5 mm. Its pads and TP9 still reset the chip, and so does the power switch.
+- **Neither button is fitted.** SW1 (RST) is 5.0 mm tall and the gap behind the board is 2.5 mm. SW2 (BOOT) is out of stock at
+  JLCPCB, and flashing over USB does not need it. TP9 to GND resets the chip, and so does the power switch. TP10 to GND while
+  switching on forces the bootloader.
 
 **Electrical**
 - **Buck-boost (TI SLVSEU9D):** C4, L1 and C5 within 2.2 mm, hand-routed as on the transmitter. AGND, R3 and the FB
@@ -148,13 +156,31 @@ so x = 136 - x_latch and y = 124.5 - y_latch.
 
 Boost, charger and E22 distances are pad edge to pad edge. Scripts: `hardware/tools/receiver-layout/`.
 
+## Ordering from JLCPCB (parts reviewed 2026-12-22)
+
+The small parts were changed to ones JLCPCB stocks as Basic or Preferred, with the same footprints and no copper changes. Before
+that, 50 of the 51 different parts were "Extended" (US$3.07 each on the Economic service), four were out of stock and two nearly were.
+
+| | Economic service | Standard service |
+|---|---|---|
+| Fits the ESP32 module? | No, JLCPCB lists every ESP32-S3-WROOM-1 as "Standard Only" | Yes |
+| Board size | 10 x 10 mm and up | 70 x 70 mm and up, so ours needs a panel with rails |
+| Fixed fees | US$8.18 setup, US$1.53 stencil, US$3.07 per Extended part | US$25.56, US$8.21, US$1.53 per part of any kind, US$16.42 fixtures |
+| Files in [`jlcpcb`](jlcpcb) | `bom-economic.csv`, `cpl-economic.csv` | `bom-all.csv`, `cpl-all.csv` |
+
+`economic` leaves out U1 and the sockets J3, J5 and J6 for hand soldering. Espressif says soldering the ESP32's centre pad "is not a must".
+Order with no special stackup or impedance control: Economic doesn't offer it, and nothing here needs it.
+Check every part's rotation in JLCPCB's preview, and check stock on the day.
+
+Still Extended, on purpose: E22, TPS63802 and its Murata inductor, MCP73831, TPS22917, USBLC6-2SC6, L2, C19, the GCT USB socket,
+STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright green LED (2.1 V, so it is bright from 3.3 V) and R19 (1.5M).
+
 ## Before ordering and at bring-up
 
-1. **Before ordering:** measure the solenoid force at a 1.4 mm gap on the 19.7 V dump (at least 2 N; 5.6 N is
-   calculated).
-2. **Before ordering:** check C19's footprint against a real part or a paper print, and the box opening round the USB
-   shell.
-3. **First power-up:** measure the voltage where the board cuts off and comes back (3.0 V and 3.3 V planned). EN leakage
+1. **Before ordering:** measure the solenoid force at a 1.4 mm gap on the 19.7 V dump (at least 2 N; 4.4 N is
+   calculated), and settle which solenoid fits the box.
+2. **Before ordering:** check the box opening round the USB shell.
+3. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage
    can raise it by 0.2 V; if so, lower R24 and R23 together.
 4. **First power-up:** unplug USB with a cell near 3.5 V and check that the board doesn't reset.
 5. **Radio:** compare signal strength and lost packets with `SOL_ARM` on and off at the same distance.

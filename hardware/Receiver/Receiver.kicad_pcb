@@ -585,7 +585,7 @@
 				)
 			)
 		)
-		(property "Value" "DMN3404L-7"
+		(property "Value" "AO3400A"
 			(at 0 2.4 180)
 			(layer "F.Fab")
 			(uuid "ce69c888-d99b-403e-b932-70ee184bfe3e")
@@ -596,7 +596,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds31787.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C20917.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -607,7 +607,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-side solenoid switch. 30 V; 82 mOhm max at VGS 3 V, 42 mOhm at 4.5 V (DS31787). 1=G 2=S 3=D"
+		(property "Description" "Low-side solenoid switch. 30 V, 48 mOhm max at VGS 2.5 V, so 3.3 V gate drive is plenty (AOS AO3400A). 1=G 2=S 3=D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -630,7 +630,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Inc"
+		(property "Manufacturer" "Alpha & Omega"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -641,7 +641,7 @@
 				)
 			)
 		)
-		(property "MPN" "DMN3404L-7"
+		(property "MPN" "AO3400A"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -652,7 +652,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C155257"
+		(property "LCSC" "C20917"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -997,7 +997,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C14663.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1031,7 +1031,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1042,7 +1042,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1053,7 +1053,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77055"
+		(property "LCSC" "C14663"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1178,7 +1178,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C19666.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1212,7 +1212,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1223,7 +1223,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "CL10A475KO8NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1234,7 +1234,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C90057"
+		(property "LCSC" "C19666"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1733,7 +1733,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23140.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1767,7 +1767,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1778,7 +1778,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1789,7 +1789,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C108661"
+		(property "LCSC" "C23140"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1913,7 +1913,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1947,7 +1947,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1958,7 +1958,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "0603WAF1004T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1969,7 +1969,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C105578"
+		(property "LCSC" "C22935"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2094,7 +2094,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM155R71H104KE14D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1525.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2128,7 +2128,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2139,7 +2139,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2150,7 +2150,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77020"
+		(property "LCSC" "C1525"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2263,7 +2263,7 @@
 				)
 			)
 		)
-		(property "Value" "511k"
+		(property "Value" "510k"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "b98b8723-8c00-4bd4-adc7-47e9b6241436")
@@ -2274,7 +2274,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23192.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2285,7 +2285,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Bottom of the EN divider: battery cutoff at 2.96 V, restart at 3.26 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2308,7 +2308,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2319,7 +2319,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07511KL"
+		(property "MPN" "0603WAF5103T5E"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2330,7 +2330,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C188257"
+		(property "LCSC" "C23192"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2924,7 +2924,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C14663.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2958,7 +2958,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2969,7 +2969,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2980,7 +2980,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77055"
+		(property "LCSC" "C14663"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -3107,7 +3107,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://gct.co/files/drawings/usb4105.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5184243.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3120,7 +3120,7 @@
 				)
 			)
 		)
-		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+		(property "Description" "USB 2.0-only 16P Type-C receptacle. -120 is the same part with 1.20 mm shell stakes (plain one is 0.95 mm); same pads, board is 1.6 mm"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3144,7 +3144,7 @@
 				)
 			)
 		)
-		(property "MPN" "USB4105-GF-A"
+		(property "MPN" "USB4105-GF-A-120"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3155,7 +3155,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3020560"
+		(property "LCSC" "C5184243"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3473,7 +3473,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23140.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3507,7 +3507,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3518,7 +3518,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "0603WAF330JT5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3529,7 +3529,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C108661"
+		(property "LCSC" "C23140"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3653,7 +3653,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23186.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3687,7 +3687,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3698,7 +3698,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L"
+		(property "MPN" "0603WAF5101T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3709,7 +3709,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C105580"
+		(property "LCSC" "C23186"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3834,7 +3834,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3868,7 +3868,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3879,7 +3879,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3890,7 +3890,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C98220"
+		(property "LCSC" "C25804"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4015,7 +4015,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21190.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4049,7 +4049,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4060,7 +4060,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL"
+		(property "MPN" "0603WAF1001T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4071,7 +4071,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22548"
+		(property "LCSC" "C21190"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4196,7 +4196,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H103KA01D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C57112.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4230,7 +4230,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "FH (Guangdong Fenghua)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4241,7 +4241,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H103KA01D"
+		(property "MPN" "0603B103K500NT"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4252,7 +4252,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77053"
+		(property "LCSC" "C57112"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -4377,7 +4377,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2286.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4411,7 +4411,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Kingbright"
+		(property "Manufacturer" "Hubei KENTO"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4422,7 +4422,7 @@
 				)
 			)
 		)
-		(property "MPN" "APT1608SURCK"
+		(property "MPN" "KT-0603R"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4433,7 +4433,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5875723"
+		(property "LCSC" "C2286"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4606,7 +4606,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21190.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4640,7 +4640,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4651,7 +4651,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071KL"
+		(property "MPN" "0603WAF1001T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4662,7 +4662,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22548"
+		(property "LCSC" "C21190"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5088,7 +5088,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5122,7 +5122,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5133,7 +5133,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5144,7 +5144,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14675"
+		(property "LCSC" "C25803"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5269,7 +5269,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1885C1H220JA01D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1653.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5303,7 +5303,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5314,7 +5314,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1885C1H220JA01D"
+		(property "MPN" "CL10C220JB8NNNC"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5325,7 +5325,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77031"
+		(property "LCSC" "C1653"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5450,7 +5450,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H103KA01D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C57112.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5484,7 +5484,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "FH (Guangdong Fenghua)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5495,7 +5495,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H103KA01D"
+		(property "MPN" "0603B103K500NT"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5506,7 +5506,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77053"
+		(property "LCSC" "C57112"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6487,7 +6487,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25890.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6521,7 +6521,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6532,7 +6532,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-073K3L"
+		(property "MPN" "0402WGF3301TCE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6543,7 +6543,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137992"
+		(property "LCSC" "C25890"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6667,7 +6667,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23186.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6701,7 +6701,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6712,7 +6712,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-075K1L"
+		(property "MPN" "0603WAF5101T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6723,7 +6723,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C105580"
+		(property "LCSC" "C23186"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6847,7 +6847,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61A226ME44L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C45783.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6881,7 +6881,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6892,7 +6892,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6903,7 +6903,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C441864"
+		(property "LCSC" "C45783"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7028,7 +7028,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7062,7 +7062,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7073,7 +7073,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7084,7 +7084,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14675"
+		(property "LCSC" "C25803"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7209,7 +7209,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bav99lt1-d.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2500.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7243,7 +7243,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "Nexperia"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7254,7 +7254,7 @@
 				)
 			)
 		)
-		(property "MPN" "BAV99LT1G"
+		(property "MPN" "BAV99,215"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7265,7 +7265,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C82480"
+		(property "LCSC" "C2500"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8009,7 +8009,7 @@
 				)
 			)
 		)
-		(property "Value" "MBR0530"
+		(property "Value" "B5819W"
 			(at 0 2.1 180)
 			(layer "F.Fab")
 			(uuid "acd28b6d-213c-4927-b2bb-09706ea4b01a")
@@ -8020,7 +8020,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/mbr0530t1-d.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C8598.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8033,7 +8033,7 @@
 				)
 			)
 		)
-		(property "Description" "Boost rectifier, 30 V 0.5 A Schottky as in TI Fig 7-1"
+		(property "Description" "Boost rectifier, 40 V 1 A Schottky. TI Fig 7-1 uses an MBR0530 (30 V 0.5 A); same SOD-123 package"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8046,7 +8046,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "JSCJ"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8057,7 +8057,7 @@
 				)
 			)
 		)
-		(property "MPN" "MBR0530T1G"
+		(property "MPN" "B5819W SL"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8068,7 +8068,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C82046"
+		(property "LCSC" "C8598"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8330,7 +8330,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C17477.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -8364,7 +8364,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -8375,7 +8375,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805JR-070RL"
+		(property "MPN" "0805W8F0000T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -8386,7 +8386,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C96345"
+		(property "LCSC" "C17477"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -8511,7 +8511,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SURCK.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2286.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8556,7 +8556,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Kingbright"
+		(property "Manufacturer" "Hubei KENTO"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8567,7 +8567,7 @@
 				)
 			)
 		)
-		(property "MPN" "APT1608SURCK"
+		(property "MPN" "KT-0603R"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8578,7 +8578,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5875723"
+		(property "LCSC" "C2286"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8751,7 +8751,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61A226ME44L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C45783.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8785,7 +8785,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8796,7 +8796,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8807,7 +8807,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C441864"
+		(property "LCSC" "C45783"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8932,7 +8932,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22807.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8966,7 +8966,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8977,7 +8977,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150KL"
+		(property "MPN" "0603WAF1503T5E"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8988,7 +8988,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C114660"
+		(property "LCSC" "C22807"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9864,7 +9864,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9898,7 +9898,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9909,7 +9909,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9920,7 +9920,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14675"
+		(property "LCSC" "C25803"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10152,7 +10152,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22978.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10186,7 +10186,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10197,7 +10197,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-073K3L"
+		(property "MPN" "0603WAF3301T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10208,7 +10208,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C108078"
+		(property "LCSC" "C22978"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10333,7 +10333,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22808.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10367,7 +10367,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10378,7 +10378,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10389,7 +10389,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C114608"
+		(property "LCSC" "C22808"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10503,7 +10503,7 @@
 				)
 			)
 		)
-		(property "Value" "499k"
+		(property "Value" "510k"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "f0efb499-fd1a-48e9-886a-724d046d8083")
@@ -10514,7 +10514,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23192.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10525,7 +10525,7 @@
 				)
 			)
 		)
-		(property "Description" "Bottom of the EN divider: battery cutoff at 3.0 V, restart at 3.3 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
+		(property "Description" "Bottom of the EN divider: battery cutoff at 2.96 V, restart at 3.26 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10548,7 +10548,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10559,7 +10559,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07499KL"
+		(property "MPN" "0603WAF5103T5E"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10570,7 +10570,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C131054"
+		(property "LCSC" "C23192"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10695,7 +10695,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C19666.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10729,7 +10729,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10740,7 +10740,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "CL10A475KO8NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10751,7 +10751,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C90057"
+		(property "LCSC" "C19666"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -11293,7 +11293,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E224KA88D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21120.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11327,7 +11327,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11338,7 +11338,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E224KA88D"
+		(property "MPN" "CL10B224KA8NNNC"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11349,7 +11349,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77051"
+		(property "LCSC" "C21120"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11474,7 +11474,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM21BR61A226ME44-01.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C45783.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11508,7 +11508,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11519,7 +11519,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11530,7 +11530,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C441864"
+		(property "LCSC" "C45783"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11644,7 +11644,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF/35V"
+		(property "Value" "1uF/50V"
 			(at 0 1.85 180)
 			(layer "F.Fab")
 			(uuid "bac88892-985c-4e21-86f7-c2879a19f924")
@@ -11655,7 +11655,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=GMK316B7105KLHT"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C1848.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11666,7 +11666,7 @@
 				)
 			)
 		)
-		(property "Description" "U7 output ceramic, 1 uF 35 V X7R 1206 as TI Table 7-3, right at D7"
+		(property "Description" "U7 output ceramic, 1 uF 50 V X7R 1206 (TI Table 7-3 asks for 1 uF), right at D7"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11689,7 +11689,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yuden"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11700,7 +11700,7 @@
 				)
 			)
 		)
-		(property "MPN" "GMK316B7105KLHT"
+		(property "MPN" "CL31B105KBHNNNE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11711,7 +11711,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C454103"
+		(property "LCSC" "C1848"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11835,7 +11835,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11869,7 +11869,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11880,7 +11880,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11891,7 +11891,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C98220"
+		(property "LCSC" "C25804"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12016,7 +12016,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23179.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12050,7 +12050,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12061,7 +12061,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07470RL"
+		(property "MPN" "0603WAF4700T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12072,7 +12072,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C114669"
+		(property "LCSC" "C23179"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12197,7 +12197,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E475KE11D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C19666.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12231,7 +12231,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12242,7 +12242,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E475KE11D"
+		(property "MPN" "CL10A475KO8NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12253,7 +12253,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C90057"
+		(property "LCSC" "C19666"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12378,7 +12378,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12412,7 +12412,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12423,7 +12423,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12434,7 +12434,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14675"
+		(property "LCSC" "C25803"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12547,7 +12547,7 @@
 				)
 			)
 		)
-		(property "Value" "1M 1%"
+		(property "Value" "1M"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "59c2bca9-e198-4291-82b4-95fcd8f72e81")
@@ -12558,7 +12558,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12592,7 +12592,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12603,7 +12603,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "0603WAF1004T5E"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12614,7 +12614,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C105578"
+		(property "LCSC" "C22935"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13040,7 +13040,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13074,7 +13074,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13085,7 +13085,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13096,7 +13096,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C98220"
+		(property "LCSC" "C25804"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13747,7 +13747,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13781,7 +13781,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13792,7 +13792,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "0603WAF1003T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13803,7 +13803,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14675"
+		(property "LCSC" "C25803"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13928,7 +13928,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22775.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13962,7 +13962,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13973,7 +13973,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100RL"
+		(property "MPN" "0603WAF1000T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13984,7 +13984,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C105588"
+		(property "LCSC" "C22775"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14108,7 +14108,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14142,7 +14142,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14153,7 +14153,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14164,7 +14164,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C98220"
+		(property "LCSC" "C25804"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14300,7 +14300,7 @@
 				)
 			)
 		)
-		(property "Description" "Spare GPIO for later: IO15, IO39-IO42 (JTAG pins, free when using USB JTAG), IO47. No ESD: internal use only"
+		(property "Description" "Not fitted: too tall for the box. 8-pin 2.54 mm header for spare GPIO on the bench"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14357,7 +14357,7 @@
 			)
 		)
 		(path "/0959d32b-be91-4acc-aced-8331f83e3213")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -1.38 -1.38)
@@ -15107,7 +15107,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21189.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15141,7 +15141,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15152,7 +15152,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15163,7 +15163,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C95177"
+		(property "LCSC" "C21189"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15288,7 +15288,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23265.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15322,7 +15322,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15333,7 +15333,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0791KL"
+		(property "MPN" "0603WAF9102T5E"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15344,7 +15344,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137671"
+		(property "LCSC" "C23265"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15469,7 +15469,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15503,7 +15503,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15514,7 +15514,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "0603WAF1004T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15525,7 +15525,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C105578"
+		(property "LCSC" "C22935"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -15664,7 +15664,7 @@
 				)
 			)
 		)
-		(property "Description" "Panasonic 6 x 3.5mm SMD Light Touch Switch Type SMD"
+		(property "Description" "Not fitted: out of stock at JLCPCB and USB flashing does not need it. To force the bootloader, hold TP10 to GND while switching on"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -15709,6 +15709,7 @@
 			)
 		)
 		(path "/504c85ac-cbe8-483e-8c3e-dd784c584ee9")
+		(attr dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -3 1.7)
@@ -15907,7 +15908,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E105KA12D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15849.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15941,7 +15942,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15952,7 +15953,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15963,7 +15964,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16615,7 +16616,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R61E105KA12D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15849.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -16649,7 +16650,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -16660,7 +16661,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -16671,7 +16672,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -16785,7 +16786,7 @@
 				)
 			)
 		)
-		(property "Value" "1M 1%"
+		(property "Value" "1M"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "fd923216-9212-4878-b012-22af86fc07f7")
@@ -16796,7 +16797,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16830,7 +16831,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16841,7 +16842,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-071ML"
+		(property "MPN" "0603WAF1004T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16852,7 +16853,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C105578"
+		(property "LCSC" "C22935"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16977,7 +16978,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21189.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -17011,7 +17012,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -17022,7 +17023,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "0603WAF0000T5E"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -17033,7 +17034,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C95177"
+		(property "LCSC" "C21189"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -17158,7 +17159,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17192,7 +17193,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17203,7 +17204,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "0603WAF1002T5E"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17214,7 +17215,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C98220"
+		(property "LCSC" "C25804"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17339,7 +17340,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E223KA01D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21122.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17373,7 +17374,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17384,7 +17385,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71E223KA01D"
+		(property "MPN" "CL10B223KB8NNNC"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17395,7 +17396,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C97892"
+		(property "LCSC" "C21122"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17509,7 +17510,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "DMG2305UX-7"
+		(property "Value" "AO3401A"
 			(at 3.77015 -1.57401 270)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -17523,7 +17524,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15127.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17534,7 +17535,7 @@
 				)
 			)
 		)
-		(property "Description" "Battery reverse-polarity protection. Right way round: body diode conducts, then VGS = -VBAT turns the channel on (about 50 mOhm, both directions, so charging works). Reversed: off"
+		(property "Description" "Battery reverse-polarity protection. Right way round: body diode conducts, then VGS = -VBAT turns the channel on (85 mOhm max at 2.5 V, both directions, so charging works). Reversed: off. 1=G 2=S 3=D"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17545,7 +17546,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Inc"
+		(property "Manufacturer" "Alpha & Omega"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17556,7 +17557,7 @@
 				)
 			)
 		)
-		(property "MPN" "DMG2305UX-7"
+		(property "MPN" "AO3401A"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17567,7 +17568,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C150470"
+		(property "LCSC" "C15127"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17859,7 +17860,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "DMG2305UX-7"
+		(property "Value" "AO3401A"
 			(at 3.77015 -1.57401 90)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -17873,7 +17874,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15127.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17884,7 +17885,7 @@
 				)
 			)
 		)
-		(property "Description" "MOSFET P-Ch 20V 5A Enhancement SOT23 ¦ Diodes Inc DMG2305UX-7"
+		(property "Description" "Battery reverse-polarity protection. Right way round: body diode conducts, then VGS = -VBAT turns the channel on (85 mOhm max at 2.5 V, both directions, so charging works). Reversed: off. 1=G 2=S 3=D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17895,7 +17896,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Inc"
+		(property "Manufacturer" "Alpha & Omega"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17906,7 +17907,7 @@
 				)
 			)
 		)
-		(property "MPN" "DMG2305UX-7"
+		(property "MPN" "AO3401A"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17917,7 +17918,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C150470"
+		(property "LCSC" "C15127"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18328,7 +18329,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61E106KA73L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15850.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18362,7 +18363,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18373,7 +18374,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E106KA73L"
+		(property "MPN" "CL21A106KAYNNNE"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18384,7 +18385,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C84416"
+		(property "LCSC" "C15850"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18508,7 +18509,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22775.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18542,7 +18543,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18553,7 +18554,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100RL"
+		(property "MPN" "0603WAF1000T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18564,7 +18565,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C105588"
+		(property "LCSC" "C22775"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18688,7 +18689,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61A226ME44L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C45783.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18722,7 +18723,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18733,7 +18734,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61A226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18744,7 +18745,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C441864"
+		(property "LCSC" "C45783"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18869,7 +18870,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93D"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C14663.pdf"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18903,7 +18904,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18914,7 +18915,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H104KA93D"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18925,7 +18926,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77055"
+		(property "LCSC" "C14663"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -19424,7 +19425,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22808.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19458,7 +19459,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19469,7 +19470,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07150RL"
+		(property "MPN" "0603WAF1500T5E"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19480,7 +19481,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C114608"
+		(property "LCSC" "C22808"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19605,7 +19606,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/ut/detail?pn=NR3015T100M"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C6364790.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19618,7 +19619,7 @@
 				)
 			)
 		)
-		(property "Description" "10 uH, 710 mA, 276 mOhm max (above the 450 mA max switch limit). TI Table 7-2 suggests 10 uH"
+		(property "Description" "10 uH, 325 mOhm, saturation 0.73 A or more (above the 450 mA max switch limit). TI Table 7-2 suggests 10 uH"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19631,7 +19632,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yuden"
+		(property "Manufacturer" "APV"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19642,7 +19643,7 @@
 				)
 			)
 		)
-		(property "MPN" "NR3015T100M"
+		(property "MPN" "ANR3015T100M"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19653,7 +19654,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C87168"
+		(property "LCSC" "C6364790"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20942,7 +20943,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Panasonic 6 x 3.5mm SMD Light Touch Switch Type SMD"
+		(property "Description" "Not fitted: no room behind the board. To reset, short TP9 to TP11 (GND) or use the power switch"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -20991,6 +20992,7 @@
 			)
 		)
 		(path "/017ae9d7-dfd8-4aa2-b969-5f6500a0b414")
+		(attr dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -3 -1.7)
