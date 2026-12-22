@@ -103,8 +103,9 @@ so x = 136 - x_latch and y = 124.5 - y_latch.
 - The second screw is 5.6 mm from the hook pin's hole in the bulkhead, which leaves about 2 mm of wall beside a 3.2 mm
   insert hole.
 - Stack: 2.5 mm standoffs, board, 8 mm for parts and cable plugs, then the battery. The mated JST-PH plugs (J3, J5) take
-  all 8 mm and sit under the battery, so the dry bay should be 1.5-2 mm deeper than `SETBACK = 0`. C19 is 10.2 mm tall and
+  all 8 mm (usual figure, measure a real plug) and sit under the battery, so the dry bay should be 1.5-2 mm deeper than `SETBACK = 0`. C19 is 10.2 mm tall and
   stands beside the battery at the USB end.
+- Leave the J4 spare-pin header unfitted in the box: with pins fitted it is taller than the 8 mm.
 - USB-C centre at y 125.2 (y_latch -0.7), on the right edge in KiCad (the box's left wall).
 - **Leave SW1 (RST) unfitted.** The front had room for one button. The EVQPNF05M is 5.0 mm tall and the gap behind
   the board is 2.5 mm. Its pads and TP9 still reset the chip, and so does the power switch.
