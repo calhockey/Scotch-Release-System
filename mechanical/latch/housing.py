@@ -4,25 +4,29 @@ Three printed parts, held with M3 screws into brass heat-set inserts:
 
 - tub: perimeter walls, the bulkhead that the latch is built on (the latch
   "base plate"), the floor with the slot the hook swings in, the dogbone tab,
-  and the turret for the antenna's SMA bulkhead. Print it standing on its back
+  the shelf for the antenna's SMA bulkhead and the chimney its top stands in.
+  Print it standing on its back
   opening, so every layer is an XY plane and the hanging load runs along the
   layers.
 - front cover: closes the latch bay, carries the front ends of the steel
   pins and clamps the solenoid. 5 x M3 x 10 countersunk screws into inserts.
 - back lid: closes the dry electronics bay. 6 x M3 x 8 screws into inserts,
   with a 1.5 mm cord gasket (or a printed TPU gasket) in a groove.
+- antenna cap: the dome that closes the antenna's chimney, bedded on silicone.
 
 Since 2026-12-22 (Cal: "redesign so it hangs symmetrical from the curtain
 line") the latch stands on its end in the box: the box is modelled in core
 coordinates (see params.py) and hangs with core -X down. The tab, the hook's
-floor slot, the keeper and the antenna turret are drawn upright in hang
+floor slot and the keeper are drawn upright in hang
 coordinates and turned into core coordinates. The tab is straight above the
 jaw and the box is symmetric about that line.
 
 The latch bay is wet by design: the hook's slot in the floor is open, so water
 drains out the same way. The electronics bay behind the bulkhead is the dry
-side. The whip antenna screws onto an SMA bulkhead in a turret on the top
-face, behind the tab; its O-ring seals the dry bay. Solenoid and latch-switch
+side. The antenna is inside it (Cal, 2026-12-22: nothing outside that can
+snag): a 54.5 mm stub standing on an SMA bulkhead in a shelf beside the board,
+its top 15 mm in a chimney on the top face closed by a domed cap bedded on
+silicone, which seals the dry bay. Solenoid and latch-switch
 wires pass through one 3 mm hole in the bulkhead, sealed with silicone or hot
 glue.
 """
@@ -139,9 +143,9 @@ def tub():
     # small drain in the floor at the other end from the hook slot
     yd, zd = DRAIN_YZ
     t = t.cut(cq.Workplane("YZ", origin=(X0 + 0.1, 0, 0)).center(yd, zd).circle(1.5).extrude(-(W + 0.2)))
-    # dogbone tab on top, centred over the jaw, and the antenna turret behind it
+    # dogbone tab on top, centred over the jaw; the antenna's shelf and chimney
     t = t.union(lug())
-    return sma_turret(t)
+    return antenna_mount(t)
 
 
 DRAIN_YZ = (-27.0, (p.BASE_T + ZF) / 2)   # core y, z of the drain in the floor
@@ -185,26 +189,61 @@ def sol_pad():
     return box(ax - fw / 2 + 1.0, ax + fw / 2 - 0.5, top - fh + 0.5, top - 0.5, zf, ZF + 0.1).edges("|Z").fillet(1.0)
 
 
-def sma_turret(t):
-    """Turret on the top face for the SMA bulkhead: 15 mm round, 5 mm tall,
-    with a 3 mm cap. The bulkhead goes in from inside (flange under the cap),
-    the O-ring, washer and nut go on outside, and the whip screws on. Its
-    flat back is flush with the tub's back face, so it prints standing on
-    the bed with the tub. The 6.5 mm hole has a D-flat 5.8 mm across on its
-    front side so the bulkhead can't turn when the whip is screwed on."""
-    import latch_model as lm
-    x, z = el.SMA_XZ
-    top = el.TOP                 # hang coordinates: the turret is drawn upright, then turned into core
-    y_in = top - W               # inside face of the top wall
-    h, r = el.TURRET_H, el.TURRET_D / 2
-    cyl = lambda rad, y0, hh: cq.Workplane("XZ", origin=(0, y0, 0)).center(x, z).circle(rad).extrude(-hh)
-    tur = cyl(r, top - 0.5, h + 0.5).union(box(x - r, x + r, top - 0.5, top + h, Z0, z))
-    t = t.union(lm.to_core(tur))
-    t = t.cut(lm.to_core(cyl(el.TURRET_BORE / 2, y_in - 0.1, top + h - el.TURRET_CAP - y_in + 0.1)))
-    hole = cyl(el.SMA_HOLE / 2, top + h - el.TURRET_CAP - 0.1, el.TURRET_CAP + 0.2)
-    flat = el.SMA_FLAT - el.SMA_HOLE / 2               # flat's distance from the axis
-    hole = hole.cut(box(x - 5, x + 5, top, top + h + 1, z + flat, z + 5))
-    return t.cut(lm.to_core(hole))
+CHIM_D, CHIM_BORE = 15.0, 10.0   # chimney on the top face: the antenna (and its 8 mm hex, 9.2 across
+                                 # the corners) drops in through the 10 mm bore from outside
+CHIM_CB = (12.4, 5.0)            # counterbore for the cap's spigot: dia, depth
+CAP_SPIGOT, CAP_BORE, CAP_TOP_WALL = 12.2, 8.6, 1.5
+TIP_CLEAR = 0.5                  # over the tip of a +3 mm antenna
+
+
+def cap_top():
+    """Core x of the top of the antenna cap."""
+    return el.ant_tip_x(el.ANT_L_TOL) + TIP_CLEAR + CAP_TOP_WALL
+
+
+def chimney_top():
+    """Core x of the chimney's top face: the cap is a hemisphere on it, flush."""
+    return cap_top() - CHIM_D / 2
+
+
+def _ax_rod(d, x0, h):
+    y, z = el.ANT_YZ
+    return cq.Workplane("YZ", origin=(x0, 0, 0)).center(y, z).circle(d / 2).extrude(h)
+
+
+def antenna_mount(t):
+    """Shelf for the SMA bulkhead (the hex seats under it, the washer and nut go
+    on top; a D-hole stops it turning when the antenna is screwed on) and the
+    chimney on the top face that the antenna's top stands in. The shelf runs
+    from the bulkhead's back face to 1.7 mm short of a SETBACK 0 back lid."""
+    y, z = el.ANT_YZ
+    xs = el.shelf_x0()
+    shelf = box(xs, xs + el.SHELF_T, Y0 - 0.1, y + 6.5, -19.0, 0.1)
+    hole = _ax_rod(el.SMA_HOLE, xs - 1, el.SHELF_T + 2)
+    flat = el.SMA_FLAT - el.SMA_HOLE / 2
+    hole = hole.cut(box(xs - 2, xs + el.SHELF_T + 2, y - 5, y + 5, z + flat, z + 5))
+    t = t.union(shelf).cut(hole)
+    ct = chimney_top()
+    t = t.union(_ax_rod(CHIM_D, X1 + W - 0.5, ct - (X1 + W - 0.5)))
+    t = t.cut(_ax_rod(CHIM_BORE, X1 - 0.1, ct - X1 + 0.2))
+    return t.cut(_ax_rod(CHIM_CB[0], ct - CHIM_CB[1], CHIM_CB[1] + 0.1))
+
+
+def antenna_cap():
+    """Dome that closes the chimney: a 15 mm hemisphere flush with it, on a
+    12.2 mm spigot that pushes into the counterbore over a bead of silicone
+    (seals the dry bay and holds it; cut the silicone to swap the antenna).
+    Inside, an 8.6 mm bore with a rounded end clears the tip of a +3 mm
+    antenna. Print it dome up."""
+    y, z = el.ANT_YZ
+    ct = chimney_top()
+    sp0 = ct - CHIM_CB[1] + 0.2
+    cap = _ax_rod(CAP_SPIGOT, sp0, ct - sp0 + 0.01)
+    dome = cq.Workplane("XY").sphere(CHIM_D / 2).intersect(box(0, CHIM_D, -CHIM_D, CHIM_D, -CHIM_D, CHIM_D))
+    cap = cap.union(dome.translate((ct, y, z)))
+    xr = cap_top() - CAP_TOP_WALL - CAP_BORE / 2
+    bore = _ax_rod(CAP_BORE, sp0 - 1, xr - sp0 + 1).union(cq.Workplane("XY").sphere(CAP_BORE / 2).translate((xr, y, z)))
+    return cap.cut(bore)
 
 
 LUG_HOLE_D = 10.0   # passes a girth-hitched bight of 5 mm 12-strand (or a 6 mm eye spliced in place)
@@ -447,7 +486,7 @@ def inserts():
 
 
 def outer_size():
-    """Width, height and depth of the closed box as it hangs (tab and turret not included)."""
+    """Width, height and depth of the closed box as it hangs (tab and antenna dome not included)."""
     return (Y1 - Y0 + 2 * W, X1 - X0 + 2 * W, ZF + p.COVER_T - (Z0 - W))
 
 
@@ -456,6 +495,7 @@ if __name__ == "__main__":
 
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
     os.makedirs(out, exist_ok=True)
-    for name, fn in [("housing_tub", tub), ("housing_front_cover", front_cover), ("housing_back_lid", back_lid)]:
+    for name, fn in [("housing_tub", tub), ("housing_front_cover", front_cover), ("housing_back_lid", back_lid),
+                     ("housing_antenna_cap", antenna_cap)]:
         cq.exporters.export(fn(), os.path.join(out, f"{name}.stl"))
     print("outer", [round(v, 1) for v in outer_size()])

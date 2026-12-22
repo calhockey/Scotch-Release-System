@@ -158,28 +158,30 @@ def box_views():
 
     skip = ("webbing", "base_plate", "bottom_wall", "cover_plate", "pivots")
     latch = [q for q in lm.build("latched") if not q[0].startswith(skip)]
-    inside = latch + [(n, s.val(), c, 1.0) for n, s, c in el.parts(whip=False)]
+    inside = latch + [(n, s.val(), c, 1.0) for n, s, c in el.parts()]
     inside += [("pins", hs.pins().val(), (0.62, 0.64, 0.68), 1.0), ("inserts", hs.inserts().val(), (0.8, 0.6, 0.25), 1.0)]
     tub = ("tub", hs.tub().val(), (0.2, 0.22, 0.26), 1.0)
     shell = [("tub", hs.tub().val(), (0.55, 0.7, 0.85), 0.22),
              ("front_cover", hs.front_cover().val(), (0.55, 0.7, 0.85), 0.18),
              ("back_lid", hs.back_lid().val(), (0.55, 0.7, 0.85), 0.18)]
     Wd, Ht, D = hs.outer_size()
-    title = f"Receiver box, {Wd:.0f} wide x {Ht:.0f} tall x {D:.0f} deep, tab over the jaw (whip cut short)"
+    title = f"Receiver box, {Wd:.0f} wide x {Ht:.0f} tall x {D:.0f} deep, tab over the jaw, antenna inside"
     tab = H(hs.LUG_X, hs.lug_hole_y() + 8, hs.lug_z())
-    sma = lambda dy: H(el.SMA_XZ[0], el.sma_y() + dy, el.SMA_XZ[1])
+    ant = lambda x: (x, el.ANT_YZ[0], el.ANT_YZ[1])   # a point on the antenna's axis (core)
+    cap = ("antenna_cap", hs.antenna_cap().val(), (0.55, 0.7, 0.85), 0.22)
     # exploded: front cover forward, back lid and battery back
     dz = 28.0
     expl = [tub] + [q for q in inside if q[0] not in ("lipo_1500mAh",)]
     expl += [("front_cover", hs.front_cover().translate((0, 0, dz)).val(), (0.85, 0.85, 0.82), 1.0)]
     expl += [("back_lid", hs.back_lid().translate((0, 0, -dz)).val(), (0.85, 0.85, 0.82), 1.0)]
-    expl += [(n, s.translate((0, 0, -dz / 2)).val(), c, 1.0) for n, s, c in el.parts(whip=False) if n == "lipo_1500mAh"]
+    expl += [("antenna_cap", hs.antenna_cap().translate((15, 0, 0)).val(), (0.85, 0.85, 0.82), 1.0)]
+    expl += [(n, s.translate((0, 0, -dz / 2)).val(), c, 1.0) for n, s, c in el.parts() if n == "lipo_1500mAh"]
     render(expl, os.path.join(RENDERS, "housing_exploded.png"), view=(-145, 22),
            title="PETG housing, exploded: back lid, tub with bulkhead, front cover (M3 into brass inserts)",
            labels=[("back lid + gasket", (el.X0 + 8, el.Y0 + 5, el.Z0 - dz)),
                    ("tub (bulkhead = latch base)", (el.X0, el.Y0, el.Z0 + 5)),
                    ("dogbone tab", tab),
-                   ("SMA turret", sma(0)),
+                   ("antenna chimney + cap", ant(hs.cap_top() + 14)),
                    ("1500 mAh LiPo", (el.BATT[0] + 40, el.BATT[1] + 28, el.Z0 - dz / 2))])
     yc, zc = hs.usb_centre()
     render([tub] + [q for q in inside if q[0].startswith(("heltec", "usb"))], os.path.join(RENDERS, "housing_usb.png"),
@@ -197,19 +199,33 @@ def box_views():
     labels = [
         ("Heltec V4 (behind latch)", (el.BOARD[0] + 50, el.BOARD[1] + 20, el.BOARD[2])),
         ("1500 mAh LiPo (back)", (el.BATT[0] + 48, el.BATT[1] + 30, el.BATT[2])),
-        ("SMA bulkhead + whip (cut short)", sma(20)),
+        ("54 mm antenna, inside", ant(25)),
+        ("antenna cap", ant(hs.cap_top())),
         ("1000 uF cap + boost", (el.CAP_X + 18, el.BOARD[1] + el.BOARD_DIM[1] + 6, el.BOARD[2] + 5)),
         ("latch", (13, -9, p_stack())),
         ("hook jaw (highline joint)", H(p.JAW_C[0], p.JAW_C[1], 10)),
         ("Adafruit 412 solenoid", (p.SOL_AXIS[0] + 7, p.sol_frame_top() - 22, p.SOL_AXIS[1] + 8)),
     ]
-    render(inside + shell, os.path.join(RENDERS, "box_iso.png"), view=(-35, 25), title=title, labels=labels)
+    render(inside + shell + [cap], os.path.join(RENDERS, "box_iso.png"), view=(-35, 25), title=title, labels=labels)
+    # the antenna inside: back lid off, looking in from the back right
+    ant_parts = [q for q in inside if q[0].startswith(("sma_", "antenna_", "lipo", "heltec", "cap_", "boost"))]
+    xs = el.shelf_x0()
+    render([("tub", hs.tub().val(), (0.55, 0.7, 0.85), 0.35), cap] + ant_parts,
+           os.path.join(RENDERS, "antenna_inside.png"), view=(150, 18), size=(1400, 1300),
+           title="54 mm antenna inside (back lid off), its top under a domed cap",
+           labels=[("antenna cap (silicone-bedded)", ant(hs.cap_top() - 2)),
+                   ("chimney", (el.X1 + el.WALL + 6, el.ANT_YZ[0] - 7.5, el.ANT_YZ[1])),
+                   ("Taoglas TI.08.C.0111", ant(22)),
+                   ("shelf, nut on top", (xs + 2, el.ANT_YZ[0] + 5, el.ANT_YZ[1] - 5)),
+                   ("CAB.011 bulkhead + tail", ant(xs - 12)),
+                   ("1500 mAh LiPo", (el.BATT[0] + 30, el.BATT[1] + 10, el.BATT[2])),
+                   ("board", (el.BOARD[0] + 45, el.BOARD[1] + 3, el.BOARD[2]))])
     render(inside, os.path.join(RENDERS, "box_front.png"), view=(-90, 0), size=(1400, 1100),
            title="Side view from the left, shell hidden: latch, then board, then battery",
            labels=[("1500 mAh LiPo", (el.BATT[0] + 2, -20, el.BATT[2] + 4)),
                    ("Heltec V4", (el.BOARD[0] + 3, -20, el.BOARD[2] + 3)),
                    ("1000 uF cap + boost", (el.BOARD[0] + 40, -20, el.BOARD[2] + 6)),
-                   ("SMA bulkhead", sma(-4)),
+                   ("antenna", ant(30)),
                    ("soft shackles in the jaw", H(-15, p.JAW_C[1], p_stack() - 6)),
                    ("Adafruit 412", (p.SOL_AXIS[0], -20, p.SOL_AXIS[1]))])
 
@@ -295,13 +311,13 @@ def tab_views():
     import housing as hs
 
     parts = [("tub", hs.tub().val(), (0.55, 0.6, 0.68), 1.0), ("cover", hs.front_cover().val(), (0.85, 0.85, 0.82), 1.0),
-             ("lid", hs.back_lid().val(), (0.4, 0.42, 0.48), 1.0)]
+             ("lid", hs.back_lid().val(), (0.4, 0.42, 0.48), 1.0), ("antenna_cap", hs.antenna_cap().val(), (0.85, 0.85, 0.82), 1.0)]
     top = hs.top_y()
     fr = np.array([[hs.LUG_X - 30, top - 18, -25], [hs.LUG_X + 30, top + 21, 30]])
     ims = [render(parts, None, view=v, size=(720, 520), frame_hang=fr) for v in ((-35, 25), (0, 0), (-90, 0))]
     _panels(ims, ["Iso", f"Front: {hs.LUG_HOLE_D:.0f} mm hole, {hs.LUG_NECK:.0f} mm wide",
                   f"Side: {hs.LUG_T:.0f} mm crown, 45 deg back, no supports"],
-            os.path.join(RENDERS, "dogbone_tab.png"), head="Dogbone tab for a spliced 12-strand eye, centred over the hook")
+            os.path.join(RENDERS, "dogbone_tab.png"), head="Top of the box: dogbone tab for a spliced 12-strand eye, centred over the hook; antenna dome beside it")
 
 
 def p_stack():

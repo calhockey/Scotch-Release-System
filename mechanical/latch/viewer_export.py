@@ -22,7 +22,7 @@ import params as p
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "viewer")
 
 GROUPS = {
-    "Housing": ["tub", "back_lid"],
+    "Housing": ["tub", "back_lid", "antenna_cap"],
     "Front cover": ["front_cover"],
     "Hook and catch": ["hook", "tail_roller", "catch", "pawl", "pawl_front", "coupling_dowel", "microswitch", "switch_lever", "pins",
                        "pawl_spring", "pawl_spring_leg", "hook_spring", "hook_spring_leg", "catch_spring", "catch_spring_leg"],
@@ -30,7 +30,7 @@ GROUPS = {
                           "solenoid_frame", "solenoid_coil", "plunger"],
     "Manual release": ["manual_lever", "trip_pin", "lever_magnet"],
     "Electronics": ["heltec_pcb", "heltec_module", "heltec_oled", "usb_c", "lipo_1500mAh", "cap_1000uF", "boost_driver_board"],
-    "Antenna": ["sma_bulkhead_CAB011", "sma_oring_6x1.5", "sma_nut_washer", "whip_TI.92.2113_915MHz"],
+    "Antenna": ["sma_bulkhead_CAB011", "sma_nut_washer", "antenna_TI.08.C.0111_915MHz"],
     "Shackles and webbing": ["shackles", "webbing_a", "webbing_b"],
     "Inserts": ["inserts"],
 }
@@ -62,7 +62,7 @@ def collect():
     parts += [("pins", hs.pins().val(), (0.62, 0.64, 0.68)), ("inserts", hs.inserts().val(), (0.8, 0.6, 0.25))]
     asa_light = (0.93, 0.93, 0.9)
     parts += [("tub", hs.tub().val(), (0.24, 0.27, 0.32)), ("front_cover", hs.front_cover().val(), asa_light),
-              ("back_lid", hs.back_lid().val(), (0.24, 0.27, 0.32))]
+              ("back_lid", hs.back_lid().val(), (0.24, 0.27, 0.32)), ("antenna_cap", hs.antenna_cap().val(), asa_light)]
     return parts
 
 

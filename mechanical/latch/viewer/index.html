@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scotch box 3D model</title>
-<meta name="claude:search" content="Interactive 3D model of a small remote-release box: PETG housing, a hook jaw held by a rotary catch with pawl and solenoid, a manual release lever, electronics board, battery, a 915 MHz whip antenna, and the soft shackles it grips. Rotate and zoom it, hide groups of parts, cut it open, and play the attach, release and reattach cycle. Looks like an engineering datasheet with a cobalt title strip and a large 3D viewport.">
+<meta name="claude:search" content="Interactive 3D model of a small remote-release box: PETG housing, a hook jaw held by a rotary catch with pawl and solenoid, a manual release lever, electronics board, battery, a 54 mm 915 MHz stub antenna inside under a domed cap, and the soft shackles it grips. Rotate and zoom it, hide groups of parts, cut it open, and play the attach, release and reattach cycle. Looks like an engineering datasheet with a cobalt title strip and a large 3D viewport.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -219,7 +219,7 @@ async function load(){
   const names = Object.keys(groups);
   $('groups').querySelectorAll('input').forEach(cb => cb.onchange = () => groups[names[cb.dataset.g]].visible = cb.checked);
   const [W,H,D] = K.size;
-  $('dl').innerHTML = [["Box",`${W} × ${H} × ${D} mm + tab`],["Catch turn",`${K.open_rot.toFixed(0)}° to open`],["Grips","2 soft shackles at a highline joint"],["Hook",`5 mm stainless, opens ${K.stop}°`],["Release target","300 N line load"],["Release",`Sear stage: ${K.sear_trip.toFixed(1)}° trip, then the load opens the pawl`],["Drive",`Small 12 V solenoid on a 19.7 V cap dump, ${K.sol_stop} mm stroke`],["Backup","Manual lever trips the sear: about 2 N pull at 300 N"],["Housing","PETG, M3 heat-set inserts"],["Antenna","198 mm 915 MHz whip on an SMA bulkhead, top"],["Hold","4 mm catch pin: PETG bearing about 16 MPa at 1 kN"]]
+  $('dl').innerHTML = [["Box",`${W} × ${H} × ${D} mm + tab`],["Catch turn",`${K.open_rot.toFixed(0)}° to open`],["Grips","2 soft shackles at a highline joint"],["Hook",`5 mm stainless, opens ${K.stop}°`],["Release target","300 N line load"],["Release",`Sear stage: ${K.sear_trip.toFixed(1)}° trip, then the load opens the pawl`],["Drive",`Small 12 V solenoid on a 19.7 V cap dump, ${K.sol_stop} mm stroke`],["Backup","Manual lever trips the sear: about 2 N pull at 300 N"],["Housing","PETG, M3 heat-set inserts"],["Antenna","54 mm 915 MHz stub inside, top under a domed cap"],["Hold","4 mm catch pin: PETG bearing about 16 MPa at 1 kN"]]
     .map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
   $('load').remove(); size(); setView('iso');
 }

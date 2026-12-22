@@ -96,7 +96,8 @@ def groups():
 def _groups():
     return {
         "housing": [("tub", hs.tub().val(), ASA_DARK), ("front_cover", hs.front_cover().val(), ASA_LIGHT),
-                    ("back_lid", hs.back_lid().val(), ASA_DARK)],
+                    ("back_lid", hs.back_lid().val(), ASA_DARK),
+                    ("antenna_cap", hs.antenna_cap().val(), ASA_LIGHT)],
         "latch": latch_parts(),
         "fasteners": fasteners(),
         "electronics": [(n, s.val(), c) for n, s, c in el.parts()],
@@ -105,7 +106,7 @@ def _groups():
 
 
 # Parts you make. Everything else is bought (or is reference geometry).
-MADE = ["tub", "front_cover", "back_lid", "hook", "hook_tail_roller", "catch_plate_rear", "catch_plate_front",
+MADE = ["tub", "front_cover", "back_lid", "antenna_cap", "hook", "hook_tail_roller", "catch_plate_rear", "catch_plate_front",
         "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "pawl_front", "sear", "manual_release_lever",
         "solenoid_stroke_spacer"]
 

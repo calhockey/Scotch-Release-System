@@ -1,15 +1,23 @@
 # Scotch latch: solenoid-tripped hook jaw on the highline's soft shackles
 
+> **Antenna inside (2026-12-22).** Cal called the 198 mm whip huge and chose the 54 mm stub, kept inside as far as it goes: "I don't want anything to have the chance of being snagged". The receiver now uses a **Taoglas TI.08.C.0111** (54.5 × 7 mm, 868/915 MHz, SMA male; [datasheet](../../hardware/Scotch/reference/TI.08.C.0111_Taoglas_antenna_datasheet.pdf)). The transmitter keeps its whip.
+>
+> - **Where:** standing upright in the free strip beside the board and battery (the right side as it hangs), 10 to 11 mm from the board, the battery and the solenoid's frame. It stays vertical, like the transmitter's whip, so the polarisation matches.
+> - **Why the top pokes out:** the CAB.011 pigtail's bulkhead (8 mm hex, 11.4 mm thread) and its stiff crimp and heat-shrink tail (17 ± 5 mm) sit in line with the antenna, so the stack is about 84 mm, and the box is 70 mm tall inside. The bulkhead sits in a printed **shelf** inside the tub with its tail hanging down to 4 mm above the floor. The antenna's top 15 mm stands in a 15 mm **chimney** on the top face, beside the tab, closed by a printed **domed cap**. The dome is 18.6 mm above the top face (the tab is 17), smooth, with nothing to hook. Cal chose this over a 15 mm taller box or a flat flex antenna.
+> - **Assembly:** lid off, push the bulkhead up through the shelf's D-hole from below, washer and nut on top. Drop the antenna in through the chimney from outside (its 8 mm hex passes the 10 mm bore), start it by hand through the open back, and nip it with an 8 mm spanner. Plug the U.FL into the board. Push the cap into the chimney over a bead of silicone: that seals the dry bay and holds the cap (cut it to swap the antenna). The cap's bore clears an antenna up to 3 mm over length.
+> - **Range:** the stub is about 3 dB down on the whip in free space (39 % vs 80 % efficient). Inside the box, beside the battery and board, it will lose more, probably 3 to 10 dB. On the flat-ground link budget that is roughly 3.5 to 5 km with 10 dB spare, plenty for today's 1 to 2 km lines. **Check it on the bench:** two Heltecs, compare the RSSI with the stub in the printed box against the stub in free air at the same spot.
+> - Gone: the SMA turret, the outside O-ring and the 198 mm whip.
+
 > **Hangs symmetrically (2026-12-22).** Cal didn't like the solenoid pod and asked for a box that hangs symmetrically from the curtain line. The latch now stands on its end inside the box: the hook pivot is at the bottom, the catch above it, and the Adafruit 412 lies across the top. The dogbone tab is straight above the shackles' seat in the jaw, and the box is symmetric about that line. ![box](renders/box_iso.png)
 >
-> - **Box: 65 wide × 74 tall × 55 deep**, plus the tab, the jaw and the whip. The pod is gone. Same 4 mm bulkhead, 2 mm PETG walls, same depth.
+> - **Box: 65 wide × 74 tall × 55 deep**, plus the tab and the jaw. The pod is gone. Same 4 mm bulkhead, 2 mm PETG walls, same depth.
 > - **The hook is now an L.** Its tail points up into the catch and its jaw hangs below the pivot, with the same jaw, keeper and shackle seat. The leverage is the same (the load sits 6 mm from the pivot, the roller 13 mm out), so the catch, pawl and sear carry the same loads as before. What changes is the hook pin: the roller now pushes square to the line load instead of against it, so **the hook pin takes about 1.1× the line load** (0.54× before). It is now a 4 × 30 dowel and its front end sits in a 5 mm boss on the cover (was 2 mm), so PETG bearing is 15 to 17 MPa at 1 kN, the same as the catch pin.
 > - **Release:** the hook opens clockwise as before. The roller leaves the catch at 45° and the jaw's back stops against the end of its slot at about 48° (it was 46°, with no real stop). As it opens, the jaw passes out through the bottom-left corner of the box, as it did before.
 > - **Sear and solenoid:** the sear's trip arm moved up beside its roller, so the solenoid sits 10.5 mm further along its axis and fits inside the box. The plunger now pushes 8.5 mm from the sear pivot (it was 6.7 mm), so **at 300 N it needs 1.3 N (1.6 N with a dry sear pin): a 3.3× margin on the 19.7 V dump (2.7× dry)**, and it can release about 1.1 kN (0.9 kN dry). The sear trips 1.24 mm into the 1.7 mm stroke. The sear's dowel for the manual lever is now 2 mm.
 > - **Solenoid mounting, no screws.** The ears are on the back plate now (on the front they would hit the catch). The back plate and both ears sit in a 1.8 mm pocket in the bulkhead, shaped to them, so the solenoid can't move sideways or along its axis. A pad on the inside of the front cover presses on its front plate. The pad stops 0.3 mm short: fill that with a 0.5 mm silicone or foam pad. The M2.5 ear screws are gone. **Hold the real part against the print to check which side each ear is on.**
 > - **Manual lever:** the same lever, but as the box hangs its tab is low on the left and you pull it sideways, toward the middle of the box. About 2 N at 300 N; it trips after 3.4° of its 8°.
 > - **Screws:** 6 M3 in the front cover and 6 in the back lid, clear of the hook's swing, the sear's swing and the lever's pocket. The back lid keeps the four bosses that the receiver board's corner notches clear. The drain is in the floor at the far end from the hook slot.
-> - **Electronics are unchanged relative to the latch**, so the receiver board's outline is unchanged. As the box hangs, the board stands on its end with **USB-C facing down** through the floor: charge it off the line and keep the dust plug in. The dry bay has about 21 mm of empty space beside the board's end (on the right as it hangs), if the board ever needs to grow. The whip's turret is on the top, at the back, behind the tab.
+> - **Electronics are unchanged relative to the latch**, so the receiver board's outline is unchanged. As the box hangs, the board stands on its end with **USB-C facing down** through the floor: charge it off the line and keep the dust plug in. The dry bay has about 21 mm of empty space beside the board's end (on the right as it hangs), if the board ever needs to grow (the antenna now stands in it; see the note above).
 > - **Model coordinates:** the Python model works in "core" coordinates, the old drawing frame (catch pivot at the origin). Renders, STEP files and the 3D viewer show the box hanging. See `params.py`.
 
 > **Adafruit 412 (2026-12-22).** Cal chose the real Adafruit 412 (Chaocheng TAU0730TM-14: [drawing](../../hardware/Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf), [spec](../../hardware/Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_datasheet.pdf)) over smaller solenoids, nitinol wire and a gearmotor, keeping the one sear stage. Its frame is 29.7 × 17 × 14 mm, and 52 mm long with its push cap and armature tail. It first went in a pod below the right half of the box, which the symmetric layout above replaced the same day.
@@ -19,10 +27,10 @@
 
 > **Tab, catch pin and antenna (2026-12-22).** Cal will print the housing in **PETG**, so the strength numbers are PETG again.
 >
-> - **Dogbone tab:** the full-depth lug is now a tab 20 mm wide and 10 mm thick with a 10 mm hole, rounded 2 mm where the rope bends, for a spliced eye or a girth hitch in 12-strand HMPE. It sits on the hook's plane, over the jaw, so the box hangs plumb under load. Since the symmetric layout it is also over the box's middle. Empty (after a release) the box leans about 5° sideways and 20 to 25° back, because the battery and board sit behind the hook's plane (estimate from the model, 320 g with the whip). Its back slopes at 45° into the top wall, so it prints without support. About 10 MPa in the tab at 1 kN. ![tab](renders/dogbone_tab.png)
+> - **Dogbone tab:** the full-depth lug is now a tab 20 mm wide and 10 mm thick with a 10 mm hole, rounded 2 mm where the rope bends, for a spliced eye or a girth hitch in 12-strand HMPE. It sits on the hook's plane, over the jaw, so the box hangs plumb under load. Since the symmetric layout it is also over the box's middle. Empty (after a release) the box leans about 5° sideways and 20 to 25° back, because the battery and board sit behind the hook's plane (estimate from the model, with the whip it had then). Its back slopes at 45° into the top wall, so it prints without support. About 10 MPa in the tab at 1 kN. ![tab](renders/dogbone_tab.png)
 > - **Catch pin 4 mm** (was 3 mm): a 4 × 36 dowel in a 9 mm boss that stands 5 mm behind the bulkhead, and in an 8 mm boss 5 mm proud of the front cover (was 2 mm). PETG bearing at 1 kN is about 12 MPa in the bulkhead and 16 MPa in the cover, down from 40 to 43 MPa. See [Strength in PETG](#strength-in-petg).
 > - **The Heltec build is 5 mm deeper.** The Heltec has no room for a hole round the rear boss, so the board, battery and back lid sit 5 mm further back (`electronics.SETBACK`). A custom receiver board with a 10 mm hole round the boss can sit at `SETBACK = 0` and get the 5 mm back.
-> - **External whip antenna:** the internal helical is gone. A Taoglas TI.92.2113 915 MHz whip (198 mm, hinged, no ground plane needed) screws onto a Taoglas CAB.011 pigtail (U.FL to SMA female rear-mount bulkhead, 95 mm of 1.13 coax). The bulkhead sits in a 15 mm turret on the top face, at the back, behind the tab. (Since the symmetric layout the solenoid's steel frame lies across the top inside the box, about 18 mm in front of the bulkhead's body with the bulkhead between them, so steel is closer to the whip's base than the 32 mm before. Check the match with the real box.) The hole is 6.5 mm with a D-flat 5.8 mm across, in a 3 mm cap. A nitrile O-ring goes under the nut outside. The bulkhead's shape behind the panel is an envelope until the real part is measured; check the thread leaves at least 4 mm for the whip's nut.
+> - **External whip antenna** (replaced by the stub inside, see the top note): the internal helical is gone. A Taoglas TI.92.2113 915 MHz whip (198 mm, hinged, no ground plane needed) screws onto a Taoglas CAB.011 pigtail (U.FL to SMA female rear-mount bulkhead, 95 mm of 1.13 coax). The bulkhead sits in a 15 mm turret on the top face, at the back, behind the tab. (Since the symmetric layout the solenoid's steel frame lies across the top inside the box, about 18 mm in front of the bulkhead's body with the bulkhead between them, so steel is closer to the whip's base than the 32 mm before. Check the match with the real box.) The hole is 6.5 mm with a D-flat 5.8 mm across, in a 3 mm cap. A nitrile O-ring goes under the nut outside. The bulkhead's shape behind the panel is an envelope until the real part is measured; check the thread leaves at least 4 mm for the whip's nut.
 
 > **Sear stage (2026-12-21).** The solenoid no longer drives the pawl. It trips a small **sear** that holds the pawl's tail on a 4 mm ball-bearing roller, and the line load then opens the pawl. The catch's notch face is tilted 22° to make that happen. The manual lever trips the same sear. At 300 N the solenoid needs **1.3 N over a 1.7 mm stroke** (1.6 N if the sear pin runs dry; 1.7 and 2.0 N before the symmetric layout lengthened the trip arm). With the real Adafruit 412, the receiver board's 19.7 V dump gives about 4.4 N, a 2.7 to 3.3× margin. See [Sear stage](#sear-stage-2026-12-21).
 >
@@ -35,7 +43,7 @@
 > - **Angular jaw (no cup):** the jaw is a top bar, a back wall and a flat floor with a square end. Latched, the floor rises 8° toward the mouth so the shackles settle against the back wall (6 mm from the pivot). Open, it tips 38° the other way, so there is no hollow for the shackles to stay in. Dyneema slides on stainless at well under 15°, so they leave once the hook has swung about 20°. Edges are rounded 0.8 mm.
 > - **Attach:** with the jaw open, offer the shackles into its mouth and push up. That swings the hook shut, the roller turns the catch and the pawl clicks in.
 > - **Solenoid margin with the sear (E):** see the sear stage section. The 0.45 N figure quoted here earlier was wrong.
-> - **Box:** 65 wide × 74 tall × 55 deep with the Heltec since the symmetric layout (2026-12-22), plus the tab (over the jaw, so the box hangs plumb), the jaw and the whip.
+> - **Box:** 65 wide × 74 tall × 55 deep with the Heltec since the symmetric layout (2026-12-22), plus the tab (over the jaw, so the box hangs plumb), the jaw and the antenna's dome.
 >
 > The sections below on the TESA loop and the throat describe the previous design and are kept for reference. `analysis.py`'s solenoid table uses the hook lever chain.
 
@@ -45,7 +53,7 @@ The strike is **tape only**. A loop of **TESA filament tape, 12 mm wide**, is wo
 
 The mechanism plate is **57 × 39 mm**, and the stack is 27 mm deep including the 4 mm PETG bulkhead and cover. The earlier stirrup version was 78 × 70 mm.
 
-**The whole Scotch box comes out at 65 wide × 74 tall × 55 deep**, plus the dogbone tab, the jaw and the whip, with the Heltec V4, a 1500 mAh LiPo, the boost converter and a 1000 µF capacitor (see [Whole box](#whole-box-electronics-antenna-battery)). The previous version, with 20 mm tape, a 69 mm flexible antenna and 3000 mAh, was 72 × 76 × 45 mm (about 245 cm³).
+**The whole Scotch box comes out at 65 wide × 74 tall × 55 deep**, plus the dogbone tab, the jaw and the antenna's dome, with the Heltec V4, a 1500 mAh LiPo, the boost converter and a 1000 µF capacitor (see [Whole box](#whole-box-electronics-antenna-battery)). The previous version, with 20 mm tape, a 69 mm flexible antenna and 3000 mAh, was 72 × 76 × 45 mm (about 245 cm³).
 
 | Latched | Released |
 |---|---|
@@ -69,8 +77,8 @@ The mechanism plate is **57 × 39 mm**, and the stack is 27 mm deep including th
 | `BOM.md` | Parts list for one unit: printed parts with print settings, hardware, electronics, tape |
 | `anim.py` | Looping animation of attach, release, reattach (`renders/latch_cycle.gif` and `.mp4`) |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
-| `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, gasket groove, hook slot, dogbone tab and SMA turret. `python3 housing.py` exports their STLs |
-| `electronics.py` | Envelopes of the board, battery, boost, capacitor, SMA bulkhead and whip. `python3 electronics.py` prints the box size and the SMA body's clearances |
+| `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, gasket groove, hook slot, dogbone tab and the antenna's shelf, chimney and cap. `python3 housing.py` exports their STLs |
+| `electronics.py` | Envelopes of the board, battery, boost, capacitor, SMA bulkhead and the 54 mm antenna. `python3 electronics.py` prints the box size and the antenna's clearances |
 | `analysis.py` | Loads, release force, tape strength and drive energy. `python3 analysis.py` prints the tables below and draws the charts |
 
 Setup: `pip install cadquery matplotlib numpy pillow`.
@@ -176,7 +184,7 @@ Everything goes in along one axis, from the front, into the tub. The springs are
   - `housing`: tub, front_cover, back_lid (PETG)
   - `latch`: hook, hook_tail_roller, catch_plate_rear, catch_plate_front, catch_hub_sleeve, catch_spacer_sleeve, pawl, pawl_front, pawl_coupling_dowel_3x18.5, sear, sear_roller_bearing_681X_1.5x4x2, sear_roller_pin_1.5x6, sear_roller_spacer, sear_dowel_2x11, manual_release_lever, manual_trip_pin_3x11, the Adafruit 412 solenoid (frame, coil, armature and cap), solenoid_stroke_spacer, microswitch and lever, the four torsion springs with their legs
   - `fasteners`: pin_catch_4x36, pin_pawl_3x28_eclip, pin_hook_4x30, pin_sear_3x26, the lever's detent magnet, twelve M3 heat-set inserts
-  - `electronics`: envelopes for the Heltec V4, LiPo, boost board and capacitor (the custom board will replace these), and the SMA bulkhead, O-ring, nut and the full 198 mm whip
+  - `electronics`: envelopes for the Heltec V4, LiPo, boost board and capacitor (the custom board will replace these), and the SMA bulkhead, nut and the 54 mm antenna inside
   - `highline_reference`: the two soft shackles and webbing, for fit only
 - **`out/step/parts/<name>.step`**: each part you make (housing, hook, roller, catch plates and sleeves, pawls, sear, manual lever) on its own, in the same coordinates as the assembly. A part edited in CAD drops straight back into place.
 
@@ -336,8 +344,8 @@ The boost option fits the arm/fire protocol in [PR 2](https://github.com/calhock
 |---|---|---|
 | Heltec WiFi LoRa 32 V4 | 51.7 × 25.4 × 10.7 | [heltec.org](https://heltec.org/project/wifi-lora-32-v4/) |
 | 1S LiPo, about 1500 mAh (803450 size) | 50 × 34 × 8 | design doc estimates about 975 mAh a week with the LNA bypassed |
-| Taoglas TI.92.2113 915 MHz whip, SMA male, hinged | 198 long, 13 dia at the base | Taoglas |
-| Taoglas CAB.011 pigtail, U.FL to SMA female rear-mount bulkhead | 9 flange, 5 × 7 body behind the panel (envelope) | Taoglas |
+| Taoglas TI.08.C.0111 868/915 MHz stub, SMA male | 54.5 ± 3 long, 7 ± 1 dia | Taoglas drawing |
+| Taoglas CAB.011 pigtail, U.FL to SMA female rear-mount bulkhead | 8 hex × 3.4, 11.4 thread, crimp and heat-shrink 17 ± 5 behind the hex | Taoglas drawing |
 | Boost converter, MOSFET, diode | about 15 × 11 × 3 board | TPS61040 class |
 | Adafruit 412 solenoid (TAU0730TM-14), across the top of the wet bay | frame 14 × 29.7 × 17, 52 long with cap and tail | maker's drawing |
 | 1000 µF 25 V capacitor | 10 dia × 16 | typical |
@@ -347,11 +355,11 @@ Layout, with the box hanging from the dogbone:
 - The latch is at the front, standing on its end (2026-12-22): hook pivot at the bottom, catch above it, the Adafruit 412 lying across the top. The hook's jaw hangs out through the floor, under the middle of the box.
 - The Heltec stands behind the latch's base plate, 5 mm back to clear the catch pin's rear boss, with the capacitor and boost board beside it in the same layer. Its USB-C faces down through the floor.
 - The LiPo stands at the back.
-- The whip stands straight up from a turret on the top face, at the back, behind the dogbone tab. The bulkhead's body comes down past the battery's end (2 mm clear) beside a back screw boss (1.3 mm clear), and the coax runs down to the board.
+- The antenna stands upright in the strip beside the board and battery, on a shelf inside the tub; its top stands in a chimney on the top face under a domed cap (see the note at the top).
 
-**Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the whip.** The depth is the biggest dimension: 27 mm latch stack, 5 mm for the catch boss, 11 mm Heltec, 8 mm battery, and walls.
+**Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the antenna's dome.** The depth is the biggest dimension: 27 mm latch stack, 5 mm for the catch boss, 11 mm Heltec, 8 mm battery, and walls.
 
-The whip is a half-wave dipole with about 1.2 dBi and needs no ground plane, which suits a box with no metal to speak of. The link budget for 5 km is in the antenna notes (about 17 dB of margin on flat ground).
+The stub is rated with no ground plane (39 % efficient, about 3 dB down on the whip it replaced). With the whip, the 5 km link budget had about 17 dB of margin on flat ground; inside the box the stub should still reach a few km (see the note at the top) but needs a bench check.
 
 Further ways to shrink it:
 
@@ -369,9 +377,10 @@ The catch return spring is a small torsion spring (6 mm OD, 0.5 mm wire) round t
 
 | Part | What it does | Fixings |
 |---|---|---|
-| **Tub** | Walls, floor with the slot the hook swings in and the keeper, the solenoid's pocket in the bulkhead, the dogbone tab (20 mm wide, 10 mm thick, 10 mm hole, 6 mm root fillets), the SMA turret, the USB-C charging port, and the 4 mm **bulkhead** that the latch is built on (it is the latch base plate), with the catch pin's 5 mm boss behind it | M3 heat-set inserts: 6 for the front cover, 6 for the back lid |
+| **Tub** | Walls, floor with the slot the hook swings in and the keeper, the solenoid's pocket in the bulkhead, the dogbone tab (20 mm wide, 10 mm thick, 10 mm hole, 6 mm root fillets), the antenna's shelf and chimney, the USB-C charging port, and the 4 mm **bulkhead** that the latch is built on (it is the latch base plate), with the catch pin's 5 mm boss behind it | M3 heat-set inserts: 6 for the front cover, 6 for the back lid |
 | **Front cover** (4 mm) | Closes the latch bay, carries the front ends of the catch, hook, pawl and sear pins, and clamps the solenoid with a pad on its inside | 6 × M3 × 10 countersunk |
 | **Back lid** (2.5 mm) | Closes the dry electronics bay; 1.5 mm cord gasket (or printed TPU) in a groove | 6 × M3 × 8 |
+| **Antenna cap** | 15 mm dome that closes the antenna's chimney | Pushed in over a bead of silicone |
 
 ![exploded](renders/housing_exploded.png)
 
@@ -385,13 +394,13 @@ The catch return spring is a small torsion spring (6 mm OD, 0.5 mm wire) round t
 **Wet and dry:**
 - The latch bay is open at the bottom (the hook's slot), so it gets wet and drains the same way. There is a second small drain in the floor at the other end.
 - Everything electronic is behind the bulkhead. The back lid is gasketed.
-- The SMA bulkhead goes in from inside, flange under the turret's cap. The O-ring under the nut outside seals it.
+- The antenna's chimney is closed by its cap, bedded on silicone. The SMA bulkhead is inside the dry bay, on its shelf.
 - The solenoid and switch wires go through one 3 mm hole in the bulkhead, sealed with silicone.
 - **Charging:** the Heltec sits against the floor so its USB-C port lines up with a slot in it, facing down. The Heltec charges the LiPo from any USB-C charger or power bank. The slot has a recess for a silicone USB-C dust plug (or a printed TPU plug) to keep rain out. A panel-mount waterproof USB-C socket is the upgrade if the plug proves fiddly.
 
 ![usb](renders/housing_usb.png)
 
-**Print orientation:** print the tub standing on its back opening. Then every layer is a slice across the box's depth, and the hanging load (top to bottom) runs along the layers, not across them. PETG is weakest between layers. The tab's back slope and the SMA turret need no support; the bulkhead and the catch pin's rear boss under it need the same support as before. Print the covers flat. 5 perimeters and 40 % infill or more round the pins and the tab.
+**Print orientation:** print the tub standing on its back opening. Then every layer is a slice across the box's depth, and the hanging load (top to bottom) runs along the layers, not across them. PETG is weakest between layers. The tab's back slope and the antenna's chimney need no support (the shelf prints as a wall); the bulkhead and the catch pin's rear boss under it need the same support as before. Print the covers flat. 5 perimeters and 40 % infill or more round the pins and the tab.
 
 **Load path:** shackles → hook → hook pin (about 1.1× the load) and tail roller (0.46×, sideways) → catch plates → catch pin, pawl and pawl pin → bulkhead and front cover → tub walls → tab → dogbone.
 
@@ -412,7 +421,7 @@ PETG takes about 40 MPa in bearing for a short pull and about 12 MPa held for da
 
 If more is needed later, a 1.5 mm stainless strap on the outside of the front cover, through the catch and pawl pins and up to the tab, puts the load in metal and leaves the PETG only locating.
 
-The model has been checked for interference between every pair of parts (latch, electronics, housing, pins). Re-checked on 2026-12-22 for the symmetric layout (latch on its end, solenoid clamped in its pocket), before that for the Adafruit 412 in its pod, after the tab, 4 mm catch pin and SMA turret, and on 2026-12-21 for the sear stage: latched; fired with the plunger at its stop; the manual lever pulled; the pawl opening in steps to 16.9°; the hook swinging open in steps to 48°; and the re-arm, with the pawl coming home. All clear. Past 48.5° the jaw's back meets the end of its slot, which is the hook's stop. The one contact is meant: at the instant of the trip, the roller rolling over the ledge corner needs the pawl to close about 0.2° (lifting the load a hair). That's the sear's 2° lock, and the hook and catch have room to close that far. The only overlaps left are parts inside their own assembly, like the coil and armature inside the solenoid frame, the inserts melted into their holes, and the shackle bundle resting on the jaw.
+The model has been checked for interference between every pair of parts (latch, electronics, housing, pins). Re-checked on 2026-12-22 for the symmetric layout (latch on its end, solenoid clamped in its pocket), before that for the Adafruit 412 in its pod, after the tab, 4 mm catch pin and SMA turret (the antenna inside was checked against everything near it: no overlaps), and on 2026-12-21 for the sear stage: latched; fired with the plunger at its stop; the manual lever pulled; the pawl opening in steps to 16.9°; the hook swinging open in steps to 48°; and the re-arm, with the pawl coming home. All clear. Past 48.5° the jaw's back meets the end of its slot, which is the hook's stop. The one contact is meant: at the instant of the trip, the roller rolling over the ledge corner needs the pawl to close about 0.2° (lifting the load a hair). That's the sear's 2° lock, and the hook and catch have room to close that far. The only overlaps left are parts inside their own assembly, like the coil and armature inside the solenoid frame, the inserts melted into their holes, and the shackle bundle resting on the jaw.
 
 Hardware per Scotch: see [BOM.md](BOM.md).
 

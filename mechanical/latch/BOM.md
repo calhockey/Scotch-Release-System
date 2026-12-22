@@ -28,13 +28,20 @@ carries about 1.1× the line load, the sear's dowel is **2 × 11** (was 3 × 11)
 and the solenoid is **clamped**, not screwed: it sits in a pocket in the
 bulkhead and a pad on the front cover holds it. The M2.5 ear screws are gone.
 
+Changed 2026-12-22 (latest): the 198 mm whip is replaced by the **54 mm
+Taoglas TI.08.C.0111 stub, inside the box** (Cal: nothing that can snag). It
+stands on the bulkhead in a shelf inside the tub; its top 15 mm stands in a
+chimney on the top face, closed by a printed domed cap. The SMA turret and
+the outside O-ring are gone. The transmitter keeps its whip.
+
 ## 1. Printed parts (STLs in `out/`)
 
 | File | Qty | Size (mm) | Print notes |
 |---|---|---|---|
-| `housing_tub.stl` | 1 | 65 wide × 106 tall × 49 (74 tall without the tab, SMA turret and keeper) | PETG. Stand it on its back opening, so the tab, the turret and the walls print upright and the bulkhead bridges. Supports under the bulkhead and the catch pin's boss behind it, the USB-C recess and the keeper's roof. The tab's back slope and the turret need none. 5 perimeters, 40 % gyroid or more |
+| `housing_tub.stl` | 1 | 65 wide × 106 tall × 49 (74 tall without the tab, the antenna's chimney and the keeper) | PETG. Stand it on its back opening, so the tab, the chimney, the antenna's shelf and the walls print upright and the bulkhead bridges. Supports under the bulkhead and the catch pin's boss behind it, the USB-C recess and the keeper's roof. The tab's back slope and the chimney need none. 5 perimeters, 40 % gyroid or more |
 | `housing_front_cover.stl` | 1 | 65 × 74 × 9 outside (catch and hook pin bosses 5 mm proud), 19.5 with the sear pillar and the solenoid's clamp pad inside | PETG. Print it inside face up (the pad and pillar stand up from the bed; the outside bosses then need supports), or outside face up with supports under the pad and pillar. Countersinks need no support when the outside faces up |
 | `housing_back_lid.stl` | 1 | 65 × 74 × 2 | PETG, flat, gasket groove up |
+| `housing_antenna_cap.stl` | 1 | Ø15 dome on a Ø12.2 spigot, 12.3 tall | PETG, dome up, 100 %. Pushed into the antenna's chimney over a bead of neutral-cure silicone |
 | `catch_plate_rear_ss_3mm.dxf` (`.stl` for a bench print) | 1 | 27 × 26 × 3 | **Laser-cut 3 mm stainless** (see the note on steel below). The plate with the switch lobe. The notch face is tilted 22° so the load pushes the pawl open: keep that face flat and its corners sharp |
 | `catch_plate_front_ss_3mm.dxf` (`.stl` for a bench print) | 1 | 26 × 26 × 3 | **Laser-cut 3 mm stainless.** Drill the catch spring's leg hole 1.0 mm after cutting |
 | `catch_hub_sleeve.stl` | 1 | Ø6.4 × 12.3, 4.3 bore | Spaces the plates on the 4 mm pivot pin. Print upright, 100 % |
@@ -111,9 +118,9 @@ below is for the Heltec bench build.
 |---|---|---|
 | Heltec WiFi LoRa 32 V4.3.1 (915 MHz) | 1 | Already bought |
 | 1S LiPo, about 1500 mAh, 803450 size (50 × 34 × 8), with protection board, JST-PH 1.25 or 2.0 lead to suit the Heltec | 1 | Check the Heltec's battery connector before ordering |
-| Taoglas TI.92.2113, 915 MHz half-wave dipole whip, SMA male, hinged, 198 mm | 1 | Screws onto the bulkhead on top of the box and stands vertical. No ground plane needed. Same part as the transmitter, so spares swap. Watch for RP-SMA look-alikes: they won't mate |
-| Taoglas CAB.011, U.FL (IPEX MHF I) to SMA female rear-mount bulkhead, 95 mm of 1.13 coax | 1 | Goes in from inside the turret (flange under the 3 mm cap), nut and washer outside. Coax runs past the battery's end to the board's LoRa U.FL socket |
-| Nitrile O-ring, about 6 mm ID × 1.5 mm | 1 | Under the bulkhead's nut, outside, to seal the hole |
+| Taoglas **TI.08.C.0111**, 868/915 MHz stub, SMA male straight, 54.5 × 7 mm (DigiKey, about NZ$15.60) | 1 | Inside the box: screws onto the bulkhead on its shelf and stands vertical, top in the chimney. Drop it in through the chimney, start it by hand through the open back, nip with an 8 mm spanner. Datasheet in `hardware/Scotch/reference/`. Watch for RP-SMA look-alikes: they won't mate |
+| Taoglas CAB.011, U.FL (IPEX MHF I) to SMA female rear-mount bulkhead, 95 mm of 1.13 coax | 1 | Pushed up through the shelf's D-hole from below (hex under the shelf), washer and nut on top. The coax bends off at the bottom of the strip and runs to the board's LoRa U.FL socket |
+| Neutral-cure silicone | a bead | Seals the antenna cap into its chimney |
 | **Adafruit 412** open-frame push-pull solenoid, 12 V, 40 Ω, 0.3 A (Chaocheng TAU0730TM-14). Core Electronics, about A$16 | 1 | Push mode, lying across the top of the box (cap toward the sear's trip arm), back plate and ears in a pocket in the bulkhead, clamped by the cover's pad. Datasheet and drawing in `hardware/Scotch/reference/`. **Shorten its stroke to 1.7 mm** with the stroke spacer below. Its cap then sits 0.3 mm under the sear's nub (check with a feeler gauge; sand the spacer to adjust) |
 | Stroke spacer, 4.6 OD × 3.4 ID tube, about 3.7 mm long | 1 | On the rod between the frame and the brass cap. Print it in PETG (`solenoid_stroke_spacer` in `step/parts/`) or cut it from 3/16" brass tube. Cut it to the energised cap-to-frame gap minus 1.7 mm |
 | TPS61040 boost converter (SOT-23-5) with 10 µH inductor, Schottky diode and feedback resistors set for 20 V, or a small ready-made boost module that reaches 20 V | 1 | Enable pin driven by a Heltec GPIO, on only while ARMED |
@@ -135,10 +142,13 @@ join the webbing sections. The model assumes they make a bundle about 12 × 8 mm
 
 ## 5. Not yet in this list
 
-- Check the real CAB.011 before printing: its thread has to pass the 3 mm cap,
-  the O-ring, washer and nut and still leave about 4 mm for the whip's nut, and
-  its body has to fit the 10 mm bore under the cap. If the thread is short, put
-  the O-ring inside under the flange instead, or thin the cap to 2.5 mm.
+- Check the real CAB.011 and TI.08.C.0111 before printing. The shelf's height
+  assumes the pigtail's heat-shrink tail is 17 mm long and straight (the
+  drawing allows 17 ± 5); if it is longer, or the antenna is more than 3 mm
+  over 54.5, the cap's bore is too short. Then raise `TIP_CLEAR` or lower the
+  shelf in `electronics.py`.
+- Bench-check the antenna inside the box against the stub in free air (RSSI
+  between two Heltecs at the same spot) before ordering receiver boards.
 
 - A re-arm sensor. The latch switch reads the catch, so it shows "closed"
   even if the sear hasn't clicked back over the pawl tail. The sear is what

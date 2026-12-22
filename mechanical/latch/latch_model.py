@@ -893,6 +893,9 @@ def printable_parts():
         "housing_tub": housing.tub(),
         "housing_front_cover": housing.front_cover(),
         "housing_back_lid": housing.back_lid(),
+        # antenna cap stood dome up for printing
+        "housing_antenna_cap": housing.antenna_cap().translate((0, -housing.el.ANT_YZ[0], -housing.el.ANT_YZ[1]))
+                                                    .rotate((0, 0, 0), (0, 1, 0), -90),
     }
 
 
