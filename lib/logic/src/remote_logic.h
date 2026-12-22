@@ -39,6 +39,8 @@ struct ReceiverRow {
   proto::RxState state = proto::RxState::Holding;
   uint16_t batteryMv = 0;
   bool lowBattery = false;
+  bool supplyFault = false;  // its solenoid supply failed the last arm
+  bool capLive = false;      // its solenoid capacitor is still charged
   int8_t rssiUp = 0;       // what the receiver heard from us
   float snrUp = 0;
   int16_t rssiDown = 0;    // what we heard from the receiver
@@ -49,6 +51,10 @@ struct ReceiverRow {
   bool targeted = false;
   uint16_t firedBatteryMinMv = 0;
 };
+
+// What to call this receiver on the screen: FAULT, the result of the current
+// arm/fire round, LIVE (disarmed but its capacitor is still charged), or its state.
+const char *rowWord(const ReceiverRow &r);
 
 class RemoteLogic {
  public:

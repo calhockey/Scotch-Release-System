@@ -231,7 +231,7 @@ ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. The same t
 
 Avoid IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). Spare: IO2, IO39 to IO42, IO43/IO44 (UART0, keep for debug), IO47/IO48.
 
-The firmware will need a board definition for the new pins (LEDs, e-paper, latch switch, no KCT8103L front end) before it runs on this board.
+The receiver board has its own build, `receiver_board`. The transmitter board still needs one (LEDs, e-paper, no KCT8103L front end). It must read ARM and FIRE as plain inputs, because the board has its own 10 k pull-ups.
 
 ## Firmware
 
@@ -290,8 +290,17 @@ If upload can't find the board, hold PRG, tap RST, release PRG to enter the boot
 |---|---|
 | `bringup` | Board check and link test. Same build on every board. |
 | `remote` | The transmitter |
-| `receiver` | A receiver on the curtain line |
+| `receiver` | A receiver on the curtain line (Heltec) |
+| `receiver_board` | A receiver on the custom board in `hardware/Receiver`: charges the 20 V solenoid supply on ARM, no screen. Not yet run on hardware |
 | `native` | Unit tests on the laptop |
+
+Every build checks which board it is on before it drives or pulls any pin (flash size, then the resistors on GPIO4 and GPIO6). On the wrong one it stops and prints `STOPPED: this firmware is for the ...`. This matters because GPIO4 and GPIO6 are switches on the transmitter but turn on the solenoid supply and the coil on the custom receiver board.
+
+### Custom receiver board: how it arms
+
+ARM turns the 20 V supply on. The receiver only answers "armed" once the capacitor reads 17.6 V, about half a second later, so the transmitter usually needs a second try before it shows ARMED. After that the supply pauses until the voltage sags to 18.2 V, which keeps it quiet for the radio most of the time. If it doesn't charge within 1 s, or goes above 23 V, the receiver disarms and the transmitter shows FAULT. FIRE is ignored unless the capacitor is charged. After a disarm the transmitter shows LIVE until the capacitor is below 1.5 V, about 26 s.
+
+LEDs: red is on whenever the capacitor is live. Green blips every 5 s when holding, is steady when armed, flashes slowly when released, and flashes fast when the unit has no ID. `s` on the serial console prints the capacitor voltage and the latch switch.
 
 ### Bring-up checklist (per Heltec board)
 
@@ -336,4 +345,4 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 - Range test mode on the transmitter, then a field test at 1 km and beyond.
 - Host the phone dashboard somewhere with https.
 - Finish the custom board schematic (see [`STATUS.md`](hardware/Scotch/STATUS.md)), pick the solenoid supply, then lay out the board.
-- Add a board definition for the custom board to the firmware.
+- Add a build for the custom transmitter board to the firmware (the receiver board has `receiver_board`).
