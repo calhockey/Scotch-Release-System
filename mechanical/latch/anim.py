@@ -41,8 +41,16 @@ ZOOM_HIDE = ("pawl_front", "manual_lever", "hook", "tail_roller", "shackles", "h
              "catch_spring", "catch_spring_leg", "switch_lever", "microswitch")
 STOP = p.HOOK_STOP
 RIM_ROT = p.PAWL_RELEASE_ROT - 0.4  # tip resting on the rim (the tip is trimmed to clear the rim at the release angle)
-S0 = lm.shackle_seat(0.0)
-FAR = (lm.shackle_seat(STOP)[0] + 24, lm.shackle_seat(STOP)[1] - 28)  # where the shackles start and end
+S0 = lm.shackle_seat(0.0)   # core coordinates, like every pose here; render shows them hanging
+
+
+def _off(pt, d):
+    """pt (core) moved by d given in hang coordinates (right, up as it hangs)."""
+    v = p.vec_to_core(d)
+    return (pt[0] + v[0], pt[1] + v[1])
+
+
+FAR = _off(lm.shackle_seat(STOP), (24, -28))  # where the shackles start and end: below and right of the open jaw
 
 
 def pawl_on_rim(c):
@@ -81,7 +89,7 @@ def fall_path(t):
 def attach_path(t):
     """Shackles offered from below right, then sideways into the jaw's mouth."""
     s = lm.shackle_seat(STOP)
-    return path([FAR, (s[0] + 17, s[1] - 2), s], t)
+    return path([FAR, _off(s, (17, -2)), s], t)
 
 
 HOME = -0.6  # unloaded, the pawl spring pushes the pawl this far past its loaded seat (the sear clicks over)
@@ -156,7 +164,7 @@ def timeline():
             seg(18, "The hook swings open, the floor tips and the shackles slide off", rls, fall)
             seg(7, "Pulse ends: pawl and sear rest on the rim, ready to reattach", rls, settle)
         else:
-            seg(14, "Pull the lever tab down: its pin lifts the sear; the load opens the pawl", rls, pull)
+            seg(14, "Pull the lever tab sideways: its pin lifts the sear; the load opens the pawl", rls, pull)
             seg(18, "The hook swings open, the floor tips and the shackles slide off", rls, mfall)
             seg(7, "Let go: the sear spring pushes the lever home", rls, mlet)
     return frames
@@ -234,9 +242,10 @@ def frame_image(args):
     i, s = args
     parts, c = pose(_BASE, s)
     main_parts = [q for q in parts if q[0] != "manual_lever" or s.get("show_lever")]
-    frame = np.array([[p.PLATE_X[0] - 16, p.PLATE_Y[1] + 6, 0], [p.PLATE_X[1] + 4, FAR[1] - 8, 25]])
+    far_h = p.to_hang(FAR)
+    frame = np.array([[-60, 60, 0], [28, far_h[1] - 9, 25]])   # hang coordinates
     im = Image.new("RGB", SIZE, (247, 247, 245))
-    im.paste(rd.render(main_parts, None, view=(0, 0), size=MAIN, title=None, frame=frame), (0, 0))
+    im.paste(rd.render(main_parts, None, view=(0, 0), size=MAIN, title=None, frame_hang=frame), (0, 0))
     # close-up of the sear, pawl tail and plunger, with the front pawl hidden
     zf = np.array([[p.SEAR_ARM_X0 - 4.5, p.SEAR_NUB_Y - 2.6, 0], [p.SEAR_S[0] + 7.5, p.tail_corner()[1] + 6.5, 25]])
     zparts = [(n, m, rgb, 0.45 if n == "sear" else a) for n, m, rgb, a in parts if n not in ZOOM_HIDE]  # see the roller on the ledge

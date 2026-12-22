@@ -10,10 +10,13 @@ Writes to out/step/:
                                   own, in assembly coordinates, so a part
                                   edited in CAD drops straight back in place.
 
-Coordinates (mm): origin on the catch pivot, +X right, +Y up (the lug is at
-the top, the highline hangs below), +Z out of the front cover. The STEP is
-B-rep: solids with no feature history. For history, edit params.py and run
-this script again (python3 step_export.py).
+Coordinates (mm), as the box hangs: +X right, +Y up (the tab is at the top,
+the highline hangs below), +Z out of the front cover. The hook pivot is at
+(-21, 0) and the catch pivot 21 mm straight above it, at (-21, 21). (The
+Python model works in "core" coordinates, the same turned 90 deg clockwise
+about the hook pivot, with the catch pivot at the origin; see params.py.)
+The STEP is B-rep: solids with no feature history. For history, edit
+params.py and run this script again (python3 step_export.py).
 """
 
 import os
@@ -67,29 +70,30 @@ def latch_parts():
     out += [("pawl_coupling_dowel_3x18.5", built["coupling_dowel"]),
             ("sear", built["sear"]), ("sear_roller_bearing_681X_1.5x4x2", built["sear_roller"]), ("sear_roller_pin_1.5x6", built["sear_roller_pin"]),
             ("sear_roller_spacer_2x1.5x1.3", built["sear_roller_spacer"]),
-            ("sear_dowel_3x11", built["sear_dowel"]),
+            ("sear_dowel_2x11", built["sear_dowel"]),
             ("manual_release_lever", built["manual_lever"]), ("manual_trip_pin_3x11", built["trip_pin"])]
     out += [(n, built[n]) for n in ("pawl_spring", "hook_spring", "catch_spring", "sear_spring")]
     return [(n, _solid(s), c) for n, (s, c) in out]
 
 
 def fasteners():
-    by_x = {0.0: "pin_catch_4x36", p.pawl_pivot()[0]: "pin_pawl_3x28_eclip", p.HOOK_PIVOT[0]: "pin_hook_4x28", p.SEAR_S[0]: "pin_sear_3x26"}
+    by_x = {0.0: "pin_catch_4x36", p.pawl_pivot()[0]: "pin_pawl_3x28_eclip", p.HOOK_PIVOT[0]: "pin_hook_4x30", p.SEAR_S[0]: "pin_sear_3x26"}
     out = [(by_x[min(by_x, key=lambda k: abs(k - s.Center().x))], s, STEEL) for s in hs.pins().val().Solids()]
     mx, my = hs.manual_magnet_xy()
     z = hs.ZF + p.COVER_T - p.MAN_POCKET_D - p.MAN_MAG_T
     out.append(("magnet_5x1_lever_detent", cq.Workplane("XY").workplane(offset=z).center(mx, my).circle(p.MAN_MAG_D / 2).extrude(p.MAN_MAG_T).val(), (0.5, 0.5, 0.55)))
-    z_head = p.SOL_AXIS[1] + p.SOL_FRAME[2] / 2
-    for i, ((x, y), _) in enumerate(lm.sol_ears()):
-        sc = cq.Workplane("XY").workplane(offset=z_head).center(x, y).circle(2.25).extrude(1.7)
-        sc = sc.union(cq.Workplane("XY").workplane(offset=z_head - 6.0).center(x, y).circle(1.25).extrude(6.0))
-        out.append((f"screw_m2.5x6_solenoid_ear_{i + 1}", sc.val(), STEEL))
     for i, s in enumerate(sorted(hs.inserts().val().Solids(), key=lambda s: (round(s.Center().z), s.Center().x, s.Center().y))):
         out.append((f"insert_m3_{i + 1}", s, BRASS))
     return out
 
 
 def groups():
+    """Every part, turned to hang (see the coordinates above)."""
+    g = _groups()
+    return {k: [(n, lm.to_hang(s), c) for n, s, c in v] for k, v in g.items()}
+
+
+def _groups():
     return {
         "housing": [("tub", hs.tub().val(), ASA_DARK), ("front_cover", hs.front_cover().val(), ASA_LIGHT),
                     ("back_lid", hs.back_lid().val(), ASA_DARK)],

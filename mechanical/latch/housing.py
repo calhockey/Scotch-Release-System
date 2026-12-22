@@ -1,22 +1,30 @@
-"""Printable ASA housing for the Scotch.
+"""Printable PETG housing for the Scotch.
 
 Three printed parts, held with M3 screws into brass heat-set inserts:
 
 - tub: perimeter walls, the bulkhead that the latch is built on (the latch
   "base plate"), the floor with the slot the hook swings in, the dogbone tab,
-  and the turret for the antenna's SMA bulkhead. Print it standing on its back opening, so every
-  layer is an XY plane and the hanging load (along Y) runs along the layers.
-- front cover: closes the latch bay and carries the front ends of the steel
-  catch and pawl pins. 4 x M3 x 10 countersunk screws into inserts in the tub.
-- back lid: closes the dry electronics bay. 4 x M3 x 8 screws into inserts,
+  and the turret for the antenna's SMA bulkhead. Print it standing on its back
+  opening, so every layer is an XY plane and the hanging load runs along the
+  layers.
+- front cover: closes the latch bay, carries the front ends of the steel
+  pins and clamps the solenoid. 5 x M3 x 10 countersunk screws into inserts.
+- back lid: closes the dry electronics bay. 6 x M3 x 8 screws into inserts,
   with a 1.5 mm cord gasket (or a printed TPU gasket) in a groove.
 
-The latch bay is wet by design: the tape loop mouth is open at the bottom, so
-water drains out the same way. The electronics bay behind the bulkhead is the
-dry side. The whip antenna screws onto an SMA bulkhead in a turret on the top
-face, behind the tab; its O-ring seals the dry bay. Solenoid and
-latch-switch wires pass through one 3 mm hole in the bulkhead, sealed with
-silicone or hot glue.
+Since 2026-12-22 (Cal: "redesign so it hangs symmetrical from the curtain
+line") the latch stands on its end in the box: the box is modelled in core
+coordinates (see params.py) and hangs with core -X down. The tab, the hook's
+floor slot, the keeper and the antenna turret are drawn upright in hang
+coordinates and turned into core coordinates. The tab is straight above the
+jaw and the box is symmetric about that line.
+
+The latch bay is wet by design: the hook's slot in the floor is open, so water
+drains out the same way. The electronics bay behind the bulkhead is the dry
+side. The whip antenna screws onto an SMA bulkhead in a turret on the top
+face, behind the tab; its O-ring seals the dry bay. Solenoid and latch-switch
+wires pass through one 3 mm hole in the bulkhead, sealed with silicone or hot
+glue.
 """
 
 import cadquery as cq
@@ -41,28 +49,24 @@ def lm_z_hook():
 
 ZF = p.Z_COVER                     # front face of the tub, where the cover sits
 
-# Solenoid pod (2026-12-22): the Adafruit 412 is 30 mm taller than the old
-# solenoid, so the box grows downward on the right only, beside the hook's jaw
-# (which already hangs below the floor). The hook and keeper don't change.
 def sol_ear_list():
     import latch_model as lm
     return lm.sol_ears()
 
 
-POD_X0, POD_Y0 = p.POD_X0, p.POD_Y0   # inner left wall and floor of the solenoid pod
-
-# front cover screws, placed clear of the antenna, mouth, solenoid and latch switch.
-# The right one moved down from the top corner (2026-12-21) to make room for the sear's swing.
-# 2026-12-22: the bottom one moved off the solenoid's ear to the pod's left wall, plus two at the pod's foot
-HOOK_SPRING_BOSS = (X0 + 2.5, 8.0)  # left screw: sits above the hook pivot, clear of the hook's swing; the hook spring's fixed leg bears on its boss
-FRONT_SCREWS = [(X1 - 2.5, 1.0), (10.8, -23.5), (X0 + 2.5, Y1 - 2.5), HOOK_SPRING_BOSS,
-                (POD_X0 + 2.5, POD_Y0 + 2.5), (X1 - 2.5, POD_Y0 + 2.5)]
+# front cover screws (core coordinates), placed clear of the hook's swing (its lower arm
+# and jaw swing up into the top-left corner as it opens), the sear's swing, the solenoid
+# and its ears, the antenna and the latch switch.
+HOOK_SPRING_BOSS = (-6.5, 22.5)     # up and right of the hook pivot, clear of the hook's swing and the lever's pocket;
+                                    # the hook spring's fixed leg bears on its boss
+FRONT_SCREWS = [HOOK_SPRING_BOSS, (X0 + 2.5, -14.0), (X0 + 2.5, Y0 + 2.5), (0.0, Y0 + 2.5), (X1 - 2.5, Y0 + 2.5), (X1 - 2.5, -20.0)]
 SEAR_STOP_BOX = (32.8, X1, 10.0, 13.0)   # x0, x1, y0, y1 of the sear stop block on the right wall
 SEAR_STOP_Z1 = 14.0                      # the sear's ear stops under it, the sear spring's leg rests on top
-SOL_WIRE_XY = (31.0, -10.0)              # solenoid and switch wires through the bulkhead
-SOL_SCREW_PILOT = 2.1                    # M2.5 x 6 pan head screws through the solenoid's ears, self-tapping in PETG
-BACK_SCREWS = [(X0 + 2.5, Y0 + 2.5), (X1 - 2.5, Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X1 - 2.5, Y1 - 2.5),
-               (POD_X0 + 2.5, POD_Y0 + 2.5), (X1 - 2.5, POD_Y0 + 2.5)]
+SOL_WIRE_XY = (30.5, -15.5)              # solenoid and switch wires through the bulkhead, past the board's edge
+SOL_PAD_GAP = 0.3                        # cover pad to the solenoid's front plate: fill with a 0.5 mm silicone or foam pad
+# back lid screws: the four the receiver board's corner notches clear (y -12.5 and 22), plus two at the new bottom corners
+BACK_SCREWS = [(X0 + 2.5, el.BAY_Y0 + 2.5), (X1 - 2.5, el.BAY_Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X1 - 2.5, Y1 - 2.5),
+               (X0 + 2.5, Y0 + 2.5), (X1 - 2.5, Y0 + 2.5)]
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -70,8 +74,8 @@ def box(x0, x1, y0, y1, z0, z1):
 
 
 def outline(o, z0, z1):
-    """The box's L-shaped plan (main box plus the solenoid pod), grown by o."""
-    return box(X0 - o, X1 + o, Y0 - o, Y1 + o, z0, z1).union(box(POD_X0 - o, X1 + o, POD_Y0 - o, Y0 + 1.0, z0, z1))
+    """The box's plan (a plain rectangle), grown by o."""
+    return box(X0 - o, X1 + o, Y0 - o, Y1 + o, z0, z1)
 
 
 def bosses(points, z0, z1):
@@ -118,54 +122,67 @@ def tub():
     # sear stop block on the right wall
     x0, x1, y0, y1 = SEAR_STOP_BOX
     t = t.union(box(x0, x1 + 0.1, y0, y1, p.BASE_T - 0.1, SEAR_STOP_Z1).edges("|Z and <X").fillet(0.8))
-    # solenoid: the frame's back plate sits in a 1.8 mm pocket in the bulkhead; its
-    # two ears screw to blocks beside it (M2.5 x 6, self-tapping)
-    t = t.union(sol_blocks()).cut(sol_pocket())
-    t = t.cut(cq.Workplane("XY").workplane(offset=sol_block_top() - 7.0).pushPoints([e for e, _ in sol_ear_list()])
-              .circle(SOL_SCREW_PILOT / 2).extrude(7.1))
+    # solenoid: the frame's back plate and its two ears sit in a 1.8 mm pocket in the
+    # bulkhead, shaped to them, so it can't move sideways or along its axis; a pad on
+    # the front cover clamps it into the pocket
+    t = t.cut(sol_pocket())
     # wire pass-through for solenoid and switch (seal with silicone)
     t = t.cut(cq.Workplane("XY").center(*SOL_WIRE_XY).circle(1.5).extrude(p.BASE_T))
     # USB-C charging port through the left wall, lined up with the Heltec's connector,
     # with a recess for a silicone dust plug (or a printed TPU plug)
     t = t.cut(usb_port())
-    # slot in the floor (and the bottom of the left wall) that the hook's lower
-    # arm swings in, and the fixed keeper below the floor that closes the jaw
+    # slot in the floor (the core left wall) that the hook's lower arm and jaw
+    # swing through, and the fixed keeper below the floor that closes the jaw
     import latch_model as lm
-    zh = lm.z_hook()
-    t = t.cut(box(X0 - W - 1, lm.HOOK_SLOT_X[1], Y0 - W - 1, Y0 + 0.1, zh - 0.6, zh + p.HOOK_T + 0.6))
-    t = t.cut(box(X0 - W - 1, X0 + 0.1, Y0 - W - 1, Y0 + 4.0, zh - 0.6, zh + p.HOOK_T + 0.6))
-    t = t.union(lm.keeper(Y0))
-    # small drain in the floor of the solenoid pod, beside the armature tail
-    t = t.cut(cq.Workplane("XZ", origin=(0, POD_Y0 + 0.1, 0)).center(p.SOL_AXIS[0] + 6.6, (p.BASE_T + ZF) / 2).circle(1.5).extrude(W + 0.2))
+    t = t.cut(hook_slot())
+    t = t.union(lm.to_core(lm.keeper(lm.floor_y())))
+    # small drain in the floor at the other end from the hook slot
+    yd, zd = DRAIN_YZ
+    t = t.cut(cq.Workplane("YZ", origin=(X0 + 0.1, 0, 0)).center(yd, zd).circle(1.5).extrude(-(W + 0.2)))
     # dogbone tab on top, centred over the jaw, and the antenna turret behind it
     t = t.union(lug())
     return sma_turret(t)
 
 
-def sol_block_top():
-    """Top of the ear blocks: just behind the frame's front (ear) plate."""
-    return p.SOL_AXIS[1] + p.SOL_FRAME[2] / 2 - p.SOL_PLATE_T - 0.1
+DRAIN_YZ = (-27.0, (p.BASE_T + ZF) / 2)   # core y, z of the drain in the floor
 
 
-def sol_blocks():
-    """Blocks the solenoid's ears screw to: the cap-end ear's on the pod's left
-    wall, the head-end ear's on the right wall."""
-    ax = p.SOL_AXIS[0]
-    fw = p.SOL_FRAME[0]
-    out = None
-    for (hx, hy), side in sol_ear_list():
-        x0, x1 = (POD_X0 - 0.1, ax - fw / 2 - 0.3) if side < 0 else (ax + fw / 2 + 0.3, X1 + 0.1)
-        b = box(x0, x1, hy - p.SOL_EAR_R - 0.6, hy + p.SOL_EAR_R + 0.6, p.BASE_T - 0.1, sol_block_top())
-        out = b if out is None else out.union(b)
-    return out
+def hook_slot():
+    """Slot through the floor (core left wall) for the hook's lower arm and jaw,
+    from the latched pose to the stop, in the hook's plane. The far end is the
+    hook's stop."""
+    import latch_model as lm
+    zh = lm.z_hook()
+    y0, y1 = HOOK_SLOT_Y
+    return box(X0 - W - 1, X0 + 0.1, y0, y1, zh - 0.6, zh + p.HOOK_T + 0.6)
+
+
+HOOK_SLOT_Y = (-7.6, Y1 + W + 1.0)   # core y range of the floor slot: from 0.6 mm past the latched arm, out
+                                     # through the corner (the jaw's back passes the corner as the hook opens)
 
 
 def sol_pocket():
-    """Pocket in the bulkhead's front face for the frame's back plate (2.2 mm of bulkhead left)."""
+    """Pocket in the bulkhead's front face for the frame's back plate and its two
+    ears (2.2 mm of bulkhead left under it), 0.2 mm clear all round."""
     ax, az = p.SOL_AXIS
     fw, fh, fd = p.SOL_FRAME
     top = p.sol_frame_top()
-    return box(ax - fw / 2 - 0.3, ax + fw / 2 + 0.3, top - fh - 0.3, top + 0.3, az - fd / 2 - 0.3, p.BASE_T + 0.1)
+    z0 = az - fd / 2 - 0.3
+    pk = box(ax - fw / 2 - 0.2, ax + fw / 2 + 0.2, top - fh - 0.2, top + 0.2, z0, p.BASE_T + 0.1)
+    for (hx, hy), side in sol_ear_list():
+        x_edge = ax + side * fw / 2
+        pk = pk.union(cq.Workplane("XY").workplane(offset=z0).center(hx, hy).circle(p.SOL_EAR_R + 0.2).extrude(p.BASE_T + 0.1 - z0))
+        pk = pk.union(box(min(x_edge, hx), max(x_edge, hx), hy - p.SOL_EAR_R - 0.2, hy + p.SOL_EAR_R + 0.2, z0, p.BASE_T + 0.1))
+    return pk
+
+
+def sol_pad():
+    """Pad on the front cover's inner face that clamps the solenoid's front plate."""
+    ax, az = p.SOL_AXIS
+    fw, fh, fd = p.SOL_FRAME
+    top = p.sol_frame_top()
+    zf = az + fd / 2 + SOL_PAD_GAP
+    return box(ax - fw / 2 + 1.0, ax + fw / 2 - 0.5, top - fh + 0.5, top - 0.5, zf, ZF + 0.1).edges("|Z").fillet(1.0)
 
 
 def sma_turret(t):
@@ -175,17 +192,19 @@ def sma_turret(t):
     flat back is flush with the tub's back face, so it prints standing on
     the bed with the tub. The 6.5 mm hole has a D-flat 5.8 mm across on its
     front side so the bulkhead can't turn when the whip is screwed on."""
+    import latch_model as lm
     x, z = el.SMA_XZ
-    top = el.TOP
+    top = el.TOP                 # hang coordinates: the turret is drawn upright, then turned into core
+    y_in = top - W               # inside face of the top wall
     h, r = el.TURRET_H, el.TURRET_D / 2
     cyl = lambda rad, y0, hh: cq.Workplane("XZ", origin=(0, y0, 0)).center(x, z).circle(rad).extrude(-hh)
     tur = cyl(r, top - 0.5, h + 0.5).union(box(x - r, x + r, top - 0.5, top + h, Z0, z))
-    t = t.union(tur)
-    t = t.cut(cyl(el.TURRET_BORE / 2, Y1 - 0.1, top + h - el.TURRET_CAP - Y1 + 0.1))
+    t = t.union(lm.to_core(tur))
+    t = t.cut(lm.to_core(cyl(el.TURRET_BORE / 2, y_in - 0.1, top + h - el.TURRET_CAP - y_in + 0.1)))
     hole = cyl(el.SMA_HOLE / 2, top + h - el.TURRET_CAP - 0.1, el.TURRET_CAP + 0.2)
     flat = el.SMA_FLAT - el.SMA_HOLE / 2               # flat's distance from the axis
     hole = hole.cut(box(x - 5, x + 5, top, top + h + 1, z + flat, z + 5))
-    return t.cut(hole)
+    return t.cut(lm.to_core(hole))
 
 
 LUG_HOLE_D = 10.0   # passes a girth-hitched bight of 5 mm 12-strand (or a 6 mm eye spliced in place)
@@ -194,7 +213,7 @@ LUG_NECK = LUG_HOLE_D + 2 * LUG_LIG
 LUG_T = 10.0        # tab thickness front to back, where the eye bears (was the full 40 mm box depth)
 LUG_ROOT_R = 6.0    # concave root fillets, left and right
 LUG_EDGE_R = 2.0    # rounds on the hole and crown edges, so the rope bends over a radius
-LUG_X = p.JAW_C[0]  # over the jaw, so the box hangs plumb under line load
+LUG_X = p.to_hang((0.0, p.JAW_LINE_Y))[0]  # hang x: straight over the shackles' seat in the jaw, so the box hangs plumb
 
 
 def lug_z():
@@ -204,8 +223,14 @@ def lug_z():
     return lm.z_hook() + p.HOOK_T / 2
 
 
+def top_y():
+    """Hang y of the outside of the top wall (the core right wall)."""
+    return p.to_hang((X1 + W, 0.0))[1]
+
+
 def lug_hole_y():
-    return Y1 + W + 7.0
+    """Hang y of the tab's hole."""
+    return top_y() + 7.0
 
 
 def lug():
@@ -215,8 +240,9 @@ def lug():
     toward the back so it lands over the bulkhead and the dry bay (the load
     goes into the bulkhead and walls, not into bending the 2 mm top wall) and
     prints without support. The eye passes through the hole (front to back)
-    and sits on the crown."""
-    y0 = Y1 + W
+    and sits on the crown. Drawn in hang coordinates, then turned into core."""
+    import latch_model as lm
+    y0 = top_y()
     hc = lug_hole_y()
     zc = lug_z()
     za, zb = zc - LUG_T / 2, zc + LUG_T / 2
@@ -258,7 +284,7 @@ def lug():
         body = body.newObject(sel).fillet(LUG_EDGE_R)
     except Exception:
         body = body.newObject(sel).chamfer(LUG_EDGE_R * 0.75)
-    return body.translate((LUG_X, 0, 0))
+    return lm.to_core(body.translate((LUG_X, 0, 0)))
 
 
 def usb_centre():
@@ -279,6 +305,8 @@ def front_cover():
     # countersunk clearance holes
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).pushPoints(FRONT_SCREWS).circle(SCREW_CLEAR / 2).extrude(p.COVER_T))
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T - 1.7).pushPoints(FRONT_SCREWS).circle(3.0).extrude(1.8))
+    # pad that clamps the solenoid into its pocket in the bulkhead
+    c = c.union(sol_pad())
     # blind holes for the front ends of the pins (3 mm deep)
     P = p.pawl_pivot()
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*P).circle(1.6).extrude(p.COVER_T))  # pawl pin runs through: it carries the manual lever
@@ -297,9 +325,16 @@ def front_cover():
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CSPRING_POCKET_R).extrude(p.CSPRING_POCKET_D))
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CATCH_PIN_D / 2).extrude(catch_cover_hole()))
     c = c.cut(catch_spring_slot())
-    # hook pivot pin, 4 mm, front end: blind hole on a 2 mm boss
-    c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).center(*p.HOOK_PIVOT).circle(4.5).extrude(2.0))
-    return c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.HOOK_PIVOT).circle(2.0).extrude(5.0))
+    # hook pivot pin, 4 mm, front end: blind hole in a 5 mm boss. Since the latch
+    # stands on its end the hook pin carries about 1.1 x the line load (it was 0.54),
+    # so it gets the same 7 mm of bearing in the cover as the catch pin
+    c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).center(*p.HOOK_PIVOT).circle(4.5).extrude(HOOK_COVER_BOSS))
+    return c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.HOOK_PIVOT).circle(2.0).extrude(HOOK_PIN_Z1 - ZF))
+
+
+HOOK_COVER_BOSS = 5.0               # boss on the front of the cover round the hook pin's front end
+HOOK_PIN_L = 30.0                   # 4 x 30 hardened dowel
+HOOK_PIN_Z1 = HOOK_PIN_Z0 + HOOK_PIN_L + 0.1   # end of its blind hole in the cover boss
 
 
 def catch_cover_hole():
@@ -389,11 +424,11 @@ def back_lid():
 
 
 def pins():
-    """Hardened steel dowels, bulkhead to cover: catch 4 x 36, hook 4 x 28,
+    """Hardened steel dowels, bulkhead to cover: catch 4 x 36, hook 4 x 30,
     pawl and sear 3 mm."""
     P = p.pawl_pivot()
     catch_pin = cq.Workplane("XY").workplane(offset=CATCH_PIN_Z0).circle(p.CATCH_PIN_D / 2).extrude(p.CATCH_PIN_L)
-    hook_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0 + 0.1).center(*p.HOOK_PIVOT).circle(2.0).extrude(ZF + 4.9 - (HOOK_PIN_Z0 + 0.1))
+    hook_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*p.HOOK_PIVOT).circle(2.0).extrude(HOOK_PIN_L)
     # pawl pin runs right through the cover and the manual lever; e-clip outside
     pawl_pin = cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*P).circle(1.5).extrude(ZF + p.COVER_T + 1.0 - HOOK_PIN_Z0)
     # sear pin: bulkhead to the cover's pillar, blind both ends
@@ -412,13 +447,8 @@ def inserts():
 
 
 def outer_size():
-    """Overall x, y (top to the pod's foot), z of the closed box, tab and turret not included."""
-    return (X1 - X0 + 2 * W, Y1 - POD_Y0 + 2 * W, ZF + p.COVER_T - (Z0 - W))
-
-
-def main_height():
-    """Height of the main box, left of the pod (the hook's jaw hangs below it)."""
-    return Y1 - Y0 + 2 * W
+    """Width, height and depth of the closed box as it hangs (tab and turret not included)."""
+    return (Y1 - Y0 + 2 * W, X1 - X0 + 2 * W, ZF + p.COVER_T - (Z0 - W))
 
 
 if __name__ == "__main__":

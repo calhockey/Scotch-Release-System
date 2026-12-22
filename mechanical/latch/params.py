@@ -1,8 +1,18 @@
 """Shared parameters for the Scotch latch model and analysis.
 
 All lengths in mm, forces in N. Coordinates: X/Y in the plane of the base
-plate, Y up (the highline hangs in -Y), Z out of the plate. The catch pivot is
-the origin.
+plate, Z out of the plate. The catch pivot is the origin.
+
+Two frames (2026-12-22, Cal: "redesign so it hangs symmetrical from the curtain
+line"). The latch now stands on its end inside the box:
+- "core" coordinates (the default here): the catch, pawl, sear, solenoid,
+  electronics and housing. The box hangs with core -X down.
+- "hang" coordinates: the same, turned HANG deg anticlockwise (front view)
+  about the hook pivot, so Y is up and the highline hangs in -Y. The hook's jaw,
+  the keeper, the floor slot, the tab and the whip turret are drawn upright in
+  hang coordinates (the JAW_* and SHACKLE_* numbers are hang coordinates) and
+  turned into core coordinates with to_core(). Renders, the STEP files and the
+  viewer show everything in hang coordinates.
 """
 
 import math
@@ -98,15 +108,17 @@ MAN_TRAVEL = 8.0        # deg the pocket allows. Since the sear stage (2026-12-2
 MAN_MAG_D, MAN_MAG_T = 5.0, 1.0  # N52 disc magnet, push fit in the pocket floor (0.8 mm skin left)
 MAN_POCKET_D = 2.2      # pocket depth in the 4 mm cover; lever face 0.2 mm below the cover face
 
-# --- Solenoid: Adafruit 412 = Chaocheng TAU0730TM-14 (Cal, 2026-12-22: "yes" to the 412 and a taller box)
-# Sizes from the maker's drawing, /mnt/project-files/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf
-# (drawn energised). It stands under the sear with the brass push cap up. The 17 mm side runs
-# front to back and the plate with the two mounting ears faces the front cover.
-SOL_X = 22.8            # the nub under the sear's trip arm: the push acts here
-SOL_AXIS = (21.8, 11.0) # x, z of the solenoid's axis. The cap is flat and the nub round, so the push stays on
-                        # the nub; 1 mm left of it keeps the right ear clear of the wall
+# --- Solenoid: Adafruit 412 = Chaocheng TAU0730TM-14 (Cal, 2026-12-22: "yes" to the 412)
+# Sizes from the maker's drawing, hardware/Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf
+# (drawn energised). It stands under the sear with the brass push cap up (in core coordinates;
+# it lies across the top of the hanging box). The 17 mm side runs front to back and the plate
+# with the two mounting ears is the back one: it sits in a pocket in the bulkhead, and a pad
+# on the front cover clamps the front plate.
+SOL_X = 21.0            # the nub on the sear's trip arm: the push acts here, 8.5 mm left of the sear pin
+SOL_AXIS = (21.3, 11.0) # x, z of the solenoid's axis. The cap is flat and the nub round; the nub drifts
+                        # right as the sear turns, and stays on the cap's flat until after the trip
 SOL_FRAME = (14.0, 29.7, 17.0)   # x, y, z of the frame
-SOL_PLATE_T = 1.0       # frame plates (the ear plate is the front one)
+SOL_PLATE_T = 1.0       # frame plates (the ear plate is the back one)
 SOL_ROD_D = 3.2
 SOL_CAP_D, SOL_CAP_L = 5.0, 10.0  # brass push cap on the rod
 SOL_ROD_OUT = 15.4      # cap end to the frame's cap-end face, energised (closed)
@@ -149,20 +161,23 @@ SEAR_ROLLER_PIN = 1.5
 SEAR_ROLLER_W = 2.0
 SEAR_ROLLER_MU = 0.01   # ball-bearing friction referred to the bore (SKF gives ~0.0015 for deep-groove bearings; x6 for shields, grease and grit)
 SEAR_T = 3.0            # 3 mm hardened stainless, in front of the rear pawl
-SEAR_ARM_Y = (7.0, 11.0)  # trip arm (left of the pivot): the plunger pushes its lower edge up
+# 2026-12-22 (hanging symmetrically): the trip arm moved up beside the roller, so the solenoid
+# sits 10.5 mm higher (further left in the hanging box) and the box is symmetric about the jaw
+SEAR_ARM_Y = (17.9, 21.9)  # trip arm (left of the roller): the plunger pushes the nub on its lower edge up
 SEAR_ARM_X0 = 19.6      # left end of the trip arm
-SEAR_NUB_Y = 6.4        # lowest point of the round nub under the trip arm, over the plunger axis
+SEAR_NUB_Y = 16.9       # lowest point of the round nub under the trip arm, over the plunger
+SEAR_STOP_Y0 = 7.0      # bottom of the stop ear on the right of the pivot
+SEAR_STUB_X0 = 24.8     # left end of the stub that carries the sear spring's leg hole (1 mm clear of the push cap)
 SOL_TOP_Y = sol_frame_top()  # y of the solenoid frame's top (cap-end) face
-# the pod the solenoid stands in, below the right half of the box (inner faces)
-POD_X0 = SOL_AXIS[0] - SOL_FRAME[0] / 2 - SOL_EAR_OFF - SOL_EAR_R - 0.6   # inner left wall, clear of the left ear
-POD_Y0 = SOL_TOP_Y - SOL_FRAME[1] - (SOL_HEAD_OUT + SOL_STOP) - 0.8       # inner floor, under the armature tail at rest
-SEAR_DOWEL_Y = 9.5      # 3 mm dowel in the trip arm, above the plunger, standing forward for the manual lever
+SEAR_DOWEL_XY = (22.5, 19.9)  # 2 mm dowel in the trip arm, above the nub, standing forward for the manual lever
+SEAR_DOWEL_D = 2.0
 SEAR_DOWEL_TOP = 19.0   # z top of that dowel
 SSPRING_R, SSPRING_WIRE, SSPRING_TURNS = 2.4, 0.5, 3   # sear spring, on the sear pin in front of the sear
 
 # --- Plate outline -------------------------------------------------------------
 PLATE_X = (-31.0, 35.0)   # left part is the hook pivot and its swing room
-PLATE_Y = (-15.0, 24.0)
+JAW_LINE_Y = -5.8         # core y of the shackle seat: the jaw hangs straight under the box's middle
+PLATE_Y = (2 * JAW_LINE_Y - 24.5, 24.0)   # the box's inner faces at y -36.1 and 24.5 sit either side of it
 
 
 # --- Hook jaw (Cal, 2026-12-13): grips the two soft shackles at a highline joint
@@ -185,8 +200,32 @@ JAW_FLOOR_Y = -35.0     # floor top at the back wall
 JAW_FLOOR_RISE = 8.0    # deg the floor rises toward the mouth, latched
 JAW_END_X = -3.0        # square end of the floor, under the keeper
 JAW_TOP = (-24.0, -19.0)  # y range of the top bar from the arm to the back wall
-HOOK_STOP = 46.0        # deg the hook swings open, to a stop
+HOOK_STOP = 48.0        # deg the hook swings open, to a stop: the jaw's back meets the end of its slot in the
+                        # box's left wall at about 48.5 (the roller has left the catch at 45)
 SHACKLE_BUNDLE = (12.0, 8.0)  # two double-wrapped 3 mm soft shackles, across x and y
+
+HANG = 90.0             # deg: the core frame is turned this much anticlockwise (front view) about the
+                        # hook pivot to hang. The hook's tail points up into the catch, the jaw hangs down
+
+
+def _turn(pt, deg, c):
+    a = math.radians(deg)
+    x, y = pt[0] - c[0], pt[1] - c[1]
+    return (c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a))
+
+
+def to_core(pt):
+    """Hang coordinates (Y up) to core coordinates."""
+    return _turn(pt, -HANG, HOOK_PIVOT)
+
+
+def to_hang(pt):
+    """Core coordinates to hang coordinates (Y up)."""
+    return _turn(pt, HANG, HOOK_PIVOT)
+
+
+def vec_to_core(v):
+    return _turn(v, -HANG, (0.0, 0.0))
 
 
 def tail_pos(phi):
@@ -348,11 +387,46 @@ def sear_trip_rot():
     return math.degrees((SEAR_E + SEAR_CLEAR) / math.hypot(Q[0] - SEAR_S[0], Q[1] - SEAR_S[1]))
 
 
+def nub_lift(th):
+    """How far the nub's lowest point rises when the sear turns th deg clockwise
+    (the nub is a 1 mm radius bump on the trip arm's lower edge)."""
+    a = math.radians(th)
+    dx, dy = SOL_X - SEAR_S[0], SEAR_NUB_Y + 1.0 - SEAR_S[1]
+    return (-dx * math.sin(a) + dy * math.cos(a)) - dy
+
+
+def nub_x(th):
+    """x of the nub's lowest point with the sear turned th deg clockwise."""
+    a = math.radians(th)
+    dx, dy = SOL_X - SEAR_S[0], SEAR_NUB_Y + 1.0 - SEAR_S[1]
+    return SEAR_S[0] + dx * math.cos(a) + dy * math.sin(a)
+
+
+def sear_for_lift(lift):
+    """Sear angle (deg clockwise) with the plunger lifted `lift` mm from rest."""
+    u = lift - SOL_PREGAP
+    if u <= 0:
+        return 0.0
+    lo, hi = 0.0, 35.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        if nub_lift(mid) < u:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def sol_arm(th=0.0):
+    """Moment arm (mm) of the vertical push about the sear pin, sear turned th deg."""
+    return SEAR_S[0] - nub_x(th)
+
+
 def sear_max_rot():
     """Deg (clockwise) the plunger turns the sear to by the end of its stroke."""
-    return math.degrees(math.asin((SOL_STOP - SOL_PREGAP) / (SEAR_S[0] - SOL_X)))
+    return sear_for_lift(SOL_STOP)
 
 
 def sear_trip_travel():
     """Plunger travel from rest until the sear has tripped (mm)."""
-    return SOL_PREGAP + (SEAR_S[0] - SOL_X) * math.sin(math.radians(sear_trip_rot()))
+    return SOL_PREGAP + nub_lift(sear_trip_rot())

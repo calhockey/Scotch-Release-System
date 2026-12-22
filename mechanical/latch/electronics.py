@@ -41,17 +41,21 @@ BOARD_DIM = (51.7, 25.4, 10.7)
 BATT_DIM = (50.0, 34.0, 8.0)
 SETBACK = p.CATCH_REAR_BOSS   # board behind the catch pin's rear boss (0 for a custom board with a hole round it)
 
-X0, X1 = p.PLATE_X[0] - 3.0, p.PLATE_X[1] + 1.0   # inner box
+X0, X1 = p.PLATE_X[0] - 3.0, p.PLATE_X[1] + 1.0   # inner box (core coordinates: X1 is the top when it hangs)
 Y0, Y1 = p.PLATE_Y[0], p.PLATE_Y[1] + 0.5
-BOARD = (X0 + 1.5, Y0 + 1.0, -0.5 - SETBACK - BOARD_DIM[2])   # board behind the bulkhead, OLED facing back, USB-C against the left wall
+BAY_Y0 = -15.0      # where the board and battery start (the box's floor before it hung symmetrically, 2026-12-22):
+                    # the receiver board's outline is drawn to these numbers, so they stay put
+BOARD = (X0 + 1.5, BAY_Y0 + 1.0, -0.5 - SETBACK - BOARD_DIM[2])   # board behind the bulkhead, OLED facing back, USB-C against the left wall (the floor, hanging)
 CAP_X = X0 + 14.5   # left end of the 1000 uF cap, lying along X above the board (boost board right of it)
-BATT = (-21.0, Y0 + 2.0, BOARD[2] - 1.0 - BATT_DIM[2])
+BATT = (-21.0, BAY_Y0 + 2.0, BOARD[2] - 1.0 - BATT_DIM[2])
 Z0, Z1 = BATT[2] - 0.5, p.STACK_T + 0.5
 
-# external whip on an SMA bulkhead through a turret on the top face
-TOP = Y1 + WALL                 # outside of the top wall
+# external whip on an SMA bulkhead through a turret on the top face (hanging). The turret and
+# whip are drawn in hang coordinates (Y up) and turned into core coordinates
+TOP = p.to_hang((X1 + WALL, 0.0))[1]   # hang y of the outside of the top wall (core right wall)
 TURRET_D, TURRET_H, TURRET_CAP, TURRET_BORE = 15.0, 5.0, 3.0, 10.0
-SMA_XZ = (-24.0, Z0 + 8.0)      # behind the tab, left of the battery, clear of the back-left screw boss
+SMA_XZ = (p.to_hang((0.0, -5.0))[0], Z0 + 8.0)   # hang x, z: 0.8 mm off the tab's line (core y -5), at the back,
+                                                 # between the two top back screw bosses, past the battery's end
 SMA_HOLE, SMA_FLAT = 6.5, 5.8   # 1/4-36 UNS thread: 6.5 mm hole with a D-flat 5.8 mm across, so it can't turn
 SMA_FLANGE = (9.0, 2.0)         # dia, thick: the bulkhead's flange, under the turret cap
 SMA_BODY = (5.0, 7.0)           # dia, long: crimp body behind the flange; the coax leaves its end
@@ -86,7 +90,8 @@ def sma_parts(whip=True):
                .workplane(offset=-(WHIP_L - 30.0)).circle(3.0).loft())
         base = base.union(rod)
     out.append(("whip_TI.92.2113_915MHz", base, (0.12, 0.12, 0.13)))
-    return out
+    import latch_model as lm
+    return [(n, lm.to_core(s), c) for n, s, c in out]
 
 
 def parts(whip=True):
@@ -133,12 +138,13 @@ def outer_size():
 
 
 def clearances():
-    """Clearances (mm) round the SMA bulkhead's body inside the dry bay."""
-    x, z = SMA_XZ
+    """Clearances (mm) round the SMA bulkhead's body inside the dry bay (core coordinates)."""
+    cy = p.to_core((SMA_XZ[0], TOP))[1]
     r = SMA_BODY[0] / 2
+    end = p.to_core((SMA_XZ[0], sma_y() - TURRET_CAP - SMA_FLANGE[1] - SMA_BODY[1]))[0]   # core x of the body's inner end
     return {
-        "body to the battery's left side": round(BATT[0] - (x + r), 1),
-        "body to the back-left screw boss": round((x - r) - (X0 + 2.5 + 7.5 / 2), 1),
+        "body's end to the battery's end": round(end - (BATT[0] + BATT_DIM[0]), 1),
+        "body to the back screw boss below it": round((cy - r) - (-12.5 + 7.5 / 2), 1),
     }
 
 

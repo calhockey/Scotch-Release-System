@@ -116,7 +116,7 @@ const ease = t => 0.5-0.5*Math.cos(Math.PI*t);
 function interp(tab, x){ if (x<=tab[0][0]) return tab[0][1]; for (let i=1;i<tab.length;i++){ if (x<=tab[i][0]){const [x0,y0]=tab[i-1],[x1,y1]=tab[i]; return y0+(y1-y0)*(x-x0)/(x1-x0);} } return tab[tab.length-1][1]; }
 const searRest = a => a <= 0 ? 0 : interp(K.rest_curve, a);          // sear riding on the pawl tail
 const searLever = l => interp(K.lever_curve, l);                     // sear lifted by the lever's trip pin
-const searPlunger = x => {const u=(x-K.sol_pregap)/(K.sear[0]-K.sol_x); return u>0 ? Math.asin(Math.min(1,u))*180/Math.PI : 0;};
+const searPlunger = x => interp(K.plunger_curve, x);               // sear pushed by the plunger's cap
 const lerp = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
 function path(pts,t){const n=pts.length-1, k=Math.min(Math.floor(t*n),n-1); return lerp(pts[k],pts[k+1],t*n-k);}
 const rimOf = c => K.rim_rot*Math.min(1,c);
@@ -133,7 +133,7 @@ function phases(manual){
     [1.2,"Push up: the hook shuts, the pawl drops into the notch and the sear clicks over the pawl tail", t => {const phi=S*(1-t), pw = t<0.97 ? rimOf(catchFor(phi)) : -0.6; return st({phi,pawl:pw,sr:searRest(pw),sh:seat(phi)});}],
     [1.1,"Latched: the sear holds the pawl, the pawl holds the catch. No power to hold", t => st({phi:0,pawl:0,sh:K.seat})],
     ...(manual ? [
-    [0.8,"MANUAL: pull the red lever's tab down; its pin lifts the sear and the line load opens the pawl", t => {const lv=L*Math.min(1,t/0.5), pw=opening(t,lTrip); return st({phi:0,pawl:pw,lv,sr:Math.max(searLever(lv), pw>0?searRest(pw):0),man:true,sh:K.seat});}],
+    [0.8,"MANUAL: pull the red lever's tab sideways; its pin lifts the sear and the line load opens the pawl", t => {const lv=L*Math.min(1,t/0.5), pw=opening(t,lTrip); return st({phi:0,pawl:pw,lv,sr:Math.max(searLever(lv), pw>0?searRest(pw):0),man:true,sh:K.seat});}],
     [1.4,"The line load swings the hook open; the floor tips and the shackles slide off", t => st({phi:S*t,pawl:R,lv:L,sr:Math.max(searRest(R),searLever(L)),man:true,sh:fallPath(t)})],
     [0.5,"Let go: the sear spring pushes the lever back flush; pawl and sear rest on the catch rim", t => {const pw=R+(rim-R)*t, lv=L*(1-t); return st({phi:S,pawl:pw,lv,sr:Math.max(searRest(pw),searLever(lv)),sh:F});}],
     ] : [
@@ -210,7 +210,11 @@ async function load(){
   }
   const order = ["Housing","Front cover","Hook and catch","Sear and solenoid","Manual release","Shackles and webbing","Electronics","Antenna","Inserts"];
   for (const n of Object.keys(groups).sort((a,b)=>order.indexOf(a)-order.indexOf(b))){ const g=groups[n]; delete groups[n]; groups[n]=g; root.add(g); }
-  const box = new THREE.Box3().setFromObject(groups["Housing"]||root); box.getCenter(centre); centre.y -= 14; zmin = box.min.z; zmax = box.max.z + 4;
+  // the model is in core coordinates: turn it about the hook pivot so it hangs (tab up, jaw down)
+  const ha = K.hang*Math.PI/180, H0 = K.hook;
+  root.rotation.z = ha; root.position.set(H0[0]-(H0[0]*Math.cos(ha)-H0[1]*Math.sin(ha)), H0[1]-(H0[0]*Math.sin(ha)+H0[1]*Math.cos(ha)), 0);
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(groups["Housing"]||root); box.getCenter(centre); centre.y -= 10; zmin = box.min.z; zmax = box.max.z + 4;
   $('groups').innerHTML = Object.keys(groups).map((n,i) => `<label><input type="checkbox" data-g="${i}" checked><span class="sw" style="background:${GROUP_COL[n]||'#888'}"></span>${n}</label>`).join('');
   const names = Object.keys(groups);
   $('groups').querySelectorAll('input').forEach(cb => cb.onchange = () => groups[names[cb.dataset.g]].visible = cb.checked);

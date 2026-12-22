@@ -1,5 +1,7 @@
 """Export the whole Scotch (housing, latch, electronics, tape) as a compact
 mesh pack for the browser viewer: viewer/model.json (meshes base64-packed).
+Meshes and kinematics are in core coordinates; the viewer turns the whole
+model by K.hang about the hook pivot so it hangs.
 
 python3 viewer_export.py [outdir]
 """
@@ -84,16 +86,19 @@ def main():
                rel_rot=p.PAWL_RELEASE_ROT, man_travel=p.MAN_TRAVEL, pawl_tail=p.PAWL_TAIL, pawl_pivot=list(p.pawl_pivot()),
                sear=list(p.SEAR_S), sear_trip=p.sear_trip_rot(), sear_fire=p.sear_max_rot(),
                sol_stop=p.SOL_STOP, sol_pregap=p.SOL_PREGAP, sol_x=p.SOL_X, sear_trip_travel=p.sear_trip_travel(),
+               plunger_curve=[[round(x, 3), round(p.sear_for_lift(x), 2)] for x in [k * p.SOL_STOP / 34 for k in range(35)]],
+               hang=p.HANG,
                rest_curve=[[round(a, 2), round(lm.sear_rest(a), 2)] for a in [0.0, 0.02, 0.1, 0.25, 0.5] + [k * p.PAWL_RELEASE_ROT / 24 for k in range(1, 25)]],
                lever_curve=[[round(l, 2), round(lm.sear_from_lever(l), 2)] for l in [k * p.MAN_TRAVEL / 16 for k in range(17)]],
-               seat=list(anim.S0), far=list(anim.FAR), rise=p.JAW_FLOOR_RISE, slide_off=lm.slide_off(), open_rot=p.catch_open_rot(), size=[round(x, 1) for x in hs.outer_size()])
+               seat=list(anim.S0), far=list(anim.FAR), rise=p.JAW_FLOOR_RISE - p.HANG,   # jaw floor direction, in core coordinates
+               slide_off=lm.slide_off(), open_rot=p.catch_open_rot(), size=[round(x, 1) for x in hs.outer_size()])
     with open(os.path.join(OUT, "model.json"), "w") as f:
         json.dump(dict(parts=meta, kin=kin, bin=data), f)
     print("wrote", OUT, off // 1024, "KB")
     import cadquery as cq
     asm = cq.Assembly(name="scotch_full")
     for name, shape, rgb in collect():
-        asm.add(shape, name=name, color=cq.Color(*rgb, 1.0))
+        asm.add(lm.to_hang(shape), name=name, color=cq.Color(*rgb, 1.0))   # as it hangs
     step = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "scotch_full_assembly.step")
     asm.save(step)
     print("wrote", step)
