@@ -39,14 +39,15 @@ def run(b):
     H=(0,)
     x,y=pad('J5','1'); label('+BATT-',x+1,y-3,F,3,angs=H); label('+',x-1.6,y,B,2.5,1.2,H); label('-',x+3.6,y,B,2.5,1.2,H)
     x,y=pad('J6','1'); label('PWR SW',x+.75,y-2.6,F,4,angs=H)
-    for n,s in zip('1234',('S+','S-','GND','LT')): x,y=pad('J3',n); label(s,x,y+2.4,B,3.5,angs=(90,0))
+    for n,s in zip('1234',('S-','S+','GND','LT')): x,y=pad('J3',n); label(s,x,y+2.4,B,3.5,angs=(90,0))
     x,y=pad('J3','2'); label('SOL',x+2,y-3,F,9)
     x,y=at('J2'); label('USB',x,y,F,6,1.)
-    x,y=at('U2'); label('LORA',x,y,F,3,1.2,H); label('SCOTCH RECEIVER',x,y,B,3,1.2,H); label('v0.1  2026-12',x,y+2.5,B,3,.8,H)
+    x,y=at('U2'); label('LORA',x,y,F,3,1.2,H); label('SCOTCH RECEIVER',x,y,B,3,1.2,H); label('v0.2  2026-12',x,y+2.5,B,3,.8,H)
     for r,s in (('SW2','BOOT'),('SW1','RST'),('D1','CHG'),('D3','RED'),('D4','GRN')):
         x,y=at(r); label(s,x,y,B if fp[r].IsFlipped() else F,4.5)
     for r,s in (('TP1','TX'),('TP2','RX'),('TP3','GND'),('TP4','VBUS'),('TP5','VSYS'),('TP6','VBAT'),('TP7','3V3'),('TP8','PWREN'),('TP9','EN'),('TP10','BOOT'),('TP11','GND'),('TP12','VCAP 20V')):
         label(s,*at(r),B,4.5)
+    label('MODE',*at('JP1'),B,4)
     for i,s in enumerate(('3V3','15','39','40','41','42','47','GND'),1): x,y=pad('J4',str(i)); label(s,x,y+1.6,B,1.8,.8,(90,0))
     for f in sorted(fp.values(),key=lambda f:-f.GetBoundingBox(False).GetArea()):
         r=f.GetReference()

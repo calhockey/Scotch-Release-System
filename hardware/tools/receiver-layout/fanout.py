@@ -2,7 +2,7 @@ import pcbnew, math
 mm=pcbnew.FromMM; M=pcbnew.ToMM
 def run(b, nets=('GND','+3V3'), skip=(), vd=0.6, vdr=0.3, keep=()):
     """Drop a via next to every SMD pad on plane nets (short stub), avoiding other copper."""
-    pads=[p for f in b.GetFootprints() for p in f.Pads()]
+    pads=sorted((p for f in b.GetFootprints() for p in f.Pads()),key=lambda p:(p.GetParentFootprint().GetReference(),p.GetNumber(),p.GetPosition().x,p.GetPosition().y))
     vias=[(M(t.GetPosition().x),M(t.GetPosition().y)) for t in b.GetTracks() if t.GetClass()=='PCB_VIA']
     segs=[(M(t.GetStart().x),M(t.GetStart().y),M(t.GetEnd().x),M(t.GetEnd().y),M(t.GetWidth()),t.GetNetname()) for t in b.GetTracks() if t.GetClass()=='PCB_TRACK']
     eb=b.GetBoardEdgesBoundingBox(); E=(M(eb.GetLeft()),M(eb.GetTop()),M(eb.GetRight()),M(eb.GetBottom()))
@@ -65,7 +65,7 @@ def run(b, nets=('GND','+3V3'), skip=(), vd=0.6, vdr=0.3, keep=()):
     return added
 
 def stitch(b, keep, pitch=3.0, vd=0.6, vdr=0.3, net='GND'):
-    pads=[p for f in b.GetFootprints() for p in f.Pads()]
+    pads=sorted((p for f in b.GetFootprints() for p in f.Pads()),key=lambda p:(p.GetParentFootprint().GetReference(),p.GetNumber(),p.GetPosition().x,p.GetPosition().y))
     vias=[(M(t.GetPosition().x),M(t.GetPosition().y)) for t in b.GetTracks() if t.GetClass()=='PCB_VIA']
     segs=[(M(t.GetStart().x),M(t.GetStart().y),M(t.GetEnd().x),M(t.GetEnd().y),M(t.GetWidth())) for t in b.GetTracks() if t.GetClass()!='PCB_VIA']
     cys=[]

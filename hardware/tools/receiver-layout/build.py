@@ -18,7 +18,7 @@ for c in root.find('components'):
     f.SetPath(pcbnew.KIID_PATH(c.find('sheetpath').get('tstamps')+c.findtext('tstamps').split()[0]))
     for fl in c.findall('fields/field'):
         k=fl.get('name')
-        if k in ('Datasheet','Description','MPN','Manufacturer') and fl.text:
+        if k not in ('Reference','Value','Footprint') and fl.text:
             if f.HasField(k): x=f.GetField(k)
             else: x=pcbnew.PCB_FIELD(f,pcbnew.FIELD_T_USER,k); f.Add(x); x=f.GetField(k)
             x.SetText(fl.text); x.SetVisible(False); x.SetLayer(pcbnew.F_Fab)
@@ -31,6 +31,9 @@ for c in root.find('components'):
     x,y,r=pos.P[ref]; f.SetPosition(V(x,y))
     if ref in pos.BACK: f.SetLayerAndFlip(pcbnew.B_Cu)
     f.SetOrientationDegrees(r)
+for g in b.FindFootprintByReference('D3').GraphicalItems():      # between C19 and the USB socket: 0.05 mm off its courtyard, 0.4 mm of real gap
+    if g.GetLayer()==pcbnew.F_CrtYd:
+        c=pos.P['D3'][1]; k=lambda v: pcbnew.VECTOR2I(v.x,mm(max(c-.68,min(c+.68,pcbnew.ToMM(v.y))))); s,e=k(g.GetStart()),k(g.GetEnd()); g.SetStart(s); g.SetEnd(e)
 # outline
 def shape(k):
     s=pcbnew.PCB_SHAPE(b); s.SetShape(k); s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(mm(0.1)); return s
