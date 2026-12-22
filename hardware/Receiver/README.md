@@ -12,14 +12,17 @@ two separate projects), with these changes:
 - **Solenoid supply and driver** (new, right-hand side of the sheet), see below.
 - **J3 SOL_LATCH**, JST-PH 4-pin to the solenoid and latch switch through the bulkhead:
   1 SOL+ (`V_CAP`), 2 SOL- (`SOL_N`), 3 GND, 4 latch switch (closed to GND = latched).
-  4 pins, so it cannot take the 2-pin battery lead. Adjacent-pin shorts are harmless: 2-3 just
-  fires the coil, 3-4 reads "latched".
+  4 pins, so it cannot take the 2-pin battery lead. **Open safety finding (2026-12-22):** a short between
+  pins 2 and 3 fires the coil with no command while C19 is charged. The review recommends swapping pins 1 and 2
+  (SOL-, SOL+, GND, LATCH). A 3-4 short reads "latched".
 - `USB_DET` moved from IO5 to IO2 (still an RTC pin, so USB-in can still wake the chip).
 - Spare header J4: IO2 replaced by IO15.
 - Library is a copy of `../Scotch/lib` (so `${KIPRJMOD}/lib/3d` model paths work). Keep the two in step.
 - Datasheets stay in [`../Scotch/reference`](../Scotch/reference/README.md); the three new ones are there too.
 
 The board is laid out (first pass, 2026-12-22), see [Layout](#layout-first-pass-2026-12-22).
+The full schematic and PCB review is in
+[`../reviews`](../reviews/receiver-schematic-and-pcb-review-2026-12-22.pdf); its findings are not applied yet.
 
 ## Pin map changes from the transmitter
 
@@ -77,11 +80,10 @@ protocol: ARM charges, FIRE dumps.
 
 ## Is the solenoid strong enough?
 
-Not as the latch is modelled today (2026-12-21, `mechanical/latch/README.md` section 2): the
-direct-drive pawl needs about 10.6 N at the tail at 300 N line load with a 5.2 mm stroke, and
-the JF-0530B gives about 1.5 N there even with this 20 V dump. Options: add the sear stage
-(needs 0.46 N at 1.5 mm stroke, 2 N available at 12 V) or fit a much bigger solenoid. The board
-drives either.
+By calculation, yes, with the sear-stage latch (chosen 2026-12-21, `mechanical/latch`): the sear needs
+1.7 to 2.0 N at a 1.4 mm gap with 300 N on the line, and the JF-0530B gives about 5.6 N there on the
+19.7 V dump. Measure it on the bench before ordering. The earlier direct-drive pawl needed about 10.6 N
+and would not have worked with this solenoid.
 
 ## Layout, first pass (2026-12-22)
 
@@ -125,7 +127,8 @@ so x = 136 - x_latch and y = 124.5 - y_latch.
 
 **Accepted for this pass**
 - C9 (100 nF) is 5.8 mm from the E22 supply pin, C6 5.6 mm and C7 6.3 mm from the charger. The transmitter's are closer.
-- The solenoid boost loop is looser than TI's drawing (D7 5.6 mm from U7, C18 4.2 mm from D7). It only runs while arming.
+- The solenoid boost loop is looser than TI's drawing (D7 5.6 mm from U7, C18 4.2 mm from D7). It runs the whole
+  time the unit is armed (R36 loads it), 3.7 mm from the radio's pads: finding 3 of the review.
 - 52 part references are hidden because there was no room for them; they are still on F.Fab.
 - SPI_SCK, SPI_MOSI and NSS run 0.4 mm apart for about 7 mm past the catch hole (3W would be 0.6 mm, Hayes Ch 12 p100).
 
