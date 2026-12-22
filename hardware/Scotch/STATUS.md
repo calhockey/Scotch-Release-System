@@ -81,10 +81,9 @@ Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) sta
 - USB detect added: VBUS - R30 100 k - USB_DET (IO5) - R31 150 k - GND. 4.5-5.5 V VBUS gives 2.7-3.3 V, above the ESP32 VIH of 0.75 x VDD. Testable with a multimeter: about 3.0 V at R31 with USB in, 0 V without. Adds 20 uA load on VBUS only.
 
 ## Still to do
-- Mounting holes for the enclosure (add at layout).
 - After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29, TP1-TP3, R30/R31 (USB detect), TP4-TP11, R32/R33 and C26.
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
-- Layout (see reminders below).
+- Layout: first pass done 2026-12-21, USB moved and mounting holes added the same day (see below). Review it in KiCad.
 - Receiver project: copy this one, swap the e-paper/ARM/FIRE for the solenoid driver on IO6 (+ flyback, bulk) and latch switch on IO5 (move USB_DET to IO48 or IO2 on the receiver).
 
 ## Enclosure notes for the e-paper (2026-12-21)
@@ -100,3 +99,31 @@ The transmitter is used outdoors. Good Display rates the GDEM0154D67WT -25 to +5
 - No traces under the E22; solid ground there.
 - ESD parts at the USB connector; USB pair short and side by side over ground.
 - E-paper FPC: check connector contact side vs panel tail.
+
+## Layout, first pass (2026-12-21)
+Placed from scratch, autorouted with Freerouting 1.9, then checked with KiCad 10.0.9 DRC: **0 errors, 0 unconnected**. Warnings left: footprint-vs-library mismatches (stock footprints) and 2 silk-to-edge (J2/J5 bodies overhang the edge on purpose). Renders: `docs/layout/`. Scripts that rebuild it: `hardware/tools/layout/` (placement is in `pos.py`).
+- **Board:** 52 x 84 mm, 1.6 mm, 4 layers: F.Cu signal + GND pour, In1 solid GND, In2 3V3 plane, B.Cu signal + GND pour (JLC04161H-7628 stackup). Rounded corners r 2 mm. All parts on top (one-sided assembly).
+- **Rules (JLCPCB 4-layer, with margin):** 0.15 mm clearance / 0.2 mm track default, Power class 0.4 mm (VBUS, V_SYS, V_BATT, BATT_IN, +3V3, 3V3_RF, buck-boost switch nodes), Mid 0.3 mm (3V3_EPD, boost switch node, GND), USB 0.2 mm. Vias 0.6/0.3 (0.45/0.2 only at the TPS63802, J1 and ESP32 pad). Copper to edge 0.3 mm, 0.55 mm no-track strip round the edge.
+- **ESP32 antenna:** module flush with the top edge; the 48 x 21 mm keep-out from the footprint now covers all four copper layers, so the top 6 mm of the board has no copper at all (Espressif HW design guidelines).
+- **E22:** no tracks or vias under the module on any layer; F.Cu GND pour and In1 GND under it, In2 3V3 plane cut out under it. IPEX is at the top-left corner of the module. C8/C9 + R32 at the 3V3_RF pin.
+- **TPS63802 (TI SLVSEU9D layout guide):** C4 VIN, L1 and C5 VOUT within 2 mm of the pins, hand-routed. Quiet ground: R3 (FB bottom) runs to AGND pin 3, pin 3 to GND pin 2 and to the centre GND pin 8 with one via there; R3 pad 1 and pins 2/3 have no pour connection and a no-pour area keeps the top pour off that island, so switching current can't flow through the FB reference (Hayes Ch 9 p77).
+- **Decoupling:** C2 100 nF + C3 22 uF at ESP32 pin 2, e-paper caps in a row above J1, every GND/3V3 pad has its own via into the planes (Hayes Ch 10 p85-87). 102 GND stitching vias tie the outer pours to In1.
+- **USB (moved 2026-12-21, Cal chose to shorten the pair):** J2 is on the LEFT edge, centred at y 121.8, opening facing -X, right beside the ESP32 USB pins. U5 USBLC6 sits between J2 and R26/R27. Pair is now D+ 17.5 mm, D- 21 mm in total (was 80-86 mm with J2 on the bottom edge), well under the FS USB critical length (Hayes eq 14.1 p116). VBUS now runs about 115 mm down the left side at 0.4 mm to the charger.
+- **ESD:** BAV99 clamps D5/D6 + R16/R18 next to J3 (Hayes Fig 5.6 p33); R17/R19 + C13/C14 filters at the ESP32 pins.
+- **Mounting holes (agreed with the housing thread, PR 13):** 4 x M3 (3.2 mm NPTH) with a 7.2 mm no-track/no-via circle on F.Cu and B.Cu for the bosses: H1 (104.0, 178.0), H2 (148.5, 145.5), H3 (104.0, 154.0), H4 (147.6, 180.1). They are PCB-only footprints (not in the schematic): leave "Delete footprints with no symbols" unticked when updating from the schematic. To make room, J5 moved to (139.6, 180.5), C26, TP8 and TP11 moved, and D5/D6/R16/R18 shifted 2 mm left.
+- **Battery sense:** R12 (V_BATT side of the 1M/1M divider) sits by the battery path at (133.4, 177.1); R13 and C12 are at the ESP32 ADC pin (C12 2.7 mm from pin 39), so the long BATT_ADC trace is held low-impedance by C12 at the pin end.
+- **Assumed mechanics (check with the enclosure):** e-paper glass sits about 4 mm over the middle of the board with the FPC tail folding back into J1 (opening faces the bottom edge); ARM/FIRE (J3), power switch (J6) and battery (J5) on cables.
+- **Silkscreen labels (Cal asked 2026-12-21):** BATT + / -, PWR SW, ARM FIRE GND, USB, E-PAPER, LORA, RST, BOOT, CHG, RED/GRN LEDs, every test pad named (TX, RX, GND, VBUS, VSYS, VBAT, 3V3, PWREN, EN, BOOT), board name and version. J4 pin names (3V3 IO2 IO39-42 IO47 GND) are on the back silk. Text is 0.8-1.0 mm, nothing on pads, and nothing in the antenna strip. Small passive refs that would sit on pads stay hidden on silk (still on F.Fab).
+- **Still to check by eye:** J1 contact side vs the panel tail; 3D models for the stock parts load on the Mac (not in the container).
+
+## Layout check against Hayes and further reading (2026-12-21, Cal asked)
+Checked by script (`hardware/tools/layout/hcheck.py`, `hcheck2.py`) and by eye. Fixed:
+- **Traces over plane gaps (Ch 12 p100 item 2, Ch 13 Rule 1 p109):** the In2 3V3 plane had a cut-out under the E22, and 16 mm of EPD_RST plus 4-5 mm of SPI_SCK, LoRa_RST and RXEN ran over the gap on B.Cu. The cut-out isn't needed (In1 GND already sits between the module and In2), so it's gone. What's left is under 3 mm per net, where traces pass via antipads.
+- **Crosstalk, 3-W rule (Ch 12 p100 item 4):** SPI_SCK ran 22 mm alongside SPI_MOSI closer than 3W. That coupling is gone after the re-route. Forcing 3W with a netclass failed because the 0.5 mm FPC and 1.27 mm ESP32 pitches can't meet it.
+- **Decoupling placement (Ch 10 p86-87, TI SLYP173):** C6 (charger output) moved from 9.0 mm to 2.2 mm from MCP73831 pin 3; C16 (e-paper VCI) from 9.1 to 3.2 mm (the cap row now follows the J1 pin order); C12 from 8.0 to 2.7 mm from the ADC pin.
+- **ESD at the connector (Ch 5 Fig 5.6 p33, TI SLYA014):** USBLC6 now 4.5 mm from J2 (was 5.7). BAV99 clamps D5/D6 now 5.8/6.2 mm from J3 (were 6.6-8.0), with R16/R18 beside them.
+Accepted, with reasons:
+- **Layer changes on fast nets (Ch 13 §11 p111):** SPI and USB_D+ change layers 2-3 times. B.Cu references In2 (3V3), so the return current crosses through decoupling caps rather than a return via. That's fine at SPI's 10 MHz with 33R source termination (Ch 16 p139) and at 12 Mbps full-speed USB.
+- **ARM_SW / EPD_CS run 8 mm together:** ARM_SW is filtered by R17 1k + C13 10 nF (10 us) before the MCU, so ns-long crosstalk pulses can't trip it.
+- **C13/C14 sit 9 mm from the ESP32 pins** because the left strip is full. They still filter; moving them is a nice-to-have.
+- **Stackup:** 4-layer sig/GND/3V3/sig matches Hayes Table 13.2 p109 (each signal layer next to a plane, and the 3V3/GND pair gives interplane decoupling, Rule 2).
