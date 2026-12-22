@@ -158,6 +158,9 @@ Boost, charger and E22 distances are pad edge to pad edge. Scripts: `hardware/to
 
 ## Ordering from JLCPCB (parts reviewed 2026-12-22)
 
+Costs and the reason for each part are in the [parts review](https://claude.ai/artifact/EAYFUrN1HQYfMaqZj57ofM): about US$147 for
+five boards on the Economic service, US$232 on Standard (parts and assembly, without bare boards, shipping or GST).
+
 The small parts were changed to ones JLCPCB stocks as Basic or Preferred, with the same footprints and no copper changes. Before
 that, 50 of the 51 different parts were "Extended" (US$3.07 each on the Economic service), four were out of stock and two nearly were.
 
