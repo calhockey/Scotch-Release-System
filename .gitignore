@@ -2,6 +2,7 @@
 .vscode/
 include/secrets.h
 *.log
+__pycache__/
 .DS_Store
 
 # KiCad local/generated files
