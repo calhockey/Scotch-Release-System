@@ -9,4 +9,4 @@ How the first-pass transmitter layout (hardware/Scotch/Scotch.kicad_pcb, 2026-12
 - `imp.py`: import the session, add GND stitching vias, place reference text (`silk.py`), fill zones.
 - `all.sh` runs the lot, then KiCad DRC; `drcsum.py` summarises it; `dump.py` + `render.py` draw quick placement plots.
 
-Once Cal edits the board by hand in KiCad, the PCB file is the source of truth: don't rerun these over it.
+**Don't rerun these over the current board.** The review fixes of 2026-12-22 (USB pair, e-paper boost) were made directly on `Scotch.kicad_pcb`, so the PCB file is now the source of truth and `pos.py` is out of date.

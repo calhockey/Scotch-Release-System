@@ -98,7 +98,7 @@ The transmitter is used outdoors. Good Display rates the GDEM0154D67WT -25 to +5
 - TPS63802: tight VIN cap/inductor/VOUT cap loop; AGND+FB divider joined to power GND at one point near the IC.
 - No traces under the E22; solid ground there.
 - ESD parts at the USB connector; USB pair short and side by side over ground.
-- E-paper FPC: check connector contact side vs panel tail.
+- E-paper FPC: contact side checked on paper 2026-12-22 (bottom contact suits the folded tail); test-fit a real panel before ordering.
 
 ## Layout, first pass (2026-12-21)
 Placed from scratch, autorouted with Freerouting 1.9, then checked with KiCad 10.0.9 DRC: **0 errors, 0 unconnected**. Warnings left: footprint-vs-library mismatches (stock footprints) and 2 silk-to-edge (J2/J5 bodies overhang the edge on purpose). Renders: `docs/layout/`. Scripts that rebuild it: `hardware/tools/layout/` (placement is in `pos.py`).
@@ -114,7 +114,7 @@ Placed from scratch, autorouted with Freerouting 1.9, then checked with KiCad 10
 - **Battery sense:** R12 (V_BATT side of the 1M/1M divider) sits by the battery path at (133.4, 177.1); R13 and C12 are at the ESP32 ADC pin (C12 2.7 mm from pin 39), so the long BATT_ADC trace is held low-impedance by C12 at the pin end.
 - **Assumed mechanics (check with the enclosure):** e-paper glass sits about 4 mm over the middle of the board with the FPC tail folding back into J1 (opening faces the bottom edge); ARM/FIRE (J3), power switch (J6) and battery (J5) on cables.
 - **Silkscreen labels (Cal asked 2026-12-21):** BATT + / -, PWR SW, ARM FIRE GND, USB, E-PAPER, LORA, RST, BOOT, CHG, RED/GRN LEDs, every test pad named (TX, RX, GND, VBUS, VSYS, VBAT, 3V3, PWREN, EN, BOOT), board name and version. J4 pin names (3V3 IO2 IO39-42 IO47 GND) are on the back silk. Text is 0.8-1.0 mm, nothing on pads, and nothing in the antenna strip. Small passive refs that would sit on pads stay hidden on silk (still on F.Fab).
-- **Still to check by eye:** J1 contact side vs the panel tail; 3D models for the stock parts load on the Mac (not in the container).
+- **Still to check by eye:** 3D models for the stock parts load on the Mac (not in the container).
 
 ## Layout check against Hayes and further reading (2026-12-21, Cal asked)
 Checked by script (`hardware/tools/layout/hcheck.py`, `hcheck2.py`) and by eye. Fixed:
@@ -127,3 +127,12 @@ Accepted, with reasons:
 - **ARM_SW / EPD_CS run 8 mm together:** ARM_SW is filtered by R17 1k + C13 10 nF (10 us) before the MCU, so ns-long crosstalk pulses can't trip it.
 - **C13/C14 sit 9 mm from the ESP32 pins** because the left strip is full. They still filter; moving them is a nice-to-have.
 - **Stackup:** 4-layer sig/GND/3V3/sig matches Hayes Table 13.2 p109 (each signal layer next to a plane). The 3V3/GND pair is about 1 mm apart, so it gives no useful interplane decoupling (corrected 2026-12-22): the capacitors do that job.
+
+## Review fixes (2026-12-22, Cal asked)
+From the full schematic and PCB review. KiCad 10 DRC after the changes: 0 errors, 0 unconnected; the PCB matches the schematic apart from the four mounting holes. Where this differs from the layout notes above, this section is current.
+- **USB unplug (both boards):** R8 100k -> 10k and C25 10 nF -> 220 nF. Before, pulling USB with the cell below about 3.6 V could reset the board: Q1 took about 90 ms to turn on while V_SYS ran through its body diode, under the 3.0 V cutoff. This comes from a simulation. **Bench check:** run from a cell at about 3.5 V, unplug USB, and confirm the board does not restart.
+- **LEDs (both boards):** R14/R15 680R -> 150R (8-9 mA) and D4 -> APT1608CGCK. Check the brightness behind the light pipe in sunlight.
+- **USB pair:** D+ and D- now run side by side on the top layer from J2 straight through U5 to R26/R27, with no vias (9.5 and 10.4 mm, plus under 2 mm to the ESP32). U5 is turned so the pair flows through it, and R2/R5 sit either side. VBUS joins its two J2 pads and U5 on the bottom layer (Hayes Ch 17 p149).
+- **E-paper boost:** moved from the right of J1 to its left end, beside pins 2 and 3. EPD_RESE went from 36 to 4 mm, EPD_GDR from 35 to 5 mm, C23 to L2 from 14.5 to 0.9 mm. C22 and C20 are now 2.3 and 3.5 mm from J1 pins 21 and 23 (were about 18). J1, the USB connector, the mounting holes and the board outline have not moved. (Hayes Ch 9 p77, Ch 10 p86.)
+- **Trade-offs:** SPI_SCK now has 4 vias instead of 2, and C16-C19 are up to 0.8 mm (C21 2.4 mm) further from J1.
+- **Receiver only:** R36 10k bleeds the solenoid capacitor after disarm (see `hardware/Receiver/README.md`).
