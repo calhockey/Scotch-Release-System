@@ -19,7 +19,7 @@ two separate projects), with these changes:
 - Library is a copy of `../Scotch/lib` (so `${KIPRJMOD}/lib/3d` model paths work). Keep the two in step.
 - Datasheets stay in [`../Scotch/reference`](../Scotch/reference/README.md); the three new ones are there too.
 
-No PCB yet: open the project and press F8 (Update PCB from Schematic) to start the layout.
+The board is laid out (first pass, 2026-12-22), see [Layout](#layout-first-pass-2026-12-22).
 
 ## Pin map changes from the transmitter
 
@@ -83,9 +83,51 @@ the JF-0530B gives about 1.5 N there even with this 20 V dump. Options: add the 
 (needs 0.46 N at 1.5 mm stroke, 2 N available at 12 V) or fit a much bigger solenoid. The board
 drives either.
 
+## Layout, first pass (2026-12-22)
+
+69 x 38.5 mm, 1.6 mm, 4 layers (F signal + GND pour, In1 solid GND, In2 3V3 plane, B signal + GND pour,
+as Hayes Table 13.2 p109). KiCad 10.0.9 DRC: **0 errors, 0 unconnected**. All parts are on the back-lid
+side except SW1 and the test pads. It fits the latch box's dry bay with `SETBACK = 0` (`mechanical/latch`),
+so x = 136 - x_latch and y = 124.5 - y_latch.
+
+![top](docs/layout/receiver-top-3d.png)
+![bottom](docs/layout/receiver-bottom-3d.png)
+![copper](docs/layout/receiver-copper-front-back.png)
+
+**Mechanical**
+- 10 mm hole round the catch pin's rear boss at (136, 124.5). Corner notches let the board pass the four
+  back-lid screw bosses on the way in; the bottom-left one is bigger, for the solenoid and latch wires.
+- Two M2 screws at (142.3, 136.6) and (157.2, 121.0), and a 2.2 mm hole at (103.5, 128.8) for a printed peg
+  (no metal there, it is beside the ESP32 antenna). They are not in the schematic: leave "Delete footprints
+  with no symbols" unticked in F8.
+- Stack: 2.5 mm standoffs, board, 8 mm for parts and cable plugs, then the battery. C19 is 10.2 mm tall and
+  stands beside the battery at the USB end.
+- USB-C centre at y 125.2 (y_latch -0.7), on the right edge in KiCad (the box's left wall).
+- **Leave SW1 (RST) unfitted.** The front had room for one button. The EVQPNF05M is 5.0 mm tall and the gap behind
+  the board is 2.5 mm. Its pads and TP9 still reset the chip, and so does the power switch.
+
+**Electrical**
+- **Buck-boost (TI SLVSEU9D):** C4, L1 and C5 within 2.2 mm, hand-routed as on the transmitter. AGND, R3 and the FB
+  node are a quiet island joined to GND at the IC (Hayes Ch 9 p77). Four vias from C5 to the 3V3 plane.
+- **USB:** D+/D- side by side on the top layer over GND for the whole run, no vias, 49.0 and 47.5 mm to R26/R27.
+  Longer than the transmitter's because the port and the ESP32 antenna are at opposite ends; still under the
+  ~110 mm full-speed limit (Hayes eq 14.1 p116). U5 is 2.9 mm from J2 (Hayes Fig 5.6 p33).
+- **Coil and capacitor:** V_CAP 0.8 mm, SOL_N 1.0 mm, six vias on C19's and Q2's return into the GND plane. R36
+  (bleed) is beside C19. D6 and Q2 are beside J3.
+- **ESP32 antenna:** at the left edge with no copper on any layer. The latch's steel pin and solenoid are only
+  4-9 mm in front of it, so Bluetooth/Wi-Fi range from the receiver will be poor. The design doesn't use them there.
+- **E22:** no tracks under it on the top layer; GND vias and four signal vias sit just inside the pad rows. Two LED
+  lines cross under its edge on the back, below the GND plane. The U.FL socket is at the corner nearest the SMA.
+
+**Accepted for this pass**
+- C9 (100 nF) is 5.8 mm from the E22 supply pin, C6 5.6 mm and C7 6.3 mm from the charger. The transmitter's are closer.
+- The solenoid boost loop is looser than TI's drawing (D7 5.6 mm from U7, C18 4.2 mm from D7). It only runs while arming.
+- 52 part references are hidden because there was no room for them; they are still on F.Fab.
+- SPI_SCK, SPI_MOSI and NSS run 0.4 mm apart for about 7 mm past the catch hole (3W would be 0.6 mm, Hayes Ch 12 p100).
+
+**Before ordering:** measure the solenoid force on the 19.7 V dump (5.6 N is calculated), measure the CAB.011
+bulkhead, and check C19's footprint against Panasonic size G. Scripts: `hardware/tools/receiver-layout/`.
+
 ## Still to do
 
-- Layout (read `pcb-layout-checklist` reminders: keep the boost loop U7/L2/D7/C18 tight, return
-  Q2/C19/J3 coil current straight to the ground plane away from the E22 and the ESP32 ADC pins).
-- Mounting holes for the receiver enclosure.
 - Optional: Hall switch (DRV5032) instead of the microswitch, per the latch README.
