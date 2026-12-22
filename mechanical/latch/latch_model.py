@@ -541,7 +541,7 @@ def pivots():
 
 
 def microswitch():
-    """Subminiature switch (about 13 x 6 x 6.5 mm) left of the catch, pressed
+    """Omron D2F-01L (12.8 x 5.8 x 6.5 mm, gold contacts) left of the catch, pressed
     by the catch lobe when latched."""
     a = math.radians(150)
     lx, ly = (p.CATCH_R + 3.0) * math.cos(a), (p.CATCH_R + 3.0) * math.sin(a)

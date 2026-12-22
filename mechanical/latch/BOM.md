@@ -91,7 +91,9 @@ snaps open with no load and the pawl drops firmly into the notch.
 
 The custom receiver board ([`hardware/Receiver/`](../../hardware/Receiver/README.md))
 already has the 19.7 V boost, the 1000 µF dump capacitor and the coil driver.
-The list below is for the Heltec bench build.
+Its solenoid and latch-switch plug J3 (JST-PH, 4 pins) is wired **1 SOL-,
+2 SOL+, 3 GND, 4 LATCH** (board v0.2): make the harness to match. The list
+below is for the Heltec bench build.
 
 | Part | Qty | Notes |
 |---|---|---|
@@ -109,7 +111,7 @@ The list below is for the Heltec bench build.
 | SS14 Schottky diode | 1 | Flyback, across the coil |
 | 1 MΩ + 100 kΩ resistors | 1 pair | Capacitor-voltage divider to an ADC pin |
 | 470 kΩ resistor | 1 | Bleeds the capacitor when disarmed |
-| Subminiature lever microswitch (about 13 × 6 × 6.5 mm, SS-5GL style) | 1 | Latch sensor, closed when latched. GPIO4 with the internal pull-up enabled only while reading |
+| Omron **D2F-01L** ultra-subminiature hinge-lever switch, gold-alloy crossbar contacts, 12.8 × 5.8 × 6.5 mm, solder terminals (D2F-01L-D3, or D2F-01L-D for the compact tabs) | 1 | Latch sensor, closed when latched. Rated 0.1 A at 30 VDC; Omron's minimum load is 1 mA at 5 VDC. The custom board's 3.3 kΩ pull-up gives 1 mA at 3.3 V, a little under Omron's stated voltage, so the gold contacts matter: don't fit a silver-contact D2F-L. Hinge lever OF 0.78 N max, RF 0.05 N min (D2F-01FL is the 0.25 N low-force version). This is the size the model has; the "SS-5GL style" written here before was wrong, because the SS series is 19.8 mm long and silver-contact at 5 A |
 | Small perfboard or a 15 × 11 mm PCB | 1 | Carries the boost, cap and driver beside the Heltec |
 | 26–28 AWG silicone wire | short lengths | Coil and switch leads through the bulkhead |
 
