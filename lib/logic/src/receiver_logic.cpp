@@ -25,11 +25,12 @@ Reply ReceiverLogic::status(const Packet &req, const RxInfo &rx) {
   r.packet.dst = proto::ADDR_REMOTE;
   r.packet.seq = ++mySeq_;
   proto::StatusPayload s{};
-  s.state = state_;
+  // Not charged yet: say so, and the transmitter asks again.
+  s.state = state_ == RxState::Armed && !rx.charged ? RxState::Holding : state_;
   s.batteryMv = rx.batteryMv;
   s.rssi = (int8_t)(rx.rssi < -128 ? -128 : rx.rssi > 127 ? 127 : rx.rssi);
   s.snrQuarterDb = (int8_t)(rx.snr * 4);
-  s.flags = rx.batteryMv < 3500 ? proto::STATUS_FLAG_LOW_BATTERY : 0;
+  s.flags = rx.flags | (rx.batteryMv < 3500 ? proto::STATUS_FLAG_LOW_BATTERY : 0);
   s.fwVersion = cfg_.fwVersion;
   s.armSecondsLeft = armSecondsLeft(rx.endMs);
   proto::put(r.packet, s);
@@ -79,7 +80,7 @@ Reply ReceiverLogic::onPacket(const Packet &p, const RxInfo &rx) {
       }
       // Not armed: stay silent so the channel is clear for the remote's FIRE
       // copies. The remote finds out from the missing FIRED and a follow-up PING.
-      if (state_ != RxState::Armed) return none;
+      if (state_ != RxState::Armed || !rx.charged) return none;
       if (f.countdownMs > cfg_.maxCountdownMs) return none;
       scheduled_ = true;
       fireId_ = f.fireId;
@@ -130,6 +131,10 @@ Reply ReceiverLogic::fired(uint32_t nowMs, uint16_t batteryBeforeMv, uint16_t ba
   proto::put(r.packet, f);
   r.sendAtMs = nowMs + cfg_.id * cfg_.slotMs;
   return r;
+}
+
+void ReceiverLogic::supplyFault() {
+  if (state_ == RxState::Armed && !scheduled_) state_ = RxState::Holding;
 }
 
 void ReceiverLogic::localReset() {

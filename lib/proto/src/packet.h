@@ -63,11 +63,13 @@ struct StatusPayload {   // 8 bytes
   uint16_t batteryMv;
   int8_t rssi;           // dBm of the packet being answered
   int8_t snrQuarterDb;   // SNR x 4
-  uint8_t flags;         // bit 0: low battery
+  uint8_t flags;         // STATUS_FLAG_*
   uint8_t fwVersion;
   uint8_t armSecondsLeft;
 };
 constexpr uint8_t STATUS_FLAG_LOW_BATTERY = 0x01;
+constexpr uint8_t STATUS_FLAG_SUPPLY_FAULT = 0x02;  // the last arm failed: solenoid supply did not charge, or went too high
+constexpr uint8_t STATUS_FLAG_CAP_LIVE = 0x04;      // solenoid capacitor still charged: not safe to handle
 
 struct FirePayload {     // 6 bytes
   uint32_t fireId;       // same in every copy of one fire command

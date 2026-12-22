@@ -30,6 +30,13 @@ const char *resultName(Result r) {
   return "?";
 }
 
+const char *rowWord(const ReceiverRow &r) {
+  if (r.supplyFault) return "FAULT";
+  if (r.result != Result::None) return resultName(r.result);
+  if (r.capLive && r.state == proto::RxState::Holding) return "LIVE";
+  return proto::stateName(r.state);
+}
+
 RemoteLogic::RemoteLogic(const RemoteConfig &cfg, uint32_t firstSeq) : cfg_(cfg), seq_(firstSeq) {
   if (cfg_.receiverCount > MAX_RECEIVERS) cfg_.receiverCount = MAX_RECEIVERS;
   for (int i = 0; i < cfg_.receiverCount; ++i) rows_[i].id = cfg_.receiverIds[i];
@@ -148,6 +155,8 @@ void RemoteLogic::onPacket(const Packet &p, int16_t rssi, float snr, uint32_t no
     r->state = s.state;
     r->batteryMv = s.batteryMv;
     r->lowBattery = s.flags & proto::STATUS_FLAG_LOW_BATTERY;
+    r->supplyFault = s.flags & proto::STATUS_FLAG_SUPPLY_FAULT;
+    r->capLive = s.flags & proto::STATUS_FLAG_CAP_LIVE;
     r->rssiUp = s.rssi;
     r->snrUp = s.snrQuarterDb / 4.0f;
     if (!r->targeted) return;

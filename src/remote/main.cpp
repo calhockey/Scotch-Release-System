@@ -104,8 +104,7 @@ void draw(uint32_t now) {
   }
   for (int i = 0; i < remote->rowCount() && i < 5; ++i) {
     const logic::ReceiverRow &r = remote->rows()[i];
-    // Result of the current arm/fire round if there is one, otherwise last state.
-    const char *word = r.result != logic::Result::None ? logic::resultName(r.result) : proto::stateName(r.state);
+    const char *word = logic::rowWord(r);
     if (r.heard) {
       unsigned age = (now - r.lastHeardMs) / 1000;
       snprintf(buf, sizeof buf, "S%-2u %-7.7s%4u%c%4d %us", r.id, word, r.batteryMv, r.lowBattery ? '!' : ' ',
@@ -121,9 +120,10 @@ void draw(uint32_t now) {
 void printRows() {
   for (int i = 0; i < remote->rowCount(); ++i) {
     const logic::ReceiverRow &r = remote->rows()[i];
-    Serial.printf("  S%u: %s %s, %u mV%s, up %d dBm/%.1f dB, down %d dBm/%.1f dB\n", r.id,
-                  proto::stateName(r.state), logic::resultName(r.result), r.batteryMv, r.lowBattery ? " LOW" : "",
-                  r.rssiUp, r.snrUp, r.rssiDown, r.snrDown);
+    Serial.printf("  S%u: %s %s%s%s, %u mV%s, up %d dBm/%.1f dB, down %d dBm/%.1f dB\n", r.id,
+                  proto::stateName(r.state), logic::resultName(r.result),
+                  r.supplyFault ? " SOLENOID SUPPLY FAULT" : "", r.capLive ? " CAPACITOR LIVE" : "", r.batteryMv,
+                  r.lowBattery ? " LOW" : "", r.rssiUp, r.snrUp, r.rssiDown, r.snrDown);
   }
 }
 
@@ -167,7 +167,11 @@ void handleSerial(uint32_t now) {
 }  // namespace
 
 void setup() {
+  board::requireRightBoard();
   board::init();
+  // Pull-ups for the Heltec only. The custom transmitter board has its own 10k
+  // ones: its build must use plain INPUT here, because on a receiver board these
+  // same pins switch the solenoid supply and the coil.
   pinMode(pins::ARM_SWITCH, INPUT_PULLUP);
   pinMode(pins::FIRE_BUTTON, INPUT_PULLUP);
   Serial.begin(115200);

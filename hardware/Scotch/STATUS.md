@@ -80,6 +80,17 @@ Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) sta
 - Cell: 803450 3.7 V 1500 mAh LiPo with its own protection PCB (Cal confirmed), so no protection IC on the board. Standard 4.2 V chemistry matches the MCP73831-2 (4.20 V); the cell's protection trips above that (about 4.25-4.3 V).
 - USB detect added: VBUS - R30 100 k - USB_DET (IO5) - R31 150 k - GND. 4.5-5.5 V VBUS gives 2.7-3.3 V, above the ESP32 VIH of 0.75 x VDD. Testable with a multimeter: about 3.0 V at R31 with USB in, 0 V without. Adds 20 uA load on VBUS only.
 
+## JLCPCB parts and order files (2026-12-22)
+Where this differs from anything above, this section is current. How to order: [`README.md`](README.md#ordering-from-jlcpcb-2026-12-22).
+- **Parts:** every fitted part has an `LCSC` field and was in stock at JLCPCB on 2026-12-22. Wherever both boards use the same part, this one now uses the receiver's choice: UNI-ROYAL resistors, Samsung/Yageo/Fenghua capacitors, AO3401A for Q1 and Q3, Nexperia BAV99, Kento red LEDs, USB4105-GF-A-120.
+- **Only on this board:** C20/C22 Samsung CL21B105KBFNNNE (1 uF 50 V X7R), C23/C24 CL21A475KAQNNNE (4.7 uF 25 V), and L2 APV ANR3015T470M (47 uH, 440 mA; the NR3015T470M it replaces is 320 mA and out of stock).
+- **Battery cutoff:** R4 and R23 are 510k, so 3V3 stays 3.30 V and the cutoff is 2.96 V, back on at 3.26 V.
+- **Buttons:** SW1/SW2 are Panasonic EVQPE104K, the same flat push button as before but in stock, 0.7 mm lower (4.3 mm) and lighter to press (1.0 N). Their pads now match Panasonic's drawing (EVQPN datasheet p2): 7.4 mm over the outside, where they were 7.0 mm and the legs can reach 7.2 mm.
+- **J4** (spare GPIO header) is marked "do not populate". Solder one in if you need it.
+- **Holes:** every via and thermal hole is now drilled 0.3 mm (20 were 0.2 mm), JLCPCB's standard size. J6 pads are 1.12 mm wide to keep the ring round its holes.
+- **Stackup:** JLC04161H-7628 is now in the board file. `Scotch.kicad_dru` has the receiver's hole clearances: 0.2 mm from unplated holes, 0.3 mm from plated part holes.
+- Nothing else moved. DRC: 0 errors, 0 unconnected. ERC: 0 errors. The board matches the schematic apart from the four mounting holes.
+
 ## Still to do
 - After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29, TP1-TP3, R30/R31 (USB detect), TP4-TP11, R32/R33 and C26.
 - Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
@@ -138,3 +149,11 @@ From the full schematic and PCB review. KiCad 10 DRC after the changes: 0 errors
 - **E-paper boost:** moved from the right of J1 to its left end, beside pins 2 and 3. EPD_RESE went from 36 to 4 mm, EPD_GDR from 35 to 5 mm, C23 to L2 from 14.5 to 0.9 mm. C22 and C20 are now 2.3 and 3.5 mm from J1 pins 21 and 23 (were about 18). J1, the USB connector, the mounting holes and the board outline have not moved. (Hayes Ch 9 p77, Ch 10 p86.)
 - **Trade-offs:** SPI_SCK now has 4 vias instead of 2, and C16-C19 are up to 0.8 mm (C21 2.4 mm) further from J1.
 - **Receiver only:** R36 10k bleeds the solenoid capacitor after disarm (see `hardware/Receiver/README.md`).
+
+## D2 moved clear of the e-paper ribbon (2026-12-22)
+D2 (STPS1H100A, SMA, up to 2.65 mm tall) sat 1.3 mm in front of J1's opening, in the path of the screen's ribbon. Found in the housing inspection. Where this differs from the notes above, this section is current.
+- **Move:** D2 went from (127.5, 166.5) to (127.6, 177.1), turned 180 degrees, so its anode sits over the existing VBUS track beside the charger. V_SYS has a new 0.4 mm track to its cathode, V_BATT shifted 0.25 mm beside it, and three GND stitching vias moved. The schematic, parts list, connectors, holes and outline are unchanged.
+- **Track lengths:** VBUS 110 to 106 mm, V_SYS 40 to 46 mm, V_BATT unchanged at 61 mm.
+- **Keep clear:** no tall parts in front of J1, x 119 to 133, y 163.6 to 171. Only R23 (0603) and the edge of Q1 (SOT-23, about 1.1 mm) are in or next to it now.
+- **Checks:** KiCad 10 DRC 0 errors, 0 unconnected; the PCB matches the schematic apart from the four mounting holes. The panel and `jlcpcb/` files were remade. D2 is the only line that changed in `cpl.csv` and `bom.csv` did not change. **Do not order from files made before this change.**
+- **Silkscreen:** R12's reference is hidden and D2's is below the part, for room.

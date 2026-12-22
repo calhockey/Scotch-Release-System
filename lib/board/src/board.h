@@ -1,14 +1,26 @@
 #pragma once
 #include <stdint.h>
 
+#include "board_id.h"
 #include "pins.h"
 
 namespace board {
 
-enum class FemType { Unknown, KCT8103L, GC1109 };
+#if defined(BOARD_SCOTCH_RECEIVER)
+constexpr logic::BoardKind BUILT_FOR = logic::BoardKind::Receiver;
+#else
+constexpr logic::BoardKind BUILT_FOR = logic::BoardKind::Heltec;
+#endif
+
+// Call before anything touches a pin. Reads GPIO4 and GPIO6 as plain inputs and
+// the flash size, and never returns on a board this build is not for: on the
+// receiver board those two pins switch the solenoid supply and the coil.
+void requireRightBoard();
+
+enum class FemType { Unknown, KCT8103L, GC1109, E22 };
 enum class RxPath { Lna, Bypass };
 
-// Call first in setup(). Puts every output in its safe state.
+// Call after requireRightBoard(). Puts every output in its safe state.
 void init();
 
 // Front end. detectFem() must run before the radio is initialised.
@@ -30,5 +42,11 @@ bool buttonDown();
 
 // Battery voltage in millivolts. Enables the divider only while reading.
 uint16_t batteryMillivolts();
+
+#if defined(BOARD_SCOTCH_RECEIVER)
+void redLed(bool on);
+uint32_t capMillivolts();  // solenoid capacitor C19
+bool latchClosed();        // latch switch: true = latched
+#endif
 
 }  // namespace board

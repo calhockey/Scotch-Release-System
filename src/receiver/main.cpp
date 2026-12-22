@@ -4,14 +4,21 @@
 // releases only after ARM followed by FIRE inside the arm window, at the
 // instant the FIRE countdown points to. Never transmits unprompted.
 //
+// Two builds: `receiver` for the Heltec (OLED, MOSFET on GPIO6) and
+// `receiver_board` for the custom board (no screen, 20 V solenoid supply that
+// must charge before it can fire). output.h hides the difference in the release.
+//
 // Serial console (115200): `id <1-254>` sets this unit's ID, `s` status, `h` help.
 
 #include <Arduino.h>
 #include <Preferences.h>
+#if !defined(BOARD_SCOTCH_RECEIVER)
 #include <U8g2lib.h>
+#endif
 
 #include "board.h"
 #include "link.h"
+#include "output.h"
 #include "receiver_logic.h"
 
 #if __has_include("secrets.h")
@@ -22,14 +29,11 @@
 
 namespace {
 
-constexpr uint8_t FW_VERSION = 1;
-constexpr uint32_t PULSE_MS = 200;
+constexpr uint8_t FW_VERSION = 2;
 constexpr uint32_t BATTERY_PERIOD_MS = 10UL * 60 * 1000;
-constexpr uint32_t SCREEN_ON_MS = 10000;
 constexpr uint32_t LONG_PRESS_MS = 3000;
 
 Preferences prefs;
-U8G2_SSD1306_128X64_NONAME_F_HW_I2C oled(U8G2_R0, pins::OLED_RST, pins::OLED_SCL, pins::OLED_SDA);
 logic::ReceiverLogic *rx = nullptr;
 logic::Reply queued;
 uint8_t myId = 0;
@@ -37,13 +41,33 @@ uint16_t batteryMv = 0;
 uint32_t lastBatteryMs = 0;
 int16_t lastRssi = 0;
 float lastSnr = 0;
-uint32_t screenOffAt = 0;
-bool screenOn = false;
 
 void readBattery() {
   batteryMv = board::batteryMillivolts();
   lastBatteryMs = millis();
 }
+
+#if defined(BOARD_SCOTCH_RECEIVER)
+
+// No screen. The green LED says what the receiver is doing; the red one belongs
+// to the solenoid supply (output.cpp) and is on while the capacitor is live.
+void draw() {}
+void screen(bool) {}
+void updateUi(uint32_t now) {
+  bool on = false;
+  if (!myId) on = now % 200 < 100;                                          // fast flash: needs an ID
+  else if (rx->state() == proto::RxState::Armed) on = true;                 // steady: armed
+  else if (rx->state() == proto::RxState::Released) on = now % 1000 < 500;  // slow flash: released
+  else on = now % 5000 < 30;                                                // a blip every 5 s: holding
+  board::led(on);
+}
+
+#else
+
+constexpr uint32_t SCREEN_ON_MS = 10000;
+U8G2_SSD1306_128X64_NONAME_F_HW_I2C oled(U8G2_R0, pins::OLED_RST, pins::OLED_SCL, pins::OLED_SDA);
+uint32_t screenOffAt = 0;
+bool screenOn = false;
 
 void draw() {
   if (!screenOn) return;
@@ -78,20 +102,27 @@ void screen(bool on) {
   }
 }
 
+void updateUi(uint32_t now) {
+  if (screenOn && logic::reached(now, screenOffAt) && rx->state() != proto::RxState::Armed) screen(false);
+}
+
+#endif
+
 void release() {
   // Pulse the output and watch the battery sag while it is on.
   uint16_t before = board::batteryMillivolts();
   uint16_t minMv = before;
   uint32_t t0 = millis();
-  digitalWrite(pins::RELEASE_OUT, HIGH);
+  output::fire(true);
   board::led(true);
-  while (millis() - t0 < PULSE_MS) {
+  while (millis() - t0 < output::PULSE_MS) {
     uint16_t v = board::batteryMillivolts();
     if (v < minMv) minMv = v;
   }
-  digitalWrite(pins::RELEASE_OUT, LOW);
+  output::fire(false);
   board::led(false);
   Serial.printf("RELEASED at %lu ms, battery %u -> min %u mV\n", (unsigned long)t0, before, minMv);
+  output::print();
   batteryMv = before;
   queued = rx->fired(millis(), before, minMv);
   screen(true);
@@ -119,6 +150,7 @@ void handleSerial() {
     } else if (line == "s") {
       Serial.printf("Scotch %u, kit %04X, state %s, battery %u mV, last seq %lu\n", myId, SCOTCH_KIT_ID,
                     proto::stateName(rx->state()), board::batteryMillivolts(), (unsigned long)rx->lastSeq());
+      output::print();
     } else if (line.length()) {
       Serial.println("Commands: id <1-254>, s (status)");
     }
@@ -129,12 +161,11 @@ void handleSerial() {
 }  // namespace
 
 void setup() {
-  // Release output off before anything else. The gate pull-down holds it off
-  // during reset; this keeps it off from here on. A reboot never fires.
-  digitalWrite(pins::RELEASE_OUT, LOW);
-  pinMode(pins::RELEASE_OUT, OUTPUT);
-  digitalWrite(pins::RELEASE_OUT, LOW);
-
+  // Release output off before anything else, once we know this pin is ours to
+  // drive. The gate pull-down holds it off during reset; begin() keeps it off
+  // from here on. A reboot never fires.
+  board::requireRightBoard();
+  output::begin();
   board::init();
   Serial.begin(115200);
   prefs.begin("scotch", false);
@@ -175,6 +206,8 @@ void loop() {
       lastSnr = in.snr;
       if (in.packet.type == proto::Type::Ping || in.packet.type == proto::Type::Arm) readBattery();
       logic::RxInfo info{in.endMs, in.rssi, in.snr, batteryMv};
+      info.charged = output::charged();
+      info.flags = output::statusFlags();
       logic::Reply r = rx->onPacket(in.packet, info);
       Serial.printf("RX %s seq %lu -> %s\n", proto::typeName(in.packet.type), (unsigned long)in.packet.seq,
                     proto::stateName(rx->state()));
@@ -187,6 +220,11 @@ void loop() {
   }
 
   if (rx->tick(millis())) release();
+  if (const char *fault = output::takeFault()) {
+    rx->supplyFault();
+    Serial.printf("SOLENOID SUPPLY FAULT: %s. Disarmed.\n", fault);
+  }
+  output::arm(rx->state() == proto::RxState::Armed);
 
   if (queued.valid && logic::reached(millis(), queued.sendAtMs)) {
     radiolink::send(queued.packet);
@@ -210,7 +248,7 @@ void loop() {
     longDone = false;
   }
 
-  if (screenOn && logic::reached(now, screenOffAt) && rx->state() != proto::RxState::Armed) screen(false);
+  updateUi(now);
   if (now - lastBatteryMs > BATTERY_PERIOD_MS) readBattery();
   handleSerial();
 }
