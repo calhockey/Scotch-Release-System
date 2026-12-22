@@ -131,17 +131,65 @@ def _xcyl(d, x0, x1, y, z):
     return cq.Workplane("YZ").workplane(offset=x0).center(y, z).circle(d / 2).extrude(x1 - x0)
 
 
+# Taoglas CAB.011 pigtail bulkhead (sizes from the Taoglas drawing, as used in
+# the receiver model) and Taoglas TI.92.2113 whip.
+SMA_HEX = (8.0, 3.4)       # bulkhead hex: 8 mm across flats, 3.4 thick, seats on the wall's inside face
+SMA_THREAD = (6.35, 11.4)  # 1/4-36 UNS, 11.4 long from the hex face, flat 5.8 across
+SMA_FERRULE = (3.8, 5.0)   # crimp ferrule behind the hex
+SMA_TAIL = (2.33, 17.0)    # heat-shrink strain relief, 17 +-5 from the hex's back face
+SMA_ORING = (9.0, 1.1)     # nitrile 6 ID x 1.5, squashed to about 1.1
+SMA_WASHER = (10.2, 0.45)
+SMA_NUT = (8.0, 1.8)
+SMA_ENGAGE = 4.6           # thread the whip's coupling nut takes up
+WHIP_L = 198.0             # TI.92.2113: 198 +-3.3 overall
+WHIP_HEX = (8.0, 6.0)      # its SMA coupling nut
+WHIP_KNUCKLE = (13.0, 22.0)  # hinge/swivel base, 13 mm dia (datasheet); length estimated
+WHIP_D = (10.0, 7.0)       # radiator sleeve, base and tip dia (estimated)
+
+
+def sma_stack():
+    """Thread left for the whip after wall, O-ring, washer and nut (mm)."""
+    return SMA_THREAD[1] - p.WALL - SMA_ORING[1] - SMA_WASHER[1] - SMA_NUT[1]
+
+
+def _xhex(af, x0, x1, y, z):
+    return cq.Workplane("YZ").workplane(offset=x0).center(y, z).polygon(6, af / 0.866).extrude(x1 - x0)
+
+
 def sma():
-    """Bulkhead SMA jack: threaded body through the left wall, nut inside,
-    IPEX pigtail exit; outside, the whip stands straight up as held."""
+    """CAB.011 rear-mount bulkhead: hex against the inside of the -X wall (top
+    face as held), thread out through the D-flat hole, O-ring, washer and nut
+    outside, crimp ferrule and heat-shrink tail inside toward the E22.
+    TI.92.2113 whip screwed on, standing straight up as held."""
     y, z = p.SMA_Y, p.SMA_Z
-    xi = -p.IN_X
-    body = _xcyl(6.35, -XO - 7.5, xi + 4.0, y, z)
-    nut_in = _xcyl(9.0, xi, xi + 2.0, y, z)
-    back = _xcyl(5.0, xi + 4.0, xi + 9.0, y, z)
-    # whip straight out of the top face as held (-X)
-    whip = _xcyl(8.0, -XO - 20.0, -XO - 7.5, y, z).union(_xcyl(10.0, -XO - 80.0, -XO - 20.0, y, z))
-    return body.union(nut_in).union(back), whip
+    xi, xo = -p.IN_X, -XO                 # inner and outer wall faces (x is -ve upward as held)
+    hexb = _xhex(SMA_HEX[0], xi, xi + SMA_HEX[1], y, z)
+    thread = _xcyl(SMA_THREAD[0], xi - SMA_THREAD[1], xi, y, z)
+    if p.SMA_FLAT:
+        flat = p.SMA_FLAT - p.SMA_HOLE / 2
+        thread = thread.cut(_box(xi - SMA_THREAD[1] - 1, y - 5, z - 5, xi + 1, y + 5, z - flat))
+    ferrule = _xcyl(SMA_FERRULE[0], xi + SMA_HEX[1], xi + SMA_HEX[1] + SMA_FERRULE[1], y, z)
+    tail = _xcyl(SMA_TAIL[0], xi + SMA_HEX[1], xi + SMA_HEX[1] + SMA_TAIL[1], y, z)
+    body = hexb.union(thread).union(ferrule).union(tail)
+    x = xo
+    ring = _xcyl(SMA_ORING[0], x - SMA_ORING[1], x, y, z)
+    x -= SMA_ORING[1]
+    washer = _xcyl(SMA_WASHER[0], x - SMA_WASHER[1], x, y, z)
+    x -= SMA_WASHER[1]
+    nut = _xhex(SMA_NUT[0], x - SMA_NUT[1], x, y, z)
+    hw = ring.union(washer).union(nut).cut(_xcyl(6.4, xo - 10, xo + 1, y, z))
+    # whip: coupling nut seats SMA_ENGAGE down the thread from its end
+    xb = xi - SMA_THREAD[1] + SMA_ENGAGE
+    w = _xhex(WHIP_HEX[0], xb - WHIP_HEX[1], xb, y, z)
+    xk = xb - WHIP_HEX[1]
+    w = w.union(_xcyl(WHIP_KNUCKLE[0], xk - WHIP_KNUCKLE[1], xk, y, z))
+    xs = xk - WHIP_KNUCKLE[1]
+    xt = xb - WHIP_L + WHIP_D[1] / 2
+    sleeve = (cq.Workplane("YZ").workplane(offset=xt).center(y, z).circle(WHIP_D[1] / 2)
+              .workplane(offset=xs - xt).circle(WHIP_D[0] / 2).loft())
+    tip = cq.Workplane("XY").sphere(WHIP_D[1] / 2).translate((xt, y, z))
+    whip = w.union(sleeve).union(tip)
+    return body, hw, whip
 
 
 def light_pipe():
@@ -163,7 +211,8 @@ def parts():
     out += [("arm_toggle_body", ab, SILVER), ("arm_toggle_lever", al, SILVER)]
     pb, pl = power_rocker()
     out += [("power_rocker_body", pb, SILVER), ("power_rocker_cap", pl, SILVER)]
-    sb, sw = sma()
-    out += [("sma_bulkhead", sb, GOLD), ("antenna_915MHz", sw, BLACK)]
+    sb, sn, sw = sma()
+    out += [("sma_bulkhead_CAB011", sb, GOLD), ("sma_oring_washer_nut", sn, GOLD),
+            ("antenna_915MHz", sw, BLACK)]
     out.append(("light_pipe", light_pipe(), (0.85, 0.95, 1.0)))
     return out
