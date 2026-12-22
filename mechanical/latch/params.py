@@ -98,13 +98,33 @@ MAN_TRAVEL = 8.0        # deg the pocket allows. Since the sear stage (2026-12-2
 MAN_MAG_D, MAN_MAG_T = 5.0, 1.0  # N52 disc magnet, push fit in the pocket floor (0.8 mm skin left)
 MAN_POCKET_D = 2.2      # pocket depth in the 4 mm cover; lever face 0.2 mm below the cover face
 
-SOL_BODY = (13.0, 20.0, 11.0)  # x, y, z of frame
-SOL_PLUNGER_D = 4.5
-SOL_X = 22.8            # plunger axis: under the sear's trip arm (since 2026-12-21)
-SOL_TOP_Y = 5.3         # top of the frame; the frame stands on the floor of the latch bay
-SOL_PREGAP = 0.3        # plunger tip to the nub under the sear's trip arm, at rest
-SOL_STOP = 1.7          # plunger travel from rest to closed (set the rest position with the collar on
-                        # the return-spring end): the sear has tripped after about 1.1 mm
+# --- Solenoid: Adafruit 412 = Chaocheng TAU0730TM-14 (Cal, 2026-12-22: "yes" to the 412 and a taller box)
+# Sizes from the maker's drawing, /mnt/project-files/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf
+# (drawn energised). It stands under the sear with the brass push cap up. The 17 mm side runs
+# front to back and the plate with the two mounting ears faces the front cover.
+SOL_X = 22.8            # the nub under the sear's trip arm: the push acts here
+SOL_AXIS = (21.8, 11.0) # x, z of the solenoid's axis. The cap is flat and the nub round, so the push stays on
+                        # the nub; 1 mm left of it keeps the right ear clear of the wall
+SOL_FRAME = (14.0, 29.7, 17.0)   # x, y, z of the frame
+SOL_PLATE_T = 1.0       # frame plates (the ear plate is the front one)
+SOL_ROD_D = 3.2
+SOL_CAP_D, SOL_CAP_L = 5.0, 10.0  # brass push cap on the rod
+SOL_ROD_OUT = 15.4      # cap end to the frame's cap-end face, energised (closed)
+SOL_HEAD_D, SOL_HEAD_OUT = 6.9, 6.8  # armature tail out of the other end, energised
+SOL_CLIP_W = 10.4       # e-clip on the tail; the return spring sits under it
+SOL_EAR_OFF, SOL_EAR_R = 2.1, 4.0    # ear hole centre beyond the frame's side; ear radius
+SOL_EAR_CAP, SOL_EAR_HEAD = 7.8, 6.3  # ear hole centres from the cap-end and head-end faces
+SOL_EAR_SLOT = (3.5, 4.4)
+SOL_PREGAP = 0.3        # cap to the nub under the sear's trip arm, at rest
+SOL_STOP = 1.7          # cap travel from rest to closed: a spacer tube on the rod, under the cap, stops
+                        # the return stroke here instead of at 4.9 mm. The sear has tripped after about 1.1 mm
+TRIP_PIN_Z0 = 16.0      # the manual lever's trip pin stops here, in front of the push cap
+
+
+def sol_frame_top():
+    """y of the frame's cap-end face: the cap rests SOL_PREGAP under the nub, SOL_STOP short of closed."""
+    return SEAR_NUB_Y - SOL_PREGAP - (SOL_ROD_OUT - SOL_STOP)
+
 
 # --- Sear stage (Cal, 2026-12-21: "add the sear stage, small solenoid") ---------
 # The pawl is now LOAD-OPENING: the notch face is turned back NOTCH_FACE_TILT so
@@ -132,6 +152,10 @@ SEAR_T = 3.0            # 3 mm hardened stainless, in front of the rear pawl
 SEAR_ARM_Y = (7.0, 11.0)  # trip arm (left of the pivot): the plunger pushes its lower edge up
 SEAR_ARM_X0 = 19.6      # left end of the trip arm
 SEAR_NUB_Y = 6.4        # lowest point of the round nub under the trip arm, over the plunger axis
+SOL_TOP_Y = sol_frame_top()  # y of the solenoid frame's top (cap-end) face
+# the pod the solenoid stands in, below the right half of the box (inner faces)
+POD_X0 = SOL_AXIS[0] - SOL_FRAME[0] / 2 - SOL_EAR_OFF - SOL_EAR_R - 0.6   # inner left wall, clear of the left ear
+POD_Y0 = SOL_TOP_Y - SOL_FRAME[1] - (SOL_HEAD_OUT + SOL_STOP) - 0.8       # inner floor, under the armature tail at rest
 SEAR_DOWEL_Y = 9.5      # 3 mm dowel in the trip arm, above the plunger, standing forward for the manual lever
 SEAR_DOWEL_TOP = 19.0   # z top of that dowel
 SSPRING_R, SSPRING_WIRE, SSPRING_TURNS = 2.4, 0.5, 3   # sear spring, on the sear pin in front of the sear

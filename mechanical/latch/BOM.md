@@ -3,9 +3,10 @@
 This is the build list for one Scotch box (the **receiver**), as modelled in
 this folder: the **hook-jaw version** (2026-12-13), which grips the two soft
 shackles at a highline joint, with the **sear stage** (2026-12-21). The
-solenoid now trips a small sear instead of driving the pawl. On the receiver
-board's 19.7 V capacitor dump it should release up to about 0.9 to 1.1 kN of
-line load (needs 1.7 to 2.0 N at 300 N, gives about 5.6 N). These numbers come
+solenoid now trips a small sear instead of driving the pawl. The solenoid is
+an **Adafruit 412** in a pod under the right half of the floor (2026-12-22). On
+the receiver board's 19.7 V capacitor dump it should release up to about 0.7 to
+0.9 kN of line load (needs 1.7 to 2.0 N at 300 N, gives about 4.4 N). These numbers come
 from the model, not from the bench yet: measure the solenoid's force at a
 1.4 mm gap and the stall load before you hang a highline on it (README,
 "Next steps on the bench").
@@ -16,13 +17,19 @@ is **4 mm** in deeper bosses (the Heltec build is 5 mm deeper to make room);
 and the internal helical antenna is replaced by an **external 915 MHz whip** on
 an SMA bulkhead in a turret on the top.
 
+Changed 2026-12-22 (later): the solenoid is the real **Adafruit 412**
+(Chaocheng TAU0730TM-14, frame 29.7 × 17 × 14 mm). It didn't fit the old box,
+so the tub grows a **pod** 23 mm deep under the right half of the floor, beside
+the jaw. The hook is unchanged. The front cover and back lid now take 6 screws
+each, and the solenoid's ears screw to two blocks on the pod walls.
+
 ## 1. Printed parts (STLs in `out/`)
 
 | File | Qty | Size (mm) | Print notes |
 |---|---|---|---|
-| `housing_tub.stl` | 1 | 74 × 73 × 49 (incl. tab, SMA turret and keeper) | PETG. Stand it on its back opening, so the tab, the turret and the walls print upright and the bulkhead bridges. Supports under the bulkhead and the catch pin's boss behind it, the USB-C recess and the keeper's roof. The tab's back slope and the turret need none. 5 perimeters, 40 % gyroid or more |
-| `housing_front_cover.stl` | 1 | 74 × 43.5 × 9 outside (catch boss 5 mm proud), 19.5 with the sear pillar inside | PETG, flat, inside face down (the bosses face up). Countersinks face up |
-| `housing_back_lid.stl` | 1 | 74 × 43.5 × 2 | PETG, flat, gasket groove up |
+| `housing_tub.stl` | 1 | 74 × 92 × 49 (incl. tab, SMA turret and the solenoid pod below the floor) | PETG. Stand it on its back opening, so the tab, the turret and the walls print upright and the bulkhead bridges. Supports under the bulkhead and the catch pin's boss behind it, the USB-C recess and the keeper's roof. The tab's back slope and the turret need none. 5 perimeters, 40 % gyroid or more |
+| `housing_front_cover.stl` | 1 | 74 × 75 × 9 outside, L-shaped to close the pod (catch boss 5 mm proud), 19.5 with the sear pillar inside | PETG, flat, inside face down (the bosses face up). Countersinks face up |
+| `housing_back_lid.stl` | 1 | 74 × 75 × 2, L-shaped | PETG, flat, gasket groove up |
 | `catch_plate_rear_ss_3mm.dxf` (`.stl` for a bench print) | 1 | 27 × 26 × 3 | **Laser-cut 3 mm stainless** (see the note on steel below). The plate with the switch lobe. The notch face is tilted 22° so the load pushes the pawl open: keep that face flat and its corners sharp |
 | `catch_plate_front_ss_3mm.dxf` (`.stl` for a bench print) | 1 | 26 × 26 × 3 | **Laser-cut 3 mm stainless.** Drill the catch spring's leg hole 1.0 mm after cutting |
 | `catch_hub_sleeve.stl` | 1 | Ø6.4 × 12.3, 4.3 bore | Spaces the plates on the 4 mm pivot pin. Print upright, 100 % |
@@ -53,11 +60,10 @@ bulkhead holes should be a press fit.
 
 | Part | Qty | Notes |
 |---|---|---|
-| M3 brass heat-set insert, 4.6 mm knurl, 5.7 mm long | 8 | 4 front cover, 4 back lid. Holes are 4.0 mm, 6.5 mm deep |
-| M2 brass heat-set insert, about 3 mm long | 2 | Solenoid mount in the bulkhead. Check the spacing against your solenoid's mounting holes before inserting |
-| M3 × 10 countersunk screw, stainless | 4 | Front cover |
-| M3 × 8 socket or pan head, stainless | 4 | Back lid |
-| M2 × 4 screw | 2 | Solenoid |
+| M3 brass heat-set insert, 4.6 mm knurl, 5.7 mm long | 12 | 6 front cover, 6 back lid (two of each are at the pod's bottom corners). Holes are 4.0 mm, 6.5 mm deep |
+| M3 × 10 countersunk screw, stainless | 6 | Front cover |
+| M3 × 8 socket or pan head, stainless | 6 | Back lid |
+| M2.5 × 6 pan-head screw, stainless | 2 | Solenoid ears into the pod's blocks: 2.1 mm pilot holes, self-tapping into the PETG. The ear slots are 3.5 × 4.4 mm, so add an M2.5 washer under each head if it pulls through |
 | 4 mm × 36 mm hardened dowel pin | 1 | **Catch pivot** (was 3 × 28). Blind hole through the bulkhead into the 5 mm boss behind it (8.5 mm of bearing), to the 8.5 mm blind hole in the front cover's boss (5.8 mm of bearing past the spring pocket) |
 | 3 mm × 28 mm stainless pin with an e-clip groove about 1 mm from one end (just outside the lever) | 1 | Pawl pivot: blind hole in the bulkhead, through both pawls, through the cover and the manual lever. Or a 3 × 28 dowel with a groove turned in it |
 | DIN 6799 e-clip for a 3 mm shaft (size 2.3), stainless | 1 | Keeps the manual lever on the pawl pin |
@@ -102,7 +108,8 @@ below is for the Heltec bench build.
 | Taoglas TI.92.2113, 915 MHz half-wave dipole whip, SMA male, hinged, 198 mm | 1 | Screws onto the bulkhead on top of the box and stands vertical. No ground plane needed. Same part as the transmitter, so spares swap. Watch for RP-SMA look-alikes: they won't mate |
 | Taoglas CAB.011, U.FL (IPEX MHF I) to SMA female rear-mount bulkhead, 95 mm of 1.13 coax | 1 | Goes in from inside the turret (flange under the 3 mm cap), nut and washer outside. Coax runs down the battery's left side to the Heltec's LoRa U.FL socket |
 | Nitrile O-ring, about 6 mm ID × 1.5 mm | 1 | Under the bulkhead's nut, outside, to seal the hole |
-| Open-frame push-pull solenoid, 12 V, about 40 Ω (Adafruit 412 / JF-0530B class) | 1 | Push mode, standing under the sear's trip arm. **Shorten its stroke to 1.7 mm**: a 3.8 mm spacer on the plunger (printed, or a cut tube) under its e-clip or head, so the plunger rests 1.7 mm from closed. Its tip then sits 0.3 mm under the sear's nub (check with a feeler gauge; sand the spacer to adjust) |
+| **Adafruit 412** open-frame push-pull solenoid, 12 V, 40 Ω, 0.3 A (Chaocheng TAU0730TM-14). Core Electronics, about A$16 | 1 | Push mode, cap up, standing in the pod under the sear's trip arm. Datasheet and drawing in `hardware/Scotch/reference/`. **Shorten its stroke to 1.7 mm** with the stroke spacer below. Its cap then sits 0.3 mm under the sear's nub (check with a feeler gauge; sand the spacer to adjust) |
+| Stroke spacer, 4.6 OD × 3.4 ID tube, about 3.7 mm long | 1 | On the rod between the frame and the brass cap. Print it in PETG (`solenoid_stroke_spacer` in `step/parts/`) or cut it from 3/16" brass tube. Cut it to the energised cap-to-frame gap minus 1.7 mm |
 | TPS61040 boost converter (SOT-23-5) with 10 µH inductor, Schottky diode and feedback resistors set for 20 V, or a small ready-made boost module that reaches 20 V | 1 | Enable pin driven by a Heltec GPIO, on only while ARMED |
 | 1000 µF 25 V low-ESR electrolytic, 10 × 16 mm | 1 | Pulse capacitor |
 | AO3400A logic-level N-MOSFET (SOT-23) | 1 | Low-side switch for the coil, gate on GPIO6 |

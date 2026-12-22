@@ -100,7 +100,7 @@ function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,
 const ro = new ResizeObserver(size); ro.observe(view);
 
 function setView(v){
-  const d = 250, c = centre;
+  const d = 275, c = centre;
   const dirs = {front:[0,0.05,1], iso:[-0.75,0.55,0.9], back:[0.6,0.4,-1], side:[-1,0.25,0.05]};
   const q = new THREE.Vector3(...dirs[v]).normalize().multiplyScalar(d);
   cam.position.copy(c).add(q); ctl.target.copy(c); ctl.update();

@@ -238,7 +238,7 @@ def frame_image(args):
     im = Image.new("RGB", SIZE, (247, 247, 245))
     im.paste(rd.render(main_parts, None, view=(0, 0), size=MAIN, title=None, frame=frame), (0, 0))
     # close-up of the sear, pawl tail and plunger, with the front pawl hidden
-    zf = np.array([[p.SEAR_ARM_X0 - 4.5, p.SOL_TOP_Y - 1.5, 0], [p.SEAR_S[0] + 7.5, p.tail_corner()[1] + 6.5, 25]])
+    zf = np.array([[p.SEAR_ARM_X0 - 4.5, p.SEAR_NUB_Y - 2.6, 0], [p.SEAR_S[0] + 7.5, p.tail_corner()[1] + 6.5, 25]])
     zparts = [(n, m, rgb, 0.45 if n == "sear" else a) for n, m, rgb, a in parts if n not in ZOOM_HIDE]  # see the roller on the ledge
     zoom = rd.render(zparts, None, view=(0, 0), size=ZOOM, frame=zf)
     zx, zy = MAIN[0] - 10, 150

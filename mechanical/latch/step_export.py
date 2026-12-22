@@ -57,9 +57,10 @@ def latch_parts():
         ("catch_spacer_sleeve", (place(spacer, gap0 + 0.1, lm.SPACER_XY), orange)),
         ("pawl", built["pawl"]),
         ("pawl_front", built["pawl_front"]),
-        ("solenoid_frame", built["solenoid_frame"]),
-        ("solenoid_coil", built["solenoid_coil"]),
-        ("solenoid_plunger", built["plunger"]),
+        ("solenoid_adafruit412_frame", built["solenoid_frame"]),
+        ("solenoid_adafruit412_coil", built["solenoid_coil"]),
+        ("solenoid_adafruit412_armature_and_cap", built["plunger"]),
+        ("solenoid_stroke_spacer", built["sol_spacer"]),
         ("microswitch", built["microswitch"]),
         ("microswitch_lever", built["switch_lever"]),
     ]
@@ -78,6 +79,11 @@ def fasteners():
     mx, my = hs.manual_magnet_xy()
     z = hs.ZF + p.COVER_T - p.MAN_POCKET_D - p.MAN_MAG_T
     out.append(("magnet_5x1_lever_detent", cq.Workplane("XY").workplane(offset=z).center(mx, my).circle(p.MAN_MAG_D / 2).extrude(p.MAN_MAG_T).val(), (0.5, 0.5, 0.55)))
+    z_head = p.SOL_AXIS[1] + p.SOL_FRAME[2] / 2
+    for i, ((x, y), _) in enumerate(lm.sol_ears()):
+        sc = cq.Workplane("XY").workplane(offset=z_head).center(x, y).circle(2.25).extrude(1.7)
+        sc = sc.union(cq.Workplane("XY").workplane(offset=z_head - 6.0).center(x, y).circle(1.25).extrude(6.0))
+        out.append((f"screw_m2.5x6_solenoid_ear_{i + 1}", sc.val(), STEEL))
     for i, s in enumerate(sorted(hs.inserts().val().Solids(), key=lambda s: (round(s.Center().z), s.Center().x, s.Center().y))):
         out.append((f"insert_m3_{i + 1}", s, BRASS))
     return out
@@ -96,7 +102,8 @@ def groups():
 
 # Parts you make. Everything else is bought (or is reference geometry).
 MADE = ["tub", "front_cover", "back_lid", "hook", "hook_tail_roller", "catch_plate_rear", "catch_plate_front",
-        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "pawl_front", "sear", "manual_release_lever"]
+        "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "pawl_front", "sear", "manual_release_lever",
+        "solenoid_stroke_spacer"]
 
 
 def main():

@@ -74,6 +74,10 @@ def base_plate():
         .edges("|Z")
         .fillet(3)
     )
+    # the solenoid pod's share of the bulkhead, below the right half (backdrop for the front views)
+    pod = (cq.Workplane("XY").center((p.POD_X0 + x1) / 2, (p.POD_Y0 + y0 + 3) / 2)
+           .rect(x1 - p.POD_X0, y0 + 3 - p.POD_Y0).extrude(p.BASE_T).edges("|Z").fillet(3))
+    plate = plate.union(pod)
     # pivots and dogbone hole
     px, py = p.pawl_pivot()
     plate = plate.cut(cq.Workplane("XY").center(px, py).circle(1.6).extrude(p.BASE_T))
@@ -117,7 +121,8 @@ def bottom_wall():
     wp = cq.Workplane("XY").workplane(offset=p.BASE_T)
     h = 1.6
     a, b = HOOK_SLOT_X
-    right = wp.center((b + x1 - 1) / 2, y0 + h / 2).rect(x1 - 1 - b, h).extrude(p.Z_COVER - p.BASE_T)
+    x1 = p.POD_X0  # the floor stops at the solenoid pod, which opens below it
+    right = wp.center((b + x1) / 2, y0 + h / 2).rect(x1 - b, h).extrude(p.Z_COVER - p.BASE_T)
     return right.union(keeper(y0))
 
 
@@ -332,7 +337,7 @@ def trip_pin():
     cover to just in front of the solenoid."""
     import housing as hs
     top = hs.ZF + p.COVER_T - p.MAN_POCKET_D + p.MAN_T
-    z0 = p.BASE_T + p.SOL_BODY[2] + 1.0
+    z0 = p.TRIP_PIN_Z0
     return cq.Workplane("XY").workplane(offset=z0).center(*trip_pin_xy()).circle(1.5).extrude(top - z0)
 
 
@@ -388,39 +393,74 @@ def sear_dowel():
 
 
 def solenoid():
-    """JF-0530B-class open-frame solenoid, standing on the floor of the latch
-    bay under the sear's trip arm, pushing up."""
-    sx, sy, sz = p.SOL_BODY
-    y_top = p.SOL_TOP_Y
-    yc = y_top - sy / 2
-    frame = (
-        cq.Workplane("XY").workplane(offset=p.BASE_T)
-        .center(p.SOL_X, yc).rect(sx, sy).extrude(sz)
-    )
-    win = (
-        cq.Workplane("XY").workplane(offset=p.BASE_T + 1.2)
-        .center(p.SOL_X, yc).rect(sx + 2, sy - 2.4).extrude(sz - 2.4)
-    )
-    frame = frame.cut(win)
+    """Adafruit 412 (Chaocheng TAU0730TM-14), standing under the sear's trip arm
+    with its brass push cap up. Frame 14 wide, 29.7 tall, 17 front to back, open
+    at the sides; the front plate carries the two mounting ears (screws into the
+    tub). The armature, rod and cap are in plunger(). The return spring under the
+    tail's e-clip is not drawn."""
+    ax, az = p.SOL_AXIS
+    fw, fh, fd = p.SOL_FRAME
+    top = p.sol_frame_top()
+    bot = top - fh
+    t = p.SOL_PLATE_T
+    frame = cq.Workplane("XY").workplane(offset=az - fd / 2).center(ax, top - fh / 2).rect(fw, fh).extrude(fd)
+    frame = frame.cut(cq.Workplane("XY").workplane(offset=az - fd / 2 + t).center(ax, top - fh / 2).rect(fw + 1, fh - 2 * t).extrude(fd - 2 * t))
+    zf = az + fd / 2 - t
+    for (hx, hy), side in sol_ears():
+        wp = cq.Workplane("XY").workplane(offset=zf)
+        x_edge = ax + side * fw / 2
+        ear = wp.center(hx, hy).circle(p.SOL_EAR_R).extrude(t)
+        ear = ear.union(cq.Workplane("XY").workplane(offset=zf).center((x_edge + hx) / 2, hy).rect(abs(hx - x_edge), 2 * p.SOL_EAR_R).extrude(t))
+        ear = ear.cut(cq.Workplane("XY").workplane(offset=zf - 0.1).center(hx, hy).slot2D(p.SOL_EAR_SLOT[1], p.SOL_EAR_SLOT[0], 90).extrude(t + 0.2))
+        frame = frame.union(ear)
     coil = (
-        cq.Workplane("XZ", origin=(0, y_top - 1.2, 0))
-        .center(p.SOL_X, p.BASE_T + sz / 2)
-        .circle(min(sx, sz) / 2 - 0.6)
-        .extrude(sy - 2.4)
+        cq.Workplane("XZ", origin=(0, top - t, 0))
+        .center(ax, az)
+        .circle(min(fw, fd) / 2 - 0.8)
+        .extrude(fh - 2 * t)
     )
     return frame, coil
 
 
+def sol_ears():
+    """Ear hole centres (x, y) and which side of the frame each is on: the cap-end
+    ear on the left, the head-end ear on the right (from the maker's drawing, seen
+    from the front)."""
+    ax = p.SOL_AXIS[0]
+    fw, fh, _ = p.SOL_FRAME
+    top = p.sol_frame_top()
+    return [((ax - fw / 2 - p.SOL_EAR_OFF, top - p.SOL_EAR_CAP), -1),
+            ((ax + fw / 2 + p.SOL_EAR_OFF, top - fh + p.SOL_EAR_HEAD), +1)]
+
+
 def plunger(lift=0.0):
-    """Push rod, lifted `lift` mm from rest. At rest its tip is SOL_PREGAP under
-    the sear's trip arm; a collar stops it at SOL_STOP."""
-    zc = p.BASE_T + p.SOL_BODY[2] / 2
-    y_tip = p.SEAR_NUB_Y - p.SOL_PREGAP + lift
+    """Armature, rod and brass cap, lifted `lift` mm from rest. At rest the cap is
+    SOL_PREGAP under the nub on the sear's trip arm and SOL_STOP short of closed,
+    held there by the stroke spacer; the tail sticks out the bottom with its e-clip."""
+    ax, az = p.SOL_AXIS
+    top = p.sol_frame_top()
+    bot = top - p.SOL_FRAME[1]
+    cap_top = p.SEAR_NUB_Y - p.SOL_PREGAP + lift
+    cap_bot = cap_top - p.SOL_CAP_L
+    y = lambda v: cq.Workplane("XZ", origin=(0, v, 0)).center(ax, az)
+    cap = y(cap_top).circle(p.SOL_CAP_D / 2).extrude(p.SOL_CAP_L).edges(">Y").chamfer(0.4)
+    rod = y(cap_bot + 0.1).circle(p.SOL_ROD_D / 2).extrude(cap_bot + 0.1 - (top - 4.0))
+    tail_out = p.SOL_HEAD_OUT + p.SOL_STOP - lift
+    head = y(bot + 3.0).circle(p.SOL_HEAD_D / 2).extrude(3.0 + tail_out)
+    clip = cq.Workplane("XZ", origin=(0, bot - tail_out + 2.8, 0)).center(ax, az).rect(p.SOL_CLIP_W, p.SOL_HEAD_D - 1.0).extrude(0.6)
+    return cap.union(rod).union(head).union(clip)
+
+
+def sol_spacer():
+    """Stroke spacer: a 3.4 x 4.6 mm tube on the rod between the frame and the
+    cap, so the return stroke stops SOL_STOP from closed. Cut it to (gap measured
+    with the coil energised) - SOL_STOP."""
+    ax, az = p.SOL_AXIS
+    top = p.sol_frame_top()
+    cap_bot = p.SEAR_NUB_Y - p.SOL_PREGAP - p.SOL_CAP_L
     return (
-        cq.Workplane("XZ", origin=(0, y_tip, 0))
-        .center(p.SOL_X, zc)
-        .circle(p.SOL_PLUNGER_D / 2)
-        .extrude(y_tip - (p.SOL_TOP_Y - 8.0))
+        cq.Workplane("XZ", origin=(0, cap_bot - 0.05, 0)).center(ax, az)
+        .circle(2.3).circle(1.7).extrude(cap_bot - 0.05 - top - 0.05)
     )
 
 
@@ -514,7 +554,7 @@ def hspring_boss_contact():
     it lies just clockwise of the boss, touching it."""
     import housing as hs
     H = p.HOOK_PIVOT
-    bx, by = hs.FRONT_SCREWS[3]
+    bx, by = hs.HOOK_SPRING_BOSS
     dist = math.hypot(bx - H[0], by - H[1])
     a = math.atan2(by - H[1], bx - H[0]) - math.asin((hs.BOSS_D / 2 + p.HSPRING_WIRE / 2) / dist)
     L = math.sqrt(dist ** 2 - (hs.BOSS_D / 2 + p.HSPRING_WIRE / 2) ** 2)
@@ -763,6 +803,7 @@ def build(state="latched", with_cover=False, with_tape=True):
     add("solenoid_frame", frame, steel)
     add("solenoid_coil", coil, (0.15, 0.3, 0.85))
     add("plunger", plunger(0.0), (0.75, 0.76, 0.78))
+    add("sol_spacer", sol_spacer(), (0.8, 0.65, 0.3))
     sw, lever = microswitch()
     add("microswitch", sw, (0.1, 0.1, 0.1))
     add("switch_lever", lever, steel)

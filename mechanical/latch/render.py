@@ -140,7 +140,7 @@ def box_views():
              ("front_cover", hs.front_cover().val(), (0.55, 0.7, 0.85), 0.18),
              ("back_lid", hs.back_lid().val(), (0.55, 0.7, 0.85), 0.18)]
     W, H, D = hs.outer_size()
-    title = f"Whole receiver box, about {W:.0f} x {H:.0f} x {D:.0f} mm (PETG housing translucent, whip cut short)"
+    title = f"Receiver box, {W:.0f} x {hs.main_height():.0f} x {D:.0f} mm, {H:.0f} mm tall at the solenoid pod (whip cut short)"
     # exploded: front cover forward, back lid and battery back
     dz = 28.0
     expl = [tub] + [q for q in inside if q[0] not in ("lipo_1500mAh",)]
@@ -165,6 +165,7 @@ def box_views():
                    ("M3 insert", (hs.FRONT_SCREWS[0][0], hs.FRONT_SCREWS[0][1], hs.ZF)),
                    ("twin catch plates", (8, -9, p_stack())),
                    ("hook jaw and keeper", (-12, el.Y0 - 24, 12)),
+                   ("Adafruit 412, ears screwed in", (hs.sol_ear_list()[1][0][0], hs.sol_ear_list()[1][0][1], hs.ZF - 4)),
                    ("dogbone tab", (hs.LUG_X, hs.lug_hole_y() + 8, hs.lug_z()))])
     labels = [
         ("Heltec V4 (behind latch)", (el.BOARD[0] + 50, el.BOARD[1] + 20, el.BOARD[2])),
@@ -173,6 +174,7 @@ def box_views():
         ("1000 uF cap + boost", (el.CAP_X + 18, el.BOARD[1] + el.BOARD_DIM[1] + 6, el.BOARD[2] + 5)),
         ("latch", (13, -9, p_stack())),
         ("hook jaw (highline joint)", (p.JAW_C[0], p.JAW_C[1], 10)),
+        ("Adafruit 412 solenoid in the pod", (p.SOL_AXIS[0] + 7, p.sol_frame_top() - 22, p.SOL_AXIS[1] + 8)),
     ]
     render(inside + shell, os.path.join(RENDERS, "box_iso.png"), view=(-35, 25), title=title, labels=labels)
     render(inside, os.path.join(RENDERS, "box_front.png"), view=(-90, 0), size=(1400, 1100),
@@ -181,7 +183,8 @@ def box_views():
                    ("Heltec V4", (0, el.BOARD[1] + 3, el.BOARD[2] + 3)),
                    ("1000 uF cap + boost", (0, el.BOARD[1] + el.BOARD_DIM[1] + 12, el.BOARD[2] + 6)),
                    ("SMA bulkhead", (0, el.sma_y() - 4, el.SMA_XZ[1])),
-                   ("soft shackles in the jaw", (0, p.JAW_C[1], p_stack() - 6))])
+                   ("soft shackles in the jaw", (0, p.JAW_C[1], p_stack() - 6)),
+                   ("Adafruit 412 (in the pod)", (0, p.sol_frame_top() - 25, p.SOL_AXIS[1]))])
 
 
 def _panels(images, captions, path, head=None):
@@ -293,7 +296,7 @@ def main():
     labels = [
         ("twin catch plates", (3, -9, zf)),
         ("pawl", (P[0] + 7, P[1] + 2, zc)),
-        ("solenoid (push)", (T[0] + 6.5, T[1] - 12, p.BASE_T + 11)),
+        ("Adafruit 412 solenoid (push)", (p.SOL_AXIS[0] + 7, p.sol_frame_top() - 12, p.SOL_AXIS[1] + 8.5)),
         ("latch switch", (-16, 21, p.BASE_T + 6.5)),
         ("hook pivot (4 mm pin)", (H[0], H[1] + 3, zf)),
         ("tail roller in the catch", (bx, by, zf)),
@@ -303,7 +306,7 @@ def main():
     ]
     latched = [q for q in lm.build("latched") if not q[0].startswith("webbing")]
     released = [q for q in lm.build("released") if not q[0].startswith("webbing")]
-    frame = np.array([[p.PLATE_X[0] - 16, p.PLATE_Y[1] + 6, 0], [p.PLATE_X[1] + 34, jy - 32, 25]])
+    frame = np.array([[p.PLATE_X[0] - 16, p.PLATE_Y[1] + 6, 0], [p.PLATE_X[1] + 34, min(jy - 32, p.sol_frame_top() - p.SOL_FRAME[1] - 12), 25]])
     render(latched, os.path.join(RENDERS, "front_latched.png"), view=(0, 0), size=(1400, 1300),
            title="Latched, cover off. The catch holds the hook's tail; no power needed", labels=labels, frame=frame)
     render(released, os.path.join(RENDERS, "front_released.png"), view=(0, 0), size=(1400, 1300),
@@ -311,7 +314,7 @@ def main():
     render(lm.build("latched", with_cover=True), os.path.join(RENDERS, "iso_latched.png"),
            view=(-40, 22), title="Latched, cover translucent: the jaw holds the shackles at a highline joint")
     render([q for q in lm.build("latched") if not q[0].startswith(("webbing", "shackles"))], os.path.join(RENDERS, "iso_mechanism.png"),
-           view=(-28, 30), title="Mechanism (cover off): hook, tail roller, catch, pawl, solenoid")
+           view=(-28, 30), title="Mechanism (cover off): hook, tail roller, catch, pawl, sear, Adafruit 412 solenoid")
     box_views()
     detail_views()
     tab_views()

@@ -147,11 +147,11 @@ def min_opening_load(mu_tip=MU_TIP, f=None):
     m = pawl_open_moment(1.0, mu_tip, f, MU_PIVOT)[0]
     return PSPRING_NMM / m if m > 0 else float("inf")
 
-# Solenoid: JF-0530B class (Adafruit 412 is one): 12 V, 40 ohm, 0.3 A, 5.5 mm stroke,
-# 0.5 N at full stroke, 5 N when closed (core-electronics.com.au listing of ADA412).
+# Solenoid: Adafruit 412 = Chaocheng TAU0730TM-14 (maker's spec and drawing, 2026-12-22):
+# 12 V, 40 ohm, 0.3 A, 4.9 mm stroke, about 0.5 N at 4 mm and at least 5 N closed.
 # Force vs air gap x fitted as F0 * (x0 / (x + x0))^2 through those two points.
 SOL_F0 = 5.0
-SOL_X0 = 5.5 / (math.sqrt(SOL_F0 / 0.5) - 1)  # 2.54 mm
+SOL_X0 = 4.0 / (math.sqrt(SOL_F0 / 0.5) - 1)  # 1.85 mm
 SOL_OVERDRIVE = (19.7 / 12.0) ** 2  # force ~ I^2: the receiver board's 19.7 V, 1000 uF dump into the 12 V coil (optimistic near closed)
 
 
@@ -207,7 +207,7 @@ def bend_strain(radius_mm, plies=1):
 
 
 # ----------------------------------------------------------------------------- 4. drive energy
-COIL_R = 40.0      # ohm, Adafruit 412 / JF-0530B 12 V coil (0.3 A)
+COIL_R = 40.0      # ohm, Adafruit 412 (TAU0730TM-14) 12 V coil (0.3 A)
 CAP_F = 1000e-6
 CAP_V = 19.7       # receiver board (PR 11): TPS61040 boost to 19.7 V
 BOOST_EFF = 0.8
@@ -413,7 +413,7 @@ def charts(rows):
     ax.set_xlim(0, 600)
     ax.set_xlabel("Line load on the hook (N)")
     ax.set_ylabel("Solenoid force available / needed (log)")
-    ax.set_title("Small solenoid, 19.7 V capacitor dump: only the sear stage releases at 300 N", loc="left", color=text)
+    ax.set_title("Adafruit 412 on the 19.7 V capacitor dump: only the sear stage releases at 300 N", loc="left", color=text)
     ax.grid(color=grid, lw=0.8, which="major")
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, loc="upper right", fontsize=8.5, ncol=2)
