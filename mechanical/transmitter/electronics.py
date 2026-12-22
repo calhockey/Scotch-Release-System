@@ -1,5 +1,5 @@
 """Stand-in solids for everything inside the housing: PCB and its parts
-(from pcb_envelope.json), battery, e-paper, switches, SMA bulkhead and whip,
+(from pcb_envelope.json), battery, e-paper, switches, SMA bulkhead and antenna,
 light pipe. Used for clearance checks and renders, and included in the STEP
 so the housing can be edited around them."""
 
@@ -132,7 +132,8 @@ def _xcyl(d, x0, x1, y, z):
 
 
 # Taoglas CAB.011 pigtail bulkhead (sizes from the Taoglas drawing, as used in
-# the receiver model) and Taoglas TI.92.2113 whip.
+# the receiver model) and the Taoglas TI.08.C.0111 54 mm stub (Cal, 2026-12-23:
+# same antenna on both units).
 SMA_HEX = (8.0, 3.4)       # bulkhead hex: 8 mm across flats, 3.4 thick, seats on the wall's inside face
 SMA_THREAD = (6.35, 11.4)  # 1/4-36 UNS, 11.4 long from the hex face, flat 5.8 across
 SMA_FERRULE = (3.8, 5.0)   # crimp ferrule behind the hex
@@ -140,15 +141,13 @@ SMA_TAIL = (2.33, 17.0)    # heat-shrink strain relief, 17 +-5 from the hex's ba
 SMA_ORING = (9.0, 1.1)     # nitrile 6 ID x 1.5, squashed to about 1.1
 SMA_WASHER = (10.2, 0.45)
 SMA_NUT = (8.0, 1.8)
-SMA_ENGAGE = 4.6           # thread the whip's coupling nut takes up
-WHIP_L = 198.0             # TI.92.2113: 198 +-3.3 overall
-WHIP_HEX = (8.0, 6.0)      # its SMA coupling nut
-WHIP_KNUCKLE = (13.0, 22.0)  # hinge/swivel base, 13 mm dia (datasheet); length estimated
-WHIP_D = (10.0, 7.0)       # radiator sleeve, base and tip dia (estimated)
+SMA_ENGAGE = 4.6           # thread the antenna's coupling nut takes up
+ANT_L, ANT_D = 54.5, 7.0    # Taoglas TI.08.C.0111 stub: 54.5 +-3 long, 7 +-1 dia (same as the receiver)
+ANT_HEX = (8.0, 5.0)       # its SMA plug: 8 mm hex, about 5 mm long
 
 
 def sma_stack():
-    """Thread left for the whip after wall, O-ring, washer and nut (mm)."""
+    """Thread left for the antenna after wall, O-ring, washer and nut (mm)."""
     return SMA_THREAD[1] - p.WALL - SMA_ORING[1] - SMA_WASHER[1] - SMA_NUT[1]
 
 
@@ -160,7 +159,7 @@ def sma():
     """CAB.011 rear-mount bulkhead: hex against the inside of the -X wall (top
     face as held), thread out through the D-flat hole, O-ring, washer and nut
     outside, crimp ferrule and heat-shrink tail inside toward the E22.
-    TI.92.2113 whip screwed on, standing straight up as held."""
+    TI.08.C.0111 stub screwed on, standing straight up as held."""
     y, z = p.SMA_Y, p.SMA_Z
     xi, xo = -p.IN_X, -XO                 # inner and outer wall faces (x is -ve upward as held)
     hexb = _xhex(SMA_HEX[0], xi, xi + SMA_HEX[1], y, z)
@@ -178,18 +177,17 @@ def sma():
     x -= SMA_WASHER[1]
     nut = _xhex(SMA_NUT[0], x - SMA_NUT[1], x, y, z)
     hw = ring.union(washer).union(nut).cut(_xcyl(6.4, xo - 10, xo + 1, y, z))
-    # whip: coupling nut seats SMA_ENGAGE down the thread from its end
+    # stub: coupling nut seats SMA_ENGAGE down the thread from its end, then
+    # the TPEE body straight up as held (-X)
     xb = xi - SMA_THREAD[1] + SMA_ENGAGE
-    w = _xhex(WHIP_HEX[0], xb - WHIP_HEX[1], xb, y, z)
-    xk = xb - WHIP_HEX[1]
-    w = w.union(_xcyl(WHIP_KNUCKLE[0], xk - WHIP_KNUCKLE[1], xk, y, z))
-    xs = xk - WHIP_KNUCKLE[1]
-    xt = xb - WHIP_L + WHIP_D[1] / 2
-    sleeve = (cq.Workplane("YZ").workplane(offset=xt).center(y, z).circle(WHIP_D[1] / 2)
-              .workplane(offset=xs - xt).circle(WHIP_D[0] / 2).loft())
-    tip = cq.Workplane("XY").sphere(WHIP_D[1] / 2).translate((xt, y, z))
-    whip = w.union(sleeve).union(tip)
-    return body, hw, whip
+    w = _xhex(ANT_HEX[0], xb - ANT_HEX[1], xb, y, z)
+    xk = xb - ANT_HEX[1]
+    w = w.union(cq.Workplane("YZ").workplane(offset=xk - 4.0).center(y, z).circle(ANT_D / 2)
+                .workplane(offset=4.0).circle(4.0).loft())
+    xt = xb - ANT_L + ANT_D / 2
+    w = w.union(_xcyl(ANT_D, xt, xk - 4.0, y, z))
+    ant = w.union(cq.Workplane("XY").sphere(ANT_D / 2).translate((xt, y, z)))
+    return body, hw, ant
 
 
 def light_pipe():

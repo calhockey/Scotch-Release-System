@@ -46,13 +46,13 @@ def main():
         [q for q in inside if q[0] in ("fire_button_cap", "arm_toggle_lever", "power_rocker_cap",
                                        "antenna_915MHz", "sma_bulkhead_CAB011", "sma_oring_washer_nut", "light_pipe", "epaper_active_area")]
     render(closed, os.path.join(RENDERS, "front_iso.png"), view=(-30, 25),
-           title=f"Transmitter, landscape, {W:.0f} x {H:.0f} x {D:.0f} mm (without the whip)",
+           title=f"Transmitter, landscape, {W:.0f} x {H:.0f} x {D:.0f} mm (without the antenna)",
            labels=[("e-paper behind UV polycarbonate", (wx + 10, wy + 10, zf)),
                    ("FIRE (guard well)", (p.FIRE_XY[0], p.FIRE_XY[1], zf)),
                    ("ARM toggle (slot well)", (p.ARM_XY[0], p.ARM_XY[1] - 8, zf)),
                    ("status LED light pipe", (p.LED_XY[0], p.LED_XY[1], zf)),
                    ("magnets for sun cover", (p.MAG_XY[1][0], p.MAG_XY[1][1], zf)),
-                   ("Taoglas TI.92.2113 whip, 198 mm", (-hs.XO - 120, p.SMA_Y, p.SMA_Z)),
+                   ("Taoglas TI.08.C.0111 stub, 54 mm", (-hs.XO - 35, p.SMA_Y, p.SMA_Z)),
                    ("USB-C + bung", (-hs.XO, p.USB_Y, p.USB_Z)),
                    ("ESP32 antenna end: plastic only", (-10, hs.Y_TOP_O, zf - 4))])
     render(closed, os.path.join(RENDERS, "back_iso.png"), view=(-150, -28),

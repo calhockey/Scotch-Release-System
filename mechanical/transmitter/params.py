@@ -113,10 +113,10 @@ USB_OPEN = (13.0, 7.2)        # fits common plug overmolds; TPU bung seals it
 TETHER_DY = -11.0             # tether peg hole, below the port (away from the antenna)
 
 # SMA bulkhead (Taoglas CAB.011 pigtail from the E22) in the -X wall (top face
-# as held); the Taoglas TI.92.2113 whip stands straight up. At y = 0 the
+# as held); the Taoglas TI.08.C.0111 54 mm stub stands straight up. At y = 0 the
 # bulkhead's crimp ferrule and 17 mm heat-shrink tail ran into the light tunnel
 # and screen frame, so it sits below the screen at y -27: about 1 mm clear of
-# the frame and of the H1 boss whichever way the hex turns, and the whip's
+# the frame and of the H1 boss whichever way the hex turns, and the antenna's
 # hinge base is 47 mm from USB-C instead of 20.
 SMA_Y, SMA_Z = -27.0, 8.0
 SMA_HOLE = 6.5                # 1/4-36 UNS thread, 6.35 mm
