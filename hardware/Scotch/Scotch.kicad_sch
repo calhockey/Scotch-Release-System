@@ -11959,7 +11959,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 30.48 233.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11992,7 +11992,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Q1 gate pull-down. 10k (was 100k) empties C7 fast so Q1 turns on in about 13 ms when USB is unplugged"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -12014,7 +12014,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -15583,7 +15583,7 @@
 				)
 			)
 		)
-		(property "Value" "680"
+		(property "Value" "150"
 			(at 198.12 74.93 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15615,7 +15615,7 @@
 				)
 			)
 		)
-		(property "Description" "~2 mA, Hayes ENCE461 eq 6.2 p45"
+		(property "Description" "about 8-9 mA for daylight, Hayes ENCE461 eq 6.2 p45"
 			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -15637,7 +15637,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07680RL"
+		(property "MPN" "RC0603FR-07150RL"
 			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -16700,7 +16700,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SGC.pdf"
+		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608CGCK.pdf"
 			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -16711,7 +16711,7 @@
 				)
 			)
 		)
-		(property "Description" "green status LED 0603"
+		(property "Description" "green status LED 0603, 50 mcd at 20 mA"
 			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -16733,7 +16733,7 @@
 				)
 			)
 		)
-		(property "MPN" "APT1608SGC"
+		(property "MPN" "APT1608CGCK"
 			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -24680,7 +24680,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10nF"
+		(property "Value" "220nF"
 			(at 148.844 274.574 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24702,7 +24702,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H103KA01D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E224KA88D"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -24713,7 +24713,7 @@
 				)
 			)
 		)
-		(property "Description" "Filters the switch line at EN"
+		(property "Description" "Holds EN through the USB-unplug dip, absorbs ESD on the switch line"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -24735,7 +24735,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H103KA01D"
+		(property "MPN" "GRM188R71E224KA88D"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -24885,7 +24885,7 @@
 				)
 			)
 		)
-		(property "Value" "680"
+		(property "Value" "150"
 			(at 198.12 87.63 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24917,7 +24917,7 @@
 				)
 			)
 		)
-		(property "Description" "~2 mA, Hayes ENCE461 eq 6.2 p45"
+		(property "Description" "about 8-9 mA for daylight, Hayes ENCE461 eq 6.2 p45"
 			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -24939,7 +24939,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07680RL"
+		(property "MPN" "RC0603FR-07150RL"
 			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
