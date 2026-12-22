@@ -21,9 +21,9 @@ Sheet is now A3. ERC: see the latest run in PR 9.
 - TPS63802 buck-boost 3V3 from V_SYS; MCP73831 charger; load-sharing power path.
 - Power path fix (2026-12-21 review): Q1 DMG2305UX was drawn with S on V_BATT and D on V_SYS, so with USB in, V_SYS (~4.7 V) charged the cell through the body diode and bypassed the MCP73831. Now S = V_SYS, D = V_BATT, G = VBUS (symbol mirrored top to bottom). Pinout 1 = G, 2 = S, 3 = D per Diodes DMG2305UX datasheet.
 - Battery connector J5 (added 2026-12-21, was missing): JST-PH 2-pin B2B-PH-K, pin 1 = V_BATT, pin 2 = GND. 1S LiPo with its own protection PCB; there is no reverse-polarity protection, so check the lead order.
-- Power switch (Cal chose 2026-12-21: sealed panel switch, replaces the on-board PCM12 SW3): J6 JST-ZH 2-pin (B2B-ZR, deliberately not PH so it can't be swapped with the J5 battery lead) to a sealed SPST toggle/rocker in the housing. V_SYS -> R24 1M -> J6.1; J6.2 -> net PWR_SW -> R25 1k -> PWR_EN (TPS63802 EN); R23 499k pull-down and C25 10 nF at EN (low-battery cutoff 3.0 V off / 3.3 V on). Closed = on (about 2.5 uA through the divider), open = off (about 2-4 uA from the cell: battery divider plus MCP73831 leakage). R24 limits current if the harness shorts; R25 + C25 per Hayes Fig 5.6 p33. USB charging works when off.
+- Power switch (Cal chose 2026-12-21: sealed panel switch, replaces the on-board PCM12 SW3): J6 JST-ZH 2-pin (B2B-ZR, deliberately not PH so it can't be swapped with the J5 battery lead) to a sealed SPST toggle/rocker in the housing. V_SYS -> R24 1M -> J6.1; J6.2 -> net PWR_SW -> R25 1k -> PWR_EN (TPS63802 EN); R23 499k pull-down and C25 220 nF at EN (low-battery cutoff 3.0 V off / 3.3 V on). Closed = on (about 2.5 uA through the divider), open = off (about 2-4 uA from the cell: battery divider plus MCP73831 leakage). R24 limits current if the harness shorts; R25 + C25 per Hayes Fig 5.6 p33. USB charging works when off.
 - BATT_ADC on IO1: R12/R13 1M 1% divider from V_BATT, C12 100 nF.
-- Status LEDs: IO38 -> 680R -> red APT1608SURCK, IO21 -> 680R -> green APT1608SGC, about 2 mA (Hayes Fig 6.16, eq 6.2 p45).
+- Status LEDs: IO38 -> 150R -> red APT1608SURCK, IO21 -> 150R -> green APT1608CGCK, about 8-9 mA so they show in daylight (Hayes Fig 6.16, eq 6.2 p45).
 - ARM (IO4) / FIRE (IO6): J3 JST-PH 3-pin (ARM_SW, FIRE_SW, GND). Each input has a 10k pull-up, BAV99 clamp to the rails at the connector, 1k series and 10 nF at the pin (Hayes Ch 5 Fig 5.6, p33).
 - E-paper J1 (GDEM0154D67WT, Jushuo AFC07-S24FCA-00 FPC): CS IO15 (R20 10k pull-up), DC IO16, RST IO17, BUSY IO18, BS1 to GND (4-wire SPI), VCI/VDDIO on 3V3. Caps C15-C21 1uF/25V per Good Display spec section 9.
 - E-paper boost per Good Display spec section 9: L2 47 uH (NR3015), Q2 Si1308EDL, R21 1M gate pull-down, R22 2.2R sense, D7 to PREVGH (C22 1uF), C24 4.7uF pump with D8/D9 to PREVGL, C23 4.7uF input. Pinouts checked: Si1308EDL 1=G 2=S 3=D (Vishay p1), BAV99 1=A 2=K 3=common (onsemi), USBLC6 (ST).
@@ -62,8 +62,8 @@ Added:
 - TP1 UART0_TX, TP2 UART0_RX, TP3 GND test pads (Espressif Fig 9-1 brings UART0 out for download/recovery).
 Checked, no change needed:
 - Ch1 reset/power: EN 10k / 1 uF matches Espressif's recommendation; IO0 pull-up, IO3/IO45/IO46 floating as allowed (IO45 must not be pulled high on N8).
-- Ch4 p28 / Ch5: no input driven above 3.3 V; ARM/FIRE get 1k + BAV99 clamp + 10 nF (Fig 5.6 p33); J6 switch line 1k + 10 nF with 1M feed; USB has USBLC6. E22 and e-paper share the 3V3 rail with the ESP32, so no back-powering through I/O (Ch5 exercises).
-- Ch6 eq 6.2: LEDs about 2 mA at 680R; charge LED about 6 mA from VBUS (MCP73831 STAT sinks 25 mA max).
+- Ch4 p28 / Ch5: no input driven above 3.3 V; ARM/FIRE get 1k + BAV99 clamp + 10 nF (Fig 5.6 p33); J6 switch line 1k + 220 nF with 1M feed; USB has USBLC6. E22 and e-paper share the 3V3 rail with the ESP32, so no back-powering through I/O (Ch5 exercises).
+- Ch6 eq 6.2: LEDs about 8-9 mA at 150R (changed from 680R on 2026-12-22); charge LED about 6 mA from VBUS (MCP73831 STAT sinks 25 mA max).
 - Ch10/11: 100 nF + bulk at every IC (U1 C2/C3, U2 C9/C8, U3 C4/C5 per TI, U4 C7/C6, e-paper per Good Display section 9). VBUS hot-plug capacitance about 10 uF effective (C7 + C4 through D2), at the USB limit; no ferrite bead needed.
 - Ch12/13/17: layout items (ground plane under E22, short USB pair, no slots) are in the layout reminders.
 - Good Display section 9: every booster part matches; TSCL/TSDA/VPP left open as in the reference circuit and SSD1681 pin table.
@@ -98,23 +98,24 @@ The transmitter is used outdoors. Good Display rates the GDEM0154D67WT -25 to +5
 - TPS63802: tight VIN cap/inductor/VOUT cap loop; AGND+FB divider joined to power GND at one point near the IC.
 - No traces under the E22; solid ground there.
 - ESD parts at the USB connector; USB pair short and side by side over ground.
-- E-paper FPC: check connector contact side vs panel tail.
+- E-paper FPC: contact side checked on paper 2026-12-22 (bottom contact suits the folded tail); test-fit a real panel before ordering.
 
 ## Layout, first pass (2026-12-21)
 Placed from scratch, autorouted with Freerouting 1.9, then checked with KiCad 10.0.9 DRC: **0 errors, 0 unconnected**. Warnings left: footprint-vs-library mismatches (stock footprints) and 2 silk-to-edge (J2/J5 bodies overhang the edge on purpose). Renders: `docs/layout/`. Scripts that rebuild it: `hardware/tools/layout/` (placement is in `pos.py`).
 - **Board:** 52 x 84 mm, 1.6 mm, 4 layers: F.Cu signal + GND pour, In1 solid GND, In2 3V3 plane, B.Cu signal + GND pour (JLC04161H-7628 stackup). Rounded corners r 2 mm. All parts on top (one-sided assembly).
 - **Rules (JLCPCB 4-layer, with margin):** 0.15 mm clearance / 0.2 mm track default, Power class 0.4 mm (VBUS, V_SYS, V_BATT, BATT_IN, +3V3, 3V3_RF, buck-boost switch nodes), Mid 0.3 mm (3V3_EPD, boost switch node, GND), USB 0.2 mm. Vias 0.6/0.3 (0.45/0.2 only at the TPS63802, J1 and ESP32 pad). Copper to edge 0.3 mm, 0.55 mm no-track strip round the edge.
+- **Holes to copper (fixed 2026-12-22):** the first pass lowered the hole clearance rule from 0.25 to 0.15 mm, so planes and pours came within 0.15 mm of the M3 holes and USB-C pegs. JLCPCB asks for 0.2 mm (NPTH to track, jlcpcb.com capabilities page). `Scotch.kicad_dru` now holds every pour 0.25 mm from holes. The project minimum is 0.19 mm, not 0.2, only because KiCad's stock USB-C footprint has four GND pads 0.194 mm from its pegs.
 - **ESP32 antenna:** module flush with the top edge; the 48 x 21 mm keep-out from the footprint now covers all four copper layers, so the top 6 mm of the board has no copper at all (Espressif HW design guidelines).
 - **E22:** no tracks or vias under the module on any layer; F.Cu GND pour and In1 GND under it, In2 3V3 plane cut out under it. IPEX is at the top-left corner of the module. C8/C9 + R32 at the 3V3_RF pin.
 - **TPS63802 (TI SLVSEU9D layout guide):** C4 VIN, L1 and C5 VOUT within 2 mm of the pins, hand-routed. Quiet ground: R3 (FB bottom) runs to AGND pin 3, pin 3 to GND pin 2 and to the centre GND pin 8 with one via there; R3 pad 1 and pins 2/3 have no pour connection and a no-pour area keeps the top pour off that island, so switching current can't flow through the FB reference (Hayes Ch 9 p77).
 - **Decoupling:** C2 100 nF + C3 22 uF at ESP32 pin 2, e-paper caps in a row above J1, every GND/3V3 pad has its own via into the planes (Hayes Ch 10 p85-87). 102 GND stitching vias tie the outer pours to In1.
-- **USB (moved 2026-12-21, Cal chose to shorten the pair):** J2 is on the LEFT edge, centred at y 121.8, opening facing -X, right beside the ESP32 USB pins. U5 USBLC6 sits between J2 and R26/R27. Pair is now D+ 17.5 mm, D- 21 mm in total (was 80-86 mm with J2 on the bottom edge), well under the FS USB critical length (Hayes eq 14.1 p116). VBUS now runs about 115 mm down the left side at 0.4 mm to the charger.
+- **USB (moved 2026-12-21, Cal chose to shorten the pair):** J2 is on the LEFT edge, centred at y 121.8, opening facing -X, right beside the ESP32 USB pins. U5 USBLC6 sits between J2 and R26/R27. Pair is now D+ 11.3 mm, D- 12.3 mm in total, all on F.Cu (measured 2026-12-22 after the review fixes; was 80-86 mm with J2 on the bottom edge), well under the FS USB critical length (Hayes eq 14.1 p116). VBUS now runs about 115 mm down the left side at 0.4 mm to the charger.
 - **ESD:** BAV99 clamps D5/D6 + R16/R18 next to J3 (Hayes Fig 5.6 p33); R17/R19 + C13/C14 filters at the ESP32 pins.
 - **Mounting holes (agreed with the housing thread, PR 13):** 4 x M3 (3.2 mm NPTH) with a 7.2 mm no-track/no-via circle on F.Cu and B.Cu for the bosses: H1 (104.0, 178.0), H2 (148.5, 145.5), H3 (104.0, 154.0), H4 (147.6, 180.1). They are PCB-only footprints (not in the schematic): leave "Delete footprints with no symbols" unticked when updating from the schematic. To make room, J5 moved to (139.6, 180.5), C26, TP8 and TP11 moved, and D5/D6/R16/R18 shifted 2 mm left.
 - **Battery sense:** R12 (V_BATT side of the 1M/1M divider) sits by the battery path at (133.4, 177.1); R13 and C12 are at the ESP32 ADC pin (C12 2.7 mm from pin 39), so the long BATT_ADC trace is held low-impedance by C12 at the pin end.
 - **Assumed mechanics (check with the enclosure):** e-paper glass sits about 4 mm over the middle of the board with the FPC tail folding back into J1 (opening faces the bottom edge); ARM/FIRE (J3), power switch (J6) and battery (J5) on cables.
 - **Silkscreen labels (Cal asked 2026-12-21):** BATT + / -, PWR SW, ARM FIRE GND, USB, E-PAPER, LORA, RST, BOOT, CHG, RED/GRN LEDs, every test pad named (TX, RX, GND, VBUS, VSYS, VBAT, 3V3, PWREN, EN, BOOT), board name and version. J4 pin names (3V3 IO2 IO39-42 IO47 GND) are on the back silk. Text is 0.8-1.0 mm, nothing on pads, and nothing in the antenna strip. Small passive refs that would sit on pads stay hidden on silk (still on F.Fab).
-- **Still to check by eye:** J1 contact side vs the panel tail; 3D models for the stock parts load on the Mac (not in the container).
+- **Still to check by eye:** 3D models for the stock parts load on the Mac (not in the container).
 
 ## Layout check against Hayes and further reading (2026-12-21, Cal asked)
 Checked by script (`hardware/tools/layout/hcheck.py`, `hcheck2.py`) and by eye. Fixed:
@@ -125,5 +126,15 @@ Checked by script (`hardware/tools/layout/hcheck.py`, `hcheck2.py`) and by eye. 
 Accepted, with reasons:
 - **Layer changes on fast nets (Ch 13 §11 p111):** SPI and USB_D+ change layers 2-3 times. B.Cu references In2 (3V3), so the return current crosses through decoupling caps rather than a return via. That's fine at SPI's 10 MHz with 33R source termination (Ch 16 p139) and at 12 Mbps full-speed USB.
 - **ARM_SW / EPD_CS run 8 mm together:** ARM_SW is filtered by R17 1k + C13 10 nF (10 us) before the MCU, so ns-long crosstalk pulses can't trip it.
+- **LoRa_RXEN / SPI_MOSI run 20 mm together on B.Cu, closer than 3W** (Ch 12 p100): RXEN is a driven level that only changes between transmit and receive, so short pulses from MOSI should not matter. Not measured.
 - **C13/C14 sit 9 mm from the ESP32 pins** because the left strip is full. They still filter; moving them is a nice-to-have.
-- **Stackup:** 4-layer sig/GND/3V3/sig matches Hayes Table 13.2 p109 (each signal layer next to a plane, and the 3V3/GND pair gives interplane decoupling, Rule 2).
+- **Stackup:** 4-layer sig/GND/3V3/sig matches Hayes Table 13.2 p109 (each signal layer next to a plane). The 3V3/GND pair is about 1 mm apart, so it gives no useful interplane decoupling (corrected 2026-12-22): the capacitors do that job.
+
+## Review fixes (2026-12-22, Cal asked)
+From the full schematic and PCB review. KiCad 10 DRC after the changes: 0 errors, 0 unconnected; the PCB matches the schematic apart from the four mounting holes. Where this differs from the layout notes above, this section is current.
+- **USB unplug (both boards):** R8 100k -> 10k and C25 10 nF -> 220 nF. Before, pulling USB with the cell below about 3.6 V could reset the board: Q1 took about 90 ms to turn on while V_SYS ran through its body diode, under the 3.0 V cutoff. This comes from a simulation. **Bench check:** run from a cell at about 3.5 V, unplug USB, and confirm the board does not restart.
+- **LEDs (both boards):** R14/R15 680R -> 150R (8-9 mA) and D4 -> APT1608CGCK. Check the brightness behind the light pipe in sunlight.
+- **USB pair:** D+ and D- now run side by side on the top layer from J2 straight through U5 to R26/R27, with no vias (9.5 and 10.4 mm, plus under 2 mm to the ESP32). U5 is turned so the pair flows through it, and R2/R5 sit either side. VBUS joins its two J2 pads and U5 on the bottom layer (Hayes Ch 17 p149).
+- **E-paper boost:** moved from the right of J1 to its left end, beside pins 2 and 3. EPD_RESE went from 36 to 4 mm, EPD_GDR from 35 to 5 mm, C23 to L2 from 14.5 to 0.9 mm. C22 and C20 are now 2.3 and 3.5 mm from J1 pins 21 and 23 (were about 18). J1, the USB connector, the mounting holes and the board outline have not moved. (Hayes Ch 9 p77, Ch 10 p86.)
+- **Trade-offs:** SPI_SCK now has 4 vias instead of 2, and C16-C19 are up to 0.8 mm (C21 2.4 mm) further from J1.
+- **Receiver only:** R36 10k bleeds the solenoid capacitor after disarm (see `hardware/Receiver/README.md`).

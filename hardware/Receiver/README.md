@@ -35,6 +35,9 @@ No PCB yet: open the project and press F8 (Update PCB from Schematic) to start t
 
 Everything else (LoRa SPI, USB, LEDs, battery sense, power path, power switch, test pads) is unchanged.
 
+Review fixes (2026-12-22), same on both boards: R8 100k -> 10k and C25 10 nF -> 220 nF so unplugging USB
+doesn't reset the board on a low cell; LEDs at 8-9 mA (R14/R15 150R) with a brighter green (APT1608CGCK).
+
 ## Solenoid supply and driver
 
 ```
@@ -55,8 +58,9 @@ V_CAP -> C18 1 uF + C19 1000 uF -> J3.1 coil J3.2 -> Q2 DMN3404L -> GND, D6 flyb
 | Q2 | DMN3404L-7 | 30 V; 82 mOhm max at VGS 3 V (DS31787), so 3.3 V gate drive is fine to 2 A |
 | R33 / R34 | 100 R / 100k | Gate resistor; pull-down holds Q2 off through boot |
 | D6 | STPS1H100A | Flyback, same part as D2 |
-| R21 / R22 / C20 | 1M / 100k / 10 nF | `CAP_ADC` = V_CAP / 11: 19.7 V reads 1.79 V. The divider also bleeds C19 after disarm |
-| TP12 | V_CAP | Multimeter check: about 19.7 V when armed, 0 V disarmed |
+| R21 / R22 / C20 | 1M / 100k / 10 nF | `CAP_ADC` = V_CAP / 11: 19.7 V reads 1.79 V. |
+| R36 | 10k | Bleeds C19 after disarm: 19.7 V to under 5 V in about 14 s and under 1 V in about 30 s (tau about 10 s). Costs 2 mA / 39 mW, only while armed. Without it C19 only drained through R19-R22 (tau about 11 min) |
+| TP12 | V_CAP | Multimeter check: about 19.7 V when armed, under 1 V about 30 s after disarm |
 
 Peak current into the 12 V 40 Ohm JF-0530B is about 0.5 A. Q2, D6 and the JST-PH contacts
 (2 A) also cover a larger coil down to about 10 Ohm at 20 V.
@@ -64,7 +68,9 @@ Peak current into the 12 V 40 Ohm JF-0530B is about 0.5 A. Q2, D6 and the JST-PH
 **Firmware sequence:** drive `SOL_ARM` (IO4) high, wait until `CAP_ADC` > 1.6 V (V_CAP > 17.6 V,
 well under a second), pulse `SOL_FIRE` (IO6) high for 50-100 ms, check `LATCH_SW` went high
 (released), then drive `SOL_ARM` low. Both GPIOs have pull-downs, so nothing moves during reset,
-and a stray `SOL_FIRE` with the boost off only sees an empty capacitor. This fits the ARM/FIRE
+and a stray `SOL_FIRE` more than about 30 s after disarm only sees an empty capacitor. Until R36
+has drained C19 (about 14 s to 5 V) the stored charge could still move the solenoid, so treat the
+receiver as live for 30 s after disarm. This fits the ARM/FIRE
 protocol: ARM charges, FIRE dumps.
 
 **Standby draw of the new block:** about 10 nA (U6 off) + 3.3 uA through R16 while latched.

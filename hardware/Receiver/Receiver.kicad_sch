@@ -10870,7 +10870,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 30.48 233.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10903,7 +10903,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Q1 gate pull-down. 10k (was 100k) empties C7 fast so Q1 turns on in about 13 ms when USB is unplugged"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -10925,7 +10925,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07100KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -13661,7 +13661,7 @@
 				)
 			)
 		)
-		(property "Value" "680"
+		(property "Value" "150"
 			(at 198.12 74.93 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13693,7 +13693,7 @@
 				)
 			)
 		)
-		(property "Description" "~2 mA, Hayes ENCE461 eq 6.2 p45"
+		(property "Description" "about 8-9 mA for daylight, Hayes ENCE461 eq 6.2 p45"
 			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -13715,7 +13715,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07680RL"
+		(property "MPN" "RC0603FR-07150RL"
 			(at 198.12 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -14598,7 +14598,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608SGC.pdf"
+		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608CGCK.pdf"
 			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -14609,7 +14609,7 @@
 				)
 			)
 		)
-		(property "Description" "green status LED 0603"
+		(property "Description" "green status LED 0603, 50 mcd at 20 mA"
 			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -14631,7 +14631,7 @@
 				)
 			)
 		)
-		(property "MPN" "APT1608SGC"
+		(property "MPN" "APT1608CGCK"
 			(at 210.82 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -20059,7 +20059,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10nF"
+		(property "Value" "220nF"
 			(at 148.844 274.574 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20081,7 +20081,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H103KA01D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71E224KA88D"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -20092,7 +20092,7 @@
 				)
 			)
 		)
-		(property "Description" "Filters the switch line at EN"
+		(property "Description" "Holds EN through the USB-unplug dip, absorbs ESD on the switch line"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -20114,7 +20114,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R71H103KA01D"
+		(property "MPN" "GRM188R71E224KA88D"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -20161,7 +20161,7 @@
 				)
 			)
 		)
-		(property "Value" "680"
+		(property "Value" "150"
 			(at 198.12 87.63 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20193,7 +20193,7 @@
 				)
 			)
 		)
-		(property "Description" "~2 mA, Hayes ENCE461 eq 6.2 p45"
+		(property "Description" "about 8-9 mA for daylight, Hayes ENCE461 eq 6.2 p45"
 			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -20215,7 +20215,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07680RL"
+		(property "MPN" "RC0603FR-07150RL"
 			(at 198.12 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -22236,7 +22236,7 @@
 		)
 		(uuid "b72e581a-aa00-47cd-8707-3f8f4bc7746b")
 	)
-	(text "SOL_ARM high: U6 ramps BOOST_IN up slowly (C14, about 90 mA into C19),\nthen U7 charges C19 to 19.7 V in well under a second. SOL_ARM low:\nU6 off and QOD empties BOOST_IN, C19 bleeds down through R19-R22.\nDisarmed the whole block draws about 10 nA."
+	(text "SOL_ARM high: U6 ramps BOOST_IN up slowly (C14, about 90 mA into C19),\nthen U7 charges C19 to 19.7 V in well under a second. SOL_ARM low:\nU6 off and QOD empties BOOST_IN, R36 bleeds C19 under 5 V in about 14 s.\nDisarmed the whole block draws about 10 nA."
 		(exclude_from_sim yes)
 		(at 304.8 148.59 0)
 		(effects
@@ -24657,6 +24657,17 @@
 		)
 		(uuid "1e3df326-ac25-4e45-943c-69b2d977d000")
 	)
+	(wire
+		(pts
+			(xy 400.05 81.28)
+			(xy 400.05 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22fa09db-f46a-4ac6-8972-da2f790afb9c")
+	)
 	(label "V_CAP"
 		(at 355.6 116.84 90)
 		(effects
@@ -24666,6 +24677,16 @@
 			(justify left bottom)
 		)
 		(uuid "ec11436a-45b2-4828-ab55-1a7d52155311")
+	)
+	(label "V_CAP"
+		(at 400.05 78.74 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1675ff65-fafb-407d-ae69-9d967f669b87")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -24739,6 +24760,83 @@
 			(project "Receiver"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
 					(reference "#PWR089")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 400.05 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e6b0d887-f71b-46ec-9982-97397101d49b")
+		(property "Reference" "#PWR095"
+			(at 400.05 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 400.05 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 400.05 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 400.05 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 400.05 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8141b505-86b7-4ad5-a78b-65c6dde14127")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -25132,6 +25230,109 @@
 			(project "Receiver"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
 					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 400.05 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4ddb3fe0-38b9-4784-88a9-a81e8e7ad487")
+		(property "Reference" "R36"
+			(at 402.59 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 402.59 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 400.05 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RC_Group_51_RoHS_L_11-1984063.pdf"
+			(at 400.05 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Bleeds C19 after disarm: 19.7 V to under 5 V in about 14 s. 2 mA / 39 mW while armed"
+			(at 400.05 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 400.05 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 400.05 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aaa65dcc-e581-4eec-83ba-4e8d80400bc8")
+		)
+		(pin "2"
+			(uuid "feeb8771-0e1c-459a-9d37-a4e74db75d43")
+		)
+		(instances
+			(project "Receiver"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "R36")
 					(unit 1)
 				)
 			)

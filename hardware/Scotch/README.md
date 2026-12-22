@@ -45,7 +45,7 @@ USB-C ──USBLC6── VBUS ──┬── MCP73831 charger ── V_BATT (1S
 | Charger | Microchip MCP73831T-2ACI/OT, PROG 2.2 k (about 450 mA) | Single-cell, SOT-23-5, stock KiCad part. 2.2 k rather than 2.0 k keeps the SOT-23 out of thermal foldback. Charge LED from VBUS (on while charging) | 2026-12-19 |
 | Power path | VBUS through a 1 A low-leakage Schottky (STPS1H100A) to V_SYS; DMG2305UX P-FET with S on V_SYS, D on V_BATT, gate on VBUS with 100 k to GND | Board runs from USB with no battery, and the charger is not loaded by the system while charging. Body diode must point from V_BATT to V_SYS, otherwise USB charges the cell around the charger | 2026-12-19, wiring fixed 2026-12-21 |
 | Battery | 1S LiPo 1500 mAh 3.7 V with protection PCB, same cell as the receivers (Cal, 2026-12-21) on J5 (JST-PH 2-pin, pin 1 = BAT+), Q3 P-FET reverse-polarity protection | Awake time dominates, not the screen. Margin for multi-day use and cold | 2026-12-21 |
-| On/off | Sealed SPST panel switch in the housing on J6 (JST-ZH 2-pin): V_SYS via 1 M to the switch, back via 1 k to TPS63802 EN, 499 k pull-down + 10 nF at EN (also a 3.0 V low-battery cutoff, 3.3 V restart) | Housing stays sealed for outdoor use, true off for transport at a few uA, switch carries only uA, charging still works when off. JST-ZH so it can't be confused with the JST-PH battery lead | 2026-12-21 (Cal) |
+| On/off | Sealed SPST panel switch in the housing on J6 (JST-ZH 2-pin): V_SYS via 1 M to the switch, back via 1 k to TPS63802 EN, 499 k pull-down + 220 nF at EN (also a 3.0 V low-battery cutoff, 3.3 V restart) | Housing stays sealed for outdoor use, true off for transport at a few uA, switch carries only uA, charging still works when off. JST-ZH so it can't be confused with the JST-PH battery lead | 2026-12-21 (Cal) |
 | USB | USB-C 16P (GCT USB4105), CC1 and CC2 each 5.1 k to GND, SBU no-connect, USBLC6-2SC6 at the connector | Native USB on IO19/IO20 for flashing and serial. Separate CC resistors so C-to-C chargers supply 5 V. TVS at the connector for an external cable (Hayes Ch 5 Fig 5.7, p33) | 2026-12-19 |
 | Boot / reset | BOOT button on IO0 with 10 k pull-up; RESET on EN with 10 k / 1 µF | Carried over from the FYP (Hayes Ch 1, p7) | 2026-12-19 |
 | Battery sense | 1 M / 1 M divider from V_BATT to IO1 (ADC1_CH0), 100 nF at the pin | About 2 µA drain. IO1 matches the Heltec firmware. PG on the TPS63802 is not a charge indicator and is left unconnected | 2026-12-19 |
@@ -88,8 +88,8 @@ Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E2
 | LORA_DIO1 | IO14 | 22 | IRQ; RTC GPIO, so it can wake the ESP32 from deep sleep |
 | LORA_RXEN | IO7 | 7 | Firmware drives it high while listening |
 | LORA_TXEN | – | – | Tied to the E22's DIO2 on the module side (Ebyte §4.1) |
-| LED_GREEN | IO21 | 23 | 680 Ω, Kingbright APT1608SGC (GaP 568 nm, Vf about 2 V at 2 mA) |
-| LED_RED | IO38 | 31 | 680 Ω, Kingbright APT1608SURCK (Vf about 1.9 V at 2 mA). GPIO drives high to light, Hayes Fig 6.16 / eq 6.2 p45 |
+| LED_GREEN | IO21 | 23 | 150 Ω, Kingbright APT1608CGCK (50 mcd at 20 mA, Vf about 2.1 V), about 8 mA for daylight |
+| LED_RED | IO38 | 31 | 150 Ω, Kingbright APT1608SURCK (Vf about 1.95 V), about 9 mA for daylight. GPIO drives high to light, Hayes Fig 6.16 / eq 6.2 p45 |
 
 **Receiver only**
 
