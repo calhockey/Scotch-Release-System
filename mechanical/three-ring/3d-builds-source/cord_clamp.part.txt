@@ -1,0 +1,11 @@
+partdown 2
+part "Cord clamp" {
+  material "PETG"
+  color "#3d7ea6"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Screws over the strop leg so the box can't slide on its cord
+  sketch plan on xz(8) { plate = rect(20.5, 9, center: [11.25, 14], corner: 3) - circle(d: 3.4, center: [18.5, 14]) - circle(d: 3.4, center: [4, 14]) }
+  plate = extrude(plan, 3)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

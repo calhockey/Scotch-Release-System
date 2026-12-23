@@ -1,0 +1,17 @@
+partdown 2
+part "Servo arm" {
+  material "PA12"
+  color "#f4f4f0"
+  bought
+  designation ""
+  param arm: length = 8 in 6..12 "Arm length"
+  // Arm along +X, turning about Z
+  sketch plan on xy { outline = slot(from: [0, 0], to: [arm, 0], width: 7.4, end_width: 4.4) }
+  arm_plate = extrude(plan, 1.6, both: true)
+  shaft_hole = hole(arm_plate.top, at: [0, 0], d: 4.7)
+  // Steel drive screw that lifts the pin carrier
+  sketch screw_plan on xy(-2.5) { screw = circle(d: 2, center: [arm, 0]) }
+  drive_screw = extrude(screw_plan, 4.3)
+  color drive_screw "#8b9097"
+  frame hub = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

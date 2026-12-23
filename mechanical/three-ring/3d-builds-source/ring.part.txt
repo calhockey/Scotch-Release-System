@@ -1,0 +1,18 @@
+partdown 2
+part "Steel ring" {
+  material "304 stainless"
+  color "#b9bec4"
+  bought
+  designation "Welded round ring, {wire} mm wire, {inside} mm inside"
+  param wire: length = 6 in 2..10 "Wire thickness"
+  param inside: length = 30 in 8..60 "Inside diameter"
+  let r = (inside + wire) / 2
+
+  // The ring, lying in the XZ plane
+  sketch wire_section on yz { rod = circle(d: wire, center: [0, r]) }
+  ring = revolve(wire_section, axis: x)
+
+  // The bottom of the wire, which the ring flips about
+  frame root = place(origin: [0, 0, -r], z: [1, 0, 0], x: [0, 0, 1])
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

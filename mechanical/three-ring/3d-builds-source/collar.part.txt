@@ -1,0 +1,10 @@
+partdown 2
+part "Shaft collar" {
+  material "304 stainless"
+  color "#8b9097"
+  bought
+  designation "Shaft collar, 3 mm bore, 7 mm outside, 5 mm wide, with grub screw"
+  sketch plan on xy { collar = circle(d: 7) - circle(d: 3) }
+  collar = extrude(plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
