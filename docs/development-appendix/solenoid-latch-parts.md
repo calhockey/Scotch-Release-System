@@ -1,10 +1,10 @@
 # Receiver with the solenoid latch: parts list (one unit)
 
-> **Fallback only: don't buy or make these parts (2026-12-23).** The receiver has moved to a [pull-out pin](../pull-pin/README.md#the-box), which has its own list of parts to buy. The battery, antenna and antenna cable are expected to carry over. The latch parts, solenoid, printed box and board v0.2 are for the solenoid version only.
+> **Fallback only: don't buy or make these parts (2026-12-23).** The receiver has moved to a [pull-out pin](../../mechanical/pull-pin/README.md#the-box), which has its own list of parts to buy. The battery, antenna and antenna cable are expected to carry over. The latch parts, solenoid, printed box and board v0.2 are for the solenoid version only.
 
 This is the list for one **receiver** as modelled in this folder: the hook jaw that grips the two soft shackles at a highline joint, with the sear stage and an Adafruit 412 solenoid, in the box that hangs symmetrically (65 wide × 74 tall × 55 mm deep).
 
-By calculation the solenoid has a margin at the 400 N release target of about 1.7× as designed on the receiver board's 19.7 V dump, but only about 1.0× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch). It should release up to about 700 N, or about 410 to 420 N in that worst case. The steel hook starts to bend at about 570 N. None of this has been measured. The release margin and the hook are the main [faults still open](README.md#known-faults). How the design changed is in [`HISTORY.md`](HISTORY.md).
+By calculation the solenoid has a margin at the 400 N release target of about 1.7× as designed on the receiver board's 19.7 V dump, but only about 1.0× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch). It should release up to about 700 N, or about 410 to 420 N in that worst case. The steel hook starts to bend at about 570 N. None of this has been measured. The release margin and the hook are the main [faults still open](solenoid-latch.md#known-faults). How the design changed is in [`HISTORY.md`](solenoid-latch-history.md).
 
 ## 1. Made parts (files in `out/`)
 
@@ -84,7 +84,7 @@ snaps open with no load and the pawl drops firmly into the notch.
 
 ## 3. Electronics
 
-The custom receiver board ([`hardware/Receiver/`](../../hardware/Receiver/README.md))
+The custom receiver board ([`hardware/Receiver/`](solenoid-receiver-board.md))
 already has the 19.7 V boost, the 1000 µF dump capacitor and the coil driver.
 Its solenoid and latch-switch plug J3 (JST-PH, 4 pins) is wired **1 SOL-,
 2 SOL+, 3 GND, 4 LATCH** (board v0.2): make the harness to match. The box
@@ -92,7 +92,7 @@ only fits this board. The Heltec parts are for a bench build outside the box.
 
 | Part | Qty | Notes |
 |---|---|---|
-| Receiver board v0.2 | 1 | [Order files and parts list](../../hardware/Receiver/README.md). The solenoid version, don't order it. The current board is in [`hardware/ReceiverServo`](../../hardware/ReceiverServo/README.md) |
+| Receiver board v0.2 | 1 | [Order files and parts list](solenoid-receiver-board.md). The solenoid version, don't order it. The current board is in [`hardware/ReceiverServo`](../../hardware/ReceiverServo/README.md) |
 | Heltec WiFi LoRa 32 V4.3.1 (915 MHz), bench build only | 1 | Already bought |
 | 1S LiPo, about 1500 mAh, 803450 size (50 × 34 × 8), with protection board, JST-PH 1.25 or 2.0 lead to suit the Heltec | 1 | JST-PH 2.0 for the receiver board (pin 1 = +); check the Heltec's own connector for the bench build |
 | Taoglas **TI.08.C.0111**, 868/915 MHz stub, SMA male straight, 54.5 × 7 mm (DigiKey, about NZ$15.60) | 1 | Inside the box: screws onto the bulkhead on its shelf and stands vertical, top in the chimney. Drop it in through the chimney, start it by hand through the open back, nip with an 8 mm spanner. Datasheet in `hardware/Scotch/reference/`. Watch for RP-SMA look-alikes: they won't mate |
