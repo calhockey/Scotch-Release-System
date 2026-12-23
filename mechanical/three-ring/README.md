@@ -6,6 +6,10 @@ A three-ring release holds a big load with a small pin, the way a parachute's cu
 
 The [3D model](https://claude.ai/artifact/2fsEauhPJELpz3JSfRNfxh) shows the concept, a drawn release and the reset steps. It shows how the parts move, and doesn't test for snags. It has the printable box, the real board outline and the strop going **through** the soft shackle.
 
+[![The large ring turning edge-on in the soft shackle, from the slow-motion video](slow-motion/three-ring-release-still.jpg)](slow-motion/three-ring-release-slow-motion.mp4)
+
+**[Slow-motion video of the release](slow-motion/three-ring-release-slow-motion.mp4)** (21 seconds, works on a phone). The motion is drawn, not simulated or tested. The soft shackle gap is drawn at 43 mm so that the ring fits through; it scales to about 20 mm in the photos, so the video doesn't show that the ring gets through the real one. The same steps are in the 3D model: Try it, then "Slow motion".
+
 The solenoid latch in [`../latch`](../latch/README.md) stays as the fallback until this release has passed its tests.
 
 ## How it works
