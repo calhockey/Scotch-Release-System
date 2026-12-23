@@ -444,7 +444,7 @@ Build `receiver_servo_board`. It has not run on a board yet. The rules are in `l
 | `pin`, `s` | Shows the pin, servo, supply and battery |
 | `boost` | 5 V supply on for 10 s with the servo off, to measure at TP12 |
 
-**Check on the first board:** slide the pin out slowly and type `pin`. By calculation it stops reading home at about 3.4 mm, before its tip comes free at 4.3 mm. On a v0.2 board or older, a pin 6 mm out could still read as home.
+**Check on the first board:** slide the pin out slowly and type `pin`. By calculation it stops reading home at about 3.4 mm, before its tip leaves the far cheek at 4.3 mm. The cord comes free later, at about 8.4 to 9.5 mm. On a v0.2 board or older, a pin 6 mm out could still read as home.
 
 > **Never flash `receiver_board` on this board.** That build is for the older [solenoid board](docs/development-appendix/solenoid-receiver-board.md#solenoid-supply-and-driver). It now stops if it finds itself on the wrong one, but builds from before 2026-12-24 don't: they would report "armed" and never release.
 

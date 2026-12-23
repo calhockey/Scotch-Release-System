@@ -21,7 +21,9 @@ PinPos classifyPin(uint32_t mv, const PinLevels &levels) {
   if (!levels.valid()) return PinPos::NotSet;
   int span = distance(levels.homeMv, levels.outMv);
   if (distance((int)mv, levels.homeMv) * 5 <= span) return PinPos::Home;
-  if (distance((int)mv, levels.outMv) * 20 <= span) return PinPos::Out;
+  // How far short of the out reading, towards home. Negative: past it.
+  int shortBy = levels.homeMv > levels.outMv ? (int)mv - levels.outMv : levels.outMv - (int)mv;
+  if (shortBy * 20 <= span && -shortBy * 100 <= span * 15) return PinPos::Out;
   return PinPos::Partly;
 }
 

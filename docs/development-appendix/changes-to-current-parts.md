@@ -37,7 +37,7 @@ while checking them. Nothing here has been measured.
 
 ## Receiver board v0.2.1
 
-The pin sensor moved 2 mm towards the magnet's home position (2026-12-24). By calculation, on v0.2 a pin about 6 mm out read the same as home, although its tip is free after 4.3 mm. The readings for both versions are in the [board's notes](../../hardware/ReceiverServo/README.md#pin-sensor).
+The pin sensor moved 2 mm towards the magnet's home position (2026-12-24). By calculation, on v0.2 a pin about 6 mm out read the same as home, although its tip leaves the far cheek after 4.3 mm and is then held on one side only. The readings for both versions are in the [board's notes](../../hardware/ReceiverServo/README.md#pin-sensor).
 
 ## Transmitter case
 
