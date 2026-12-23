@@ -33,7 +33,7 @@ struct RemoteConfig {
   uint32_t fireGapMs = 100;       // gap between FIRE copies
   proto::Airtimes air = {260, 260, 260, 260};  // at the current radio settings
   uint32_t slotMs = 300;          // must match the receivers
-  uint32_t pulseMs = 200;         // receiver pulse length
+  uint32_t pulseMs = 950;         // from the release until a receiver knows it worked; the servo is the slowest
   uint32_t renewMs = 10000;       // while armed, ask each receiver again this long after its last answer
   uint32_t renewWhileWaitingMs = 30000;  // the same while some haven't answered yet: ask those first
   int directTries = 3;            // unanswered in a row before trying another way (maxAttempts for one that has answered direct)
@@ -64,8 +64,9 @@ struct ReceiverRow {
   proto::RxState state = proto::RxState::Holding;
   uint16_t batteryMv = 0;
   bool lowBattery = false;
-  bool supplyFault = false;  // its solenoid supply failed the last arm
+  bool supplyFault = false;  // its solenoid or servo supply failed the last arm
   bool capLive = false;      // its solenoid capacitor is still charged
+  bool pinNotHome = false;   // servo receiver: won't arm until its pin is home
   int8_t rssiUp = 0;       // what the receiver heard from us
   float snrUp = 0;
   int16_t rssiDown = 0;    // what we heard from the receiver
@@ -87,7 +88,7 @@ struct ReceiverRow {
   uint16_t firedBatteryMinMv = 0;
 };
 
-// What to call this receiver on the screen: FAULT, the result of the current
+// What to call this receiver on the screen: FAULT, FIX PIN, the result of the current
 // arm/fire round, LIVE (disarmed but its capacitor is still charged), or its state.
 const char *rowWord(const ReceiverRow &r);
 
@@ -121,7 +122,7 @@ class RemoteLogic {
   bool radioGap(uint32_t nowMs) const;
 
   Phase phase() const { return phase_; }
-  // Row indexes with the ones needing attention first (fault, failed, waiting,
+  // Row indexes with the ones needing attention first (fault, pin, failed, waiting,
   // live capacitor, not heard, low battery), for a screen too small for them all.
   // Fills at most cap; returns how many.
   int attentionOrder(int *out, int cap) const;

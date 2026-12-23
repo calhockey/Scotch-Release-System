@@ -1,7 +1,8 @@
-// Custom receiver board hardware (hardware/Receiver).
+// Custom receiver board hardware: the servo one (hardware/ReceiverServo) and the
+// solenoid one (hardware/Receiver). They differ only in the release.
 #include "board.h"
 
-#if defined(BOARD_SCOTCH_RECEIVER)
+#if defined(BOARD_SCOTCH_RECEIVER) || defined(BOARD_SCOTCH_RECEIVER_SERVO)
 #include <Arduino.h>
 
 namespace board {
@@ -21,10 +22,12 @@ void output(int pin) {
 }  // namespace
 
 void init() {
-  // SOL_ARM, SOL_FIRE and the red LED belong to src/receiver/output.cpp.
+  // The release pins and the red LED belong to src/receiver/output*.cpp.
   output(pins::LED_GREEN);
   output(pins::LORA_RXEN);
+#if defined(BOARD_SCOTCH_RECEIVER)
   pinMode(pins::LATCH_SW, INPUT);  // 3.3k pull-up on the board
+#endif
   pinMode(pins::USB_DET, INPUT);
   pinMode(pins::BUTTON_PRG, INPUT_PULLUP);
   analogReadResolution(12);
@@ -49,9 +52,26 @@ void vext(bool) {}
 void led(bool on) { digitalWrite(pins::LED_GREEN, on ? HIGH : LOW); }
 void redLed(bool on) { digitalWrite(pins::LED_RED, on ? HIGH : LOW); }
 bool buttonDown() { return digitalRead(pins::BUTTON_PRG) == LOW; }
-bool latchClosed() { return digitalRead(pins::LATCH_SW) == LOW; }
 uint16_t batteryMillivolts() { return (uint16_t)(averageMillivolts(pins::VBAT_ADC, 16) * pins::VBAT_DIVIDER); }
+
+#if defined(BOARD_SCOTCH_RECEIVER)
+bool latchClosed() { return digitalRead(pins::LATCH_SW) == LOW; }
 uint32_t capMillivolts() { return (uint32_t)(averageMillivolts(pins::CAP_ADC, 4) * pins::CAP_DIVIDER); }
+#else
+bool usbPresent() { return digitalRead(pins::USB_DET) == HIGH; }
+uint32_t servoSupplyMillivolts() { return (uint32_t)(averageMillivolts(pins::SRV_ADC, 4) * pins::SRV_DIVIDER); }
+void hallPower(bool on) { digitalWrite(pins::HALL_PWR, on ? HIGH : LOW); }
+uint32_t hallMillivolts() { return averageMillivolts(pins::PIN_ADC, 16); }
+void holdPower(bool on) {
+  if (on) {
+    digitalWrite(pins::PWR_HOLD, HIGH);
+    pinMode(pins::PWR_HOLD, OUTPUT);
+    digitalWrite(pins::PWR_HOLD, HIGH);
+  } else {
+    pinMode(pins::PWR_HOLD, INPUT);
+  }
+}
+#endif
 
 }  // namespace board
 #endif

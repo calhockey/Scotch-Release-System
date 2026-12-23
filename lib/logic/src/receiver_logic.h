@@ -40,7 +40,7 @@ struct RxInfo {
   int16_t rssi;
   float snr;
   uint16_t batteryMv;
-  bool charged;  // the solenoid supply can fire now (boards without one: always)
+  bool charged;  // the release is ready to fire now (on the Heltec: always)
   uint8_t flags; // extra STATUS_FLAG_* to report
 
   RxInfo(uint32_t end, int16_t rssiDbm, float snrDb, uint16_t battery)
@@ -70,10 +70,14 @@ class ReceiverLogic {
   // Call after the pulse; returns the FIRED reply.
   Reply fired(uint32_t nowMs, uint16_t batteryBeforeMv, uint16_t batteryMinMv);
 
-  // The solenoid supply failed: disarm. A release already counting down goes ahead.
+  // The pin is still in after every try: back to HOLDING, so the transmitter shows
+  // FAILED instead of FIRED. It can be armed and fired again.
+  void releaseFailed();
+
+  // The release can't fire (supply or pin): disarm. A release already counting down goes ahead.
   void supplyFault();
 
-  // Long press on the local button after the latch is re-set by hand.
+  // Long press on the local button or the servo's reset, once the release is re-set by hand.
   void localReset();
 
   proto::RxState state() const { return state_; }

@@ -5,15 +5,19 @@
 // instant the FIRE countdown points to. Never transmits unprompted. Repeats a
 // message for another receiver when the Porterhouse asks it to.
 //
-// Two builds: `receiver` for the Heltec (OLED, MOSFET on GPIO6) and
-// `receiver_board` for the custom board (no screen, 20 V solenoid supply that
-// must charge before it can fire). output.h hides the difference in the release.
+// Three builds: `receiver_servo_board` for the custom board (no screen, a servo pulls
+// a pin), `receiver_board` for the older solenoid board (20 V supply that must charge
+// before it can fire) and `receiver` for the Heltec (OLED, MOSFET on GPIO6).
+// output.h hides the difference in the release.
 //
 // Serial console (115200): `id <1-254>` sets this unit's ID, `s` status, `h` help.
+// The servo board has more, to set it up: see the README.
 
 #include <Arduino.h>
 #include <Preferences.h>
-#if !defined(BOARD_SCOTCH_RECEIVER)
+#if defined(BOARD_SCOTCH_RECEIVER) || defined(BOARD_SCOTCH_RECEIVER_SERVO)
+#define NO_SCREEN
+#else
 #include <U8g2lib.h>
 #endif
 
@@ -30,7 +34,7 @@
 
 namespace {
 
-constexpr uint8_t FW_VERSION = 4;
+constexpr uint8_t FW_VERSION = 5;
 constexpr uint32_t BATTERY_PERIOD_MS = 10UL * 60 * 1000;
 constexpr uint32_t LONG_PRESS_MS = 3000;
 
@@ -48,10 +52,10 @@ void readBattery() {
   lastBatteryMs = millis();
 }
 
-#if defined(BOARD_SCOTCH_RECEIVER)
+#if defined(NO_SCREEN)
 
-// No screen. The green LED says what the receiver is doing; the red one belongs
-// to the solenoid supply (output.cpp) and is on while the capacitor is live.
+// No screen. The green LED says what the receiver is doing. The red one belongs to
+// the release (output*.cpp): on while the capacitor is live, or the servo may move.
 void draw() {}
 void screen(bool) {}
 void updateUi(uint32_t now) {
@@ -110,22 +114,33 @@ void updateUi(uint32_t now) {
 #endif
 
 void release() {
-  // Pulse the output and watch the battery sag while it is on.
+  // Work the release and watch the battery sag meanwhile.
   uint16_t before = board::batteryMillivolts();
   uint16_t minMv = before;
   uint32_t t0 = millis();
   output::fire(true);
   board::led(true);
-  while (millis() - t0 < output::PULSE_MS) {
+  while (!output::done(t0)) {
     uint16_t v = board::batteryMillivolts();
     if (v < minMv) minMv = v;
   }
   output::fire(false);
   board::led(false);
-  Serial.printf("RELEASED at %lu ms, battery %u -> min %u mV\n", (unsigned long)t0, before, minMv);
+  bool worked = output::worked();
+  Serial.printf("%s at %lu ms, battery %u -> min %u mV\n", worked ? "FIRED" : "RELEASE FAILED", (unsigned long)t0, before,
+                minMv);
   output::print();
   batteryMv = before;
-  queued = rx->fired(millis(), before, minMv);
+  if (!worked) rx->releaseFailed();
+  if (worked && output::onTime()) {
+    queued = rx->fired(millis(), before, minMv);
+  } else {
+    // The FIRED slots have gone by, and answering now could land on someone else's.
+    // The transmitter asks every receiver it hasn't heard from.
+    if (worked) rx->fired(millis(), before, minMv);
+    radiolink::Received old;
+    radiolink::poll(old);
+  }
   screen(true);
 }
 
@@ -152,8 +167,8 @@ void handleSerial() {
       Serial.printf("Scotch %u, kit %04X, state %s, battery %u mV, last seq %lu\n", myId, SCOTCH_KIT_ID,
                     proto::stateName(rx->state()), board::batteryMillivolts(), (unsigned long)rx->lastSeq());
       output::print();
-    } else if (line.length()) {
-      Serial.println("Commands: id <1-254>, s (status)");
+    } else if (line.length() && !output::command(line.c_str())) {
+      Serial.printf("Commands: id <1-254>, s (status)%s\n", output::help());
     }
     line = "";
   }
@@ -206,7 +221,10 @@ void loop() {
     } else if (in.error == proto::DecodeError::Ok) {
       lastRssi = in.rssi;
       lastSnr = in.snr;
-      if (in.packet.type == proto::Type::Ping || in.packet.type == proto::Type::Arm) readBattery();
+      if (in.packet.type == proto::Type::Ping || in.packet.type == proto::Type::Arm) {
+        readBattery();
+        output::look();
+      }
       logic::RxInfo info{in.endMs, in.rssi, in.snr, batteryMv};
       info.charged = output::charged();
       info.flags = output::statusFlags();
@@ -224,9 +242,14 @@ void loop() {
   if (rx->tick(millis())) release();
   if (const char *fault = output::takeFault()) {
     rx->supplyFault();
-    Serial.printf("SOLENOID SUPPLY FAULT: %s. Disarmed.\n", fault);
+    Serial.printf("CAN'T ARM: %s\n", fault);
   }
   output::arm(rx->state() == proto::RxState::Armed);
+  output::printNotes();
+  if (output::takeReset()) {
+    rx->localReset();
+    Serial.println("Servo arm is home: HOLDING. Let the pin back in, and check it goes through the eye.");
+  }
 
   proto::Packet copy;
   if (rx->nextPassOn(millis(), copy)) {
@@ -245,9 +268,11 @@ void loop() {
   if (board::buttonDown()) {
     if (!pressedAt) pressedAt = now ? now : 1;
     if (!longDone && now - pressedAt > LONG_PRESS_MS) {
-      rx->localReset();
       longDone = true;
-      Serial.println("Local reset: HOLDING");
+      if (!output::askReset()) {
+        rx->localReset();
+        Serial.println("Local reset: HOLDING");
+      }
       screen(true);
     }
   } else if (pressedAt) {

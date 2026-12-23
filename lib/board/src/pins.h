@@ -1,11 +1,12 @@
 #pragma once
-// Pins for the board this build is for. BOARD_SCOTCH_RECEIVER (env receiver_board)
-// is the custom receiver board, BOARD_SCOTCH_TRANSMITTER (env transmitter_board)
-// the custom transmitter board; without either, the Heltec.
+// Pins for the board this build is for. BOARD_SCOTCH_RECEIVER_SERVO (env
+// receiver_servo_board) is the custom receiver board, BOARD_SCOTCH_RECEIVER (env
+// receiver_board) its older solenoid version, BOARD_SCOTCH_TRANSMITTER (env transmitter_board)
+// the custom transmitter board; without any, the Heltec.
 
 #if defined(BOARD_SCOTCH_RECEIVER)
 
-// Custom receiver board, ESP32-S3-WROOM-1-N8 + E22-900M22S.
+// Custom receiver board, solenoid version, ESP32-S3-WROOM-1-N8 + E22-900M22S.
 // Source: hardware/Receiver/Receiver.kicad_sch.
 namespace pins {
 
@@ -34,6 +35,46 @@ constexpr int USB_DET = 2;     // HIGH = USB plugged in
 constexpr int LED_GREEN = 21;  // HIGH = on
 constexpr int LED_RED = 38;    // HIGH = on
 constexpr int BUTTON_PRG = 0;  // BOOT button, active LOW
+
+}  // namespace pins
+
+#elif defined(BOARD_SCOTCH_RECEIVER_SERVO)
+
+// Custom receiver board, servo version, ESP32-S3-WROOM-1-N8 + E22-900M22S.
+// Source: hardware/ReceiverServo/ReceiverServo.kicad_sch.
+namespace pins {
+
+// SX1262 inside the E22, on the same pins as the Heltec
+constexpr int LORA_NSS = 8;
+constexpr int LORA_SCK = 9;
+constexpr int LORA_MOSI = 10;
+constexpr int LORA_MISO = 11;
+constexpr int LORA_RST = 12;
+constexpr int LORA_BUSY = 13;
+constexpr int LORA_DIO1 = 14;
+constexpr int LORA_RXEN = 7;         // HIGH while listening. TXEN is tied to DIO2 on the board
+constexpr float LORA_TCXO_V = 1.8f;  // TCXO powered from SX1262 DIO3
+
+// Release. The servo only moves with all three on. Each has a pull-down, so they
+// stay off through a reset. Never use the ESP32's pull-ups on them.
+constexpr int SRV_ARM = 4;    // HIGH = 5 V boost on
+constexpr int SRV_FIRE = 17;  // HIGH = boost to the servo. Its 10k pull-down also tells the boards apart
+constexpr int SRV_PWM = 6;    // servo pulses
+constexpr int SRV_FLT = 18;   // LOW = servo switch limiting. Needs the ESP32's pull-up
+constexpr int SRV_ADC = 16;
+constexpr float SRV_DIVIDER = 2.5f;
+constexpr int PWR_HOLD = 48;  // HIGH = 3.3 V stays on however low the battery. Otherwise an input
+
+// Pin sensor (DRV5055A1): 1.65 V with no magnet near
+constexpr int HALL_PWR = 47;  // powers the sensor
+constexpr int PIN_ADC = 5;
+
+constexpr int VBAT_ADC = 1;
+constexpr float VBAT_DIVIDER = 2.0f;
+constexpr int USB_DET = 2;     // HIGH = USB plugged in
+constexpr int LED_GREEN = 21;  // HIGH = on
+constexpr int LED_RED = 38;    // HIGH = on
+constexpr int BUTTON_PRG = 0;  // BOOT: no button fitted, only a test pad (TP10)
 
 }  // namespace pins
 

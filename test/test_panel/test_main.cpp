@@ -358,7 +358,7 @@ static void wholeRelease(int n, int loss) {
     TEST_ASSERT_TRUE(u->releaseAt);
     TEST_ASSERT_EQUAL_UINT32(s.units[0]->releaseAt, u->releaseAt);
   }
-  TEST_ASSERT_EQUAL_STRING("RELEASED", s.shown.head);
+  TEST_ASSERT_EQUAL_STRING("ALL FIRED", s.shown.head);  // not "released": nobody saw the boxes fall
   TEST_ASSERT_EQUAL(0, s.clashes);
   TEST_ASSERT_EQUAL(0, s.replyClashes);
   s.remote.armSwitch(false, s.t);
