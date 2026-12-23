@@ -5,7 +5,8 @@ part "Receiver board" {
   bought
   designation "Custom receiver board, three-ring version"
   // rough: outline, holes and plugs are the present board's real places; other small parts are left out
-  sketch pcb_plan on xz(-5.1) { pcb = rect(38.5, 69, center: [-10.55, 37]) - circle(d: 12, center: [7.6, 2.4]) - circle(d: 12, center: [7.6, 70.4]) - circle(d: 12, center: [-28.6, 3.2]) - circle(d: 12, center: [-28.6, 70.4]) - circle(d: 2.2, center: [6.3, 29.7]) - circle(d: 2.2, center: [-10.45, 18.15]) - circle(d: 2.2, center: [-1.5, 68.5]) }
+  // The top left is cut away so the ESP32's antenna end hangs clear of the board
+  sketch pcb_plan on xz(-5.1) { pcb = rect(38.5, 69, center: [-10.55, 37]) - circle(d: 12, center: [7.6, 2.4]) - circle(d: 12, center: [7.6, 70.4]) - circle(d: 12, center: [-28.6, 3.2]) - circle(d: 12, center: [-28.6, 70.4]) - circle(d: 2.2, center: [6.3, 29.7]) - circle(d: 2.2, center: [-10.45, 18.15]) - circle(d: 2.2, center: [-1.5, 68.5]) - rect(40, 12, center: [-23.8, 71.6], corner: 1) }
   pcb = extrude(pcb_plan, 1.6)
   sketch esp_plan on xz(-5.1) { esp = rect(18, 25.5, center: [-14.7, 58.75]) }
   esp = extrude(esp_plan, 3.2, down: true)
