@@ -28,6 +28,7 @@ From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7
 | **The solenoid has almost no margin in the worst case at the 400 N release target.** It is about 1.7× as designed (1.6× with a dry sear pin), but only about 1.0× with the coil at 60 °C, a dry sear pin and the pawl tip bearing at the edge of the notch, where it can release only about 410 to 420 N. The force needed rises from 1.7 N at the first push to 4.1 N just before the trip, because the roller's leverage grows as it crosses the ledge | A smaller lock angle or ledge overlap |
 | **The steel hook starts to bend at about 570 N** (annealed 316), so it doesn't hold the 1 kN target without a permanent bend | A deeper back wall and bigger inside corners |
 | **The latch switch can't tell** whether the sear has re-armed, because it reads the catch | A sensor on the sear |
+| **It may not open at the low load of a real release.** The highline is already tensioned, so only the box and a little curtain line pull on it, about 9 to 14 N by estimate. The pawl needs about 9 N to open, or 16 N at friction 0.2 | A lighter pawl spring, or a latch that drives the hook open |
 
 **Fixed in the model on 2026-12-23**, not yet printed or tried:
 
@@ -193,6 +194,8 @@ The other assumptions: main and backup webbing both hang from the receiver at 35
 | 100 m and 100 m | 100 m | 69 N | 137 N | 90 N | 360 N | 366 N |
 
 ![loads](renders/loads.png)
+
+> **The release load below is out of date (Cal, 2026-12-23).** The release happens after the highline is tensioned, at about 9 to 14 N on each box by estimate, not under the highline's weight. The holding loads still apply while the highline is hauled across. See the [pull-out pin's loads](../pull-pin/README.md#loads).
 
 **Design targets: release cleanly at 400 N, hold 1000 N** (Cal raised the release target from 300 N on 2026-12-23). By calculation the model as drawn only just meets the first in the worst case, and it misses the second, because the steel hook starts to bend at about 570 N. Two things to know:
 

@@ -1,10 +1,10 @@
 # Receiver board
 
 **Status (2026-12-23): the fallback, don't order this version.** The board in this folder is v0.2, which fires a 12 V solenoid. It is laid out and reviewed,
-with JLCPCB order files ready, but not ordered, built or measured. The receiver has moved to a [three-ring release](../../mechanical/three-ring/README.md) with a servo (Cal, 2026-12-23),
+with JLCPCB order files ready, but not ordered, built or measured. The receiver has moved to a [pull-out pin](../../mechanical/pull-pin/README.md) worked by a servo (Cal, 2026-12-23),
 which has its own board in [`../ReceiverServo`](../ReceiverServo/README.md). Everything below describes the solenoid version.
 
-KiCad 10 project for the receiver (the unit on the highline that fires the latch solenoid).
+KiCad 10 project for the receiver (the unit on the curtain line that fires the latch solenoid).
 It is a copy of the transmitter project in [`../Scotch`](../Scotch/README.md) (Cal, 2026-12-21:
 two separate projects), with these changes:
 
@@ -77,7 +77,7 @@ V_CAP -> C18 1 uF + C19 1000 uF -> J3.1 coil J3.2 -> Q2 AO3400A -> GND, D6 flyba
 Peak current into the 12 V 40 Ohm solenoid (Adafruit 412) is about 0.5 A. Q2, D6 and the JST-PH contacts
 (2 A) also cover a larger coil down to about 10 Ohm at 20 V.
 
-**Firmware:** build `receiver_board`. It is for this board only, never the [three-ring board](../ReceiverServo/README.md). It compiles for
+**Firmware:** build `receiver_board`. It is for this board only, never the [servo board](../ReceiverServo/README.md). It compiles for
 the ESP32 but has not been run on a board yet. Flash it with `pio run -e receiver_board -t upload`.
 
 - ARM drives `SOL_ARM` (IO4) high. The receiver answers "armed" only once `CAP_ADC` passes 1.6 V (V_CAP 17.6 V).
@@ -223,7 +223,7 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 
 ## Before ordering and at bring-up
 
-1. **Before ordering:** order this version only if the three-ring release is dropped. The servo version is in [`../ReceiverServo`](../ReceiverServo/README.md).
+1. **Before ordering:** order this version only if the pull-out pin is dropped. The servo version is in [`../ReceiverServo`](../ReceiverServo/README.md).
 2. **Before ordering:** measure the pull of the Adafruit 412 solenoid at a 1.4 mm gap on the
    19.7 V dump. It needs about 2.8 N to release 400 N, and 4.3 N in the worst case; 4.4 N is calculated.
 3. **Before ordering:** if the layout changes, re-run `mechanical/latch/board_envelope.py ../../hardware/Receiver/Receiver.kicad_pcb` and check the box again. Measure a mated JST-PH plug:

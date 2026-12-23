@@ -1,6 +1,6 @@
 # Receiver with the solenoid latch: parts list (one unit)
 
-> **Fallback only: don't buy or make these parts (2026-12-23).** The receiver has moved to a [three-ring release](../three-ring/README.md#the-box), which has its own list of parts to buy. The battery, antenna and antenna cable are expected to carry over. The latch parts, solenoid, printed box and board v0.2 are for the solenoid version only.
+> **Fallback only: don't buy or make these parts (2026-12-23).** The receiver has moved to a [pull-out pin](../pull-pin/README.md#the-box), which has its own list of parts to buy. The battery, antenna and antenna cable are expected to carry over. The latch parts, solenoid, printed box and board v0.2 are for the solenoid version only.
 
 This is the list for one **receiver** as modelled in this folder: the hook jaw that grips the two soft shackles at a highline joint, with the sear stage and an Adafruit 412 solenoid, in the box that hangs symmetrically (65 wide × 74 tall × 55 mm deep).
 
