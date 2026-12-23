@@ -120,7 +120,7 @@ Receivers sit every 50 m, with a few 100 m gaps in the middle of bigger lines (C
 
 The firmware handles up to **80 receivers, a line of 4 km** with every gap 50 m. Number them 1, 2, 3 and so on **in order along the line**, with no gaps: each one answers in a time slot set by its ID, and one that can't hear the transmitter is reached through the nearest number first. The build stops if the ID list is too long, repeats an ID or has one above 80.
 
-There is no time limit on arming. The more receivers there are, and the worse the signal, the longer the ARMED light takes to come on. These times are simulated at SF9 with a 0.5 s capacitor charge, not measured:
+There is no time limit on arming. The more receivers there are, and the worse the signal, the longer the ARMED light takes to come on. These times are simulated at SF9 with the solenoid board's 0.5 s capacitor charge, not measured:
 
 | Receivers | ARMED light on, no lost packets | Typical, 1 packet in 10 lost each way |
 |---|---|---|
@@ -139,7 +139,7 @@ The transmitter has two controls: an **ARM switch** and a **FIRE button**. The o
 
 While the light is on, the transmitter keeps checking each receiver, about every 10 s on a short line and every 40 s on a 4 km one. If one stops answering five times in a row, or says it is no longer armed, the light goes off and FIRE is refused until it confirms again. Switching ARM off disarms everyone, and the transmitter repeats DISARM to any receiver that doesn't confirm it.
 
-An armed receiver that hears nothing from the transmitter for 2 minutes disarms itself, in case the transmitter breaks, goes flat or goes out of range. This never limits the operator while the transmitter is working. **There is no timer for a forgotten ARM switch:** the line stays armed, with the capacitors charged, until ARM is switched off.
+An armed receiver that hears nothing from the transmitter for 2 minutes disarms itself, in case the transmitter breaks, goes flat or goes out of range. This never limits the operator while the transmitter is working. **There is no timer for a forgotten ARM switch:** the line stays armed until ARM is switched off.
 
 All receivers get their release signal at the same instant. The three-ring servo then takes a moment to lift the pin, and how much that varies between units hasn't been measured. FIRE carries a countdown: the transmitter picks a release moment about 3 s ahead and repeats FIRE until then, each copy carrying the time left, so a receiver that missed the first copy still releases with the others (within about 1 ms). A receiver that hears no copy does not fire and shows as FAILED. Every command is signed with the kit key and carries a sequence number, so stray packets, other people's kit and replayed recordings are ignored.
 
@@ -276,7 +276,7 @@ Receivers listen with the front-end LNA bypassed (about 5.8 mA instead of about 
 
 ## Custom boards
 
-Three KiCad 10 projects: the **transmitter** in [`hardware/Scotch/`](hardware/Scotch/README.md), the **three-ring receiver** in [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md), and the older **solenoid receiver** (v0.2) in [`hardware/Receiver/`](hardware/Receiver/README.md), kept as the fallback. All are laid out and have JLCPCB order files; none has been ordered. The design notes and reasons for each part choice are in those READMEs. The diagram shows both, with the parts only one board has labelled.
+Three KiCad 10 projects: the **transmitter** in [`hardware/Scotch/`](hardware/Scotch/README.md), the **three-ring receiver** in [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md), and the older **solenoid receiver** (v0.2) in [`hardware/Receiver/`](hardware/Receiver/README.md), kept as the fallback. All are laid out and have JLCPCB order files; none has been ordered. The design notes and reasons for each part choice are in those READMEs. The diagram shows the transmitter and the three-ring receiver, with the parts only one board has labelled.
 
 ```mermaid
 flowchart LR
