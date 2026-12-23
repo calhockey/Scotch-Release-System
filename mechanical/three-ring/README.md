@@ -38,7 +38,7 @@ The box and board are being drawn together. Agreed so far, and still likely to c
 
 - **Board:** same 69 × 38.5 mm outline and mounting holes as the [solenoid board](../../hardware/Receiver/README.md). The 20 V solenoid supply, its capacitor and the coil driver go. It will be its own KiCad project, `hardware/ReceiverServo/`, beside the solenoid version.
 - **Servo supply:** 5 V, limited to about 1 A. The servo gets power only for about 0.8 s during a release, so it can't twitch at power-up, on a reset or while arming. Three separate signals must all be right before it can move.
-- **Pin sensor:** a 5 × 2 mm magnet on the pin's carrier and a Hall sensor on the board at latch (8, 15.6), to show whether the pin is home. By calculation the sensor sees about 12 mT with the pin home and about -0.3 mT with it raised. It replaces the latch switch.
+- **Pin sensor:** a 5 × 2 mm magnet on the pin's carrier and a Hall sensor on the board at latch (7.5, 14.2), to show whether the pin is home. By calculation the sensor sees about 8 mT with the pin home and about -0.3 mT with it raised. It replaces the latch switch.
 - **After a release** the servo's power is cut with the pin up. It is reset by pushing the knob down by hand, which should turn the unpowered servo back.
 - **Box:** drawn and ready to test print, see [The box](#the-box).
 

@@ -4,7 +4,7 @@ part "Receiver board" {
   color "#1f7a4a"
   bought
   designation "Custom receiver board, three-ring version"
-  // rough: outline, holes and plugs are the present board's real places; small parts are left out
+  // rough: outline, holes and plugs are the present board's real places; other small parts are left out
   sketch pcb_plan on xz(-5.1) { pcb = rect(38.5, 69, center: [-10.55, 37]) - circle(d: 12, center: [7.6, 2.4]) - circle(d: 12, center: [7.6, 70.4]) - circle(d: 12, center: [-28.6, 3.2]) - circle(d: 12, center: [-28.6, 70.4]) - circle(d: 2.2, center: [6.3, 29.7]) - circle(d: 2.2, center: [-10.45, 18.15]) - circle(d: 2.2, center: [-1.5, 68.5]) }
   pcb = extrude(pcb_plan, 1.6)
   sketch esp_plan on xz(-5.1) { esp = rect(18, 25.5, center: [-14.7, 58.75]) }
@@ -23,5 +23,12 @@ part "Receiver board" {
   sketch led_plan on xz(-5.1) { leds = rect(1.6, 0.8, center: [-11.1, 7.35]) + rect(1.6, 0.8, center: [-11.25, 4.35]) }
   leds = extrude(led_plan, 0.8, down: true)
   color leds "#ffd84a"
+  // Hall sensor that reads the pin's magnet, and the servo supply's coil
+  sketch hall_plan on xz(-5.1) { hall = rect(2.9, 2.4, center: [-20, 43.5]) }
+  hall = extrude(hall_plan, 1.1, down: true)
+  color hall "#2b2e33"
+  sketch coil_plan on xz(-5.1) { coil = rect(4, 4, center: [-17.8, 12.5]) }
+  coil = extrude(coil_plan, 3, down: true)
+  color coil "#2b2e33"
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
