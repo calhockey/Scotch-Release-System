@@ -75,7 +75,7 @@ From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7
 | `step_export.py` | Editable STEP of the whole receiver: `out/step/scotch_receiver_assembly.step` (nested assembly, every part a named solid) and `out/step/parts/*.step` (each made part on its own, in assembly coordinates). See "Editing in CAD" below |
 | `latch_model.py` | CadQuery model. `python3 latch_model.py` writes `out/` (STEP assembly and print-ready STLs of every printed part: catch plates and sleeves, pawl, housing) and the renders |
 | [`solenoid-latch-history.md`](solenoid-latch-history.md) | Earlier versions, and why each was replaced |
-| `BOM.md` | Parts list for one unit: printed parts with print settings, hardware, electronics |
+| [`solenoid-latch-parts.md`](solenoid-latch-parts.md) | Parts list for one unit: printed parts with print settings, hardware, electronics |
 | `anim.py` | Looping animation of attach, release, reattach (`renders/latch_cycle.gif` and `.mp4`) |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
 | `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, hook slot, dogbone tab and the antenna's shelf, chimney and cap. `python3 housing.py` exports their STLs |
