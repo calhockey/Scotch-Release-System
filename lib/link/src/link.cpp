@@ -30,6 +30,11 @@ void startRx() {
 }  // namespace
 
 const Settings &settings() { return g_settings; }
+SPIClass &bus() { return g_spi; }
+void sleep() {
+  g_radio.sleep();
+  board::femOff();
+}
 
 int setOutputDbm(int dbm) {
   g_settings.outputDbm = dbm;

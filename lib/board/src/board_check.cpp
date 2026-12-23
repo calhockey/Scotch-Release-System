@@ -21,6 +21,8 @@ void requireRightBoard() {
     announced = true;
     Serial.printf("STOPPED: this firmware is for the %s, but this looks like the %s (flash ID %06lX).\n",
                   logic::boardName(BUILT_FOR), logic::boardName(k), (unsigned long)jedec);
+    if (BUILT_FOR == logic::BoardKind::Transmitter && k == logic::BoardKind::Receiver)
+      Serial.println("If this is the transmitter: let go of FIRE, or switch ARM off, and it will start.");
     delay(2000);
   }
 }

@@ -47,7 +47,7 @@ It has three parts:
 |---|---|---|
 | Firmware for the Heltec boards | Written, all unit tests pass. Bench test of the full arm/fire flow still to do | [Firmware](#firmware), `lib/`, `src/`, `test/` |
 | Firmware for the custom receiver board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board** | `receiver_board` in `platformio.ini` |
-| Firmware for the custom transmitter board | Not started | |
+| Firmware for the custom transmitter board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board**, and never tried with a real screen | `transmitter_board` in `platformio.ini`, [how it works](#custom-transmitter-board-screen-lights-and-buttons) |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
 | Receiver latch | **Under review.** The model has a steel latch, and how its parts will be made isn't decided. That waits on home tests of a forged carbon hook, a thick PETG hook and a three-ring release | [`mechanical/latch/`](mechanical/latch/README.md) |
 | Receiver box | Modelled. Depends on the latch, and has [known faults](mechanical/latch/README.md#known-faults) to fix, including no mounts for the custom board | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
@@ -112,7 +112,7 @@ With more than 5 receivers the Heltec screen shows the 4 that most need attentio
 
 ### Releasing: arm, then fire
 
-The transmitter has two controls: an **ARM switch** and a **FIRE button**. The operator picks a target with PRG (ALL, or one receiver for testing and retries), and flips ARM on. The transmitter asks every targeted receiver to arm and keeps asking the ones that haven't answered. **When all of them have confirmed, the ARMED light comes on, and only then does FIRE work.** The operator then holds FIRE for 1 s, whenever they are ready (Cal, 2026-12-23: no fixed time limit).
+The transmitter has two controls: an **ARM switch** and a **FIRE button**. The operator picks a target with a tap of FIRE while ARM is off (ALL, or one receiver for testing and retries; PRG does the same on the Heltec), and flips ARM on. The transmitter asks every targeted receiver to arm and keeps asking the ones that haven't answered. **When all of them have confirmed, the ARMED light comes on, and only then does FIRE work.** The operator then holds FIRE for 1 s, whenever they are ready (Cal, 2026-12-23: no fixed time limit).
 
 While the light is on, the transmitter keeps checking each receiver, about every 10 s on a short line and every 40 s on a 4 km one. If one stops answering five times in a row, or says it is no longer armed, the light goes off and FIRE is refused until it confirms again. Switching ARM off disarms everyone, and the transmitter repeats DISARM to any receiver that doesn't confirm it.
 
@@ -126,7 +126,7 @@ sequenceDiagram
     participant TX as Transmitter
     participant R1 as Receiver 1
     participant R2 as Receiver 2
-    Op->>TX: PRG: select target (ALL / R1 / R2 ...)
+    Op->>TX: tap FIRE: select target (ALL / R1 / R2 ...)
     Op->>TX: ARM switch on
     TX->>R1: ARM
     TX->>R2: ARM
@@ -338,10 +338,10 @@ ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. Design not
 
 Avoid IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). IO43/IO44 are UART0, on test pads for debugging. Spare on both: IO39 to IO42, IO47 and IO48, plus IO2 on the transmitter and IO15, IO17 and IO18 on the receiver.
 
-The receiver board has its own build, `receiver_board`. The transmitter board still needs one (LEDs, e-paper, no KCT8103L front end). It must:
+Each board has its own build, `receiver_board` and `transmitter_board`. Two rules to keep when changing the transmitter's:
 
-- read ARM and FIRE as plain inputs. The board has its own 10 k pull-ups, and the ESP32's pull-ups on those pins would switch on the solenoid supply and coil driver if the build ever ran on a receiver board.
-- never refresh the screen while the radio is sending or waiting for a reply, because the screen's boost converter is 4.8 mm from the radio.
+- Read ARM and FIRE as plain inputs. The board has its own 10 k pull-ups, and the ESP32's pull-ups on those pins would switch on the solenoid supply and coil driver if the build ever ran on a receiver board.
+- Never refresh the screen while the radio is sending or waiting for a reply, because the screen's boost converter is 4.8 mm from the radio.
 
 ## Firmware
 
@@ -353,7 +353,7 @@ One PlatformIO project, shared libraries, one build per role. The arm/fire logic
 flowchart TB
     subgraph ENVS["PlatformIO environments (platformio.ini)"]
         BU["bringup<br/>src/bringup<br/>board check + ping-pong link test"]
-        RM["remote<br/>src/remote<br/>transmitter: switches, screen"]
+        RM["remote, transmitter_board<br/>src/remote<br/>transmitter: switches, screen"]
         RX["receiver, receiver_board<br/>src/receiver<br/>receiver: release output"]
         NT["native<br/>test/<br/>unit + simulated-channel tests"]
     end
@@ -390,11 +390,12 @@ PlatformIO (VS Code extension or `pip install platformio`), Arduino framework, R
 pio run -e receiver               # compile one build, flash nothing
 pio run -e bringup -t upload      # build and flash the bring-up firmware
 pio run -e receiver_board -t upload   # build and flash the custom receiver board
+pio run -e transmitter_board -t upload   # build and flash the custom transmitter board
 pio device monitor                # serial console, 115200 baud
 pio test -e native                # unit tests on the laptop
 ```
 
-`pio run` compiles the firmware into `.pio/build/` and, the first time, downloads the ESP32 compiler and libraries. It only touches a board if you add `-t upload`. With no `-e` it uses `bringup` alone, the default in `platformio.ini`, so always name the build you want. `remote`, `receiver` and `receiver_board` also need `include/secrets.h`, see [Setting up a kit](#setting-up-a-kit).
+`pio run` compiles the firmware into `.pio/build/` and, the first time, downloads the ESP32 compiler and libraries. It only touches a board if you add `-t upload`. With no `-e` it uses `bringup` alone, the default in `platformio.ini`, so always name the build you want. `remote`, `receiver`, `receiver_board` and `transmitter_board` also need `include/secrets.h`, see [Setting up a kit](#setting-up-a-kit).
 
 If upload can't find the board, hold PRG, tap RST, release PRG to enter the bootloader, then upload again.
 
@@ -406,6 +407,7 @@ If upload can't find the board, hold PRG, tap RST, release PRG to enter the boot
 | `remote` | The transmitter |
 | `receiver` | A receiver on the curtain line (Heltec) |
 | `receiver_board` | A receiver on the custom board in `hardware/Receiver`: charges the 20 V solenoid supply on ARM, no screen. Compiles, not yet run on hardware |
+| `transmitter_board` | The transmitter on the custom board in `hardware/Scotch`: e-paper screen, red and green lights. Compiles, not yet run on hardware |
 | `native` | Unit tests on the laptop |
 
 Every build checks which board it is on before it drives or pulls any pin (flash size, then the resistors on GPIO4 and GPIO6). On the wrong one it stops and prints `STOPPED: this firmware is for the ...`. This matters because GPIO4 and GPIO6 are switches on the transmitter but turn on the solenoid supply and the coil on the custom receiver board.
@@ -415,6 +417,27 @@ Every build checks which board it is on before it drives or pulls any pin (flash
 ARM turns the 20 V supply on. The receiver only answers "armed" once the capacitor reads 17.6 V, about half a second later, which is usually before its turn to answer. If not, the transmitter asks it again. After that the supply pauses until the voltage sags to 18.2 V, which keeps it quiet for the radio most of the time. If it doesn't charge within 1 s, or goes above 23 V, the receiver disarms and the transmitter shows FAULT. FIRE is ignored unless the capacitor is charged. After a disarm the transmitter shows LIVE until the capacitor is below 1.5 V, about 26 s.
 
 LEDs: red is on whenever the capacitor is live. Green blips every 5 s when holding, is steady when armed, flashes slowly when released, and flashes fast when the unit has no ID. `s` on the serial console prints the capacitor voltage and the latch switch.
+
+### Custom transmitter board: screen, lights and buttons
+
+![The e-paper screens](docs/images/transmitter-screens.png)
+
+These pictures come from the firmware's own drawing code (`python3 tools/screen_preview/preview.py out.png`), not from a real screen. The headline turns white on black whenever a receiver may be armed. With more than 7 receivers it lists the 6 that most need attention.
+
+**Buttons.** BOOT is inside the case, so FIRE also picks the target. With ARM off, a tap goes to the next one (ALL, then each receiver) and a 1 s hold goes back to ALL. With ARM on it only fires. A press doesn't count if ARM is moved during it.
+
+**Lights.**
+
+| Light | Means |
+|---|---|
+| Red, steady | ARMED: every target has confirmed, FIRE works |
+| Red, flashing | Releasing |
+| Green, flashing | Arming, disarming, or checking who released |
+| Green, a blip every 5 s | On, nothing armed by this transmitter |
+
+**When the screen refreshes.** Only in a gap in the radio traffic, and the radio waits the 0.3 s it takes. FIRE never waits, so the screen doesn't change during the countdown; the red light flashes instead, and the screen says FIRED at the release. A new headline or target shows at the next gap, other words at most every 4 s, and battery and signal numbers every 3 minutes. Good Display asks for 3 minutes between updates to make the screen last, and a full refresh (2 s, it flashes) after 5 quick ones. The full ones wait until ARM is off or the release is done, and 10 s have passed. If the screen stops answering, everything else carries on without it.
+
+**Flat battery.** Below 3.25 V on three readings in a row, with ARM off and USB unplugged, it shows FLAT and switches off until USB is plugged in. It never does this while a receiver may be armed.
 
 ### Bring-up checklist (per Heltec board)
 
@@ -431,9 +454,9 @@ Bench output defaults to about 0 dBm at the antenna. `w <dBm>` changes it; the c
 1. Generate the kit key once: `python3 tools/gen_secrets.py`. It writes `include/secrets.h` (gitignored). Every board in the kit must be flashed from the same file.
 2. Flash `receiver` to each receiver, open the monitor and type `id 1`, `id 2`, ... (one ID per unit, stored in flash).
 3. List the IDs (1 to 80, no gaps) in `RECEIVER_IDS` in `src/remote/main.cpp` and flash `remote` to the transmitter.
-4. Wiring: transmitter ARM toggle between GPIO4 and GND, FIRE push button between GPIO6 and GND. Receiver release output GPIO6 drives the MOSFET gate, with a pull-down resistor (10 kOhm to GND) so it stays off during reset. For the bench the MOSFET drives an LED and resistor. On the custom receiver board all of this is on the board: flash `receiver_board` instead of `receiver`.
+4. Wiring: transmitter ARM toggle between GPIO4 and GND, FIRE push button between GPIO6 and GND. Receiver release output GPIO6 drives the MOSFET gate, with a pull-down resistor (10 kOhm to GND) so it stays off during reset. For the bench the MOSFET drives an LED and resistor. On the custom receiver board all of this is on the board: flash `receiver_board` instead of `receiver`, and `transmitter_board` instead of `remote`.
 
-Console commands: transmitter `arm`, `disarm`, `fire`, `ping`, `t` (target), `w <dBm>`, `s`; receiver `id <n>`, `s`.
+Console commands: transmitter `arm`, `disarm`, `fire`, `ping`, `t` (target), `w <dBm>`, `s`, `rot` (turn the e-paper image a quarter, custom board only); receiver `id <n>`, `s`.
 
 ### Pin notes (Heltec V4.3.1)
 
@@ -462,7 +485,7 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 **Transmitter**
 - Try a real e-paper screen in an AFC07-S24FCA-00 connector, then order the board.
 - Fix the [case's known faults](mechanical/transmitter/README.md#known-faults) and print it.
-- Write the firmware build for the custom transmitter board.
+- Flash `transmitter_board` on the first board. Check the screen is the right way up (`rot` turns it), then compare packet loss with and without a screen refresh.
 
 **Firmware and radio**
 - Bench test the arm/fire flow on three Heltec boards, including the synchronised release (needs a scope or logic analyser on two receiver outputs, which Cal doesn't have).
