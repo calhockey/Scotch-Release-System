@@ -4,19 +4,36 @@
 
 **Why it changed:** the release happens after the highline is tensioned. The highline holds itself up, and what drops is the curtain line, with little tension left in it. The rings were there to let a small servo release a heavy load, which is no longer the job. A plain pin has fewer parts, and only a slim cord eye has to come out through the soft shackle, not a 37 mm steel ring.
 
+![The three positions: hauling out, before the release, and clipped for the derig](positions.jpg)
+
 [![The released eye coming out through the soft shackle](slow-motion/pull-pin-release-still.jpg)](slow-motion/pull-pin-release-slow-motion.mp4)
 
 - **[Slow-motion video](slow-motion/pull-pin-release-slow-motion.mp4)** (22 seconds, works on a phone). Drawn motion, not a simulation or a test.
-- **[3D model](https://claude.ai/artifact/2fsEauhPJELpz3JSfRNfxh)**, with a drawn release and the reset steps.
+- **[3D model](https://claude.ai/artifact/2fsEauhPJELpz3JSfRNfxh)**, with a drawn release and the reattach steps. It is drawn as for the haul, with the curtain line on top; the release scene turns it over. Set `released` to 2 to see the derig carabiner.
 - **[Hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX)**, with a shopping list. Do this first.
 
 ## How it works
 
-1. **Held.** One 3 mm Dyneema cord hangs the box from the curtain line. One end is fixed to a steel bar in the box. The other end is the strop: it goes down, through the soft shackle and back up to the box, where its spliced eye sits on a 5 mm steel pin. A spring keeps the pin in, so it holds with no power.
-2. **Release.** The servo pulls the pin 10 mm sideways and the eye drops off.
-3. **The curtain line falls**, taking the box with it. The strop pulls out through the shackle and stays with the box. The highline stays up, with nothing left on it.
+1. **Hauling out.** The curtain line is on top and the highline hangs below it, through the box. One 3 mm Dyneema cord does the holding. One end is fixed to a steel bar in the box. The other end is the strop: it goes through the soft shackle and back to the box, where its spliced eye sits on a 5 mm steel pin. A spring keeps the pin in, so it holds with no power.
+2. **Tensioned.** The highline pulls tight and ends up on top. The slack curtain line now hangs below it, with each box **upside down** under its shackle. Cal hasn't confirmed this position yet; it follows from the highline staying up while the curtain line drops.
+3. **Release.** The servo pulls the pin 10 mm sideways. The box and curtain line start to fall and leave the eye behind. The strop runs out over the shackle and falls with the box. The highline stays up, with nothing left on it.
 4. **By hand.** Pull the red knob on the side of the box. It moves the same pin.
-5. **Reset or derig.** Pull the knob and turn it so that it rests on its post. Pass the eye through the shackle and up into the slot, then turn the knob back. Look in the window to see that the pin goes right through the eye, then tug the strop. This needs no battery and no extra clip. After a radio release, the servo has to go back to its home position first.
+
+## Reattaching
+
+**For the derig, use a carabiner** (Cal, 2026-12-23). Pass the strop's end eye through the shackle, then clip a 5 × 50 mm carabiner through the eye and round the strop's own long leg. That makes a noose on the shackle. It skips the pin, servo and battery, and the load goes straight up the cord to the top ring, not through the printed box. The highline then hangs about 145 mm further from the box than on the pin. The rigger carries the carabiners, so they add nothing to the box before a release.
+
+> **A clipped box cannot release, by radio or by the knob.** Its pin can still be home, so it could look ready and even report FIRED. Take every carabiner off before relying on the release again.
+
+**For the next release, put the eye back on the pin.** Pull the knob and turn it so that it rests on its post. Pass the eye through the shackle and into the slot, then turn the knob back. Look in the window to see that the pin goes right through the eye, then tug the strop. After a radio release, the servo has to go back to its home position first.
+
+## What hanging upside down changes
+
+- **Eye:** the slot opens towards the highline in both positions, so the pull on the eye is always out of the slot. But the eye no longer falls out by itself. The box has to drop away from it, so the least load is the weight of the box.
+- **Strop and highline:** the box hangs about 125 mm below the highline. Nothing touches in the model. In wind, or while the box turns over as the highline comes up, the strop could wrap round the webbing. The model can't show that, so it is in the hand test.
+- **Antenna:** it points down, still upright, so its pattern round the line should be the same. The dome hangs beside the curtain line's loop, and may be the first thing to hit the ground.
+- **Knob and window:** both still face out to the side. The pin end is nearest the highline, about 160 mm below it.
+- **Strength:** the cord pulls on the pin and bar the same way in both positions.
 
 ## Loads
 
@@ -31,7 +48,7 @@ The first two rows assume a 10 g/m curtain line and 0.4 kg for each box and bine
 
 ## The box
 
-65 × 74 × 54 mm, for the [same board](../../hardware/ReceiverServo/README.md) as the three-ring box. The lower front is stepped back so that the strop hangs clear, and the tongue is gone.
+65 × 74 × 54 mm, for the [same board](../../hardware/ReceiverServo/README.md) as the three-ring box. The end nearest the highline is stepped back so that the strop hangs clear, and the tongue is gone.
 
 | File | Print | Lay it on | Supports |
 |---|---|---|---|
@@ -44,13 +61,13 @@ The first two rows assume a 10 g/m curtain line and 0.4 kg for each box and bine
 
 `pull-pin-receiver-box.3mf` has them all laid out (about 117 g of PETG plus supports). `pull-pin-receiver.step` is the whole assembly. The model's source is in `3d-builds-source/`.
 
-**To buy:** MG90S servo; 5 mm stainless rod, cut to 73 mm, inner end rounded and polished, with a flat for the grub screw; 5 × 24 mm stainless dowel pin; two shaft collars, 5 mm bore, 10 mm outside, 6 mm wide; spring, 0.5 mm wire, 7 mm outside, 25 mm free; 4 × 2 mm N52 magnet; M3 × 28 (4) and M3 × 10 (4) screws; M3 grub screw; M3 and M2 brass inserts; three 2.5 mm nylon spacers; M2 screws, one of them nylon with a head of 4 mm or less for the hole beside the radio antenna.
+**To buy:** MG90S servo; 5 mm stainless rod, cut to 73 mm, inner end rounded and polished, with a flat for the grub screw; 5 × 24 mm stainless dowel pin; two shaft collars, 5 mm bore, 10 mm outside, 6 mm wide; spring, 0.5 mm wire, 7 mm outside, 25 mm free; 4 × 2 mm N52 magnet; M3 × 28 (4) and M3 × 10 (4) screws; M3 grub screw; M3 and M2 brass inserts; three 2.5 mm nylon spacers; a 5 × 50 mm 316 spring-gate carabiner for the derig, marked with its load rating ([one seller lists 100 kg](https://www.galaxus.nl/en/s3/product/kleinsorge-snap-hook-din-5299-form-c-length-50-mm-wire-thickness-5-mm-load-capacity-100-kg-galvanise-22183777) for a galvanised one; it carries about half the load on the strop); M2 screws, one of them nylon with a head of 4 mm or less for the hole beside the radio antenna.
 
 **Power switch:** the hole fits a 10 × 15 mm snap-in rocker (KCD11 size). Cal hasn't confirmed this choice.
 
 ## The cord
 
-One length of 3 mm 12-strand Dyneema. Each end eye has a buried tail to Samson's instructions (Cal): 3.5 fids, which is 221 mm in 3 mm cord. Both tails need 442 mm and there is about 464 mm between the eyes, so don't shorten the strop.
+One length of 3 mm 12-strand Dyneema. Each end eye has a buried tail to Samson's instructions (Cal): 3.5 fids, which is 221 mm in 3 mm cord. Both tails need 442 mm and there is about 464 mm between the eyes, so don't shorten the strop. Make the eye for the pin 10 mm long inside, so that the carabiner's nose fits through. It is soft, so it still folds through the shackle.
 
 ## What the firmware needs to do
 
@@ -62,10 +79,10 @@ There is no firmware for the servo board yet. For this box:
 
 ## Checked, and not checked
 
-- **Fit:** nothing overlaps in the model when held, halfway, released or pulled by hand.
+- **Fit:** nothing overlaps in the model when held, halfway, released or pulled by hand. Clipped for the derig, the only overlap is the soft eye pressing 0.4 mm into the carabiner's wire.
 - **Printed front at 1 kN for an hour:** 1.58 times what is needed, against a target of 1.5. **A poor print could break at 0.83 times that load, about 830 N**, so print it solid and load test every one.
 - **Pin at 1 kN:** 2.99 times what is needed, against the same target.
-- **Not checked:** the cover, knob, bar, cord and splices, sudden loads, and whether the eye snags in a tight shackle. The shackle opening is drawn at about 15 × 20 mm, scaled from Cal's photos.
+- **Not checked:** the cover, knob, bar, cord and splices, the carabiner and noose, sudden loads, and whether the eye snags in a tight shackle. The shackle opening is drawn at about 15 × 20 mm, scaled from Cal's photos.
 
 ## Next
 
