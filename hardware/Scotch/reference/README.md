@@ -11,6 +11,9 @@ Datasheets for the parts on both custom boards (transmitter here, receiver in `.
 | `TPS63802_TI_buck-boost_datasheet.pdf` | TI TPS63802 (SLVSEU9D) | 3V3 buck-boost, Fig 10-1 values, layout |
 | `MCP73831_Microchip_LiPo_charger_datasheet.pdf` | Microchip MCP73831 (DS20001984H) | LiPo charger, PROG resistor, STAT |
 | `GDEM0154D67WT_GoodDisplay_spec.pdf` | Good Display GDEM0154D67WT 1.54" e-paper | Transmitter display, FPC pinout, boost circuit (Sec 9) |
+| `DESPI-C02_GoodDisplay_adapter_board_spec.pdf` | Good Display DESPI-C02 adapter board (V2.0, 2025-10-26) | Maker's advice on the connector's contact side, sense resistor, inductor and MOSFET |
+| `DESPI-C02_GoodDisplay_adapter_board_schematic.pdf` | Good Display DESPI-C02 schematic (V1.0) | Maker's own e-paper driver circuit |
+| `GoodDisplay_ePaper_usage_guidelines.pdf` | Good Display e-paper usage guidelines | Ribbon folding, update intervals, handling |
 | `SSD1681_Solomon_driver_IC.pdf` | Solomon Systech SSD1681 | E-paper driver command set (firmware) |
 | `USBLC6-2_ST_USB_ESD_datasheet.pdf` | ST USBLC6-2SC6 | USB ESD protection at the connector |
 | `USB4105_GCT_USB-C_receptacle_drawing.pdf` | GCT USB4105-GF-A and -120 (longer shell stakes, same pads) | USB-C receptacle footprint and drawing |
