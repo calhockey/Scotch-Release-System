@@ -118,8 +118,8 @@ join the webbing sections. The model assumes they make a bundle about 12 × 8 mm
 - A sensor that shows the sear has re-armed. The latch switch reads the catch, so it
   shows "closed" even if the sear hasn't clicked back over the pawl tail. A Hall sensor
   on the sear (or on the pawl's seat) would be the better signal.
-- Mounts and a light pipe for the custom receiver board, a battery pocket, a mount for the
-  latch switch, and sealing washers for the lid screws (see the README's known faults).
+- Mounts and a light pipe for the custom receiver board, a battery pocket and a mount for the
+  latch switch (see the README's known faults).
 - The dogbone, roller biner and curtain line.
 
 ## 6. Check before printing

@@ -36,6 +36,7 @@ It has three parts:
 - Keep the receiver box as small as possible (the model is 65 wide × 74 tall × 55 mm deep, plus the dogbone tab, the jaw and the antenna's dome), hanging symmetrically, with nothing on it that can snag.
 - Every made part is 3D printed or bought from AliExpress and similar shops. Laser cutting is not an option (Cal, 2026-12-23).
 - Enclosures are 3D printed, most likely in light-coloured PETG (ASA also works). Never metal or carbon-filled, which would block or detune the antennas. A printed shell is cheap to reprint after an impact.
+- The boxes don't need to be waterproof (Cal, 2026-12-23).
 - Both units use the same antenna, a 54 mm stub (Taoglas TI.08.C.0111). It is inside the box on the receiver and on an SMA socket on the transmitter.
 
 ## Where things are up to

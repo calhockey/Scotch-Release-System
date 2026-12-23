@@ -2,7 +2,7 @@
 
 > **Status (2026-12-23):** modelled, not printed. It has a few [known faults](#known-faults) to fix before a final print. The receiver's latch review doesn't affect it.
 
-A 3D-printed case (PETG or ASA) for the transmitter PCB ([`hardware/Scotch`](../../hardware/Scotch/README.md)): **landscape, 91 × 80 × 30 mm** without the antenna, sealed for outdoor use, with the e-paper behind a UV-stabilised polycarbonate window. Hold it with the antenna end on the right: ARM is under your left thumb, FIRE under your right.
+A 3D-printed case (PETG or ASA) for the transmitter PCB ([`hardware/Scotch`](../../hardware/Scotch/README.md)): **landscape, 91 × 80 × 30 mm** without the antenna, with the e-paper behind a UV-stabilised polycarbonate window. Hold it with the antenna end on the right: ARM is under your left thumb, FIRE under your right.
 
 | Front | Back |
 |---|---|
@@ -36,6 +36,8 @@ Total depth: 3 mm lid + 1 mm foam + 8.5 mm battery space + 0.5 mm + 1.6 mm PCB +
 
 ## Known faults
 
+The case doesn't need to be waterproof (Cal, 2026-12-23), so the inspection's gasket and screw-sealing findings are left out. The gasket is still in the model, build steps and parts list below until they are updated.
+
 From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw). **None of these is fixed in the model yet.** The one fault it found on the board, a diode in the way of the screen's ribbon, is fixed.
 
 | Fault | Suggested fix |
@@ -43,8 +45,6 @@ From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7
 | The screen frame's opening is 12.0 mm and the real ribbon is 12.5 mm wide (the model has 9.6 mm) | Open it to at least 13.5 mm |
 | The USB-C socket clears the wall by only about 0.03 mm as the board goes in | A relief channel from the USB opening to the back rim |
 | A FIRE button at the old 20 mm depth limit leaves its terminals 0.1 mm from the lid, with no room for wires | Buy one that is 16 mm at most behind the panel, terminals included (the parts list below now says so) |
-| The gasket fills 100 % of its groove | Enlarge the groove so the cord fills 75 to 85 % |
-| The lid screws and lanyard hole pass inside the gasket line | Sealing washers, and move the lanyard hole outside the seal |
 | The display pocket has 0.2 mm per side, the same as the panel's own tolerance | 0.35 to 0.4 mm per side |
 | The antenna cable's tail clears the screen frame by 0.89 mm | Acceptable. Check it on the first print |
 

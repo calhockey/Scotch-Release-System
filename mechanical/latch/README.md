@@ -24,7 +24,7 @@ The review of what to print and what to buy, with print-time savings, is in the 
 
 ## Known faults
 
-From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) and the hook stress check after it. **None of these is fixed in the model, STLs or STEP files yet.**
+From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) and the hook stress check after it. **None of these is fixed in the model, STLs or STEP files yet.** The box doesn't need to be waterproof (Cal, 2026-12-23), so the gasket and screw-sealing findings are left out. The gasket is still in the model, build steps and parts list until they are updated.
 
 | Fault | Suggested fix |
 |---|---|
@@ -34,12 +34,10 @@ From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7
 | **The latch switch can't tell** whether the sear has re-armed, because it reads the catch | A sensor on the sear |
 | **The box has no mounts for the custom board:** no M2 standoffs, peg or LED light pipe, and the USB slot is the Heltec's. The board's USB shell catches the wall going in | Add them, and a relief for the shell. Positions are in the [board README](../../hardware/Receiver/README.md#layout-v02-2026-12-22) |
 | The closed jaw leaves a 2.9 mm gap at the tip, so a slack 3 mm shackle could work out | A longer finger, gap under about 1.5 mm |
-| The back-lid gasket is 131 % of its groove, so the lid can't close flat | A groove about 1.9 × 1.2 mm for 1.5 mm cord |
-| The lid screws pass inside the gasket line, so water can follow them in | Sealing washers or O-rings under the heads |
 | Three cover holes are the same size as their pins and must all line up at once | Open them to 4.2, 4.2 and 3.2 mm |
-| The latch switch has no mount and is only IP40, in the wet bay | A sealed Hall sensor, or a sealed switch on a slotted mount |
+| The latch switch has no mount, and its trip point varies by ±1.5 mm | A Hall sensor, or a switch on a slotted mount |
 | The stroke spacer is a closed tube that can't pass the solenoid's pressed-on cap | Print it as a C-shaped clip |
-| The 3 mm wire hole is too tight for four wires | About 5 mm, sealed |
+| The 3 mm wire hole is too tight for four wires | About 5 mm |
 | Nothing holds the battery | A pocket or strap |
 
 | Latched | Released |

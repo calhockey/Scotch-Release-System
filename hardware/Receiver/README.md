@@ -236,5 +236,5 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 
 ## Still to do
 
-- A sensor that shows the sear has re-armed. The latch switch reads the catch, so it can't tell. A sealed Hall sensor (DRV5032 class) on
-  the sear would also replace the microswitch, which is only IP40.
+- A sensor that shows the sear has re-armed. The latch switch reads the catch, so it can't tell. A Hall sensor (DRV5032 class) on
+  the sear would also replace the microswitch.
