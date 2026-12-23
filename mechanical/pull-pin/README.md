@@ -83,7 +83,7 @@ The build is `receiver_servo_board` ([how it arms, fires and resets](../../READM
 
 - The servo arm is 5.5 mm and swings 150° from home. At the far end it is just past centre, which should keep the pin back with the power off.
 - **Leave the arm at the far end until someone resets the box.** The strop can be slack for a moment, and a pin that springs back early could catch it.
-- The magnet (4 × 2 mm) moves sideways with the pin. By rough scaling the sensor sees about 10 mT with the pin home and about 0 with it out. Measure both on the first box.
+- The magnet (4 × 2 mm) moves sideways with the pin. By calculation the sensor sees about 12 mT with the pin home and almost nothing with it out ([readings](../../hardware/ReceiverServo/README.md#pin-sensor)). Measure both on the first box.
 
 ## Checked, and not checked
 

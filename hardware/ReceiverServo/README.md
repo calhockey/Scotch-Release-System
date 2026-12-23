@@ -5,8 +5,8 @@ KiCad 10 project for the receiver, which lets go by [pulling out a pin](../../me
 **Status: designed and checked in KiCad, not ordered, never built. Its firmware build is `receiver_servo_board`, which has never run on a board.** Don't flash the `receiver_board` build: that is for an
 [earlier board](../../docs/development-appendix/solenoid-receiver-board.md). Builds from before 2026-12-24 would report "armed" here and never release. Newer ones stop when they find the wrong board.
 
-**Board v0.2 (2026-12-23).** Don't build or order from v0.1 files: by calculation that board would not have switched on.
-[What changed](../../docs/development-appendix/changes-to-current-parts.md#receiver-board-v02).
+**Board v0.2.1 (2026-12-24).** Don't build or order from v0.1 or v0.2 files: by calculation v0.1 would not have switched on, and v0.2 could read a pin that is 6 mm out as [home](#pin-sensor).
+[What changed](../../docs/development-appendix/changes-to-current-parts.md#receiver-board-v021).
 
 ![top](docs/layout/receiver-servo-top-3d.png)
 ![bottom](docs/layout/receiver-servo-bottom-3d.png)
@@ -75,12 +75,20 @@ The current limit is there for the same reason: at 1.16 A the supply would colla
 
 ## Pin sensor
 
-U9 is a DRV5055A1 magnetic sensor at latch (7.5, 14.2), on the battery side. A 4 x 2 mm N52 magnet moves sideways with the pin. By rough
-scaling the box gives about 10 mT with the pin home and about 0 with it out. At 60 mV/mT that is about 0.6 V from the 1.65 V middle, and nothing with the pin
-out. The sensor reads up to 21 mT, so there is room for a stronger magnet. Nothing here is measured.
+U9 is a DRV5055A1 magnetic sensor at latch (7.5, 12.2), on the battery side. A 4 x 2 mm N52 magnet moves sideways with the pin, about 7.5 mm
+in front of it. The readings below are calculated for that magnet, not measured, and each 0.5 mm of gap changes them by 15 to 20%.
 
-It reports how far the pin has moved, not just open or closed, so firmware can warn about a pin that is only partly home. A missing
-magnet or a broken sensor reads "not home". Magnets vary, so store each unit's own home reading.
+| Pin pulled out by | 0 mm (home) | 2 mm | 4 mm | 6 mm | 8 mm | 10.3 mm (out) |
+|---|---|---|---|---|---|---|
+| v0.2.1, `PIN_ADC` away from 1.65 V | 0.73 V | 0.73 V | 0.51 V | 0.26 V | 0.10 V | 0.02 V |
+| v0.2, for comparison | 0.51 V | 0.73 V | 0.73 V | 0.51 V | 0.26 V | 0.09 V |
+
+**v0.2.1 moved the sensor 2 mm towards the magnet's home position.** On v0.2 the magnet passed right over the sensor, so a pin 6 mm out read the same as home, although
+its tip leaves the far cheek after 4.3 mm. Now the reading only falls after the first 2 mm. With the firmware's bands, "home" ends at about 3.4 mm and "out" starts at about
+9 mm. If the magnet or sensor sits 0.5 mm off, "home" still ends by 4.2 mm.
+
+The sensor reads up to 22 mT at 3.3 V and the magnet gives about 12 mT, so there is some room for a stronger one. It shows how far the pin has moved, not just open or closed, so firmware can
+warn about a pin that is only partly home. A missing magnet or a broken sensor reads "not home". Magnets vary, so store each unit's own home and out readings.
 
 ## What the firmware has to do
 
@@ -113,7 +121,7 @@ The 3.3 V supply switches off at 3.01 V and back on at 3.31 V (R24 200k, R23 100
 The enable threshold is 1.07 to 1.13 V rising and 0.97 to 1.03 V falling ([TPS63802 datasheet](../Scotch/reference/TPS63802_TI_buck-boost_datasheet.pdf), section 8.5), so the cutoff
 can sit anywhere from 2.92 to 3.10 V. D5 is needed because of R38: without it, the unpowered ESP32 would hold IO48 down and the board could not switch on.
 
-## Layout (v0.2, 2026-12-23)
+## Layout (v0.2.1, 2026-12-24)
 
 69 x 38.5 mm, 1.6 mm, 4 layers (signal and ground, solid ground, 3.3 V plane, signal and ground; JLCPCB stackup JLC04161H-7628). KiCad 10.0.9: **0 errors, 0 unconnected, matches the
 schematic**. Two warnings are left, both where the ESP32's printed outline crosses the board edge.

@@ -82,7 +82,7 @@ It has three parts:
 | Receiver box | Drawn around the pin, with print files. Not printed. By estimate the printed front holds 1,000 N, but a poor print could break at about 830 N, so load test every one | [`mechanical/pull-pin/`](mechanical/pull-pin/README.md#the-box) |
 | Transmitter box | Modelled, with the inspection's faults fixed. Not printed | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
 | Transmitter board | v0.2, with every review finding that needed a board change fixed. Order files ready, not ordered or built. **Don't use v0.1 order files** | [`hardware/Scotch/`](hardware/Scotch/README.md), [`STATUS.md`](hardware/Scotch/STATUS.md) |
-| Receiver board | v0.2, laid out with order files ready, not built. It fits the pull-out pin's box. **Don't order it until the hand test and a servo test pass, and never from v0.1 files**: by calculation that board would not have switched on | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
+| Receiver board | v0.2.1, laid out with order files ready, not built. It fits the pull-out pin's box. **Don't order it until the hand test and a servo test pass, and never from v0.1 or v0.2 files**: by calculation v0.1 would not have switched on, and v0.2 could read a half-pulled pin as home | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
 | Board reviews | The transmitter's is up to date with v0.2. The receiver board has had the same fixes, but no full review of its own | [`hardware/reviews/`](hardware/reviews/) |
 | Retrieval | Open. The stopper and haul-in above are the current plan, to be checked against a dropped line; hauling could be by hand or a drill-driven reel | |
 
@@ -444,7 +444,7 @@ Build `receiver_servo_board`. It has not run on a board yet. The rules are in `l
 | `pin`, `s` | Shows the pin, servo, supply and battery |
 | `boost` | 5 V supply on for 10 s with the servo off, to measure at TP12 |
 
-**Known limit:** by estimate, a pin stuck about 6 mm out could read the same as home, because its magnet passes over the sensor on the way. Check this on the first board by sliding the pin slowly and typing `pin`.
+**Check on the first board:** slide the pin out slowly and type `pin`. By calculation it stops reading home at about 3.4 mm, before its tip comes free at 4.3 mm. On a v0.2 board or older, a pin 6 mm out could still read as home.
 
 > **Never flash `receiver_board` on this board.** That build is for the older [solenoid board](docs/development-appendix/solenoid-receiver-board.md#solenoid-supply-and-driver). It now stops if it finds itself on the wrong one, but builds from before 2026-12-24 don't: they would report "armed" and never release.
 

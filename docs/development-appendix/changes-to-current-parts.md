@@ -35,6 +35,10 @@ while checking them. Nothing here has been measured.
 | **Narrow power tracks** (8) | Battery, `V_SYS` and `VBUS` runs partly 0.4 to 0.6 mm | 0.8 mm, and wide copper from C4 and C5 right up to the 3.3 V regulator. Narrower only where the USB plug's pads limit it (0.55 mm), and where `VBUS` only feeds Q1's gate and the USB sensing |
 | **ESP32 antenna** (10) | Board under and beside the antenna | Cut away from the top left corner notch to y 126.5, 5.9 mm deep, 1 mm inside corner. The arm left around the peg hole has no copper |
 
+## Receiver board v0.2.1
+
+The pin sensor moved 2 mm towards the magnet's home position (2026-12-24). By calculation, on v0.2 a pin about 6 mm out read the same as home, although its tip is free after 4.3 mm. The readings for both versions are in the [board's notes](../../hardware/ReceiverServo/README.md#pin-sensor).
+
 ## Transmitter case
 
 The SMA socket moved from the middle of the top face on 2026-12-23, because the cable's bulkhead ran into the light tunnel and screen frame.
