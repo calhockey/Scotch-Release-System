@@ -2,8 +2,8 @@
 
 KiCad 10 project for the receiver, which lets go by [pulling out a pin](../../mechanical/pull-pin/README.md) with a small servo (MG90S size).
 
-**Status: designed and checked in KiCad, not ordered, never built. It has no firmware yet.** Don't flash the `receiver_board` build: that is for an
-[earlier board](../../docs/development-appendix/solenoid-receiver-board.md). It would report "armed" and then not release, because it never switches the servo's power on.
+**Status: designed and checked in KiCad, not ordered, never built. Its firmware build is `receiver_servo_board`, which has never run on a board.** Don't flash the `receiver_board` build: that is for an
+[earlier board](../../docs/development-appendix/solenoid-receiver-board.md). Builds from before 2026-12-24 would report "armed" here and never release. Newer ones stop when they find the wrong board.
 
 **Board v0.2 (2026-12-23).** Don't build or order from v0.1 files: by calculation that board would not have switched on.
 [What changed](../../docs/development-appendix/changes-to-current-parts.md#receiver-board-v02).
@@ -84,23 +84,24 @@ magnet or a broken sensor reads "not home". Magnets vary, so store each unit's o
 
 ## What the firmware has to do
 
+The build is `receiver_servo_board`: [how it works and how to set up a box](../../README.md#custom-receiver-board-how-it-arms). It compiles and its unit tests pass, but it has never run on a board. The rules it follows:
+
 1. **Check the board:** IO17 reads low against the ESP32's pull-up here, and high on the solenoid board.
-2. **ARM:** refuse if the pin isn't home or the cell is under about 3.6 V. Start the boost, check `SRV_ADC` is about 2.0 V, then turn it
-   off again so the radio stays quiet while it listens.
-3. **FIRE:** `PWR_HOLD` high, boost on (starts in about 0.7 ms), pulses at the "release" angle (150 degrees from home), then `SRV_FIRE` high. After
-   about 0.8 s check the pin is out, and turn everything off in the reverse order. **Leave the arm there.** The strop can be slack for a moment, and
+2. **ARM:** refuse if the pin isn't home, the cell is under 3.6 V or `SRV_ADC` doesn't read a boost of 4.7 to 5.4 V. The boost is only on for about 10 ms, so the radio stays quiet while it listens.
+3. **FIRE:** `PWR_HOLD` high and boost on, pulses at the "release" angle (150 degrees from home) 5 ms later, then `SRV_FIRE` high at 15 ms. After 0.8 s
+   everything goes off in the reverse order, and 50 ms later it checks that the pin has stayed out. **The arm is left there.** The strop can be slack for a moment, and
    a pin that springs back could catch it.
-4. **Pin not out, or `SRV_FLT` low:** try again the same way, and report a failed release. Don't go back to "home" between tries.
-5. **RESET:** drive the arm "home" for about 0.8 s, only when a person asks for it and is holding the pin out with the knob. Never do it by itself at
-   power-up: if the board restarted in the middle of a release, that would let the pin spring back. How a person asks for it is still to be decided.
+4. **Pin not out:** try again the same way, three times in all, then report a failed release. It doesn't go back to "home" between tries. `SRV_FLT` low is noted on the console, but the pin decides.
+5. **RESET:** drive the arm "home" for 0.8 s, only when a person asks for it and is holding the pin out with the knob. Never by itself at
+   power-up: if the board restarted in the middle of a release, that would let the pin spring back. The proposed way to ask is plugging in a USB cable twice within 5 s ([issue 43](https://github.com/calhockey/scotch-release-system/issues/43)).
 6. Never enable the ESP32's pull-ups on IO4, IO6 or IO17, except for the short board check on IO17.
 
 After a release the servo has no power. The arm stops just past centre, which should hold the pin out on its own (not tested). While the arm is there the pin
-can't read "home", so a box that hasn't been reset can't be armed.
+can't read "home", so a box that hasn't been reset can't be armed. The exception is a box whose release failed: it can be armed again to have another go.
 
 **What this board can't tell:**
 
-- **Whether the box fell.** It only knows that the pin came out. `FIRED` means "pin out", so the transmitter shouldn't word it as "released", and someone still has to look at the line.
+- **Whether the box fell.** It only knows that the pin came out. `FIRED` means "pin out", so the transmitter says `ALL FIRED`, not "released", and someone still has to look at the line.
 - **Whether a derig carabiner is still on.** For the derig, a carabiner [clips the strop back to itself](../../mechanical/pull-pin/README.md#reattaching). That box can't release by
   radio or by the knob, but its pin can still be home, so it arms and reports `FIRED` as normal. Take every carabiner off before relying on a release.
 

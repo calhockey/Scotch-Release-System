@@ -79,7 +79,7 @@ One length of 3 mm 12-strand Dyneema. Each end eye has a buried tail to Samson's
 
 ## What the firmware needs to do
 
-There is no firmware for the servo board yet. For this box:
+The build is `receiver_servo_board` ([how it arms, fires and resets](../../README.md#custom-receiver-board-how-it-arms)). It has never run on a board. For this box:
 
 - The servo arm is 5.5 mm and swings 150° from home. At the far end it is just past centre, which should keep the pin back with the power off.
 - **Leave the arm at the far end until someone resets the box.** The strop can be slack for a moment, and a pin that springs back early could catch it.

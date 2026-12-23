@@ -86,7 +86,7 @@ void print() {
 
 }  // namespace output
 
-#else  // Heltec: one GPIO, always ready
+#elif !defined(BOARD_SCOTCH_RECEIVER_SERVO)  // Heltec: one GPIO, always ready
 
 namespace output {
 
@@ -102,6 +102,22 @@ const char *takeFault() { return nullptr; }
 void fire(bool on) { digitalWrite(pins::RELEASE_OUT, on ? HIGH : LOW); }
 void print() {}
 
+}  // namespace output
+
+#endif
+
+#if !defined(BOARD_SCOTCH_RECEIVER_SERVO)  // both: a timed pulse, and nothing to see it with
+
+namespace output {
+void look() {}
+bool done(uint32_t startedMs) { return millis() - startedMs >= PULSE_MS; }
+bool worked() { return true; }
+bool onTime() { return true; }
+bool askReset() { return false; }
+bool takeReset() { return false; }
+bool command(const char *) { return false; }
+const char *help() { return ""; }
+void printNotes() {}
 }  // namespace output
 
 #endif

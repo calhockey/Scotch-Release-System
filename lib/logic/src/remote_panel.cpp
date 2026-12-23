@@ -26,7 +26,8 @@ int countTargetedResult(const RemoteLogic &remote, Result want) {
 
 void buildRow(const ReceiverRow &r, uint32_t nowMs, ScreenText::Row &out) {
   bool silent = r.result == Result::None && (!r.heard || nowMs - r.lastHeardMs > STALE_MS);
-  const char *word = r.result == Result::Pending ? "waiting" : rowWord(r);
+  const char *word = rowWord(r);
+  if (!strcmp(word, resultName(Result::Pending))) word = "waiting";
   snprintf(out.main, sizeof out.main, "S%u %s", r.id, silent ? "no answer" : word);
   out.detail[0] = 0;
   if (!r.heard || silent) return;
@@ -118,8 +119,9 @@ void buildScreen(const RemoteLogic &remote, const PanelInfo &info, uint32_t nowM
       break;
     case Phase::Done: {
       int fired = countTargetedResult(remote, Result::Fired);
-      head = fired == targets ? "RELEASED" : "NOT ALL";
-      snprintf(out.hint, sizeof out.hint, "%d of %d released", fired, targets);
+      // Fired, not released: a receiver knows that its pin came out, not that it fell.
+      head = fired == targets ? "ALL FIRED" : "NOT ALL";
+      snprintf(out.hint, sizeof out.hint, "%d/%d fired, check line", fired, targets);
       // One that missed FIRE is still armed until ARM goes off.
       out.live = fired != targets;
       break;

@@ -223,6 +223,12 @@ void ReceiverLogic::supplyFault() {
   if (state_ == RxState::Armed && !scheduled_) state_ = RxState::Holding;
 }
 
+void ReceiverLogic::releaseFailed() {
+  if (state_ != RxState::Released) return;
+  state_ = RxState::Holding;
+  firedOnce_ = false;
+}
+
 void ReceiverLogic::localReset() {
   if (state_ == RxState::Released) {
     state_ = RxState::Holding;

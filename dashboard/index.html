@@ -113,7 +113,7 @@
 <section id="summary" class="summary hidden">
   <div class="stat"><div class="k">Online</div><div class="v" id="s-online">–</div></div>
   <div class="stat"><div class="k">Lowest battery</div><div class="v" id="s-batt">–</div></div>
-  <div class="stat"><div class="k">Released</div><div class="v" id="s-released">–</div></div>
+  <div class="stat"><div class="k">Fired</div><div class="v" id="s-released">–</div></div>
 </section>
 
 <section id="nodes" class="nodes"></section>
@@ -133,7 +133,7 @@ const SUMMARY_FIRE_ALLOWED = 0x01, SUMMARY_LOW_BATTERY = 0x02, SUMMARY_ARM_SWITC
 const NODE_HEARD = 0x01, NODE_LOW_BATTERY = 0x02, NODE_TARGETED = 0x04, NODE_PASSED_ON = 0x08;
 const AGE_NEVER = 0xFFFF;
 const PHASES = ['IDLE', 'ARMING', 'ARMED', 'FIRING', 'CHECKING', 'DONE', 'DISARMING'];
-const STATES = ['HOLDING', 'ARMED', 'RELEASED'];
+const STATES = ['HOLDING', 'ARMED', 'FIRED'];
 const RESULTS = ['', 'WAITING', 'ARMED', 'FIRED', 'FAILED'];
 const LOW_BATTERY_MV = 3500;
 

@@ -75,7 +75,7 @@ It has three parts:
 | Part | Status | Where |
 |---|---|---|
 | Shared firmware (radio, arming, firing, passing messages along) | Written, all unit tests pass. Bench test of the full arm/fire flow still to do, on [Heltec development boards](docs/development-appendix/heltec-prototype.md) | [Firmware](#firmware), `lib/`, `src/`, `test/` |
-| Receiver firmware | **Not started for this board.** Don't flash `receiver_board` on it: [that build is for an earlier board](#custom-receiver-board-how-it-arms) | [What it must do](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do) |
+| Receiver firmware | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board**, and never tried with a real servo or pin sensor | `receiver_servo_board` in `platformio.ini`, [how it arms](#custom-receiver-board-how-it-arms) |
 | Transmitter firmware | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board**, and never tried with a real screen | `transmitter_board` in `platformio.ini`, [how it works](#custom-transmitter-board-screen-lights-and-buttons) |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
 | Receiver release | **A plain pull-out pin** worked by a servo (Cal, 2026-12-23). Modelled, not tested. The [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX) comes first | [`mechanical/pull-pin/`](mechanical/pull-pin/README.md) |
@@ -350,7 +350,7 @@ ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. Design not
 
 Avoid IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). IO43/IO44 are UART0, on test pads for debugging. Spare on both: IO39 to IO42, plus IO2, IO47 and IO48 on the transmitter and IO15 on the receiver. The receiver also brings out IO37, which is free there because its module has no PSRAM.
 
-The transmitter's build is `transmitter_board`. The receiver has none yet. Two rules to keep when changing the transmitter's:
+The transmitter's build is `transmitter_board` and the receiver's is `receiver_servo_board`. Two rules to keep when changing the transmitter's:
 
 - Read ARM and FIRE as plain inputs. The board has its own 10 k pull-ups, and the ESP32's pull-ups on those pins would switch on the release supply and its driver if the build ever ran on a receiver board.
 - Never refresh the screen while the radio is sending or waiting for a reply, because the screen's boost converter is 4.8 mm from the radio.
@@ -365,7 +365,7 @@ One PlatformIO project, shared libraries, one build per role. The arm/fire logic
 flowchart TB
     subgraph ENVS["PlatformIO environments (platformio.ini)"]
         RM["transmitter_board<br/>src/remote<br/>transmitter: switches, screen"]
-        RX["receiver<br/>src/receiver<br/>build for this board not written yet"]
+        RX["receiver_servo_board<br/>src/receiver<br/>receiver: pin sensor, servo"]
         NT["native<br/>test/<br/>unit + simulated-channel tests"]
     end
     subgraph LIBS["lib/"]
@@ -398,6 +398,7 @@ PlatformIO (VS Code extension or `pip install platformio`), Arduino framework, R
 ```sh
 pio run -e transmitter_board               # compile, flash nothing
 pio run -e transmitter_board -t upload     # build and flash the transmitter
+pio run -e receiver_servo_board -t upload  # build and flash a receiver
 pio device monitor                         # serial console, 115200 baud
 pio test -e native                         # unit tests on the laptop
 ```
@@ -411,18 +412,41 @@ If upload can't find the board, put it in its bootloader and upload again. On th
 | Env | What it is |
 |---|---|
 | `transmitter_board` | The transmitter in `hardware/Scotch`: e-paper screen, red and green lights. Compiles, not yet run on hardware |
-| Receiver build | Not written yet, see [below](#custom-receiver-board-how-it-arms) |
+| `receiver_servo_board` | The receiver in `hardware/ReceiverServo`: a servo pulls the pin, no screen. Compiles, not yet run on hardware |
 | `native` | Unit tests on the laptop |
 
 The `bringup`, `remote`, `receiver` and `receiver_board` builds are for the [Heltec boards](docs/development-appendix/heltec-prototype.md) and the [solenoid receiver](docs/development-appendix/solenoid-receiver-board.md), not the current build.
 
-Every build checks which board it is on before it drives or pulls any pin (flash size, then the resistors on GPIO4 and GPIO6). On the wrong one it stops and prints `STOPPED: this firmware is for the ...`. This matters because GPIO4 and GPIO6 are switches on the transmitter but drive the release on a receiver. The check doesn't yet tell the current receiver board from the earlier solenoid one.
+Every build checks which board it is on before it drives or pulls any pin (flash size, then the resistors on GPIO4 and GPIO6). On the wrong one it stops and prints `STOPPED: this firmware is for the ...`. This matters because GPIO4 and GPIO6 are switches on the transmitter but drive the release on a receiver. GPIO17 then tells the current receiver board from the earlier solenoid one, so neither receiver build runs on the other's board.
 
 ### Custom receiver board: how it arms
 
-**The receiver board has no firmware yet.** What it has to do is in [its README](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do). In short, ARM is refused unless the pin is home, the battery is above about 3.6 V and the servo supply works. FIRE powers the servo for about 0.8 s, pulls the pin and checks that it moved. The servo arm then stays there, holding the pin out, until a person asks for a reset. It never goes back by itself, even at power-up. How a person asks for that reset isn't decided yet.
+Build `receiver_servo_board`. It has not run on a board yet. The rules are in `lib/logic/src/servo_release.h`.
 
-> **Never flash `receiver_board` on this board.** That build is for an [earlier board](docs/development-appendix/solenoid-receiver-board.md). It would pass the board check and report "armed", but never release.
+1. **ARM** is refused unless the pin is home, the battery is at 3.6 V or more and the 5 V servo supply works. The servo gets no power. While armed, the pin is checked every second, so pulling the knob disarms the box.
+2. **FIRE** powers the servo for 0.8 s, straight to the release angle. With the power off again, it checks that the pin is out. If not, it tries twice more, without going back in between.
+3. **After a release** the arm stays there, holding the pin out. It never goes home by itself, not even at power-up.
+
+**On the transmitter:** `FIRED` means that the pin came out, not that the box fell. `FAILED` after a release means that the pin is still in: switch ARM off and on to try again, or pull the knob. `FIX PIN` means that the pin isn't home or its sensor isn't set up. `FAULT` means that the 5 V supply is wrong.
+
+> **A box with its derig carabiner on still arms and reports `FIRED`, but can't release.** The board can't see the carabiner. Take every one off first.
+
+**Sending the arm home** (proposed, [Cal to confirm](https://github.com/calhockey/scotch-release-system/issues/43)): pull the knob out onto its post, then **plug a USB cable in, out and in again within 5 seconds**. The red light is on while the arm moves. Plugging in once to charge does nothing, and neither does this if the box is armed or its pin is home. The board has no button fitted. `reset` on the USB console does the same.
+
+**Setting up a new box** (USB console, 115200 baud):
+
+| Type | What it does |
+|---|---|
+| `id 1` | This receiver's number |
+| `reset` | Sends the arm home. Fit the arm on the servo after this. The first time, do it before the strop is on the pin |
+| `servo 667 2333` | The home and release pulses in microseconds, if the arm needs adjusting. Swap them if it turns the wrong way. Moves nothing |
+| `pin home`, `pin out` | Stores the sensor's reading with the pin fully in, and with the knob pulled out. It won't arm until both are stored |
+| `pin`, `s` | Shows the pin, servo, supply and battery |
+| `boost` | 5 V supply on for 10 s with the servo off, to measure at TP12 |
+
+**Known limit:** by estimate, a pin stuck about 6 mm out could read the same as home, because its magnet passes over the sensor on the way. Check this on the first board by sliding the pin slowly and typing `pin`.
+
+> **Never flash `receiver_board` on this board.** That build is for the older [solenoid board](docs/development-appendix/solenoid-receiver-board.md#solenoid-supply-and-driver). It now stops if it finds itself on the wrong one, but builds from before 2026-12-24 don't: they would report "armed" and never release.
 
 ### Custom transmitter board: screen, lights and buttons
 
@@ -448,10 +472,10 @@ These pictures come from the firmware's own drawing code (`python3 tools/screen_
 ### Setting up a kit
 
 1. Generate the kit key once: `python3 tools/gen_secrets.py`. It writes `include/secrets.h` (gitignored). Every board in the kit must be flashed from the same file.
-2. Flash each receiver (once its build is written), open the monitor and type `id 1`, `id 2`, ... (one ID per unit, stored in flash).
+2. Flash `receiver_servo_board` to each receiver, open the monitor and type `id 1`, `id 2`, ... (one ID per unit, stored in flash). Then set up its servo and pin sensor, see [how it arms](#custom-receiver-board-how-it-arms).
 3. List the IDs (1 to 80, no gaps) in `RECEIVER_IDS` in `src/remote/main.cpp` and flash `transmitter_board` to the transmitter.
 
-Console commands: transmitter `arm`, `disarm`, `fire`, `ping`, `t` (target), `w <dBm>`, `s`, `rot` (turn the e-paper image a quarter); receiver `id <n>`, `s`.
+Console commands: transmitter `arm`, `disarm`, `fire`, `ping`, `t` (target), `w <dBm>`, `s`, `rot` (turn the e-paper image a quarter); receiver `id <n>`, `s`, and the ones for [setting up a new box](#custom-receiver-board-how-it-arms).
 
 ## Reference material
 
@@ -463,5 +487,5 @@ Everything left to do is in the [GitHub issues](https://github.com/calhockey/sco
 
 1. **Receiver:** do the hand test ([#37](https://github.com/calhockey/scotch-release-system/issues/37)), then repeat it with a real servo ([#38](https://github.com/calhockey/scotch-release-system/issues/38)). Print the rest of the box and order the board only after both pass.
 2. **Transmitter:** order the v0.2 board and a screen ([#47](https://github.com/calhockey/scotch-release-system/issues/47)), and print the case ([#49](https://github.com/calhockey/scotch-release-system/issues/49)).
-3. **Firmware and radio:** write the receiver's build ([#44](https://github.com/calhockey/scotch-release-system/issues/44)), bench test arming and firing ([#50](https://github.com/calhockey/scotch-release-system/issues/50)), and raise the transmit power ([#51](https://github.com/calhockey/scotch-release-system/issues/51)) before any range test. Every build starts at 0 dBm.
+3. **Firmware and radio:** choose how to send the servo arm home ([#43](https://github.com/calhockey/scotch-release-system/issues/43)), bench test arming and firing ([#50](https://github.com/calhockey/scotch-release-system/issues/50)), and raise the transmit power ([#51](https://github.com/calhockey/scotch-release-system/issues/51)) before any range test. Every build starts at 0 dBm.
 4. **Before any use over people:** load test every box to 1,000 N ([#41](https://github.com/calhockey/scotch-release-system/issues/41)) and have a qualified person review the system ([#57](https://github.com/calhockey/scotch-release-system/issues/57)).
