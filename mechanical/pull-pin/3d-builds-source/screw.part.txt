@@ -1,0 +1,17 @@
+partdown 2
+part "M3 screw" {
+  material "304 stainless"
+  color "#8b9097"
+  bought
+  designation "ISO 7380 M3 x {length} button head"
+  param length: length = 8 in 4..40 "Length"
+  // Head sits on the frame; the shank goes the other way
+  sketch head_plan on xy { head = circle(d: 5.7) }
+  head = extrude(head_plan, 1.7)
+  crown = fillet(edges(head.end), 0.8)
+  sketch socket_plan on head.top { socket = ngon(6, across: 2) }
+  socket = cut(socket_plan, depth: 1)
+  sketch shank_plan on xy { shank = circle(d: 3) }
+  shank = extrude(shank_plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

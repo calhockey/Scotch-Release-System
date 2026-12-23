@@ -1,0 +1,56 @@
+{
+ "title": "Pin at 1 kN haul",
+ "format": "2.127",
+ "target": 1.5,
+ "body": "pin",
+ "dependsOn": [
+  "front",
+  "strop"
+ ],
+ "partMaterial": "304 stainless",
+ "partMade": {
+  "formedBy": "Bought",
+  "mark": 3637985209,
+  "others": "do3j47d2166136261:1y3aj,26gw2,2hyzw,4h9r5,593qj,5rywu,5whc5,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,m83mg 7ut1b hq8g5 0.0666 142000 0 -5.1 -11.8 37,n9ypy v0ihx m8u2i 0.00327 86300 0 1.4 -10.8 -48.2,qradu,qusya,r7baz,sd6xh,stak5,xkiuz,xxjmy",
+  "touchedWhenRun": [1,1,1],
+  "ranOn": "do3j47d2166136261z 1939751210 1829218969 [0,0,1] 254701259 1"
+ },
+ "partBox": [
+  [-49.7,-14.5,30.5],
+  [23.3,-9.5,35.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Left guide",
+   "faces": [
+    "rod convex [1,0,0] from [-49.7,-14.5,30.5] to [22.1,-9.5,35.5] 0t7z-lpm3-314-@4jb3"
+   ],
+   "between": {
+    "x": [11.3,13.8],
+    "z": [30.5,32]
+   }
+  },
+  {
+   "name": "Right guide",
+   "faces": [
+    "rod convex [1,0,0] from [-49.7,-14.5,30.5] to [22.1,-9.5,35.5] 0t7z-lpm3-314-@4jb3"
+   ],
+   "between": {
+    "x": [19,21.5],
+    "z": [30.5,32]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Strop",
+   "faces": [
+    "rod convex [1,0,0] from [-49.7,-14.5,30.5] to [22.1,-9.5,35.5] 0t7z-lpm3-314-@4jb3"
+   ],
+   "spot": [16.4,-12,35.5],
+   "newtons": [0,0,-600]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Strop" {
+  material "Dyneema SK78" (density: 0.0008 g/mm3)
+  color "#f0913a"
+  made by cut then "splicing"
+  param cord: length = 4 in 3..5 "Thickness of 3 mm cord with a tail buried in it"
+  param released: count = 0 in 0..1 "0 held, 1 released"
+  // Goes through the shackle and up to the pin, or hangs straight once let go
+  let held_path = [[-13.7, -5.5, -11], [-8.9, -8, -133.4], [8.9, -10, -133.4], [16.4, -12, 28]]
+  let free_path = [[-13.7, -5.5, -11], [-13.8, -5.5, -50], [-14, -5.5, -120], [-14, -5.5, -310]]
+  rope = tube(along: [held_path, free_path][released], d: cord, bend: 4)
+  // Plain spliced eye that the pin goes through
+  sketch eye_section on yz([16.4, -14][released]) { eye = circle(r: 6.1, center: [[-12, 33], [-5.5, -315]][released]) - circle(r: 2.6, center: [[-12, 33], [-5.5, -315]][released]) }
+  eye = extrude(eye_section, 3.6, both: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Each end eye has a buried tail of 3.5 fids, 221 mm for 3 mm cord
+}

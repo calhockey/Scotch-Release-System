@@ -1,0 +1,22 @@
+partdown 2
+part "MG90S servo" {
+  mass 13.4 g
+  color "#4a5058"
+  bought
+  designation "MG90S metal-gear micro servo"
+  // rough: outside sizes from sellers' drawings; check against the real servo
+  // Case, lying on its side with the shaft toward the pin
+  sketch case_plan on yz(-6.7) { case = rect(12.2, 22.8, center: [-15, 53.3], corner: 0.8) }
+  case = extrude(case_plan, 22.7)
+  sketch ear_plan on yz(-2.5) { ears = rect(12, 32.4, center: [-15, 53.3], corner: 1) - circle(d: 2.2, center: [-15, 39.3]) - circle(d: 2.2, center: [-15, 67.3]) }
+  ears = extrude(ear_plan, 2.5)
+  // Gear housing and output shaft
+  sketch tower_plan on yz(-10.5) { tower = circle(d: 11.6, center: [-15, 47.8]) + circle(d: 5.6, center: [-15, 54.2]) }
+  tower = extrude(tower_plan, 4)
+  sketch shaft_plan on yz(-13) { shaft = circle(d: 4.6, center: [-15, 47.8]) }
+  shaft = extrude(shaft_plan, 3)
+  color shaft "#c9a24a"
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Horn axis: angle 0 points straight back at the pin
+  frame shaft_end = place(origin: [-11.7, -15, 47.8], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,5 @@
+{"title":"Reset","about":"How to put the strop back on the pin","show":"model","format":"2.127","headline":"Four steps, by hand","note":"Click a step to see it. Take the weight off the strop first.","look":"front","faint":["cover"],"rows":[
+{"name":"1 Pull knob","value":"turn to hold","parts":["knob","pin"],"color":"red","look":"home","zoom":true,"note":"Pull the red knob out and turn it a little. It rests on its post, so both hands are free. After a radio release, send the servo home first."},
+{"name":"2 Thread strop","value":"through shackle","parts":["strop"],"color":"orange","note":"Pass the strop's eye through the soft shackle and back up to the box, with no twist."},
+{"name":"3 Eye in slot","value":"up from below","parts":["strop"],"color":"orange","zoom":true,"note":"Push the eye up into the slot until it lines up with the pin."},
+{"name":"4 Let pin in","value":"check window","parts":["knob","pin","strop"],"color":"green","zoom":true,"note":"Turn the knob back and let it spring in. Look in the window: the pin must go right through the eye. Tug the strop, then load it slowly."}]}

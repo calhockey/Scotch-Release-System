@@ -1,0 +1,59 @@
+{
+ "title": "Middle ring, 600 N (edited)",
+ "format": "2.127",
+ "target": 1.25,
+ "body": "middle_ring",
+ "dependsOn": [
+  "harness"
+ ],
+ "partMaterial": "304 stainless",
+ "partMade": {
+  "formedBy": "Bought",
+  "mark": 3637985209,
+  "others": "d1vyji762166136261:0wlaq,1y3aj,26gw2,4h9r5,5gu83,9htx2,czyni,g5jpm,gbql8,gwwew,hp2qs,ience,kdt62,m83mg,n9ypy,q1ybk,qradu 1tyft khzi1 0.00296 228000 0 -13 -13.1 36.2,qusya,r7baz,sd6xh,stak5,talwn,xxjmy,yz420",
+  "touchedWhenRun": [1,0,0],
+  "ranOn": "d1vyji762166136261z 3291445949 1829218969 [0,-0.36,0.933] 653993987 4"
+ },
+ "partBox": [
+  [-14,-2,-14],
+  [14,2,14]
+ ],
+ "partUp": [0,-0.36,0.933],
+ "down": [0,0.36,-0.933],
+ "clamps": [
+  {
+   "name": "Cord eye",
+   "faces": [
+    "ring curved [0,0,0] from [-14,-2,-14] to [14,2,14] 0t7z-lpm3-121-@dn86"
+   ],
+   "between": {
+    "x": [-4,4],
+    "z": [-14,0]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Large ring left",
+   "faces": [
+    "ring curved [0,0,0] from [-14,-2,-14] to [14,2,14] 0t7z-lpm3-121-@dn86"
+   ],
+   "spot": [-2.07,-0.45,-9.84],
+   "newtons": [0,114.3828,-296.548],
+   "supports": false
+  },
+  {
+   "name": "Large ring right",
+   "faces": [
+    "ring curved [0,0,0] from [-14,-2,-14] to [14,2,14] 0t7z-lpm3-121-@dn86"
+   ],
+   "spot": [0.87,-0.77,-13.8],
+   "newtons": [0,42.931813,-122.706395],
+   "supports": false
+  }
+ ],
+ "original": {
+  "mark": 600261865,
+  "setup": "{\"title\":\"Middle ring, 600 N\",\"target\":1.25,\"partBox\":[[-14,-2,-14],[14,2,14]],\"partUp\":[0,-0.36,0.933],\"down\":[0,0.36,-0.933],\"clamps\":[{\"name\":\"Cord eye\",\"faces\":[\"ring curved [0,0,0] from [-14,-2,-14] to [14,2,14] 0t7z-lpm3-121-@dn86\"],\"between\":{\"x\":[-4,4],\"z\":[-14,0]}}],\"forces\":[{\"name\":\"Large ring left\",\"faces\":[\"ring curved [0,0,0] from [-14,-2,-14] to [14,2,14] 0t7z-lpm3-121-@dn86\"],\"spot\":[-6.08,0,-7.93],\"newtons\":[0,108,-280],\"supports\":false},{\"name\":\"Large ring right\",\"faces\":[\"ring curved [0,0,0] from [-14,-2,-14] to [14,2,14] 0t7z-lpm3-121-@dn86\"],\"spot\":[6.08,0,-7.93],\"newtons\":[0,108,-280],\"supports\":false}],\"others\":\"d1vyji762166136261:0wlaq,1y3aj,26gw2,4h9r5,5gu83,9htx2,czyni,g5jpm,gbql8,gwwew,hp2qs,ience,kdt62,m83mg,n9ypy,q1ybk,qradu 1tyft khzi1 0.00296 228000 0 -13 -13.1 36.2,qusya,r7baz,sd6xh,stak5,talwn,xxjmy,yz420\",\"touchedWhenRun\":[1,1,0],\"format\":\"2.127\"}"
+ }
+}

@@ -1,0 +1,21 @@
+partdown 2
+part "Pin carrier" {
+  material "PETG"
+  color "#e08a1e"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Clamped to the pin. The servo arm pushes its raised rib to the left, and its wing holds the sensor magnet
+  sketch body_plan on xy(28.4) { body = rect(10, 8.6, center: [-1, -12.3], corner: 0.6) }
+  body = extrude(body_plan, 9)
+  sketch rib_plan on xy(37.4) { rib = rect(18.7, 6, center: [-10.35, -11], corner: 0.6) + rect(7.7, 9, center: [-15.85, -5.3], corner: 0.6) }
+  rib = extrude(rib_plan, 3.8)
+  sketch wing_plan on xy(41.2) { wing = rect(7.7, 7.2, center: [-15.85, -4.4], corner: 0.6) }
+  wing = extrude(wing_plan, 5.4)
+  bore = hole(body.right, at: [4, -12, 33], d: 5.1)
+  // Brass M3 insert for the grub screw that grips the pin
+  grub = hole(body.front, at: [-1, -16.6, 32], d: 4, depth: 3.8)
+  sketch magnet_plan on xz(2.8) { magnet_seat = circle(d: 4.1, center: [-17, 43.5]) }
+  magnet_seat = cut(magnet_plan, depth: 3)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.right, at: [-12, 33])
+}
