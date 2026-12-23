@@ -1,0 +1,13 @@
+partdown 2
+part "Derig carabiner" {
+  material "316 stainless"
+  color "#d8dde2"
+  bought
+  designation "Spring-gate carabiner, 5 x 50 mm, 316 stainless, marked with its load rating"
+  // rough: plain oval, with the gate drawn shut. It joins the strop's end eye to the strop's own long leg
+  param wire: length = 5 in 4..6 "Wire thickness"
+  sketch link_plan on xz(9) { link = slot(from: [0, -15], to: [0, 15], width: 20) - slot(from: [0, -15], to: [0, 15], width: 10) }
+  body = extrude(link_plan, wire, both: true)
+  soft_edges = fillet(edges(body.start) + edges(body.end), 2.3)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
