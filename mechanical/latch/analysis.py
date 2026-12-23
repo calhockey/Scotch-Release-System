@@ -27,18 +27,13 @@ RHO_AIR = 1.2
 CD_STRIP = 1.2          # flat strip broadside to the wind (ASSUMED)
 WEB_W_M = 0.025
 
-CASES = [  # (gap m, Scotch count)
-    (200, 5),
-    (500, 10),
-    (1000, 10),
-    (1000, 5),
-    (1000, 50),
-]
+# Receivers sit every 50 m, with a few 100 m gaps in the middle of bigger lines (Cal, 2026-12-23).
+CASES = [(50, 50), (50, 100), (100, 100)]  # the gap on each side of the receiver, m
 
 
-def spacing(gap, n):
-    """Scotches split the gap into n+1 bays (anchors at both ends)."""
-    return gap / (n + 1)
+def carried(left, right):
+    """Length of line one receiver carries: half of each gap beside it."""
+    return (left + right) / 2
 
 
 def static_load(s):
@@ -294,14 +289,14 @@ def housing_strength(F):
 def main():
     os.makedirs(RENDERS, exist_ok=True)
     print("## 1. Loads on one Scotch\n")
-    print("| Gap | Scotches | Spacing | Static | x2 dynamic | Wind 5 m/s | Wind 10 m/s |")
+    print("| Gaps either side | Line carried | Static | x2 dynamic | Wind 5 m/s | Wind 10 m/s | Static + wind 10 m/s |")
     print("|---|---|---|---|---|---|---|")
     rows = []
-    for gap, n in CASES:
-        s = spacing(gap, n)
-        st = static_load(s)
-        rows.append((f"{gap} m / {n}", st, st * DYN, wind_load(s, 5), wind_load(s, 10)))
-        print(f"| {gap} m | {n} | {s:.0f} m | {st:.0f} N | {st*DYN:.0f} N | {wind_load(s,5):.0f} N | {wind_load(s,10):.0f} N |")
+    for left, right in CASES:
+        s = carried(left, right)
+        st, w5, w10 = static_load(s), wind_load(s, 5), wind_load(s, 10)
+        rows.append((f"{left} m and {right} m", st, st * DYN, w5, w10))
+        print(f"| {left} m and {right} m | {s:.0f} m | {st:.0f} N | {st*DYN:.0f} N | {w5:.0f} N | {w10:.0f} N | {math.hypot(st, w10):.0f} N |")
 
     print("\n## 2. Solenoid force to release\n")
     print(f"Solenoid fit: F = {SOL_F0} N x ({SOL_X0:.2f} / (gap + {SOL_X0:.2f}))^2 at 12 V; x{SOL_OVERDRIVE:.1f} overdriven")
@@ -376,22 +371,22 @@ def charts(rows):
     # Chart 1: loads per rig
     fig, ax = plt.subplots(figsize=(9, 4.8), dpi=150)
     labels = [r[0] for r in rows]
-    series = [("Static weight", 1, blue), ("x2 dynamic", 2, orange), ("Wind 5 m/s", 3, aqua)]
-    w = 0.26
+    series = [("Static weight", 1, blue), ("x2 dynamic", 2, orange), ("Wind 5 m/s", 3, aqua), ("Wind 10 m/s", 4, yellow)]
+    w = 0.2
     for k, (name, idx, c) in enumerate(series):
-        xs = [i + (k - 1) * (w + 0.02) for i in range(len(rows))]
+        xs = [i + (k - 1.5) * (w + 0.02) for i in range(len(rows))]
         ax.bar(xs, [r[idx] for r in rows], width=w, color=c, label=name, zorder=3)
     ax.axhline(DESIGN_RELEASE_N, color="#666666", ls="--", lw=1.2, zorder=2)
-    ax.text(len(rows) - 0.55, DESIGN_RELEASE_N + 6, f"design release load {DESIGN_RELEASE_N:.0f} N",
-            ha="right", va="bottom", color=text, fontsize=10)
+    ax.text(0.5, DESIGN_RELEASE_N + 6, f"design release load {DESIGN_RELEASE_N:.0f} N",
+            ha="center", va="bottom", color=text, fontsize=10)
     ax.set_xticks(range(len(rows)), labels)
-    ax.set_xlabel("Gap / number of Scotches")
-    ax.set_ylabel("Load on one Scotch (N)")
-    ax.set_title("Load on each tape loop, main + backup webbing at 35 g/m", loc="left", color=text)
+    ax.set_xlabel("Gap on each side of the receiver")
+    ax.set_ylabel("Load on one receiver (N)")
+    ax.set_title("Load on each receiver, main + backup webbing at 35 g/m", loc="left", color=text, pad=30)
     ax.grid(axis="y", color=grid, lw=0.8, zorder=0)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.set_ylim(0, 360)
-    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.86))
+    ax.set_ylim(0, 400)
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(-0.01, 1.0), ncols=4)
     fig.tight_layout()
     fig.savefig(os.path.join(RENDERS, "loads.png"))
     plt.close(fig)

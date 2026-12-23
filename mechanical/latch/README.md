@@ -1,6 +1,6 @@
 # Receiver latch and box
 
-> **Under review: don't make these parts yet (2026-12-23).** The latch below relies on laser-cut stainless parts, and Cal has ruled out laser cutting ("only 3D print or AliExpress"). The release that replaces it hasn't been chosen. See [What happens next](#what-happens-next). Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
+> **Under review: don't make these parts yet (2026-12-23).** The latch below is modelled with stainless steel parts, but how they will be made isn't decided: "only 3D print or AliExpress" (Cal). That waits on home tests, and the release may change with it. See [What happens next](#what-happens-next). Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
 
 This folder models one **receiver** (nickname Scotch): the latch that holds and drops the highline, and the box round it with the electronics. The latch is based on a cabinet-style electric lock. A hook jaw grips the soft shackles that already join two highline sections. A catch, a pawl and a small sear hold the hook shut with no power, and a short solenoid pulse trips the sear. The line load does the rest, and nothing is left on the highline.
 
@@ -117,7 +117,7 @@ Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather tha
 
 **Trade-offs, and what to watch on the bench:**
 
-- **The load opens the pawl, not the solenoid or the lever.** After the trip, the pawl opens only while friction at the notch face stays under about 0.26, and the line load is above about 9 N (16 N at friction 0.2) against the light 3 N·mm pawl spring. Cargo hooks work the same way. With hard stainless and a dry-film lube (PTFE or MoS2), friction should sit around 0.1 to 0.15. Bare 316 on 316 can gall well above 0.26, so don't skip the lube (see the BOM's note on steel).
+- **The load opens the pawl, not the solenoid or the lever.** After the trip, the pawl opens only while friction at the notch face stays under about 0.26, and the line load is above about 9 N (16 N at friction 0.2) against the light 3 N·mm pawl spring. Cargo hooks work the same way. With hard stainless and a dry-film lube (PTFE or MoS2), friction should sit around 0.1 to 0.15. Bare 316 on 316 can gall well above 0.26, so don't skip the lube (see the parts list's note on steel).
 - **No positive drive any more.** In v3, the solenoid and the lever pushed the pawl out. Now, if ice or grit jammed the pawl, neither would force it. That's accepted for the margin it buys, as on cargo hooks. The last resort is still to cut the soft shackles.
 - **Check the re-arm.** If the sear doesn't click back over the tail (grit, a weak spring), the pawl opens as soon as load comes on. The latch switch reads the catch, so it can't see this. Until there's a sensor on the sear, check the sear is set before loading. A Hall sensor on the sear is the better choice for the custom board.
 - **If the bench margin comes out short:** grease the sear pin, lengthen the trip arm (move the solenoid left, which costs stroke), or fit a solenoid with more force at 1.5 mm. Raising the dump voltage is limited by the 25 V capacitor.
@@ -179,21 +179,21 @@ The animation shows the design as modelled: attach, release by radio, reattach, 
 
 ## 1. Loads on one receiver
 
-The assumptions: main and backup webbing both hang from the Scotch at 35 g/m each, and the Scotches split the gap into equal bays. Dynamic factor ×2 (carabiners rolling, jerks while hauling). Wind on both webbings broadside, Cd 1.2.
+Receivers sit every 50 m along the line, with a few 100 m gaps in the middle of bigger lines (Cal, 2026-12-23). Each receiver carries half of the gap on each side of it, so the load depends on the gaps beside it and not on the length of the line.
 
-| Gap | Scotches | Spacing | Static | ×2 dynamic | Wind 5 m/s | Wind 10 m/s |
+The other assumptions: main and backup webbing both hang from the receiver at 35 g/m each. Dynamic factor ×2 (carabiners rolling, jerks while hauling). Wind on both webbings broadside, Cd 1.2. These are calculated, not measured.
+
+| Gaps either side | Line carried | Static | ×2 dynamic | Wind 5 m/s | Wind 10 m/s | Static + wind 10 m/s |
 |---|---|---|---|---|---|---|
-| 200 m | 5 | 33 m | 23 N | 46 N | 30 N | 120 N |
-| 500 m | 10 | 45 m | 31 N | 62 N | 41 N | 164 N |
-| 1000 m | 10 | 91 m | 62 N | 125 N | 82 N | 327 N |
-| 1000 m | 5 | 167 m | 114 N | 229 N | 150 N | 600 N |
-| 1000 m | 50 | 20 m | 13 N | 27 N | 18 N | 71 N |
+| 50 m and 50 m | 50 m | 34 N | 69 N | 45 N | 180 N | 183 N |
+| 50 m and 100 m | 75 m | 52 N | 103 N | 68 N | 270 N | 275 N |
+| 100 m and 100 m | 100 m | 69 N | 137 N | 90 N | 360 N | 366 N |
 
 ![loads](renders/loads.png)
 
-**Design targets: release cleanly at 300 N, hold 1000 N.** The model as drawn meets the first by calculation but not the second, because the steel hook starts to bend at about 570 N. That covers the worst case (1000 m with only 5 Scotches) at ×2 dynamic. Two things to know:
+**Design targets: release cleanly at 300 N, hold 1000 N.** The model as drawn meets the first by calculation but not the second, because the steel hook starts to bend at about 570 N. Two things to know:
 
-- **Wind dominates long bays.** At 10 m/s the 167 m bay sees 600 N sideways. More Scotches on long gaps is the cheapest fix: 10 on 1000 m halves every number.
+- **Wind matters more than weight.** The 300 N release target covers every spacing at ×2 dynamic, and 50 m gaps in a 10 m/s wind. A receiver between two 100 m gaps passes 300 N at about 9 m/s of wind broadside to flat webbing.
 - Once the mainline is tensioned it carries most of its own weight, so the real load at release time is probably well below the static figure. Measure it with a luggage scale on a real rig.
 
 ## 2. Will the solenoid release it under load?
@@ -345,7 +345,7 @@ The catch return spring is a small torsion spring (6 mm OD, 0.5 mm wire) round t
 
 Bearing stress where each pin presses on the printed housing, and the tab's mean stress, in MPa. Per newton of line load the hook pin carries 1.10 N (0.54 N before the latch stood on its end), the catch pin 0.77 N and the pawl pin 0.27 N. `python3 analysis.py` prints this table (section 5).
 
-| Where | 160 N (100 m spacing, ×2) | 300 N (release target) | 1 kN (hold) |
+| Where | 160 N (above 100 m gaps at ×2, 137 N) | 300 N (release target) | 1 kN (hold) |
 |---|---|---|---|
 | Hook pin (4 mm) in the bulkhead boss | 2.7 | 5.0 | **16.7** |
 | Hook pin (4 mm) in the front cover, 7 mm (5 mm boss) | 2.4 | 4.5 | 15.0 |
