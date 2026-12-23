@@ -6,17 +6,16 @@ shell     front shell (the "tub"): front face, walls, e-paper window pocket and
           light tunnel, ARM / FIRE / POWER wells, USB-C and SMA holes, LED light
           pipe, PCB bosses with M3 heat-set inserts, deck screw bosses, hook
           slots for the lid. Print face down (front on the bed), no supports.
-lid       back lid: gasket groove, standoffs that clamp the PCB, battery
+lid       back lid: standoffs that clamp the PCB, battery
           cradle ribs, two hooks at the antenna end. Print outer face down.
 window    1.5 mm UV-stabilised polycarbonate, laser cut (DXF exported too).
-usb_bung  TPU 95A plug for the USB-C opening, tethered to the shell.
 sun_cover optional ASA cover over the window, held by 2 magnets each side.
 
 Assembly in one sentence: the PCB drops into the shell face down onto four
 bosses, the battery lies on its back, and the lid's four standoffs clamp
 both when the lid's M3 x 20 countersunk screws go through the board holes into
 the bosses' inserts. Two more M3 x 10 at the deck corners and two printed
-hooks at the antenna end close the gasket. No metal within 15 mm of the
+hooks at the antenna end hold the lid's far edge down. No metal within 15 mm of the
 ESP32 antenna.
 """
 
@@ -149,9 +148,6 @@ def shell():
     usb = (cq.Workplane("YZ").workplane(offset=xw - 3).center(p.USB_Y, p.USB_Z)
            .slot2D(uw, uh, 0).extrude(6))
     s = s.cut(usb)
-    # tether peg hole for the bung, beside the port
-    s = s.cut(cq.Workplane("YZ").workplane(offset=xw - 3).center(p.USB_Y + p.TETHER_DY, p.USB_Z)
-              .circle(1.1).extrude(6))
 
     # SMA bulkhead hole (D-flat) in the left wall
     sma = cq.Workplane("YZ").workplane(offset=-XO - 1).center(p.SMA_Y, p.SMA_Z).circle(p.SMA_HOLE / 2).extrude(p.WALL + 2)
@@ -217,10 +213,6 @@ def lid():
                 .extrude(p.HOOK_W))
         l = l.union(tab).union(barb)
 
-    # gasket groove under the shell rim (centre of the side walls)
-    off = p.WALL / 2
-    l = l.cut(_ring(off - p.GROOVE_W / 2, off + p.GROOVE_W / 2, zb - p.GROOVE_D, zb + 1))
-
     # screw holes + countersinks: board standoffs and deck corners
     for x, y in list(p.HOLES) + list(p.DECK_BOSSES):
         l = l.cut(_cyl(p.SCREW_CLR, zo - 1, p.Z_BOARD_BACK + 1, x, y))
@@ -246,32 +238,6 @@ def window_tape():
     outer = _rr(p.WIN_W - 0.4, p.WIN_H - 0.4, 1.0, z0, z0 + p.WIN_TAPE, wx, wy)
     inner = _rr(p.APERTURE + 1.0, p.APERTURE + 1.0, 1.0, z0 - 1, z0 + 1, wx, wy)
     return outer.cut(inner)
-
-
-def gasket():
-    off = p.WALL / 2
-    r = p.GASKET_CORD / 2
-    return _ring(off - r, off + r, p.Z_BACK_IN - p.GROOVE_D, p.Z_BACK_IN - p.GROOVE_D + p.GASKET_CORD * 0.75 + 0.33)
-
-
-def usb_bung():
-    """TPU 95A plug: stadium body that fills the opening, a thin flange, a
-    pull tab and a tether strap ending in a mushroom peg that snaps through
-    the 2.2 mm hole beside the port. Built for the right wall, mirrored for
-    the left."""
-    uw, uh = p.USB_OPEN
-    yc, zc = p.USB_Y, p.USB_Z
-
-    body = (cq.Workplane("YZ").workplane(offset=p.IN_X + 0.3).center(yc, zc)
-            .slot2D(uw + 0.2, uh + 0.2, 0).extrude(XO - p.IN_X - 0.3))
-    flange = (cq.Workplane("YZ").workplane(offset=XO).center(yc, zc)
-              .slot2D(uw + 3.0, uh + 3.0, 0).extrude(1.0))
-    strap = cq.Workplane("YZ").workplane(offset=XO).center(yc + p.TETHER_DY * 0.6, zc).rect(10.0, 3.0).extrude(1.0)
-    peg = cq.Workplane("YZ").workplane(offset=p.IN_X).center(yc + p.TETHER_DY, zc).circle(1.0).extrude(XO - p.IN_X)
-    head = cq.Workplane("YZ").workplane(offset=p.IN_X - 1.2).center(yc + p.TETHER_DY, zc).circle(1.6).extrude(1.2)
-    tab = cq.Workplane("YZ").workplane(offset=XO).center(yc - uw / 2 - 1.0, zc).rect(3.0, 4.0).extrude(4.0)
-    b = body.union(flange).union(strap).union(peg).union(head).union(tab)
-    return b.mirror("YZ") if p.USB_SIDE < 0 else b
 
 
 def sun_cover():

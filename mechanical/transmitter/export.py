@@ -1,7 +1,7 @@
 """Export the transmitter housing.
 
 out/transmitter_housing_assembly.step  whole remote as a nested assembly:
-    housing (shell, lid, window, gasket, USB bung, optional sun cover),
+    housing (shell, lid, window, optional sun cover),
     fasteners (inserts, screws), electronics (PCB + parts, battery, e-paper,
     switches, SMA + whip, light pipe). Each part is its own named solid.
 out/parts/<name>.step  each part you make, in assembly coordinates.
@@ -37,8 +37,6 @@ def made_parts():
         ("window_pc", hs.window(), PC),
         ("window_vhb_tape", hs.window_tape(), (0.9, 0.9, 0.9)),
         ("screen_frame", hs.screen_frame(), (0.15, 0.15, 0.17)),
-        ("gasket_cord", hs.gasket(), TPU),
-        ("usb_bung_tpu", hs.usb_bung(), TPU),
         ("sun_cover_optional", hs.sun_cover(), ASA),
     ]
 
@@ -69,7 +67,6 @@ PRINT = {
     "shell": ((1, 0, 0), 180),          # front face down
     "lid": (None, 0),                   # outer face down already
     "screen_frame": ((1, 0, 0), 180),   # sleeve top on the bed, pocket up
-    "usb_bung_tpu": ((0, 1, 0), 90),
     "sun_cover_optional": ((1, 0, 0), 180),
 }
 
