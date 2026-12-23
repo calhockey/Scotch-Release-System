@@ -80,10 +80,9 @@ Samson's product page names a shorter splice, the Tuck Bury, for this rope. It c
 
 | Question | Why it matters |
 |---|---|
-| **Is the large ring strong enough?** | About 1.37× at 1 kN on the line, by calculation, without the weld |
+| **Do the rings stay round enough?** | They are far from breaking: one seller lists [2,200 lb (9.8 kN) for a 4 × 20 mm welded ring and 5,900 lb (26 kN) for 6 × 30 mm](https://usstainless.com/hardware/rings-d-rings-and-triangles/stainless-steel-316-round-ring-welded-5-32-x-1-3-16-4mm-x-30mm-marine-grade/), in 316, against about 600 N on each at 1 kN on the line. The calculated 1.37× (large) and 1.29× (middle) are margins on where the steel first starts to bend, with the weakest usual 304. Check that they don't go oval when pulled to full load |
 | **Does it release at light load?** | The line load is what flips the rings. In still air with 50 m gaps, each leg carries only about 17 N |
 | **Does the strop come back out through the shackles** without snagging? | The 42 mm ring has to turn edge-on and leave through the shackle, so it needs the longer opening above. The model doesn't test this |
-| **Is the middle ring strong enough?** | About 1.29× at 1 kN on the line, by calculation, and only with the cord spread 8 mm wide on it. The target is 1.25× |
 | **Everything else in the load path** | The small ring, cord, splice, carabiner, printed parts, ring welds and sudden loads haven't been checked |
 | **Does the splice hold in cord this thin?** | The full tail fits, with only about 15 mm to spare. Pull-test a sample |
 | **Can a hand push the pin back down?** | It has to turn the unpowered servo backwards. Try it with the real servo |
