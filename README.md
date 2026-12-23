@@ -46,7 +46,7 @@ It has three parts:
 | Part | Status | Where |
 |---|---|---|
 | Firmware for the Heltec boards | Written, all unit tests pass. Bench test of the full arm/fire flow still to do | [Firmware](#firmware), `lib/`, `src/`, `test/` |
-| Firmware for the custom receiver board | Written, unit tests pass. **Not yet flashed or run on a board** | `receiver_board` in `platformio.ini` |
+| Firmware for the custom receiver board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board** | `receiver_board` in `platformio.ini` |
 | Firmware for the custom transmitter board | Not started | |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
 | Receiver latch | **Under review.** The model has a steel latch, and how its parts will be made isn't decided. That waits on home tests of a forged carbon hook, a thick PETG hook and a three-ring release | [`mechanical/latch/`](mechanical/latch/README.md) |
