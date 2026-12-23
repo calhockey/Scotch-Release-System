@@ -97,6 +97,7 @@ class RemoteLogic {
 
   // Target select (PRG button): ALL, then each receiver ID in turn. Idle only.
   void cycleTarget();
+  void targetAll();
   uint8_t target() const { return target_; }
 
   // ARM switch moved. A switch found on at power-up must be seen off first.
@@ -112,6 +113,12 @@ class RemoteLogic {
 
   void onPacket(const proto::Packet &p, int16_t rssi, float snr, uint32_t nowMs);
   bool nextTx(uint32_t nowMs, proto::Packet &out);
+
+  // True when nothing is on the air and no reply is expected, so the transmitter
+  // board may refresh its screen (whose supply is noisy and next to the radio) before
+  // the next nextTx(). Also true just before the release: the first FIRED reply comes
+  // a pulse and a reply slot after it. Never while the FIRE copies are going out.
+  bool radioGap(uint32_t nowMs) const;
 
   Phase phase() const { return phase_; }
   // Row indexes with the ones needing attention first (fault, failed, waiting,

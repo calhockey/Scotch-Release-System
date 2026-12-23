@@ -117,15 +117,15 @@ The receiver uses IO2, IO4, IO5, IO6 and IO16 differently, see [its pin map](../
 
 ## Firmware notes for the new board
 
-The transmitter board has no firmware build yet.
+The build is `transmitter_board` ([how it works](../../README.md#custom-transmitter-board-screen-lights-and-buttons)). It compiles and its logic is tested on a computer, but it has never run on a board. The rules it follows, and what is left:
 
 - Read ARM (IO4) and FIRE (IO6) as plain inputs, never with the ESP32's pull-ups. The board has its own, and on a receiver board those pins switch on the solenoid supply and the coil.
 - Don't refresh the screen while the radio is sending or waiting for a reply: the e-paper boost is 4.8 mm from the radio. Compare packet loss with a refresh on and off.
 - SPI clock at or below 10 MHz (E22 manual §2.3); RadioLib's default 2 MHz is fine.
-- `setDio2AsRfSwitch(true)` as on the Heltec, plus `setRfSwitchPins(LORA_RXEN, RADIOLIB_NC)` for RXEN.
+- `setDio2AsRfSwitch(true)` as on the Heltec, and `lib/board` drives RXEN.
 - TCXO at 1.8 V on DIO3. The Ebyte manual does not state it; change it if `begin()` reports a TCXO error.
-- The TPS63802 keeps running down to about 1.25 V input, far below a safe LiPo cutoff. Firmware must stop transmitting and deep-sleep at about 3.2 to 3.3 V on BATT_ADC; buy cells with a protection board as a backstop.
-- The MCP73831 has no temperature input, so it will charge below 0 °C. Firmware should warn against charging on a cold anchor.
+- The TPS63802 keeps running down to about 1.25 V input, far below a safe LiPo cutoff. The firmware switches off at 3.25 V on BATT_ADC (with ARM off); buy cells with a protection board as a backstop.
+- The MCP73831 has no temperature input, so it will charge below 0 °C. The firmware doesn't warn about that.
 - Keep the E22 permanently powered and use its sleep mode rather than switching its supply, to avoid back-driving it through the SPI pins (Hayes Ch 5 §5.4, p33).
 
 ## Cost and sourcing

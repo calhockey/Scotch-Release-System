@@ -1,6 +1,6 @@
 # Receiver solenoid latch and its box (fallback)
 
-> **Fallback only: don't make these parts (2026-12-23).** The receiver is being redesigned around a [three-ring release](../three-ring/README.md) with a servo (Cal, 2026-12-23), and its box and board with it. This solenoid latch stays here in case that release fails its tests. Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
+> **Fallback only: don't make these parts (2026-12-23).** The receiver has moved to a [three-ring release](../three-ring/README.md) with a servo (Cal, 2026-12-23), with its own box and board. This solenoid latch stays here in case that release fails its tests. Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
 
 This folder models one **receiver** (nickname Scotch): the latch that holds and drops the highline, and the box round it with the electronics. The latch is based on a cabinet-style electric lock. A hook jaw grips the soft shackles that already join two highline sections. A catch, a pawl and a small sear hold the hook shut with no power, and a short solenoid pulse trips the sear. The line load does the rest, and nothing is left on the highline.
 

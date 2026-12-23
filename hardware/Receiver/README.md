@@ -1,8 +1,8 @@
 # Receiver board
 
-**Status (2026-12-23): being redesigned, don't order this version.** The board in this folder is v0.2, which fires a 12 V solenoid. It is laid out and reviewed,
-with JLCPCB order files ready, but not ordered, built or measured. The receiver is moving to a [three-ring release](../../mechanical/three-ring/README.md) with a servo (Cal, 2026-12-23), so the
-solenoid supply and driver are being replaced by a 5 V servo supply, and the latch switch by a pin sensor. v0.2 stays in this folder as the fallback, and everything below describes it. The servo version is a separate KiCad project, `hardware/ReceiverServo/`, which isn't in the repo yet.
+**Status (2026-12-23): the fallback, don't order this version.** The board in this folder is v0.2, which fires a 12 V solenoid. It is laid out and reviewed,
+with JLCPCB order files ready, but not ordered, built or measured. The receiver has moved to a [three-ring release](../../mechanical/three-ring/README.md) with a servo (Cal, 2026-12-23),
+which has its own board in [`../ReceiverServo`](../ReceiverServo/README.md). Everything below describes the solenoid version.
 
 KiCad 10 project for the receiver (the unit on the highline that fires the latch solenoid).
 It is a copy of the transmitter project in [`../Scotch`](../Scotch/README.md) (Cal, 2026-12-21:
@@ -221,7 +221,7 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 
 ## Before ordering and at bring-up
 
-1. **Before ordering:** order this version only if the three-ring release is dropped. The servo version is being drawn.
+1. **Before ordering:** order this version only if the three-ring release is dropped. The servo version is in [`../ReceiverServo`](../ReceiverServo/README.md).
 2. **Before ordering:** measure the pull of the Adafruit 412 solenoid at a 1.4 mm gap on the
    19.7 V dump. It needs about 2.8 N to release 400 N, and 4.3 N in the worst case; 4.4 N is calculated.
 3. **Before ordering:** if the layout changes, re-run `mechanical/latch/board_envelope.py ../../hardware/Receiver/Receiver.kicad_pcb` and check the box again. Measure a mated JST-PH plug:

@@ -8,6 +8,8 @@ namespace board {
 
 #if defined(BOARD_SCOTCH_RECEIVER)
 constexpr logic::BoardKind BUILT_FOR = logic::BoardKind::Receiver;
+#elif defined(BOARD_SCOTCH_TRANSMITTER)
+constexpr logic::BoardKind BUILT_FOR = logic::BoardKind::Transmitter;
 #else
 constexpr logic::BoardKind BUILT_FOR = logic::BoardKind::Heltec;
 #endif
@@ -47,6 +49,14 @@ uint16_t batteryMillivolts();
 void redLed(bool on);
 uint32_t capMillivolts();  // solenoid capacitor C19
 bool latchClosed();        // latch switch: true = latched
+#endif
+
+#if defined(BOARD_SCOTCH_TRANSMITTER)
+void redLed(bool on);
+bool usbPresent();
+// Battery flat: everything off until USB is plugged in or the power switch is
+// turned off and on. Put the radio and the screen to sleep first. Never returns.
+[[noreturn]] void sleepUntilUsb();
 #endif
 
 }  // namespace board

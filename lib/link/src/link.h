@@ -1,6 +1,7 @@
 #pragma once
 // Radio link shared by the Porterhouse and the Scotch units: SX1262 setup,
 // signed send, and receive with the RX-done time captured in the interrupt.
+#include <SPI.h>
 #include <stdint.h>
 
 #include "board.h"
@@ -41,5 +42,9 @@ bool poll(Received &out);
 // Airtimes at the current settings.
 proto::Airtimes airtimes();
 const Settings &settings();
+
+// The radio's SPI bus, started by begin(). The transmitter's screen shares it.
+SPIClass &bus();
+void sleep();  // radio off, until the next reset
 
 }  // namespace radiolink

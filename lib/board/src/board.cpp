@@ -1,7 +1,7 @@
-// Heltec V4 hardware. The custom receiver board is in board_receiver.cpp.
+// Heltec V4 hardware. The custom boards are in board_receiver.cpp and board_transmitter.cpp.
 #include "board.h"
 
-#if !defined(BOARD_SCOTCH_RECEIVER)
+#if !defined(BOARD_SCOTCH_RECEIVER) && !defined(BOARD_SCOTCH_TRANSMITTER)
 
 #include <Arduino.h>
 #include <driver/rtc_io.h>

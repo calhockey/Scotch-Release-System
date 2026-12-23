@@ -9,7 +9,7 @@ KiCad 10 project for the transmitter (the remote: ARM/FIRE + e-paper), built on 
 
 ## Still to do
 - **After ordering, on the bench:** fit the first e-paper screen (fold its ribbon once only, see the last section); unplug USB with the cell at about 3.5 V and check the board doesn't reset; measure the battery cutoff (2.96 V off, 3.26 V on planned); check the LEDs in sunlight; compare packet loss with and without a screen refresh.
-- **Firmware:** a build for this board, see [`README.md`](README.md#firmware-notes-for-the-new-board).
+- **Firmware:** the `transmitter_board` build is written but has never run on a board, see [`README.md`](README.md#firmware-notes-for-the-new-board).
 - In KiCad, "Update PCB from Schematic" must have "Delete footprints with no symbols" unticked, or the four mounting holes go.
 
 **Everything below is a log in the order it happened. Later sections replace earlier ones where they differ.**

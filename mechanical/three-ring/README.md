@@ -1,6 +1,6 @@
 # Three-ring release for the receiver
 
-> **In progress (2026-12-23).** The receiver's box and board are being redesigned around this release (Cal, 2026-12-23). Nothing here has been built or tested, and every number is an estimate. **Don't hang anything over people on it.**
+> **In progress (2026-12-23).** The receiver's box and board have been redesigned around this release (Cal, 2026-12-23). Nothing here has been built or tested, and every number is an estimate. **Don't hang anything over people on it.**
 
 A three-ring release holds a big load with a small pin, the way a parachute's cutaway system does. Each stage of the chain cuts the force passed to the next one, so a small servo only has to pull a lightly loaded pin. The line load goes through cord and rings instead of the box.
 
@@ -32,17 +32,17 @@ The solenoid latch in [`../latch`](../latch/README.md) stays as the fallback unt
 
 **The highline it has to fit:** Path webbing by Cong Gear, 20 mm wide. From Cal's photo of a tensioned line, the opening through the shackles is roughly 13 to 15 mm wide and 19 to 20 mm long. That is scaled by eye from the webbing, so measure it on the real rig. The loop has to pull back out through that opening.
 
-## Being designed now
+## The board and servo
 
-The box and board are being drawn together. Agreed so far, and still likely to change:
+The box and board were drawn together. Both are first versions, so expect changes:
 
-- **Board:** same 69 × 38.5 mm outline and mounting holes as the [solenoid board](../../hardware/Receiver/README.md). The 20 V solenoid supply, its capacitor and the coil driver go. It will be its own KiCad project, `hardware/ReceiverServo/`, beside the solenoid version.
-- **Servo supply:** 5 V, limited to about 1 A. The servo gets power only for about 0.8 s during a release, so it can't twitch at power-up, on a reset or while arming. Three separate signals must all be right before it can move.
+- **Board:** same 69 × 38.5 mm outline and mounting holes as the [solenoid board](../../hardware/Receiver/README.md). The 20 V solenoid supply, its capacitor and the coil driver go. It is its own KiCad project, [`hardware/ReceiverServo/`](../../hardware/ReceiverServo/README.md), laid out but not ordered.
+- **Servo supply:** 5 V, limited to about 0.86 A. The servo gets power only for about 0.8 s during a release, so it can't twitch at power-up, on a reset or while arming. Three separate signals must all be right before it can move.
 - **Pin sensor:** a 5 × 2 mm magnet on the pin's carrier and a Hall sensor on the board at latch (7.5, 14.2), to show whether the pin is home. By calculation the sensor sees about 8 mT with the pin home and about -0.3 mT with it raised. It replaces the latch switch.
 - **After a release** the servo's power is cut with the pin up. It is reset by pushing the knob down by hand, which should turn the unpowered servo back.
 - **Box:** drawn and ready to test print, see [The box](#the-box).
 
-The firmware on `main` still drives the solenoid. It needs changing for the servo and pin sensor once the board is settled.
+**There is no firmware for this board yet.** Never flash the solenoid board's `receiver_board` build on it: it would report "armed" but never release. See [what the firmware has to do](../../hardware/ReceiverServo/README.md#what-the-firmware-has-to-do).
 
 ## The box
 
