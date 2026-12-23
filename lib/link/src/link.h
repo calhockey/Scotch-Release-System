@@ -35,6 +35,7 @@ void setRxPath(board::RxPath path);
 
 // Signs and sends, then returns to receive. Blocks for the airtime.
 int send(const proto::Packet &p);
+bool sending();  // from another task: send() is under way
 
 // True if a packet arrived since the last call (decoded or not: check error).
 bool poll(Received &out);

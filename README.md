@@ -74,7 +74,7 @@ It has three parts:
 | Part | Status | Where |
 |---|---|---|
 | Firmware for the Heltec boards | Written, all unit tests pass. Bench test of the full arm/fire flow still to do | [Firmware](#firmware), `lib/`, `src/`, `test/` |
-| Firmware for the servo receiver board | **Not started.** `receiver_board` is for the solenoid board only: it compiles and its unit tests pass, but it has never run on a board. [Don't flash it on the servo board](#custom-receiver-board-how-it-arms) | `receiver_board` in `platformio.ini`, [what the new build must do](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do) |
+| Firmware for the servo receiver board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board**, and never tried with a real servo or pin sensor | `receiver_servo_board` in `platformio.ini`, [how it arms](#custom-receiver-board-how-it-arms) |
 | Firmware for the custom transmitter board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board**, and never tried with a real screen | `transmitter_board` in `platformio.ini`, [how it works](#custom-transmitter-board-screen-lights-and-buttons) |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
 | Receiver release | **A plain pull-out pin** worked by a servo (Cal, 2026-12-23), in place of the three rings. Modelled, not tested. The [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX) comes first | [`mechanical/pull-pin/`](mechanical/pull-pin/README.md) |
@@ -442,17 +442,41 @@ If upload can't find the board, hold PRG, tap RST, release PRG to enter the boot
 | `bringup` | Board check and link test. Same build on every board. |
 | `remote` | The transmitter |
 | `receiver` | A receiver on the curtain line (Heltec) |
+| `receiver_servo_board` | A receiver on the custom board in `hardware/ReceiverServo`: a servo pulls the pin, no screen. Compiles, not yet run on hardware |
 | `receiver_board` | A receiver on the **solenoid** board in `hardware/Receiver`, never the servo one: charges the 20 V solenoid supply on ARM, no screen. Compiles, not yet run on hardware |
 | `transmitter_board` | The transmitter on the custom board in `hardware/Scotch`: e-paper screen, red and green lights. Compiles, not yet run on hardware |
 | `native` | Unit tests on the laptop |
 
-Every build checks which board it is on before it drives or pulls any pin (flash size, then the resistors on GPIO4 and GPIO6). On the wrong one it stops and prints `STOPPED: this firmware is for the ...`. This matters because GPIO4 and GPIO6 are switches on the transmitter but drive the release on the custom receiver boards. The check doesn't yet tell the two receiver boards apart.
+Every build checks which board it is on before it drives or pulls any pin (flash size, then the resistors on GPIO4 and GPIO6). On the wrong one it stops and prints `STOPPED: this firmware is for the ...`. This matters because GPIO4 and GPIO6 are switches on the transmitter but drive the release on the custom receiver boards. GPIO17 then tells the two receiver boards apart, so neither receiver build runs on the other's board.
 
 ### Custom receiver board: how it arms
 
-**The servo board has no firmware yet.** What it has to do is in [its README](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do). In short, ARM is refused unless the pin is home, the battery is above about 3.6 V and the servo supply works. FIRE powers the servo for about 0.8 s, pulls the pin and checks that it moved. The servo arm then stays there, holding the pin out, until a person asks for a reset. It never goes back by itself, even at power-up. How a person asks for that reset isn't decided yet.
+Build `receiver_servo_board`. It has not run on a board yet. The rules are in `lib/logic/src/servo_release.h`.
 
-> **Never flash `receiver_board` on the servo board.** That build is for the [solenoid board](hardware/Receiver/README.md#solenoid-supply-and-driver). It would pass the board check and report "armed", but never release.
+1. **ARM** is refused unless the pin is home, the battery is at 3.6 V or more and the 5 V servo supply works. The servo gets no power. While armed, the pin is checked every second, so pulling the knob disarms the box.
+2. **FIRE** powers the servo for 0.8 s, straight to the release angle. With the power off again, it checks that the pin is out. If not, it tries twice more, without going back in between.
+3. **After a release** the arm stays there, holding the pin out. It never goes home by itself, not even at power-up.
+
+**On the transmitter:** `FIRED` means that the pin came out, not that the box fell. `FAILED` after a release means that the pin is still in: switch ARM off and on to try again, or pull the knob. `FIX PIN` means that the pin isn't home or its sensor isn't set up. `FAULT` means that the 5 V supply is wrong.
+
+> **A box with its derig carabiner on still arms and reports `FIRED`, but can't release.** The board can't see the carabiner. Take every one off first.
+
+**Sending the arm home** (proposed, [Cal to confirm](https://github.com/calhockey/scotch-release-system/issues/43)): pull the knob out onto its post, then **plug a USB cable in, out and in again within 5 seconds**. The red light is on while the arm moves. Plugging in once to charge does nothing, and neither does this if the box is armed or its pin is home. The board has no button fitted. `reset` on the USB console does the same.
+
+**Setting up a new box** (USB console, 115200 baud):
+
+| Type | What it does |
+|---|---|
+| `id 1` | This receiver's number |
+| `reset` | Sends the arm home. Fit the arm on the servo after this. The first time, do it before the strop is on the pin |
+| `servo 667 2333` | The home and release pulses in microseconds, if the arm needs adjusting. Swap them if it turns the wrong way. Moves nothing |
+| `pin home`, `pin out` | Stores the sensor's reading with the pin fully in, and with the knob pulled out. It won't arm until both are stored |
+| `pin`, `s` | Shows the pin, servo, supply and battery |
+| `boost` | 5 V supply on for 10 s with the servo off, to measure at TP12 |
+
+**Known limit:** by estimate, a pin stuck about 6 mm out could read the same as home, because its magnet passes over the sensor on the way. Check this on the first board by sliding the pin slowly and typing `pin`.
+
+> **Never flash `receiver_board` on this board.** That build is for the older [solenoid board](hardware/Receiver/README.md#solenoid-supply-and-driver). It now stops if it finds itself on the wrong one, but builds from before 2026-12-24 don't: they would report "armed" and never release.
 
 ### Custom transmitter board: screen, lights and buttons
 

@@ -258,7 +258,7 @@ void test_transmitter_screen_word_for_a_row() {
   r.capLive = true;  // disarmed, but still able to hurt or fire
   TEST_ASSERT_EQUAL_STRING("LIVE", rowWord(r));
   r.state = RxState::Released;  // where it dropped matters more than what is left in it
-  TEST_ASSERT_EQUAL_STRING("RELEASED", rowWord(r));
+  TEST_ASSERT_EQUAL_STRING("FIRED", rowWord(r));
   r.state = RxState::Armed;
   r.result = Result::Armed;
   TEST_ASSERT_EQUAL_STRING("ARMED", rowWord(r));
@@ -270,19 +270,19 @@ void test_transmitter_screen_word_for_a_row() {
 
 void test_board_identified_from_flash_and_pull_resistors() {
   // JEDEC capacity code: 0x18 = 16 MB (Heltec), 0x17 = 8 MB (custom boards).
-  TEST_ASSERT_EQUAL((int)BoardKind::Heltec, (int)identifyBoard(0x18, false, false));
-  TEST_ASSERT_EQUAL((int)BoardKind::Heltec, (int)identifyBoard(0x18, true, true));
+  TEST_ASSERT_EQUAL((int)BoardKind::Heltec, (int)identifyBoard(0x18, false, false, true));
+  TEST_ASSERT_EQUAL((int)BoardKind::Heltec, (int)identifyBoard(0x18, true, true, true));
   // Transmitter: 10k pull-ups on GPIO4 and GPIO6, either may be closed to GND.
-  TEST_ASSERT_EQUAL((int)BoardKind::Transmitter, (int)identifyBoard(0x17, true, true));
-  TEST_ASSERT_EQUAL((int)BoardKind::Transmitter, (int)identifyBoard(0x17, false, true));
-  TEST_ASSERT_EQUAL((int)BoardKind::Transmitter, (int)identifyBoard(0x17, true, false));
+  TEST_ASSERT_EQUAL((int)BoardKind::Transmitter, (int)identifyBoard(0x17, true, true, true));
+  TEST_ASSERT_EQUAL((int)BoardKind::Transmitter, (int)identifyBoard(0x17, false, true, true));
+  TEST_ASSERT_EQUAL((int)BoardKind::Transmitter, (int)identifyBoard(0x17, true, false, true));
   // Receiver: 100k pull-downs on both.
-  TEST_ASSERT_EQUAL((int)BoardKind::Receiver, (int)identifyBoard(0x17, false, false));
+  TEST_ASSERT_EQUAL((int)BoardKind::Receiver, (int)identifyBoard(0x17, false, false, true));
 }
 
 void test_unknown_flash_size_is_no_known_board() {
-  TEST_ASSERT_EQUAL((int)BoardKind::Unknown, (int)identifyBoard(0x16, true, true));
-  TEST_ASSERT_EQUAL((int)BoardKind::Unknown, (int)identifyBoard(0x00, false, false));
+  TEST_ASSERT_EQUAL((int)BoardKind::Unknown, (int)identifyBoard(0x16, true, true, true));
+  TEST_ASSERT_EQUAL((int)BoardKind::Unknown, (int)identifyBoard(0x00, false, false, true));
 }
 
 int main() {

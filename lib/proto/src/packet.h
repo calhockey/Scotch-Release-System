@@ -75,8 +75,9 @@ struct StatusPayload {   // 8 bytes
   uint8_t armSecondsLeft;
 };
 constexpr uint8_t STATUS_FLAG_LOW_BATTERY = 0x01;
-constexpr uint8_t STATUS_FLAG_SUPPLY_FAULT = 0x02;  // the last arm failed: solenoid supply did not charge, or went too high
+constexpr uint8_t STATUS_FLAG_SUPPLY_FAULT = 0x02;  // the last arm failed: the solenoid's or servo's supply is wrong
 constexpr uint8_t STATUS_FLAG_CAP_LIVE = 0x04;      // solenoid capacitor still charged: not safe to handle
+constexpr uint8_t STATUS_FLAG_PIN_NOT_HOME = 0x08;  // won't arm: the pull-out pin isn't fully home, or its sensor isn't set up
 
 struct FirePayload {     // 6 bytes
   uint32_t fireId;       // same in every copy of one fire command

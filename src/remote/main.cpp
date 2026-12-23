@@ -36,7 +36,7 @@
 
 namespace {
 
-constexpr uint8_t FW_VERSION = 5;
+constexpr uint8_t FW_VERSION = 6;
 // The Scotch units in this kit. Adding a receiver means adding its ID here.
 // Number them 1, 2, 3 ... with no gaps, in order along the line: one that can't hear
 // us is reached through the nearest number first, and every round waits for the highest ID's slot.
@@ -101,7 +101,7 @@ void printRows() {
     const logic::ReceiverRow &r = remote->rows()[i];
     Serial.printf("  S%u: %s %s%s%s, %u mV%s, up %d dBm/%.1f dB, down %d dBm/%.1f dB\n", r.id,
                   proto::stateName(r.state), logic::resultName(r.result),
-                  r.supplyFault ? " SOLENOID SUPPLY FAULT" : "", r.capLive ? " CAPACITOR LIVE" : "", r.batteryMv,
+                  r.supplyFault ? " SUPPLY FAULT" : r.pinNotHome ? " PIN NOT HOME" : "", r.capLive ? " CAPACITOR LIVE" : "", r.batteryMv,
                   r.lowBattery ? " LOW" : "", r.rssiUp, r.snrUp, r.rssiDown, r.snrDown);
     if (r.via) Serial.printf("      reached through S%u\n", r.via);
   }

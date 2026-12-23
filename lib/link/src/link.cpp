@@ -14,7 +14,7 @@ uint16_t g_kit;
 proto::Key g_key;
 volatile bool g_rxFlag = false;
 volatile uint32_t g_rxEndMs = 0;
-bool g_transmitting = false;
+volatile bool g_transmitting = false;
 
 void IRAM_ATTR onDio1() {
   if (g_transmitting) return;
@@ -29,6 +29,7 @@ void startRx() {
 }
 }  // namespace
 
+bool sending() { return g_transmitting; }
 const Settings &settings() { return g_settings; }
 SPIClass &bus() { return g_spi; }
 void sleep() {

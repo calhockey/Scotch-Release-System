@@ -8,6 +8,8 @@ namespace board {
 
 #if defined(BOARD_SCOTCH_RECEIVER)
 constexpr logic::BoardKind BUILT_FOR = logic::BoardKind::Receiver;
+#elif defined(BOARD_SCOTCH_RECEIVER_SERVO)
+constexpr logic::BoardKind BUILT_FOR = logic::BoardKind::ReceiverServo;
 #elif defined(BOARD_SCOTCH_TRANSMITTER)
 constexpr logic::BoardKind BUILT_FOR = logic::BoardKind::Transmitter;
 #else
@@ -15,8 +17,9 @@ constexpr logic::BoardKind BUILT_FOR = logic::BoardKind::Heltec;
 #endif
 
 // Call before anything touches a pin. Reads GPIO4 and GPIO6 as plain inputs and
-// the flash size, and never returns on a board this build is not for: on the
-// receiver board those two pins switch the solenoid supply and the coil.
+// the flash size, and GPIO17 with a pull-up if it looks like a receiver board. Never
+// returns on a board this build is not for: on the receiver boards GPIO4 and GPIO6
+// work the release.
 void requireRightBoard();
 
 enum class FemType { Unknown, KCT8103L, GC1109, E22 };
@@ -49,6 +52,17 @@ uint16_t batteryMillivolts();
 void redLed(bool on);
 uint32_t capMillivolts();  // solenoid capacitor C19
 bool latchClosed();        // latch switch: true = latched
+#endif
+
+#if defined(BOARD_SCOTCH_RECEIVER_SERVO)
+void redLed(bool on);
+bool usbPresent();
+uint32_t servoSupplyMillivolts();  // the 5 V boost
+void hallPower(bool on);           // pin sensor
+uint32_t hallMillivolts();         // 1 ms or more after hallPower(true)
+// PWR_HOLD: true keeps the 3.3 V supply on while a servo pulls the battery down.
+// Otherwise an input, so that the battery cutoff works.
+void holdPower(bool on);
 #endif
 
 #if defined(BOARD_SCOTCH_TRANSMITTER)

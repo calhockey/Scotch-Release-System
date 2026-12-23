@@ -32,8 +32,11 @@ const char *resultName(Result r) {
 
 const char *rowWord(const ReceiverRow &r) {
   if (r.supplyFault) return "FAULT";
+  if (r.pinNotHome && r.state == proto::RxState::Holding) return "FIX PIN";
   if (r.result != Result::None) return resultName(r.result);
   if (r.capLive && r.state == proto::RxState::Holding) return "LIVE";
+  // The receiver knows that its release worked, not that it fell.
+  if (r.state == proto::RxState::Released) return resultName(Result::Fired);
   return proto::stateName(r.state);
 }
 
@@ -329,6 +332,7 @@ void RemoteLogic::onPacket(const Packet &p, int16_t rssi, float snr, uint32_t no
     r->batteryMv = s.batteryMv;
     r->lowBattery = s.flags & proto::STATUS_FLAG_LOW_BATTERY;
     r->supplyFault = s.flags & proto::STATUS_FLAG_SUPPLY_FAULT;
+    r->pinNotHome = s.flags & proto::STATUS_FLAG_PIN_NOT_HOME;
     r->capLive = s.flags & proto::STATUS_FLAG_CAP_LIVE;
     r->rssiUp = s.rssi;
     r->snrUp = s.snrQuarterDb / 4.0f;
@@ -385,7 +389,7 @@ bool RemoteLogic::retryNext(Type t, uint32_t nowMs, Packet &out) {
 }
 
 static int attentionRank(const ReceiverRow &r) {
-  if (r.supplyFault) return 0;
+  if (r.supplyFault || (r.pinNotHome && r.state == RxState::Holding)) return 0;
   if (r.result == Result::Failed) return 1;
   if (r.result == Result::Pending) return 2;
   if (r.capLive && r.state == RxState::Holding) return 3;
