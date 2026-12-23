@@ -6,7 +6,7 @@ This folder models one **receiver** (nickname Scotch): the latch that holds and 
 
 **The box is 65 wide × 74 tall × 55 mm deep**, plus the dogbone tab, the jaw and the antenna's dome. It hangs symmetrically: the tab is straight above the shackles.
 
-How the design got here, including the dropped tape-loop version, is in [`HISTORY.md`](solenoid-latch-history.md).
+How the design got here, including the dropped tape-loop version, is in [its history](solenoid-latch-history.md).
 
 ## What happens next
 
@@ -74,7 +74,7 @@ From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7
 | `params.py` | Every dimension, in one place |
 | `step_export.py` | Editable STEP of the whole receiver: `out/step/scotch_receiver_assembly.step` (nested assembly, every part a named solid) and `out/step/parts/*.step` (each made part on its own, in assembly coordinates). See "Editing in CAD" below |
 | `latch_model.py` | CadQuery model. `python3 latch_model.py` writes `out/` (STEP assembly and print-ready STLs of every printed part: catch plates and sleeves, pawl, housing) and the renders |
-| `HISTORY.md` | Earlier versions, and why each was replaced |
+| [`solenoid-latch-history.md`](solenoid-latch-history.md) | Earlier versions, and why each was replaced |
 | `BOM.md` | Parts list for one unit: printed parts with print settings, hardware, electronics |
 | `anim.py` | Looping animation of attach, release, reattach (`renders/latch_cycle.gif` and `.mp4`) |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
@@ -92,7 +92,7 @@ This is a concept model to check proportions and kinematics, not a manufacturing
 
 ![sear stage](../../mechanical/latch/renders/sear_stage.png)
 
-Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather than fit a bigger one. That is the Adafruit 412; on 2026-12-22 its real size first put it in a pod below the box, and then the latch was stood on its end so the box hangs symmetrically (see [`HISTORY.md`](solenoid-latch-history.md)). The sear's trip arm moved up beside the roller then; the numbers below are for that layout.
+Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather than fit a bigger one. That is the Adafruit 412; on 2026-12-22 its real size first put it in a pod below the box, and then the latch was stood on its end so the box hangs symmetrically (see [its history](solenoid-latch-history.md)). The sear's trip arm moved up beside the roller then; the numbers below are for that layout.
 
 **Why the earlier "0.46 N" was wrong.** A sear only cuts the solenoid's work if the line load opens the pawl by itself once the sear lets go. In v3 the pawl leaned 3° the other way: the load pressed it *into* the notch. A sear on that pawl would still have had to lift it against the load, so the solenoid would have needed several newtons anyway. The old figure multiplied two lock-friction terms and missed this.
 
@@ -117,7 +117,7 @@ Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather tha
 | Highest line load it can release on the dump | **about 700 N**, 530 N with the coil at 60 °C, or **about 410 to 420 N in the worst case** |
 | Solenoid stroke | 1.7 mm rest gap: 0.3 mm free, the sear trips at 1.24 mm, stop at 1.7 mm |
 | Manual lever pull at the tab | about 4 N at its hardest point, including the magnet. The sear trips after 3.4° of the lever's 8° |
-| Box | the latch stands on its end since 2026-12-22 (see [`HISTORY.md`](solenoid-latch-history.md)) |
+| Box | the latch stands on its end since 2026-12-22 (see [its history](solenoid-latch-history.md)) |
 
 **Trade-offs, and what to watch on the bench:**
 

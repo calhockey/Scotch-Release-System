@@ -13,7 +13,7 @@ two separate projects), with these changes:
 - **Latch input:** the old ARM input (R16, D5, R17, C13) now reads the latch switch. Net `LATCH_IN`
   at the connector, `LATCH_SW` at IO5. R16 is 3.3k, so 1 mA flows while latched: at 1M, damp leakage under
   about 330k read as "latched". It needs a gold-contact switch (Omron D2F-01L, see
-  [`mechanical/latch/BOM.md`](solenoid-latch-parts.md)). BAV99 clamp + 1k + 10 nF as before (Hayes Ch5 Fig 5.6 p33).
+  [parts list](solenoid-latch-parts.md)). BAV99 clamp + 1k + 10 nF as before (Hayes Ch5 Fig 5.6 p33).
 - **Solenoid supply and driver** (new, right-hand side of the sheet), see below.
 - **J3 SOL_LATCH**, JST-PH 4-pin to the solenoid and latch switch through the bulkhead:
   **1 SOL- (`SOL_N`), 2 SOL+ (`V_CAP`), 3 GND, 4 latch switch** (closed to GND = latched). 4 pins, so it
