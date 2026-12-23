@@ -1,0 +1,11 @@
+partdown 2
+part "Hanging bar" {
+  material "304 stainless"
+  color "#aeb4ba"
+  bought
+  designation "5 x 24 mm stainless dowel pin"
+  // Pushed in through the right wall. The short cord leg's eye goes round it
+  sketch rod_plan on yz(7.2) { rod = circle(d: 5, center: [-12, 50]) }
+  rod = extrude(rod_plan, 24)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

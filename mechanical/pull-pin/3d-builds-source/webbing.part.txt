@@ -1,0 +1,13 @@
+partdown 2
+part "Highline webbing" {
+  material "Polyester webbing" (density: 0.0009 g/mm3)
+  color "#e9ebee"
+  bought
+  designation "Path webbing by Cong Gear, 20 mm wide"
+  // rough: one layer of webbing with a sewn loop, taped at the neck
+  sketch side_view on yz {
+    loop = stroke([122, 1.2], line([60.3, 1.2]), line([38.3, 6.1]), line([17.3, 6.1]), arc([17.3, -6.1], through: [11, 0]), line([38.3, -6.1]), line([60.3, -1.2]), line([122, -1.2]), width: 2.4)
+  }
+  strap = extrude(side_view, 19.4, both: true)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

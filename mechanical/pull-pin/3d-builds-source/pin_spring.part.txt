@@ -1,0 +1,11 @@
+partdown 2
+part "Pin return spring" {
+  material "304 stainless"
+  color "#9aa0a6"
+  bought
+  designation "Compression spring, 0.5 mm wire, 7 mm outside, 25 mm free"
+  param length: length = 15.5 in 4..25 "Length now"
+  // Keeps the pin in through the strop's eye
+  coil = tube(along: helix(d: 6.4, pitch: length / 8, turns: 8, about: place(origin: [-21.7, -12, 33], z: [1, 0, 0], x: [0, 1, 0])), d: 0.5)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

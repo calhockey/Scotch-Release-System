@@ -1,6 +1,6 @@
 # Three-ring release for the receiver
 
-> **In progress (2026-12-23).** The receiver's box and board have been redesigned around this release (Cal, 2026-12-23). Nothing here has been built or tested, and every number is an estimate. **Don't hang anything over people on it.**
+> **Superseded (2026-12-23): don't make these parts.** Cal chose a [plain pull-out pin](../pull-pin/README.md) instead. The highline holds itself up at the release and the curtain line drops with little tension, so the rings aren't needed. The text below is the old design as it stood, including its picture of the highline falling. Nothing here was built or tested, and links to the 3D model and hand test now open the pin version.
 
 A three-ring release holds a big load with a small pin, the way a parachute's cutaway system does. Each stage of the chain cuts the force passed to the next one, so a small servo only has to pull a lightly loaded pin. The line load goes through cord and rings instead of the box.
 

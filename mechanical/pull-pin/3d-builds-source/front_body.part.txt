@@ -1,0 +1,86 @@
+partdown 2
+part "Front body" {
+  material "PETG"
+  color "#e4e1d8"
+  made by print(walls: 5, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 65 in 60..80 "Box width"
+  param height: length = 74 in 74..90 "Box height"
+  param cord_slot: length = 4.6 in 4.2..5 "Cord groove width"
+
+  // The servo and pin in front at the top, the electronics behind
+  sketch outline_plan on xz(-1) { outline = rect(width, height, center: [0, height / 2], corner: 4) }
+  block = extrude(outline_plan, 28.5)
+
+  // Below the pin the box is only a thin back wall, so the strop hangs clear in front of it
+  sketch step_plan on xz(27.5) { step = rect(width + 10, 34, center: [0, 7]) }
+  step = cut(step_plan, depth: 19.5)
+
+  // Seat for the servo cover
+  sketch cover_seat_plan on xz(27.5) { outline = rect(width + 10, 60, center: [0, 54]) }
+  cover_seat = cut(cover_seat_plan, depth: 3)
+
+  // Bay for the servo and the pin
+  sketch servo_bay_plan on xz(24.5) { outline = rect(width - 6, 44.3, center: [0, 49.15], corner: 2) }
+  servo_bay = cut(servo_bay_plan, depth: 21.5)
+
+  // Posts for the cover screws in front and the back shell screws behind
+  sketch post_plan on xz(2) { posts = circle(d: 8, center: [26, 30]) + circle(d: 8, center: [-26, 30]) + circle(d: 8.6, center: [26.8, 68.4]) + circle(d: 8.6, center: [-26.8, 68.4]) }
+  posts = extrude(post_plan, 22.5)
+
+  // Pin guides: one on each side of the strop's eye, and one at the knob end
+  sketch guide_plan on xz(2) { guides = rect(24.9, 14, center: [17.05, 32]) + rect(8.5, 10.6, center: [-26.25, 31.3]) }
+  guides = extrude(guide_plan, 17.5)
+
+  // Two solid cheeks that carry the load from the pin up to the steel hanging bar
+  sketch cheek_plan on xz(2) { cheeks = rect(7.7, 33, center: [10.05, 42.5]) + rect(12, 33, center: [24.9, 42.5]) }
+  cheeks = extrude(cheek_plan, 21.5)
+
+  // Grooves for the cord leg that runs down the box and the short one that ends at the bar
+  sketch groove_plan on xz(8) {
+    long_leg = stroke([[-13.2, -20], [-14, -5], [-2.2, 78]], width: cord_slot)
+    short_leg = stroke([[2.2, 78], [9.5, 68.2]], width: cord_slot)
+    legs = long_leg + short_leg
+  }
+  grooves = cut(groove_plan, depth: 4.8)
+
+  // Slot between the cheeks for the strop's eye below and the bar's eye above, open below and in front
+  sketch eye_plan on xz(30) { eye_slot = rect(5.2, 41, center: [16.4, 39.5]) }
+  eye_slot = cut(eye_plan, depth: 25.2)
+
+  // Room for the pin carrier's wing and its magnet to slide sideways
+  sketch slide_plan on xz(16) { slide = rect(19.7, 11.4, center: [-20.85, 42.4]) }
+  slide = cut(slide_plan, depth: 15.7)
+
+  // The pin goes in through the left wall
+  pin_bore = hole(block.left, at: [-32.5, -12, 33], d: 5.3, depth: 58)
+
+  // The hanging bar goes in through the right wall
+  bar_bore = hole(block.right, at: [32.5, -12, 50], d: 5.1, depth: 27.5)
+
+  // Post that holds the knob out while the strop's eye is put back
+  sketch rest_plan on yz(-32) { rest = circle(d: 4, center: [-12, 44]) }
+  rest = extrude(rest_plan, 10.8, down: true)
+  rest_tip = chamfer(edges(rest.end), 0.6)
+
+  // Brass inserts for the cover and the back shell
+  sketch cover_insert_plan on xz(24.5) { inserts = circle(d: 4, center: [26, 30]) + circle(d: 4, center: [-26, 30]) + circle(d: 4, center: [26.8, 68.4]) + circle(d: 4, center: [-26.8, 68.4]) }
+  cover_inserts = cut(cover_insert_plan, depth: 8)
+  sketch back_insert_plan on xz(6) { inserts = circle(d: 4, center: [27.6, 4.6]) + circle(d: 4, center: [-27.6, 4.6]) + circle(d: 4, center: [27.6, 69.3]) + circle(d: 4, center: [-27.6, 69.3]) }
+  back_inserts = cut(back_insert_plan, depth: 8)
+
+  // Board: two M2 inserts, and a plain hole for a nylon screw beside the radio antenna
+  sketch board_insert_plan on xz(2.2) { inserts = circle(d: 3.2, center: [6.3, 29.7]) + circle(d: 3.2, center: [-10.45, 18.15]) }
+  board_inserts = cut(board_insert_plan, depth: 4)
+  sketch board_nylon_plan on xz(2.9) { nylon = circle(d: 1.7, center: [-1.5, 68.5]) }
+  board_nylon = cut(board_nylon_plan, depth: 4.5)
+
+  // Way through for the servo lead
+  sketch lead_plan on xz(3) { lead = slot(from: [20, 62.6], to: [25.5, 62.6], width: 4.4) }
+  lead_hole = cut(lead_plan, depth: 4)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The pin slides out to the left
+  frame slide_axis = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(block.back, at: [0, 37])
+}

@@ -1,0 +1,23 @@
+partdown 2
+part "Servo cover" {
+  material "PETG"
+  color "#3d7ea6"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 65 in 60..80 "Box width"
+
+  // Cover plate over the servo bay, with a window to see the pin go through the strop's eye
+  sketch plate_plan on xz(24.5) { plate = rect(width, 50, center: [0, 49], corner: [0, 0, 4, 4]) - rect(10.5, 9, center: [18, 33], corner: 2) }
+  plate = extrude(plate_plan, 3)
+  soft_edge = chamfer(edges(plate.end), 1)
+
+  // Two posts that the servo's ears screw to, so cover and servo come off together
+  sketch post_plan on xz(8.6) { posts = rect(4.4, 5, center: [3.4, 49.8]) + rect(4.4, 5, center: [-24.5, 49.8]) }
+  posts = extrude(post_plan, 17)
+
+  ear_low = hole(posts.top.near([3.5, -15, 52.3]), at: [3.5, -15, 52.3], d: 1.6, depth: 4.2)
+  ear_high = hole(posts.top.near([-24.5, -15, 52.3]), at: [-24.5, -15, 52.3], d: 1.6, depth: 4.2)
+  screw_holes = hole(plate.front, at: [[26, 30], [-26, 30], [26.8, 68.4], [-26.8, 68.4]], d: 3.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 54])
+}

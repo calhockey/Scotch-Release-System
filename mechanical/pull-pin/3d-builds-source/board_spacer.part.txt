@@ -1,0 +1,10 @@
+partdown 2
+part "Board spacer" {
+  material "Nylon"
+  color "#f4f4f0"
+  bought
+  designation "Nylon spacer, M2, 2.5 mm long, 4 mm outside"
+  sketch plan on xy { spacer = circle(d: 4) - circle(d: 2.2) }
+  spacer = extrude(plan, 2.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
