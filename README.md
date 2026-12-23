@@ -12,8 +12,8 @@ SCOTCH drops a long highline off its curtain line by radio, so nobody has to rol
 
 It has three parts:
 
-1. **The rigging.** A 4 mm HMPE curtain line runs above the highline. Every 50 to 100 m a roller biner rides on it, and a spliced dogbone (about 400 mm) hangs from the biner down to a receiver box.
-2. **The receivers** (the "magic box"). Each one hangs from its dogbone by the attachment point on top and holds the highline in a hook jaw underneath, round the fibre joint (soft shackles) that already links two highline sections. Inside: the electronics, a LiPo cell, a solenoid-tripped latch and the antenna. The proof of concept has two, the real system 5 or more.
+1. **The rigging.** A 4 mm HMPE curtain line runs above the highline. Every 50 m, with a few 100 m gaps in the middle of bigger lines, a roller biner rides on it, and a spliced dogbone (about 400 mm) hangs from the biner down to a receiver box.
+2. **The receivers** (the "magic box"). Each one hangs from its dogbone by the attachment point on top and holds the highline in a hook jaw underneath, round the fibre joint (soft shackles) that already links two highline sections. Inside: the electronics, a LiPo cell, a solenoid-tripped latch and the antenna. The proof of concept has two; a real line needs one every 50 m (see [How many receivers](#how-many-receivers)).
 3. **The transmitter.** The operator holds a remote with an ARM switch and a FIRE button. It talks to every receiver over LoRa.
 
 **Range.** The first lines are 200 m to 1 km, but lines of 1 km and more are expected (the highline world record is 4 km). The target for the radio link is therefore about **5 km**, the farthest a receiver could be from the transmitter. With the antennas chosen, the estimate is 3 to 4.5 km at today's radio setting and about 5 km at slower ones. Nothing has been measured yet, see [Radio link budget](#radio-link-budget).
@@ -67,7 +67,7 @@ Development runs in two hardware stages:
 
 ### The big picture
 
-One handheld **transmitter** talks over LoRa to the **receivers**. Each receiver hangs from the 4 mm curtain line on a dogbone and roller biner, and holds one attachment point of the highline. On command it fires its release so the webbing drops free; the receiver stays on the curtain line and nothing is left on the highline. The proof of concept is 1 transmitter and 2 receivers; the real system has 5 or more.
+One handheld **transmitter** talks over LoRa to the **receivers**. Each receiver hangs from the 4 mm curtain line on a dogbone and roller biner, and holds one attachment point of the highline. On command it fires its release so the webbing drops free; the receiver stays on the curtain line and nothing is left on the highline. The proof of concept is 1 transmitter and 2 receivers; a 1 km line needs up to 19.
 
 ```mermaid
 flowchart LR
@@ -77,12 +77,29 @@ flowchart LR
     TX <-. " " .-> RN
     subgraph ROD["Curtain line (4 mm HMPE)"]
         direction LR
-        R1["Receiver 1"] --- R2["Receiver 2"] --- RN["Receiver N<br/>(5 to 50 later)"]
+        R1["Receiver 1"] --- R2["Receiver 2"] --- RN["Receiver N<br/>(up to 19 on 1 km)"]
     end
     R1 -- "holds / releases" --> HL[["Highline webbing"]]
     R2 -- "holds / releases" --> HL
     RN -- "holds / releases" --> HL
 ```
+
+### How many receivers
+
+Receivers sit every 50 m, with a few 100 m gaps in the middle of bigger lines (Cal, 2026-12-23). Each 100 m gap saves one receiver.
+
+| Line | Receivers, all gaps 50 m |
+|---|---|
+| 200 m | 3 |
+| 500 m | 9 |
+| 1 km | 19 |
+| 4 km | 79 |
+
+**The transmitter firmware can't run a full 1 km line yet:**
+
+- It holds at most 16 receivers (`MAX_RECEIVERS` in `lib/logic/src/remote_logic.h`). Don't list more than 16 in `RECEIVER_IDS`: nothing checks the length, and the extra IDs are written past the end of the list.
+- Arming takes too long. The custom receiver boards usually need a second ARM each while their capacitors charge, and the transmitter asks them one at a time. With no lost packets that is about 17 s for 16 receivers and 20 s for 19, out of the 26.5 s in which FIRE can still be pressed. From 26 receivers there is no time left at all. (Calculated from the firmware's timing at SF9, not measured.)
+- The transmitter's Heltec screen lists only the first 5 receivers.
 
 ### Releasing: arm, then fire
 
@@ -355,7 +372,7 @@ Bench output defaults to about 0 dBm at the antenna. `w <dBm>` changes it; the c
 
 1. Generate the kit key once: `python3 tools/gen_secrets.py`. It writes `include/secrets.h` (gitignored). Every board in the kit must be flashed from the same file.
 2. Flash `receiver` to each receiver, open the monitor and type `id 1`, `id 2`, ... (one ID per unit, stored in flash).
-3. List the IDs in `RECEIVER_IDS` in `src/remote/main.cpp` and flash `remote` to the transmitter.
+3. List the IDs (16 at most) in `RECEIVER_IDS` in `src/remote/main.cpp` and flash `remote` to the transmitter.
 4. Wiring: transmitter ARM toggle between GPIO4 and GND, FIRE push button between GPIO6 and GND. Receiver release output GPIO6 drives the MOSFET gate, with a pull-down resistor (10 kOhm to GND) so it stays off during reset. For the bench the MOSFET drives an LED and resistor. On the custom receiver board all of this is on the board: flash `receiver_board` instead of `receiver`.
 
 Console commands: transmitter `arm`, `disarm`, `fire`, `ping`, `t` (target), `w <dBm>`, `s`; receiver `id <n>`, `s`.
@@ -390,6 +407,7 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 - Write the firmware build for the custom transmitter board.
 
 **Firmware and radio**
+- Raise the 16-receiver limit and shorten arming so a full 1 km line works (see [How many receivers](#how-many-receivers)).
 - Bench test the arm/fire flow on three Heltec boards, including the synchronised release (needs a scope or logic analyser on two receiver outputs, which Cal doesn't have).
 - Compare signal strength with the stub inside the printed receiver box and in free air.
 - Range test mode on the transmitter, then a field test at 1 km and beyond.
