@@ -15,7 +15,7 @@
 // when the phase changes, and when the phone writes CMD_SNAPSHOT.
 //
 // Summary record, 16 bytes, little-endian:
-//   0  REC_SUMMARY        6-7  remote battery mV     12  arm seconds left
+//   0  REC_SUMMARY        6-7  remote battery mV     12  reserved, 0
 //   1  PHONE_PROTO        8-11 remote uptime s       13  flags (SUMMARY_*)
 //   2  remote fw version                             14  poll period s
 //   3  phase (logic::Phase)                          15  reserved, 0
@@ -59,6 +59,7 @@ constexpr uint8_t SUMMARY_ARM_SWITCH_ON = 0x04;
 constexpr uint8_t NODE_HEARD = 0x01;
 constexpr uint8_t NODE_LOW_BATTERY = 0x02;
 constexpr uint8_t NODE_TARGETED = 0x04;
+constexpr uint8_t NODE_PASSED_ON = 0x08;  // reached through another receiver
 
 constexpr uint16_t AGE_NEVER = 0xFFFF;
 

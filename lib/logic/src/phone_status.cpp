@@ -36,10 +36,6 @@ size_t encodeSummary(const logic::RemoteLogic &remote, const RemoteInfo &info, u
   out[5] = (uint8_t)remote.rowCount();
   put16(out + 6, info.batteryMv);
   put32(out + 8, nowMs / 1000);
-  if (remote.phase() == logic::Phase::Armed) {
-    int32_t left = (int32_t)(remote.armExpiresMs() - nowMs) / 1000;
-    out[12] = left <= 0 ? 0 : (left > 255 ? 255 : (uint8_t)left);
-  }
   uint8_t flags = 0;
   if (remote.fireAllowed(nowMs)) flags |= SUMMARY_FIRE_ALLOWED;
   if (info.lowBattery) flags |= SUMMARY_LOW_BATTERY;
@@ -60,6 +56,7 @@ size_t encodeNode(const logic::RemoteLogic &remote, int index, uint32_t nowMs, u
   if (r.heard) flags |= NODE_HEARD;
   if (r.lowBattery) flags |= NODE_LOW_BATTERY;
   if (r.targeted) flags |= NODE_TARGETED;
+  if (r.via) flags |= NODE_PASSED_ON;
   out[3] = flags;
   out[4] = (uint8_t)r.state;
   out[5] = (uint8_t)r.result;

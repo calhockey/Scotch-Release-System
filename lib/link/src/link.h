@@ -38,8 +38,8 @@ int send(const proto::Packet &p);
 // True if a packet arrived since the last call (decoded or not: check error).
 bool poll(Received &out);
 
-// Airtime in ms of a packet with this many payload bytes at the current settings.
-uint32_t airtimeMs(size_t payloadLen = proto::MAX_PAYLOAD);
+// Airtimes at the current settings.
+proto::Airtimes airtimes();
 const Settings &settings();
 
 }  // namespace radiolink
