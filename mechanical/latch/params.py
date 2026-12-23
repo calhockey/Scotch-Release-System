@@ -73,8 +73,8 @@ CSPRING_LEG_COVER = (0.0, 4.6)      # bay at the wound end of the cover slot, r 
 CSPRING_WIND = 57.0                 # deg wound on the cover slot: about 9 N.mm latched, 3 N.mm open
 
 # pawl spring: on the pawl pin above the pawl, pushes the pawl into the notch.
-# One leg presses down on the top edge of the pawl tail (no hole: the pawl
-# is laser-cut steel), the other rests on a post on the
+# One leg presses down on the top edge of the pawl tail (no hole in the
+# steel pawl), the other rests on a post on the
 # bulkhead (wind it past the post with a pick before the cover goes on).
 PSPRING_R, PSPRING_WIRE, PSPRING_TURNS = 3.0, 0.6, 3
 PSPRING_LEG = 7.5                   # fixed leg length, straight up (+Y) from the pin
@@ -102,7 +102,7 @@ PAWL_RELEASE_ROT = None # set below from NOTCH_DEPTH: tip lifts 0.4 mm clear of 
 # slot in the cover. Pull DOWN on the finger tab = pawl turns CCW = release.
 MAN_L = 26.0            # pawl pivot to finger tab centre (handle points -X)
 MAN_W = 6.0             # lever width
-MAN_T = 2.0             # 2 mm 420 stainless (magnetic, for the detent magnet), laser cut with the hook
+MAN_T = 2.0             # 2 mm 420 stainless (magnetic, for the detent magnet)
 MAN_DRIVE_R = 9.0       # pawl pivot to the dowel that couples the twin pawls, along the tail (+X)
 MAN_TRAVEL = 8.0        # deg the pocket allows. Since the sear stage (2026-12-21) the lever only trips the sear (about 6 deg)
 MAN_MAG_D, MAN_MAG_T = 5.0, 1.0  # N52 disc magnet, push fit in the pocket floor (0.8 mm skin left)
@@ -186,7 +186,7 @@ PLATE_Y = (2 * JAW_LINE_Y - 24.5, 24.0)   # the box's inner faces at y -36.1 and
 # with a fixed keeper, closes round the shackle bundle. The line load sits right
 # of the pivot, so it turns the hook clockwise (open) as soon as the catch lets go.
 HOOK_PIVOT = (-21.0, 0.0)
-HOOK_T = 5.0            # stainless plate, laser cut
+HOOK_T = 5.0            # stainless plate (how it is made is not decided)
 HOOK_W = 8.0            # arm width
 JAW_C = (-15.0, -29.0)  # centre of the jaw's inside, latched
 JAW_RI = 7.0            # inside radius: room for a ~12 mm shackle bundle

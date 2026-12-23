@@ -6,6 +6,8 @@ Notes on earlier versions, kept for the reasoning. **The current design and its 
 
 ## Version notes, newest first
 
+**Not waterproof (2026-12-23).** Cal: "not sure when waterproofing came in to this, not relevant, drop the gasket". Removed the back lid's gasket groove and cord, the USB-C dust-plug recess and plug, and the silicone that sealed the wire pass-through and the antenna cap. The cap is now held by a dab of silicone or glue. The bulkhead, the blind pin holes and the solenoid's pad stay because they do other jobs.
+
 **Antenna inside (2026-12-22).** Cal called the 198 mm whip huge and chose the 54 mm stub, kept inside as far as it goes: "I don't want anything to have the chance of being snagged". The receiver now uses a **Taoglas TI.08.C.0111** (54.5 × 7 mm, 868/915 MHz, SMA male; [datasheet](../../hardware/Scotch/reference/TI.08.C.0111_Taoglas_antenna_datasheet.pdf)). The transmitter kept its whip until 2026-12-23, when it moved to the same stub.
 
 - **Where:** standing upright in the free strip beside the board and battery (the right side as it hangs), 10 to 11 mm from the board, the battery and the solenoid's frame. It stays vertical, like the transmitter's whip, so the polarisation matches.

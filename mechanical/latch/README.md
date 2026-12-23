@@ -24,7 +24,7 @@ The review of what to print and what to buy, with print-time savings, is in the 
 
 ## Known faults
 
-From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) and the hook stress check after it. **None of these is fixed in the model, STLs or STEP files yet.** The box doesn't need to be waterproof (Cal, 2026-12-23), so the gasket and screw-sealing findings are left out. The gasket is still in the model, build steps and parts list until they are updated.
+From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) and the hook stress check after it. **None of these is fixed in the model, STLs or STEP files yet.** The box doesn't need to be waterproof (Cal, 2026-12-23), so the gasket and screw-sealing findings are left out; the gasket, the USB plug recess and the seals are gone from the model.
 
 | Fault | Suggested fix |
 |---|---|
@@ -75,7 +75,7 @@ From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7
 | `BOM.md` | Parts list for one unit: printed parts with print settings, hardware, electronics |
 | `anim.py` | Looping animation of attach, release, reattach (`renders/latch_cycle.gif` and `.mp4`) |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
-| `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, gasket groove, hook slot, dogbone tab and the antenna's shelf, chimney and cap. `python3 housing.py` exports their STLs |
+| `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, hook slot, dogbone tab and the antenna's shelf, chimney and cap. `python3 housing.py` exports their STLs |
 | `electronics.py` | Envelopes of the board, battery, boost, capacitor, SMA bulkhead and the 54 mm antenna. `python3 electronics.py` prints the box size and the antenna's clearances |
 | `analysis.py` | Loads, release force, drive energy and housing stress (and the old tape loop's strength). `python3 analysis.py` prints its tables and draws the charts. |
 | `viewer_export.py`, `viewer/` | Browser 3D viewer. Serve the folder with `python3 -m http.server` and open it |
@@ -140,8 +140,8 @@ Everything goes in along one axis, from the front, into the tub. The springs are
 ![springs](renders/springs_anchors.png)
 
 1. **Inserts:** heat-set the 12 M3 inserts (6 in the front bosses, 6 in the back bosses).
-2. **Pins:** press the catch pin (4 × 36, into the boss behind the bulkhead), pawl pin (3 × 28, e-clip groove facing out), hook pin (4 × 30) and sear pin (3 × 26) into their blind holes in the bulkhead. The holes stop 0.5 mm short of the back face, so the dry bay stays sealed and no sealant is needed. Use a printed jig or the front cover (with no screws in) to hold the pins square while you press.
-3. **Solenoid and latch switch:** energise the Adafruit 412 on 12 V and measure the gap between its brass cap and the frame. Cut the stroke spacer to that gap minus 1.7 mm (about 3.7 mm) and slip it onto the rod under the cap. Drop the solenoid into its pocket in the bulkhead, cap toward the sear, with the ear plate at the back so the frame and both ears sit in the pocket. Stick a 0.5 mm silicone or foam pad on its front plate (the cover's pad clamps it). Fit the switch. Feed both wire pairs through the 3 mm pass-through into the dry bay. Seal the hole with neutral-cure silicone from the dry side.
+2. **Pins:** press the catch pin (4 × 36, into the boss behind the bulkhead), pawl pin (3 × 28, e-clip groove facing out), hook pin (4 × 30) and sear pin (3 × 26) into their blind holes in the bulkhead. The holes stop 0.5 mm short of the back face, so the pins can't walk out the back. Use a printed jig or the front cover (with no screws in) to hold the pins square while you press.
+3. **Solenoid and latch switch:** energise the Adafruit 412 on 12 V and measure the gap between its brass cap and the frame. Cut the stroke spacer to that gap minus 1.7 mm (about 3.7 mm) and slip it onto the rod under the cap. Drop the solenoid into its pocket in the bulkhead, cap toward the sear, with the ear plate at the back so the frame and both ears sit in the pocket. Stick a 0.5 mm silicone or foam pad on its front plate (the cover's pad clamps it). Fit the switch. Feed both wire pairs through the 3 mm pass-through into the electronics bay.
 4. **Catch, rear half:** put the rear catch plate on the catch pin. Put the hub sleeve over the pin and the spacer sleeve and 3 × 18 dowel in the plate's spacer hole.
 5. **Pawl:** slide the rear pawl onto the pawl pin and drop the coupling dowel into its second hole. Then fit the pawl spring: moving leg resting on the top edge of the pawl tail, fixed leg pointing up. Swing the fixed leg round the post with a pick so it rests against the right-hand side of the post.
 6. **Hook:** fit the roller halves on the tail pin, either side of the hook. Lower the hook onto its pin so the rear roller half drops into the rear plate's slot (catch in the latched position). Then fit the hook spring on the hook pin: moving leg on top of the tail, fixed leg wound round onto the side of the screw boss up and right of the pivot (in the drawings; it is the boss on the left wall as the box hangs) with a pick.
@@ -151,7 +151,7 @@ Everything goes in along one axis, from the front, into the tub. The springs are
 10. **Front cover:** push the magnet into its pocket (a drop of CA). Drop the catch spring into the pocket on the inside of the cover, moving leg pointing back. Fit the cover: the sear pin goes into the pillar, the moving leg into the hole in the front plate, and the fixed leg comes out at the free (clockwise) end of the arc slot. The pad inside the cover presses the solenoid into its pocket. Fit the 6 countersunk M3 screws.
 11. **Wind the catch spring:** with pliers, push the fixed leg anticlockwise along the slot (about 57°) and let it spring outward into the bay at the end. To service it, lift it back out of the bay.
 12. **Manual lever:** press the trip pin into the lever (flush with its outer face). Feed the trip pin through the arc slot so it sits under the sear dowel, seat the lever on the pawl pin, and fit the e-clip. Pull the lever: the sear should trip. Re-latch.
-13. **Dry bay:** fit the board and battery. Lay the gasket cord in the back lid's groove and screw the lid on with 6 M3 screws.
+13. **Electronics bay:** fit the board and battery. Screw the back lid on with 6 M3 screws.
 
 **Magnets: where they're worth it.** The lever detent magnet is the only one in the model. It does a job nothing else does cheaply: it holds the lever flush when there's no load. One more is worth considering when the custom board is laid out. A 3 × 2 mm magnet in the rear catch plate and a low-power Hall switch (DRV5032 class, under 1 µA) on the board, right behind the 4 mm bulkhead, would replace the microswitch. That gets rid of the switch's wires through the bulkhead and its moving lever in the wet bay. The magnet is about 6 mm from the board through the bulkhead, so check the field strength before committing. Magnets as push-fit fasteners for the covers aren't worth it: the screws and inserts already hold the covers, and the box must not come open in a fall.
 
@@ -282,7 +282,7 @@ The custom receiver board uses the boost and capacitor ([values and reasons](../
 | Taoglas TI.08.C.0111 868/915 MHz stub, SMA male | 54.5 ± 3 long, 7 ± 1 dia | Taoglas drawing |
 | Taoglas CAB.011 pigtail, U.FL to SMA female rear-mount bulkhead | 8 hex × 3.4, 11.4 thread, crimp and heat-shrink 17 ± 5 behind the hex | Taoglas drawing |
 | Boost converter, MOSFET, diode | about 15 × 11 × 3 board | TPS61040 class |
-| Adafruit 412 solenoid (TAU0730TM-14), across the top of the wet bay | frame 14 × 29.7 × 17, 52 long with cap and tail | maker's drawing |
+| Adafruit 412 solenoid (TAU0730TM-14), across the top of the latch bay | frame 14 × 29.7 × 17, 52 long with cap and tail | maker's drawing |
 | 1000 µF 25 V capacitor | 10 dia × 16 | typical |
 
 Layout, with the box hanging from the dogbone:
@@ -295,7 +295,7 @@ Layout, with the box hanging from the dogbone:
 
 **Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the antenna's dome.** The depth is the biggest dimension: 27 mm latch stack, 5 mm for the catch boss, 11 mm Heltec, 8 mm battery, and walls.
 
-**Antenna fitting.** The bulkhead's 8 mm hex goes under the shelf, with the washer and nut on top and its stiff tail hanging down to 4 mm above the floor. Drop the antenna in through the chimney, start it by hand through the open back and nip it with an 8 mm spanner. The 95 mm cable reaches the board's U.FL socket with about 25 mm spare: tuck the slack against the bulkhead, away from the tall capacitor C19. Keep the solenoid, switch and battery wires out of the antenna's strip. The cap goes in over a bead of silicone; cut it to swap the antenna.
+**Antenna fitting.** The bulkhead's 8 mm hex goes under the shelf, with the washer and nut on top and its stiff tail hanging down to 4 mm above the floor. Drop the antenna in through the chimney, start it by hand through the open back and nip it with an 8 mm spanner. The 95 mm cable reaches the board's U.FL socket with about 25 mm spare: tuck the slack against the bulkhead, away from the tall capacitor C19. Keep the solenoid, switch and battery wires out of the antenna's strip. The cap is held by a dab of silicone or glue; cut it to swap the antenna.
 
 **Range.** The stub needs no ground plane, but it is about 3 dB weaker than the whip it replaced (39 % against 80 % efficient), and being inside beside the board and battery is assumed to cost another 3 to 10 dB. With stubs on both units, flat-ground range is estimated at 3 to 4.5 km at SF9 and about 5 km at SF10 to SF12 (see the [main README](../../README.md#radio-link-budget)). Check it on the bench: with two Heltecs, compare the signal strength with the stub in the printed box and in free air at the same spot.
 
@@ -317,8 +317,8 @@ The catch return spring is a small torsion spring (6 mm OD, 0.5 mm wire) round t
 |---|---|---|
 | **Tub** | Walls, floor with the slot the hook swings in and the keeper, the solenoid's pocket in the bulkhead, the dogbone tab (20 mm wide, 10 mm thick, 10 mm hole, 6 mm root fillets), the antenna's shelf and chimney, the USB-C charging port, and the 4 mm **bulkhead** that the latch is built on (it is the latch base plate), with the catch pin's 5 mm boss behind it | M3 heat-set inserts: 6 for the front cover, 6 for the back lid |
 | **Front cover** (4 mm) | Closes the latch bay, carries the front ends of the catch, hook, pawl and sear pins, and clamps the solenoid with a pad on its inside | 6 × M3 × 10 countersunk |
-| **Back lid** (2.5 mm) | Closes the dry electronics bay; 1.5 mm cord gasket (or printed TPU) in a groove | 6 × M3 × 8 |
-| **Antenna cap** | 15 mm dome that closes the antenna's chimney | Pushed in over a bead of silicone |
+| **Back lid** (2.5 mm) | Closes the electronics bay. No gasket | 6 × M3 × 8 |
+| **Antenna cap** | 15 mm dome that closes the antenna's chimney | Pushed in, held by a dab of silicone or glue |
 
 ![exploded](renders/housing_exploded.png)
 
@@ -329,12 +329,12 @@ The catch return spring is a small torsion spring (6 mm OD, 0.5 mm wire) round t
 - The solenoid's back plate and both ears sit in a 1.8 mm pocket in the bulkhead, and the cover's pad clamps its front plate. The latch switch is glued or screwed beside the catch.
 - The Heltec, cap and boost board sit on standoffs on the back of the bulkhead, with the Heltec pushed against the floor (the left wall in the drawings) for the USB-C port. The LiPo goes behind them in a foam pad, under the back lid.
 
-**Wet and dry:**
-- The latch bay is open at the bottom (the hook's slot), so it gets wet and drains the same way. There is a second small drain in the floor at the other end.
-- Everything electronic is behind the bulkhead. The back lid is gasketed.
-- The antenna's chimney is closed by its cap, bedded on silicone. The SMA bulkhead is inside the dry bay, on its shelf.
-- The solenoid and switch wires go through one 3 mm hole in the bulkhead, sealed with silicone.
-- **Charging:** the Heltec sits against the floor so its USB-C port lines up with a slot in it, facing down. The Heltec charges the LiPo from any USB-C charger or power bank. The slot has a recess for a silicone USB-C dust plug (or a printed TPU plug) to keep rain out. A panel-mount waterproof USB-C socket is the upgrade if the plug proves fiddly.
+**Water:** the box isn't waterproof and doesn't need to be (Cal, 2026-12-23).
+- The latch bay is open at the bottom (the hook's slot). There is a second small hole in the floor at the other end.
+- Everything electronic is behind the bulkhead, under the back lid. Nothing is sealed.
+- The antenna's chimney is closed by its cap. The SMA bulkhead is inside the box, on its shelf.
+- The solenoid and switch wires go through one 3 mm hole in the bulkhead.
+- **Charging:** the Heltec sits against the floor so its USB-C port lines up with a slot in it, facing down. The Heltec charges the LiPo from any USB-C charger or power bank.
 
 ![usb](renders/housing_usb.png)
 
