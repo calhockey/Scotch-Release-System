@@ -297,7 +297,7 @@ Layout, with the box hanging from the dogbone:
 - The LiPo stands at the back.
 - The antenna stands upright in the strip beside the board and battery, on a shelf inside the tub; its top stands in a chimney on the top face under a domed cap.
 
-**Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the antenna's dome.** The depth is the biggest dimension: 27 mm latch stack, 5 mm for the catch boss, 11 mm Heltec, 8 mm battery, and walls.
+**Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the antenna's dome.** The depth is the biggest dimension: 27.5 mm from the back of the bulkhead to the front of the cover for the latch, and 27.7 mm behind it for the board, plugs, battery and back lid.
 
 **Antenna fitting.** The bulkhead's 8 mm hex goes under the shelf, with the washer and nut on top and its stiff tail hanging down to 4 mm above the floor. Drop the antenna in through the chimney, start it by hand through the open back and nip it with an 8 mm spanner. The 95 mm cable reaches the board's U.FL socket with about 25 mm spare: tuck the slack against the bulkhead, away from the tall capacitor C19. Keep the solenoid, switch and battery wires out of the antenna's strip. The cap is held by a dab of silicone or glue; cut it to swap the antenna.
 
