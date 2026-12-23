@@ -10,11 +10,11 @@ The solenoid latch in [`../latch`](../latch/README.md) stays as the fallback unt
 
 ## How it works
 
-1. **Hanging.** A Dyneema harness splits into two legs at the eye on top of the box. One leg is the **strop**: it goes through the soft shackles that join two highline sections, and ends in a spliced loop. The other leg holds the **middle ring**. Each leg carries about half the line load (0.6 is used in the estimates, to allow for friction).
-2. **Holding.** The middle ring passes through the strop's loop and folds back. The small ring passes through the middle ring in the same way, and a pin holds the last stage shut. It holds with no power.
-3. **Release.** The servo lifts the pin 10 mm. The rings flip through one after another, the loop comes free, and the strop pulls back out through the shackles. The highline falls clear with only its own shackles on it. The strop stays with the box.
+1. **Hanging.** A Dyneema harness splits into two legs at the eye on top of the box. One leg is the **strop**: it goes through the soft shackles that join two highline sections, and ends in a welded **large ring**, spliced on. The other leg holds the **middle ring**. Each leg carries about half the line load (0.6 is used in the estimates, to allow for friction).
+2. **Holding.** The middle ring passes through the large ring and folds back. The small ring passes through the middle ring in the same way, and a pin holds the last stage shut. It holds with no power.
+3. **Release.** The servo lifts the pin 10 mm. The rings flip through one after another, the large ring comes free, and the strop pulls it back out through the shackle edge-on. The highline falls clear with only its own shackles on it. The strop stays with the box.
 4. **By hand.** A red knob on top of the box pulls the same pin, for a flat battery or a failed board.
-5. **Derig.** The loop goes back through the shackles, and one 5 × 50 mm spring-gate carabiner clips it straight to the middle ring. This skips the small ring, the pin and the servo, so the rings don't need a full reset on the line (Cal: "good enough for derig"). The rigger carries the clips.
+5. **Derig.** The large ring goes back through the shackle, and one 5 × 50 mm spring-gate carabiner clips it straight to the middle ring. This skips the small ring, the pin and the servo, so the rings don't need a full reset on the line (Cal: "good enough for derig"). The rigger carries the clips.
 
 > **A receiver clipped for derig cannot release, by radio or by the knob.** Take the carabiner off before relying on the release again.
 
@@ -23,14 +23,14 @@ The solenoid latch in [`../latch`](../latch/README.md) stays as the fallback unt
 | Decision | Detail |
 |---|---|
 | Strop route | Through the soft shackles, not under them (Cal, 2026-12-23) |
-| Last ring | A spliced loop in 3 mm Dyneema (about 4 mm where a tail is buried), 50 mm long inside, instead of a large steel ring (Cal) |
+| Large ring | Welded 304 stainless, 6 mm wire, 30 mm inside, 42 mm across, spliced onto the strop (Cal, 2026-12-23: a soft loop might not hold its shape). It replaces the soft loop, which is in the git history |
 | Splice | Buried tail to Samson's published instructions (Cal): 3.5 fids, which is 221 mm in 3 mm cord. See [the cord](#the-cord) |
-| Derig clip | One carabiner from the loop to the middle ring (Cal) |
+| Derig clip | One carabiner from the large ring to the middle ring (Cal) |
 | Rings | Bought, welded 304 stainless. Middle: 4 mm wire, 20 mm inside. Small: 3 mm wire, 12 mm inside |
 | Servo | MG90S size, 8 mm arm |
 | Load targets | Unchanged: release cleanly at 400 N and hold 1000 N. The loads per receiver are in the [latch notes](../latch/README.md#1-loads-on-one-receiver) |
 
-**The highline it has to fit:** Path webbing by Cong Gear, 20 mm wide. From Cal's photo of a tensioned line, the opening through the shackles is roughly 13 to 15 mm wide and 19 to 20 mm long. That is scaled by eye from the webbing, so measure it on the real rig. The loop has to pull back out through that opening.
+**The highline it has to fit:** Path webbing by Cong Gear, 20 mm wide. From Cal's photo of a tensioned line, the opening through the shackles is roughly 13 to 15 mm wide and 19 to 20 mm long. That is scaled by eye from the webbing, so measure it on the real rig. **The 42 mm ring has to come out through the shackle edge-on**, and needs about 45 mm between the webbing loops and 14 mm between the strands. The photo shows less than half that length, so the model is drawn with a longer shackle, 48 mm. Check it on the real rig.
 
 ## The board and servo
 
@@ -64,15 +64,15 @@ The box and board were drawn together. Both are first versions, so expect change
 
 `three-ring-receiver-box.3mf` has all of them laid out with these settings. `receiver-three-ring.step` is the whole assembly. The source is the [3D model](https://claude.ai/artifact/2fsEauhPJELpz3JSfRNfxh), with a copy in `3d-builds-source/`.
 
-**To buy:** MG90S servo; 3 mm stainless rod, 66 mm, with a 5 mm flat; two 3 mm shaft collars, 7 mm outside; spring 0.4 mm wire, 5 mm outside, 25 mm free; 5 × 2 mm N52 magnet; two rings; M3 × 28 (4), M3 × 10 (4) and M3 × 8 (2) screws; an M3 grub screw; M3 and M2 brass inserts; 2.5 mm nylon spacers (3); M2 screws, one of them nylon for the hole beside the radio antenna.
+**To buy:** MG90S servo; 3 mm stainless rod, 66 mm, with a 5 mm flat; two 3 mm shaft collars, 7 mm outside; spring 0.4 mm wire, 5 mm outside, 25 mm free; 5 × 2 mm N52 magnet; three rings; M3 × 28 (4), M3 × 10 (4) and M3 × 8 (2) screws; an M3 grub screw; M3 and M2 brass inserts; 2.5 mm nylon spacers (3); M2 screws, one of them nylon for the hole beside the radio antenna.
 
 **Checked in the model:** nothing overlaps when held, halfway, released, pulled by hand or clipped for the derig. The strength of the printed parts has not been checked. They don't carry the line, but they do take the cords' side pull.
 
 ## The cord
 
-One length of 3 mm 12-strand Dyneema runs from the middle ring, up through the box, round the top eye and down to the strop's loop. Samson's AmSteel-Blue in 3 mm is listed at [1,000 kg minimum, spliced](https://www.samsonrope.com/amsteel--blue).
+One length of 3 mm 12-strand Dyneema runs from the middle ring, up through the box, round the top eye and down to the strop's large ring. Samson's AmSteel-Blue in 3 mm is listed at [1,000 kg minimum, spliced](https://www.samsonrope.com/amsteel--blue).
 
-Samson's [Class II eye splice](https://www.manualsdir.com/manuals/627943/samson-12-strand-class-ii-eye-splice.html) buries the tail over 3.5 fid lengths, tapers it, then lock-stitches it. A fid is about 21 times the cord's thickness ([size table](https://osha.oregon.gov/edu/grants/wrd/Documents/osuforest/eyesplice12strand.pdf); it starts at 3/8 in, so 3 mm is scaled down from it). That makes 221 mm for each end. The strop was made 48 mm longer so that both tails fit end to end, about 440 mm in all, which hangs the line 24 mm lower. Don't shorten the strop.
+Samson's [Class II eye splice](https://www.manualsdir.com/manuals/627943/samson-12-strand-class-ii-eye-splice.html) buries the tail over 3.5 fid lengths, tapers it, then lock-stitches it. A fid is about 21 times the cord's thickness ([size table](https://osha.oregon.gov/edu/grants/wrd/Documents/osuforest/eyesplice12strand.pdf); it starts at 3/8 in, so 3 mm is scaled down from it). That makes 221 mm for each end. The strop was made 48 mm longer so that both tails fit end to end, about 440 mm in the 455 mm between the eyes, which hangs the line 24 mm lower. Don't shorten the strop.
 
 Samson's product page names a shorter splice, the Tuck Bury, for this rope. It could shorten the strop later.
 
@@ -80,17 +80,17 @@ Samson's product page names a shorter splice, the Tuck Bury, for this rope. It c
 
 | Question | Why it matters |
 |---|---|
-| **Does the soft loop let go cleanly?** | A steel ring stays round, but a loaded loop pulls tight and could pinch or drag on the middle ring. No example of a soft loop used as the last ring was found |
+| **Is the large ring strong enough?** | About 1.37× at 1 kN on the line, by calculation, without the weld |
 | **Does it release at light load?** | The line load is what flips the rings. In still air with 50 m gaps, each leg carries only about 17 N |
-| **Does the strop come back out through the shackles** without snagging? | It has to leave through the small opening above |
+| **Does the strop come back out through the shackles** without snagging? | The 42 mm ring has to turn edge-on and leave through the shackle, so it needs the longer opening above. The model doesn't test this |
 | **Is the middle ring strong enough?** | About 1.29× at 1 kN on the line, by calculation, and only with the cord spread 8 mm wide on it. The target is 1.25× |
 | **Everything else in the load path** | The small ring, cord, splice, carabiner, printed parts, ring welds and sudden loads haven't been checked |
-| **Does the splice hold in cord this thin?** | The full tail fits, but with nothing to spare. Pull-test a sample |
+| **Does the splice hold in cord this thin?** | The full tail fits, with only about 15 mm to spare. Pull-test a sample |
 | **Can a hand push the pin back down?** | It has to turn the unpowered servo backwards. Try it with the real servo |
 
 ## First tests
 
-1. Splice one loop, thread it with the two rings, hang about 40 kg on it and pull the pin by hand. Keep your feet clear of the weight.
-2. Repeat at light load, down to about 2 kg, and with the strop through a real pair of soft shackles.
+1. Splice the large ring onto a cord, thread it with the two smaller rings, hang about 40 kg on it and pull the pin by hand. Keep your feet clear of the weight.
+2. Repeat at light load, down to about 2 kg, and with the large ring through a real soft shackle.
 3. Pull it up to the 400 N release target and release it, measured on the LineScale 3 load cell.
 4. Have a qualified person review it and test it to its full holding load before any use over people.

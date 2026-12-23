@@ -6,7 +6,7 @@ part "Highline webbing" {
   designation "Path webbing by Cong Gear, 20 mm wide"
   // rough: one layer of webbing with a sewn loop, taped at the neck
   sketch side_view on yz {
-    loop = stroke([110, 1.2], line([60, 1.2]), line([38, 6.1]), line([17, 6.1]), arc([17, -6.1], through: [10.7, 0]), line([38, -6.1]), line([60, -1.2]), line([110, -1.2]), width: 2.4)
+    loop = stroke([124.5, 1.2], line([74.5, 1.2]), line([52.5, 6.1]), line([31.5, 6.1]), arc([31.5, -6.1], through: [25.2, 0]), line([52.5, -6.1]), line([74.5, -1.2]), line([124.5, -1.2]), width: 2.4)
   }
   strap = extrude(side_view, 19.4, both: true)
   frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

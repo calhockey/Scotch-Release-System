@@ -4,7 +4,7 @@ part "Dyneema harness" {
   color "#f0913a"
   made by cut then "splicing"
   param cord: length = 4 in 3..5 "Thickness of 3 mm cord with a tail buried in it"
-  // One 3 mm cord from the middle ring, round the top eye and down to the strop's loop, with a buried tail from each end
+  // One 3 mm cord from the middle ring, round the top eye and down to the strop's welded ring, with a buried tail from each end
   // Top eye that the curtain line's dropper loops through
   top_eye = tube(along: spline([[0, -5.5, 81], [5.5, -5.5, 84.5], [7, -5.5, 90], [0, -5.5, 97], [-7, -5.5, 90], [-5.5, -5.5, 84.5], [0, -5.5, 81]]), d: cord)
   // Whipping that closes the eye, just above the box
