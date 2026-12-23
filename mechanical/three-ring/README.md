@@ -23,7 +23,7 @@ The solenoid latch in [`../latch`](../latch/README.md) stays as the fallback unt
 | Decision | Detail |
 |---|---|
 | Strop route | Through the soft shackles, not under them (Cal, 2026-12-23) |
-| Large ring | Welded 316 stainless, 6 mm wire, 25 mm inside, 37 mm across, spliced onto the strop (Cal, 2026-12-23: a soft loop might not hold its shape; use 316; make it smaller). It replaces the soft loop, which is in the git history. **Open:** Cal is worried the ring will snag in the soft shackles. A spliced loop with a printed TPU sleeve has been offered instead |
+| Large ring | Welded 316 stainless, 6 mm wire, 25 mm inside, 37 mm across, spliced onto the strop (Cal, 2026-12-23: a soft loop might not hold its shape; use 316; make it smaller). It replaces the soft loop, which is in the git history. **Open:** it may snag in the soft shackles (Cal), so a [sleeved loop](#two-ends-to-try) is drawn as the other option. The hand test picks one |
 | Splice | Buried tail to Samson's published instructions (Cal): 3.5 fids, which is 221 mm in 3 mm cord. See [the cord](#the-cord) |
 | Derig clip | One carabiner from the large ring to the middle ring (Cal) |
 | Rings | Bought, welded 316 stainless (Cal). Middle: 4 mm wire, 15 mm inside. Small: 2 mm wire, 10 mm inside. Each has to fit through the next, which sets how small the large ring can be |
@@ -32,12 +32,24 @@ The solenoid latch in [`../latch`](../latch/README.md) stays as the fallback unt
 
 **The highline it has to fit:** Path webbing by Cong Gear, 20 mm wide. From Cal's photo of a tensioned line, the opening through the shackles is roughly 13 to 15 mm wide and 19 to 20 mm long. That is scaled by eye from the webbing, so measure it on the real rig. **The 37 mm ring has to come out through the shackle edge-on**, and needs about 40 mm between the webbing loops and 14 mm between the strands. The photo shows about half that length, so the model is drawn with a longer shackle, 43 mm. Check it on the real rig.
 
+## Two ends to try
+
+The strop can end in the welded ring or in a spliced Dyneema loop with two printed TPU sleeves. Each has one doubt, and the **[hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX)** (shopping list and steps) settles it. In the 3D model, set `strop_end` to 0 for the ring or 1 for the loop. The Try it and Full reset tabs only show the ring.
+
+| End | Letting go of the other rings | Coming out through the shackle |
+|---|---|---|
+| Welded ring, 37 mm across | Should be easy, because the hole stays round | Doubtful: the gap scales to about 14 × 20 mm in Cal's photos |
+| Sleeved loop | Doubtful: under load it pulls into a narrow V, and by a rough calculation it could catch on the middle ring | Should be easy: it folds to about 11 × 6 mm |
+
+The Dyneema carries all the pull. The TPU only shapes the loop while the rings are threaded, and is too soft to hold it open under load. The top of the loop stays bare, so the sleeve isn't crushed against the ring. Print two of `stl/sleeve.stl` in TPU, solid, lying flat, and thread them on before closing the splice.
+
 ## The board and servo
 
 The box and board were drawn together. Both are first versions, so expect changes:
 
 - **Board:** same 69 × 38.5 mm outline and mounting holes as the [solenoid board](../../hardware/Receiver/README.md). The 20 V solenoid supply, its capacitor and the coil driver go. It is its own KiCad project, [`hardware/ReceiverServo/`](../../hardware/ReceiverServo/README.md), laid out but not ordered.
 - **Servo supply:** 5 V, limited to about 0.86 A. The servo gets power only for about 0.8 s during a release, so it can't twitch at power-up, on a reset or while arming. Three separate signals must all be right before it can move.
+- **Is it strong enough?** On paper, yes. At 400 N on the line the pin should need about 7 to 10 N, counting friction and the spring. An MG90S gives about 22 N at 5 V on the 8 mm arm, and a weak copy perhaps 15 N. It would run out at about 700 N on the line in the worst case (weak copy, sticky pin), or 1,000 N and up with a good servo. The smaller rings put about 60 % more load on the pin than the 42 mm set did. The hand test measures the real pull.
 - **Pin sensor:** a 5 × 2 mm magnet on the pin's carrier and a Hall sensor on the board at latch (7.5, 14.2), to show whether the pin is home. By calculation the sensor sees about 8 mT with the pin home and about -0.3 mT with it raised. It replaces the latch switch.
 - **After a release** the servo's power is cut with the pin up. It is reset by pushing the knob down by hand, which should turn the unpowered servo back.
 - **Box:** drawn and ready to test print, see [The box](#the-box).
@@ -61,6 +73,7 @@ The box and board were drawn together. Both are first versions, so expect change
 | `carrier.stl` | PETG, 5 walls, solid | see the STL | none |
 | `knob.stl` | PETG, 5 walls, 40 % | its base | none |
 | `clamp.stl`, `cap.stl` | PETG | see the STL | none |
+| `sleeve.stl` (2, sleeved loop only) | TPU, solid | its side | none |
 
 `three-ring-receiver-box.3mf` has all of them laid out with these settings. `receiver-three-ring.step` is the whole assembly. The source is the [3D model](https://claude.ai/artifact/2fsEauhPJELpz3JSfRNfxh), with a copy in `3d-builds-source/`.
 
@@ -82,6 +95,7 @@ Samson's product page names a shorter splice, the Tuck Bury, for this rope. It c
 |---|---|
 | **Do the rings stay round enough?** | In 316, the large ring calculates at 1.52× on where the steel first starts to bend, at 1 kN on the line. The middle ring calculates at 0.6× (target 1.25), all of it at the two small spots where the large ring presses on it; the rest of the ring is lightly stressed. Breaking is a different and much higher number: one seller lists [2,200 lb (9.8 kN) for a 4 × 20 mm welded ring and 5,900 lb (26 kN) for 6 × 30 mm](https://usstainless.com/hardware/rings-d-rings-and-triangles/stainless-steel-316-round-ring-welded-5-32-x-1-3-16-4mm-x-30mm-marine-grade/), against about 600 N on each. No rating was found for these exact sizes. Check for dents and ovalness after pulling to full load |
 | **Does it release at light load?** | The line load is what flips the rings. In still air with 50 m gaps, each leg carries only about 17 N |
+| **Does the sleeved loop let go of the middle ring** under load? | It pulls narrow and could catch as the middle ring comes out through it |
 | **Does the strop come back out through the shackles** without snagging? | The 37 mm ring has to turn edge-on and leave through the shackle, so it needs the longer opening above. The model doesn't test this |
 | **Everything else in the load path** | The small ring, cord, splice, carabiner, printed parts, ring welds and sudden loads haven't been checked |
 | **Does the splice hold in cord this thin?** | The full tail fits, with only about 20 mm to spare. Pull-test a sample |
@@ -89,7 +103,6 @@ Samson's product page names a shorter splice, the Tuck Bury, for this rope. It c
 
 ## First tests
 
-1. Splice the large ring onto a cord, thread it with the two smaller rings, hang about 40 kg on it and pull the pin by hand. Keep your feet clear of the weight.
-2. Repeat at light load, down to about 2 kg, and with the large ring through a real soft shackle.
-3. Pull it up to the 400 N release target and release it, measured on the LineScale 3 load cell.
-4. Have a qualified person review it and test it to its full holding load before any use over people.
+1. Do the [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX) with both ends of the strop, at about 3, 20 and 41 kg (400 N), through a real soft shackle. Measure the line load and the pull on the knob. Keep the weight close to the ground and your feet clear.
+2. Repeat the 400 N release with a real MG90S lifting the pin on a bench 5 V supply. Order the boards only after that passes.
+3. Have a qualified person review it and test it to its full holding load before any use over people.

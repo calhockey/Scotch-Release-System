@@ -14,9 +14,9 @@
   "mark": 3637985209,
   "figuresMark": 4020342310,
   "yieldWhenRun": 205,
-  "others": "drk53in2166136261:0wlaq oidaw pfabc 0.023 34600 14.7 0.5 4.6 -2.6,1y3aj,26gw2,2hyzw,4h9r5,593qj,5gu83,5rywu,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,gwwew,hp2qs,ience,m83mg,n9ypy ll8ge tntfp 0.0022 226000 0 15.2 44.9 -67.9,q1ybk,qradu 5vcvc zonre 0.00281 260000 0 13.4 -16.7 31.8,qusya,r7baz,sd6xh,stak5,talwn,xkiuz,xxjmy",
+  "others": "dchbhq42166136261:0wlaq gq5kk pfabc 0.023 34600 14.7 0.5 4.6 -2.6,1y3aj,26gw2,2hyzw,4h9r5,593qj,5gu83,5rywu,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,gwwew,hp2qs,ience,m83mg,n9ypy hzrpc tntfp 0.0022 226000 0 15.2 44.9 -67.9,q1ybk,qradu ityii zonre 0.00281 260000 0 13.4 -16.7 31.8,qusya,r7baz,sd6xh,stak5,talwn,xkiuz,xxjmy",
   "touchedWhenRun": [1,0,1],
-  "ranOn": "drk53in2166136261z 2006554014 3709331282 [0,-0.484,0.875] 3090630919 4"
+  "ranOn": "dchbhq42166136261z 2006554014 3709331282 [0,-0.484,0.875] 3090630919 1"
  },
  "partBox": [
   [-11.5,-2,-11.49],

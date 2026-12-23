@@ -1,0 +1,16 @@
+partdown 2
+part "Loop sleeve" {
+  material "TPU" (density: 0.00121 g/mm3, modulus: 26 MPa, yield: 8 MPa)
+  color "#2f3b45"
+  made by print(walls: 3, infill: 100)
+  // Two of these, threaded on before the splice is closed. They hold the loop open while the rings are threaded, and fold flat through the shackle. The top of the loop stays bare where it bears on the ring
+  param bore: length = 3.9 in 3.4..5 "Hole for the cord"
+  param wall: length = 1 in 0.8..1.4 "Wall thickness"
+  let path = [[13, 0, -7.5], [13, 0, -24], [4.4, 0, -42.4]]
+  let bore_path = [[13, 0, -6], [13, 0, -24], [3.8, 0, -43.7]]
+  outside = tube(along: path, d: bore + 2 * wall, bend: 8)
+  inside = cut(along: bore_path, d: bore, bend: 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame other_side = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(origin: [13, -bore / 2 - wall, -20], z: [0, -1, 0], x: [1, 0, 0])
+}

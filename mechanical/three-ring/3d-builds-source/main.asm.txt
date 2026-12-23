@@ -2,6 +2,8 @@ partdown 2
 assembly "Three-ring release receiver" {
   // 0 is rigged, 1 is just after a release, 2 is clipped back up for the derig
   param released: count = 0 in 0..2 "0 held, 1 released, 2 derig clip"
+  // The two ends to try on the strop
+  param strop_end: count = 0 in 0..1 "0 welded ring, 1 sleeved loop"
   let open = min(released, 1)
 
   use front = part("front_body.part")
@@ -14,8 +16,10 @@ assembly "Three-ring release receiver" {
   use strop = part("strop.part", released: released)
   use middle_ring = part("ring.part", wire: 4, inside: 15)
   use small_ring = part("ring.part", wire: 2, inside: 10)
-  use large_ring = part("ring.part", wire: 6, inside: 25)
-  use strop_eye = part("strop_eye.part")
+  use large_ring = part("ring.part", wire: 6, inside: 25, copies: 1 - strop_end)
+  use strop_eye = part("strop_eye.part", copies: 1 - strop_end)
+  use loop_end = part("loop_end.part", copies: strop_end)
+  use sleeves = part("loop_sleeve.part", copies: 2 * strop_end)
   use bail = part("small_bail.part")
   use loop = part("closing_loop.part", released: released)
   use carrier = part("carrier.part")
@@ -81,6 +85,9 @@ assembly "Three-ring release receiver" {
   joint strop_seat = fixed(front.home, strop.home, same_way: true)
   joint ring_seat = fixed(strop.ring_seat, large_ring.middle, same_way: true)
   joint eye_seat = fixed(strop.ring_seat, strop_eye.home, same_way: true)
+  joint loop_end_seat = fixed(strop.ring_seat, loop_end.home, same_way: true, offset_a: place(origin: [0, 0, 15.5], z: [0, 0, 1]))
+  joint sleeve_seat_a = fixed(loop_end.home, sleeves[0].home, same_way: true)
+  joint sleeve_seat_b = fixed(loop_end.home, sleeves[1].other_side, same_way: true)
 
   // For the derig, one clip joins the large ring to the middle ring and skips the rest
   joint clip_seat = fixed(front.home, clip.home, same_way: true)
