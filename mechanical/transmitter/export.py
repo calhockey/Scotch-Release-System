@@ -6,7 +6,6 @@ out/transmitter_housing_assembly.step  whole remote as a nested assembly:
     switches, SMA + whip, light pipe). Each part is its own named solid.
 out/parts/<name>.step  each part you make, in assembly coordinates.
 out/stl/<name>.stl     print files, already oriented for printing.
-out/window_pc_1.5mm.dxf  outline of the polycarbonate window (35 x 35, R1).
 
     python3 export.py
 """
@@ -87,10 +86,6 @@ def main():
             bb = _v(w).BoundingBox()
             w = w.translate((-(bb.xmin + bb.xmax) / 2, -(bb.ymin + bb.ymax) / 2, -bb.zmin))
             cq.exporters.export(_v(w), os.path.join(OUT, "stl", n + ".stl"), tolerance=0.02, angularTolerance=0.15)
-    # window DXF (outline only, 1.5 mm PC)
-    wx, wy = hs.win_centre()
-    sk = cq.Workplane("XY").rect(p.WIN_W, p.WIN_H).extrude(1).edges("|Z").fillet(1.0)
-    cq.exporters.export(sk.faces("<Z"), os.path.join(OUT, "window_pc_1.5mm.dxf"))
     print("done")
 
 

@@ -91,7 +91,7 @@ To service it, take out 6 screws and lift the lid. The battery lifts out on its 
 | `lid` | PETG (or ASA) | Outer face on the bed | Same settings. About 22 g |
 | `screen_frame` | PETG or ASA, black | Sleeve top on the bed, pocket up | 0.15 mm layers, 100 % infill. About 2 g. Test-fit on the tunnel; scale the crush ribs in `params.py` if it's too tight or loose |
 | `sun_cover_optional` | PETG or ASA | Outer face on the bed | Glue the magnets in after printing |
-| window | 1.5 mm UV-stabilised polycarbonate | 35 × 35 mm, R1 corners (outline in `out/window_pc_1.5mm.dxf`). Buy it cut to size, or saw and file it from sheet | Plain clear PETG/PLA/acrylic passes UV. Get UV-stabilised PC, or stick UV-cut film to the inside |
+| window | 1.5 mm UV-stabilised polycarbonate | 35 × 35 mm × 1.5 mm thick, 1 mm corner radius. Buy it cut to size, or score or saw it from 1.5 mm sheet and file the edges and corners (it should drop into its 35.4 mm pocket) | Plain clear PETG/PLA/acrylic passes UV. Get UV-stabilised PC, or stick UV-cut film to the inside |
 
 **PETG notes** (Cal plans to print in PETG, 2026-12-22):
 - Settings: about 240 °C nozzle, 80 °C bed, 30-50 % fan, no enclosure. Dry the filament first (4 h at 65 °C), because wet PETG strings and leaves bubbles, which spoil the window pocket.
@@ -130,7 +130,7 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 | `housing.py` | CadQuery model of the shell, lid, screen frame, window and sun cover |
 | `electronics.py` | Stand-ins for the PCB and its parts, the battery, e-paper, switches, SMA and antenna, for clearance checks |
 | `pcb_envelope.py` / `pcb_envelope.json` | Reads the `.kicad_pcb` and stores each footprint's courtyard and an assumed height. Re-run it after a layout change: `python3 pcb_envelope.py ../../hardware/Scotch/Scotch.kicad_pcb` |
-| `export.py` | Writes `out/transmitter_housing_assembly.step` (editable, every part a named solid in groups housing / fasteners / electronics), `out/parts/*.step`, `out/stl/*.stl`, `out/window_pc_1.5mm.dxf` |
+| `export.py` | Writes `out/transmitter_housing_assembly.step` (editable, every part a named solid in groups housing / fasteners / electronics), `out/parts/*.step`, `out/stl/*.stl` |
 | `render.py`, `raster.py` | PNG renders in `renders/` |
 | `viewer_export.py`, `viewer/` | Browser 3D viewer (three.js): `viewer/model.json` + `index.html`. Serve the folder (`python3 -m http.server`) and open it |
 

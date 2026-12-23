@@ -8,7 +8,7 @@ shell     front shell (the "tub"): front face, walls, e-paper window pocket and
           slots for the lid. Print face down (front on the bed), no supports.
 lid       back lid: standoffs that clamp the PCB, battery
           cradle ribs, two hooks at the antenna end. Print outer face down.
-window    1.5 mm UV-stabilised polycarbonate, 35 x 35 mm, bought cut or sawn (DXF outline exported).
+window    1.5 mm UV-stabilised polycarbonate, 35 x 35 mm, R1 corners, bought cut or sawn.
 sun_cover optional ASA cover over the window, held by 2 magnets each side.
 
 Assembly in one sentence: the PCB drops into the shell face down onto four
