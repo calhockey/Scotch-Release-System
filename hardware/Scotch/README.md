@@ -2,7 +2,7 @@
 
 This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../Receiver/README.md) board, which hangs on the curtain line and fires the latch solenoid, is a separate KiCad project (Cal, 2026-12-21) that started as a copy of this one. Both share the same core: ESP32-S3, E22, power and USB. They replace the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
 
-**Status (2026-12-23):** laid out (52 × 84 mm, 4 layers), reviewed, with JLCPCB order files ready. Not ordered or built. Before ordering, [try a real e-paper screen in J1](#ordering-from-jlcpcb-2026-12-22).
+**Status (2026-12-23):** laid out (52 × 84 mm, 4 layers), reviewed, with JLCPCB order files ready. Not ordered or built.
 
 - KiCad 10 project: `Scotch.kicad_pro` / `.kicad_sch` / `.kicad_pcb`
 - Project libraries: `lib/Scotch.kicad_sym` and `lib/Scotch.pretty`, loaded through `${KIPRJMOD}` so the project opens on any clone
@@ -144,7 +144,7 @@ Standard only takes boards of 70 x 70 mm and up, so two transmitters sit side by
 rerun [`hardware/tools/jlcpcb`](../tools/jlcpcb/README.md). KiCad's checks give 0 errors and 0 unconnected on it, and each board's copper is the
 same as the single board's apart from a trim round the break holes.
 
-**Before ordering:** plug a real e-paper panel into an AFC07-S24FCA-00 socket, or at least check its contacts face down as it folds in. The contact side is only checked on paper. Use the order files in this repo as they are now: any made before 2026-12-22's D2 move put a diode in the ribbon's way.
+**Before ordering:** use the order files in this repo as they are now: any made before 2026-12-22's D2 move put a diode in the ribbon's way.
 
 **On JLCPCB's order form:**
 
@@ -174,6 +174,6 @@ Do it before plugging anything in.
 
 ## Open questions
 
-- Does a real e-paper screen's ribbon make contact in J1 the way it folds in the case? On paper, yes.
+- Does the e-paper ribbon's fold fit the case comfortably? J1's contact side and pin order are confirmed from the makers' documents ([`STATUS.md`](STATUS.md#e-paper-interface-and-connector-check-2026-12-23)), but no screen has been fitted yet.
 - Does unplugging USB with the cell at about 3.5 V leave the board running? Simulated only.
 - Optional changes from the review, not decided: a 300 mA charge current like the receiver's (R7 3.3 k), wider battery and VBUS tracks, more 3V3 vias at C5, a board notch at the ESP32 antenna, and a MODE option on the TPS63802. Any of these means remaking the order files.
