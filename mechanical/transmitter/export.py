@@ -6,7 +6,7 @@ out/transmitter_housing_assembly.step  whole remote as a nested assembly:
     switches, SMA + whip, light pipe). Each part is its own named solid.
 out/parts/<name>.step  each part you make, in assembly coordinates.
 out/stl/<name>.stl     print files, already oriented for printing.
-out/window_pc_1.5mm.dxf  laser-cut outline for the polycarbonate window.
+out/window_pc_1.5mm.dxf  outline of the polycarbonate window (35 x 35, R1).
 
     python3 export.py
 """
