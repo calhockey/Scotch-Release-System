@@ -1,0 +1,26 @@
+partdown 2
+part "Servo cover" {
+  material "PETG"
+  color "#3d7ea6"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 65 in 60..80 "Box width"
+
+  // Cover plate over the servo bay
+  sketch plate_plan on xz(24.5) { plate = rect(width, 39.75, center: [0, 54.125], corner: [0, 0, 4, 4]) }
+  plate = extrude(plate_plan, 3)
+  soft_edge = chamfer(edges(plate.end), 1)
+
+  // Two posts that the servo's ears screw to, so cover and servo come off together
+  sketch post_plan on xz(8.4) { posts = rect(6, 4.6, center: [-5.7, 39.3]) + rect(6, 4.6, center: [-5.7, 67.3]) }
+  posts = extrude(post_plan, 17)
+
+  ear_low = hole(posts.right.near([-2.7, -15, 39.3]), at: [-2.7, -15, 39.3], d: 1.6, depth: 5)
+  ear_high = hole(posts.right.near([-2.7, -15, 67.3]), at: [-2.7, -15, 67.3], d: 1.6, depth: 5)
+  // Name on the front
+  sketch name_plan on plate.front { name = text("SCOTCH", height: 7, font: bold, at: [0, 50.2], align: center) }
+  name = cut(name_plan, depth: 0.6)
+  screw_holes = hole(plate.front, at: [[26, 38.8], [-26, 38.8], [26.8, 68.4], [-26.8, 68.4]], d: 3.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 54])
+}

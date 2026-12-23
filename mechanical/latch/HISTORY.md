@@ -1,10 +1,21 @@
 # Receiver latch: design history
 
-Notes on earlier versions, kept for the reasoning. **The current design and its known faults are in [`README.md`](README.md).** Numbers here are as written at the time. In particular, the 3.3× solenoid margin and 1.1 kN release load below were corrected on 2026-12-22 to about 2.3× and 700 N (1.3 to 1.4× and 410 to 420 N in the worst case). How the steel parts would be made is no longer decided: since 2026-12-23 it's 3D print or AliExpress only. The release target was 300 N until 2026-12-23, when Cal raised it to 400 N.
+Notes on earlier versions, kept for the reasoning. **The latest version of this latch and its known faults are in [`README.md`](README.md). It is now the fallback for the [three-ring release](../three-ring/README.md).** Numbers here are as written at the time. In particular, the 3.3× solenoid margin and 1.1 kN release load below were corrected on 2026-12-22 to about 2.3× and 700 N (1.3 to 1.4× and 410 to 420 N in the worst case). How the steel parts would be made is no longer decided: since 2026-12-23 it's 3D print or AliExpress only. The release target was 300 N until 2026-12-23, when Cal raised it to 400 N.
 
 "Scotch" means a receiver. "The notes at the top" and "the top note" mean the first notes on this page.
 
 ## Version notes, newest first
+
+**Now the fallback (2026-12-23).** Cal decided to redesign the receiver's board and box around a [three-ring release](../three-ring/README.md) with a servo, and dropped the home tests of the carbon and PETG hooks. The model stays as it was after the inspection fixes below.
+
+**Inspection fixes and the custom board (2026-12-23).** The box is now drawn round the custom receiver board; the Heltec, separate capacitor and boost board are gone from it. Outside size unchanged.
+
+- **Board:** outline, holes and parts read from the KiCad file. Two M2 standoffs, a peg, a USB opening with a relief to the back rim, and two LED light pipes in the back lid. The battery is held on the lid.
+- **Re-arm:** 0.40 mm of clearance under the pawl tip (was 0.15). Opening the notch floor alone did nothing, because the tip then landed on the rim just outside the notch after 0.7°. The tip is trimmed there too, and the pawl now drops about 2.2° before it touches (was about 0.7°). The locking face, nose and lean are the same. In the tolerance simulation at 0.2 mm of print error, failures to re-arm went from about 25 % to 1.3 %.
+- **Keeper:** the finger passes each side of the hook's tip, so the closed jaw has no gap.
+- **Latch switch:** two slotted holes. The lobe moved from 150° to 130° round the catch and the switch sits at 122°, so at nominal it closes about 3° before the catch is home.
+- **Smaller:** 0.1 mm of clearance per side on three cover pin holes, a C-shaped stroke clip, a 5 mm wire hole.
+- **Not changed:** the sear's lock angle and ledge, and the hook. Both wait for the home tests.
 
 **Not waterproof (2026-12-23).** Cal: "not sure when waterproofing came in to this, not relevant, drop the gasket". Removed the back lid's gasket groove and cord, the USB-C dust-plug recess and plug, and the silicone that sealed the wire pass-through and the antenna cap. The cap is now held by a dab of silicone or glue. The bulkhead, the blind pin holes and the solenoid's pad stay because they do other jobs.
 

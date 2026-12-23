@@ -1,0 +1,95 @@
+partdown 2
+part "Front body" {
+  material "PETG"
+  color "#e4e1d8"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 65 in 60..80 "Box width"
+  param height: length = 74 in 74..90 "Box height"
+  param cord_slot: length = 4.6 in 4.2..5 "Cord groove width"
+
+  // The block that carries the rings in front and the electronics behind
+  sketch outline_plan on xz(-1) { outline = rect(width, height, center: [0, height / 2], corner: 4) }
+  block = extrude(outline_plan, 28.5)
+
+  // A tongue below the box that backs the rings
+  sketch tongue_plan on xz(-1) { outline = rect(41, 24, center: [0, 1], corner: 7) }
+  tongue = extrude(tongue_plan, 9)
+
+  // Open bay where the rings lie, guarded by a cheek on each side
+  sketch ring_bay_plan on xz(27.5) { outline = rect(width - 6, 36, center: [0, 15]) }
+  ring_bay = cut(ring_bay_plan, depth: 19.5)
+
+  // Seat for the servo cover
+  sketch cover_seat_plan on xz(27.5) { outline = rect(width + 10, 60, center: [0, 64.25]) }
+  cover_seat = cut(cover_seat_plan, depth: 3)
+
+  // Bay for the servo and the pin
+  sketch servo_bay_plan on xz(24.5) { outline = rect(width - 6, 35.5, center: [0, 53.25], corner: 2) }
+  servo_bay = cut(servo_bay_plan, depth: 21.5)
+
+  // Posts for the cover screws in front and the back shell screws behind
+  sketch post_plan on xz(2) { posts = circle(d: 8, center: [26, 38.8]) + circle(d: 8, center: [-26, 38.8]) + circle(d: 8.6, center: [26.8, 68.4]) + circle(d: 8.6, center: [-26.8, 68.4]) }
+  posts = extrude(post_plan, 22.5)
+
+  // Lower guide for the pin, with the pin's pocket below it
+  sketch guide_plan on xy(34.5) { guide = rect(7, 5, center: [-16.4, -3.9]) }
+  guide = extrude(guide_plan, 8.4)
+
+  // Grooves that the two cord legs lie in, spreading from the top eye to the rings
+  sketch groove_plan on xz(8) {
+    right_leg = stroke([[13.2, -20], [14, -5], [2.2, 78]], width: cord_slot)
+    left_leg = stroke([[-13.2, -20], [-14, -5], [-2.2, 78]], width: cord_slot)
+    legs = right_leg + left_leg
+  }
+  grooves = cut(groove_plan, depth: 4.8)
+
+  // Room for the pin carrier and its magnet to slide up and down
+  sketch slide_plan on xz(3) { slide = rect(7.9, 28, center: [-16.35, 57]) + rect(6, 17.5, center: [-22, 51.75]) }
+  slide = cut(slide_plan, depth: 2.7)
+
+  // The pin runs down through the lid and the lower guide, across the window and into a seat
+  pin_bore = hole(block.top, at: [-16, -3.5], d: 3.3, depth: height - 24)
+
+  // Window that the cord loop goes in through. The pin shows in it, above and below the loop
+  sketch window_plan on xz(8) { window = rect(7, 4.4, center: [-16, 29.8], corner: 1.6) }
+  window = cut(window_plan, depth: 7.8)
+  window_edge = fillet(edges(window.walls, ring_bay.floor), 0.9)
+
+  // Post that holds the raised knob up while the rings are threaded
+  sketch rest_plan on xy(73.5) { rest = circle(d: 4, center: [-27, -3.5]) }
+  rest = extrude(rest_plan, 9.7)
+  rest_tip = chamfer(edges(rest.end), 0.6)
+
+  // Holes for the anchor cords, with pockets behind for their knots
+  sketch anchor_plan on xz(8) {
+    loop_hole = slot(from: [-15, 22.6], to: [-17, 22.6], width: 2.4)
+    bail_low = circle(d: 2.6, center: [-15.3, 9.2])
+    bail_high = circle(d: 2.6, center: [-15.3, 12.4])
+    anchors = loop_hole + bail_low + bail_high
+  }
+  anchor_holes = cut(anchor_plan, depth: 9)
+  sketch knot_plan on xz(2.8) { pockets = circle(d: 6.5, center: [-16, 22.2]) + slot(from: [-15.3, 9], to: [-15.3, 12.6], width: 6.5) }
+  knot_pockets = cut(knot_plan, depth: 4)
+
+  // Brass inserts for the cover, the cord clamp and the back shell
+  sketch cover_insert_plan on xz(24.5) { inserts = circle(d: 4, center: [26, 38.8]) + circle(d: 4, center: [-26, 38.8]) + circle(d: 4, center: [26.8, 68.4]) + circle(d: 4, center: [-26.8, 68.4]) }
+  cover_inserts = cut(cover_insert_plan, depth: 8)
+  sketch clamp_insert_plan on xz(8) { inserts = circle(d: 4, center: [18.5, 14]) + circle(d: 4, center: [4, 14]) }
+  clamp_inserts = cut(clamp_insert_plan, depth: 6)
+  sketch back_insert_plan on xz(6) { inserts = circle(d: 4, center: [27.6, 4.6]) + circle(d: 4, center: [-27.6, 4.6]) + circle(d: 4, center: [27.6, 69.3]) + circle(d: 4, center: [-27.6, 69.3]) }
+  back_inserts = cut(back_insert_plan, depth: 8)
+
+  // Board: two M2 inserts, and a plain hole for a nylon screw beside the radio antenna
+  sketch board_insert_plan on xz(2.2) { inserts = circle(d: 3.2, center: [6.3, 29.7]) + circle(d: 3.2, center: [-10.45, 18.15]) }
+  board_inserts = cut(board_insert_plan, depth: 4)
+  sketch board_nylon_plan on xz(2.9) { nylon = circle(d: 1.7, center: [-1.5, 68.5]) }
+  board_nylon = cut(board_nylon_plan, depth: 4.5)
+
+  // Way through for the servo lead, beside the board
+  sketch lead_plan on xz(3) { lead = slot(from: [13.2, 54.5], to: [13.2, 65.5], width: 5) }
+  lead_hole = cut(lead_plan, depth: 4)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.back, at: [0, 37])
+}

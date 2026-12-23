@@ -1,0 +1,58 @@
+partdown 2
+part "Back shell" {
+  material "PETG"
+  color "#cfccc2"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+  param width: length = 65 in 60..80 "Box width"
+  param height: length = 74 in 74..90 "Box height"
+
+  // Cup over the board, battery and antenna
+  sketch outline_plan on xz(-26.5) { outline = rect(width, height, center: [0, height / 2], corner: 4) }
+  block = extrude(outline_plan, 25.5)
+  hollow = shell(open: block.front, wall: 2)
+
+  // Chimney that lets the antenna stand up past the lid
+  sketch chimney_plan on xy(72) { chimney = circle(d: 15, center: [19, 13]) }
+  chimney = extrude(chimney_plan, 13.6)
+  sketch bore_plan on xy(90) { bore = circle(d: 11, center: [19, 13]) }
+  chimney_bore = cut(bore_plan, depth: 20)
+
+  // Shelf that the antenna's bulkhead connector bolts to
+  sketch shelf_plan on xy(26.3) { shelf = rect(17, 19.5, center: [22, 15.25]) }
+  shelf = extrude(shelf_plan, 2)
+  sketch sma_plan on xy(30) { sma = circle(d: 6.5, center: [19, 13]) & rect(10, 10, center: [19, 10.55]) }
+  sma_hole = cut(sma_plan, depth: 5)
+
+  // Columns for the four long screws
+  sketch column_plan on xz(-25) { columns = circle(d: 7, center: [27.6, 4.6]) + circle(d: 7, center: [-27.6, 4.6]) + circle(d: 7, center: [27.6, 69.3]) + circle(d: 7, center: [-27.6, 69.3]) }
+  columns = extrude(column_plan, 24)
+  screw_holes = hole(block.back, at: [[27.6, 4.6], [-27.6, 4.6], [27.6, 69.3], [-27.6, 69.3]], d: 3.4, counterbore_d: 6.4, counterbore_depth: 2.5)
+
+  // USB-C opening in the floor, with relief so the shell slides over the socket
+  sketch usb_plan on xy(3) { usb = slot(from: [-8, 6.73], to: [-2.2, 6.73], width: 7.2) }
+  usb_slot = cut(usb_plan, depth: 4)
+  sketch relief_plan on xy(2) { relief = rect(10.4, 9, center: [-5.1, 5]) }
+  usb_relief = cut(relief_plan, depth: 0.6)
+
+  // Cradle for the battery: low ribs, and a clip at each end
+  sketch rib_plan on xz(-24.6) { ribs = rect(1.2, 38, center: [-27.8, 40]) + rect(1.2, 38, center: [8.2, 40]) + rect(16, 1.2, center: [-18, 65.9]) + rect(5, 1.2, center: [3.5, 14.1]) }
+  ribs = extrude(rib_plan, 3.6)
+  sketch clip_low_plan on yz(-8) { clip = polygon([[24.6, 14.6], [15.2, 14.6], [14.8, 15.9], [14.4, 15.9], [13.3, 14.2], [13.3, 13.2], [24.6, 13.2]]) }
+  clip_low = extrude(clip_low_plan, 8)
+  sketch clip_high_plan on yz(-6) { clip = polygon([[24.6, 65.4], [15.2, 65.4], [14.8, 64.1], [14.4, 64.1], [13.3, 65.8], [13.3, 66.8], [24.6, 66.8]]) }
+  clip_high = extrude(clip_high_plan, 8)
+
+  // Sleeve for the two clear light pipes over the status LEDs
+  sketch sleeve_plan on xz(-24.6) { sleeve = rect(4.2, 6.9, center: [-11.2, 5.85]) }
+  sleeve = extrude(sleeve_plan, 8)
+  sketch pipe_plan on xz(-15) { pipes = circle(d: 2.1, center: [-11.1, 7.35]) + circle(d: 2.1, center: [-11.25, 4.35]) }
+  pipe_holes = cut(pipe_plan, depth: 12)
+
+  // Power switch: snap-in rocker, 10 x 15 mm bezel. rough: check the cutout against the switch
+  sketch switch_plan on yz(33) { switch = rect(8.6, 13.6, center: [19, 15.6]) }
+  switch_hole = cut(switch_plan, depth: 4)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(block.back, at: [0, 37])
+}

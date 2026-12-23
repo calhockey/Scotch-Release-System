@@ -7,7 +7,7 @@ parts that need a correction to jlc-corrections.csv for order_files.py. The
 downloads are kept in jlc-parts beside pads.json; delete that folder to refresh.
 
 Run from the repo root (pads.json comes from inside KiCad 10's Python):
-  python3 hardware/tools/jlcpcb/jlc_match.py pads pads.json hardware/Receiver/Receiver.kicad_pcb hardware/Scotch/Scotch.kicad_pcb
+  python3 hardware/tools/jlcpcb/jlc_match.py pads pads.json hardware/Receiver/Receiver.kicad_pcb hardware/ReceiverServo/ReceiverServo.kicad_pcb hardware/Scotch/Scotch.kicad_pcb
   python3 hardware/tools/jlcpcb/jlc_match.py match pads.json hardware/tools/jlcpcb/jlc-corrections.csv
 """
 import csv

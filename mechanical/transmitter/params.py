@@ -67,6 +67,9 @@ EPD_CX = -0.3                 # 0.3 mm left of J1 so the glass edge clears the J
 EPD_BOT = -23.5
 EPD_Z = 3.6                   # back face of the glass
 EPD_AA = 27.0
+EPD_FPC_W = 12.5              # ribbon width and thickness of its stiffened end (panel drawing)
+EPD_FPC_T = 0.3
+EPD_FPC_Z = 0.7               # ribbon mid height where it enters J1
 EPD_AA_TOP_MARGIN = 2.4
 EPD_AA_CY = EPD_BOT + EPD_H - EPD_AA_TOP_MARGIN - EPD_AA / 2    # -2.08
 
@@ -93,6 +96,7 @@ ARM_XY = (DECK_CX, -28.0)     # bottom-left as held
 FIRE_XY = (DECK_CX, 28.0)     # bottom-right as held
 TOGGLE_HOLE = 6.5
 FIRE_HOLE = 12.2
+FIRE_DEPTH = 16.0             # deepest button behind the panel, terminals included (leaves ~5 mm for wires)
 ARM_WELL = (20.0, 11.0, 4.0)  # x, y, depth of the lever slot (lever throws along X = up/down as held)
 ARM_KEY = (-6.0, 0.0)         # anti-rotation hole offset from the bushing
 FIRE_WELL_D, FIRE_WELL_DEPTH = 21.0, 3.0
@@ -112,6 +116,10 @@ USB_SIDE = -1                 # -1 left wall, +1 right wall
 USB_Y = 20.2
 USB_Z = 1.63                  # centre of a top-mount USB4105 (3.26 tall)
 USB_OPEN = (13.0, 7.2)        # fits common plug overmolds; left open (no bung)
+# The receptacle's face is only 0.03 mm inside the wall, so a shallow channel in
+# the wall runs from the opening to the back rim: the board drops straight in.
+USB_RELIEF = (10.2, 0.6, 0.5) # y width (shell is 8.94), depth into the wall, z margin above the shell
+USB_SHELL_H = 3.26
 
 # SMA bulkhead (Taoglas CAB.011 pigtail from the E22) in the -X wall (top face
 # as held); the Taoglas TI.08.C.0111 54 mm stub stands straight up. At y = 0 the
@@ -147,8 +155,9 @@ MAG_XY = [(-21.6, -2.1), (21.6, -2.1)]  # either side of the window
 
 # Screen frame: clips over the end of the light tunnel (crush ribs) and holds
 # the glass by its edges. Open on the FPC side and notched round J3.
-FRAME_WALL = 1.0
-FRAME_GLASS_CLR = 0.2         # glass to frame pocket, each side
+FRAME_WALL = 0.85             # two 0.4 mm nozzle lines; the frame's outside is as it was at 1.0 with 0.2 clearance
+FRAME_GLASS_CLR = 0.35        # glass to frame pocket, each side (the panel itself is +-0.2)
+FRAME_FPC_OPEN = 14.5         # gap in the bottom wall for the 12.5 mm ribbon
 FRAME_SLEEVE_CLR = 0.1        # tunnel to sleeve, each side (crush ribs take up the rest)
 FRAME_RIB = 0.2               # crush-rib interference; PETG is tougher than ASA, so keep it small
 FRAME_Z0 = 3.8                # frame underside (E22 top is 3.0); the glass back is 0.2 lower

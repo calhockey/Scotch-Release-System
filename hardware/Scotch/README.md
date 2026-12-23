@@ -1,8 +1,8 @@
 # Transmitter board: design notes
 
-This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../Receiver/README.md) board, which hangs on the curtain line and fires the latch solenoid, is a separate KiCad project (Cal, 2026-12-21) that started as a copy of this one. Both share the same core: ESP32-S3, E22, power and USB. They replace the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
+This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../Receiver/README.md) board, which hangs on the curtain line and drives the release, is a separate KiCad project (Cal, 2026-12-21) that started as a copy of this one. Both share the same core: ESP32-S3, E22, power and USB. They replace the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
 
-**Status (2026-12-23):** laid out (52 × 84 mm, 4 layers), reviewed, with JLCPCB order files ready. Not ordered or built. Before ordering, [try a real e-paper screen in J1](#ordering-from-jlcpcb-2026-12-22).
+**Status (2026-12-23):** laid out (52 × 84 mm, 4 layers), reviewed, with JLCPCB order files ready. Not ordered or built.
 
 - KiCad 10 project: `Scotch.kicad_pro` / `.kicad_sch` / `.kicad_pcb`
 - Project libraries: `lib/Scotch.kicad_sym` and `lib/Scotch.pretty`, loaded through `${KIPRJMOD}` so the project opens on any clone
@@ -117,15 +117,15 @@ The receiver uses IO2, IO4, IO5, IO6 and IO16 differently, see [its pin map](../
 
 ## Firmware notes for the new board
 
-The transmitter board has no firmware build yet.
+The build is `transmitter_board` ([how it works](../../README.md#custom-transmitter-board-screen-lights-and-buttons)). It compiles and its logic is tested on a computer, but it has never run on a board. The rules it follows, and what is left:
 
 - Read ARM (IO4) and FIRE (IO6) as plain inputs, never with the ESP32's pull-ups. The board has its own, and on a receiver board those pins switch on the solenoid supply and the coil.
 - Don't refresh the screen while the radio is sending or waiting for a reply: the e-paper boost is 4.8 mm from the radio. Compare packet loss with a refresh on and off.
 - SPI clock at or below 10 MHz (E22 manual §2.3); RadioLib's default 2 MHz is fine.
-- `setDio2AsRfSwitch(true)` as on the Heltec, plus `setRfSwitchPins(LORA_RXEN, RADIOLIB_NC)` for RXEN.
+- `setDio2AsRfSwitch(true)` as on the Heltec, and `lib/board` drives RXEN.
 - TCXO at 1.8 V on DIO3. The Ebyte manual does not state it; change it if `begin()` reports a TCXO error.
-- The TPS63802 keeps running down to about 1.25 V input, far below a safe LiPo cutoff. Firmware must stop transmitting and deep-sleep at about 3.2 to 3.3 V on BATT_ADC; buy cells with a protection board as a backstop.
-- The MCP73831 has no temperature input, so it will charge below 0 °C. Firmware should warn against charging on a cold anchor.
+- The TPS63802 keeps running down to about 1.25 V input, far below a safe LiPo cutoff. The firmware switches off at 3.25 V on BATT_ADC (with ARM off); buy cells with a protection board as a backstop.
+- The MCP73831 has no temperature input, so it will charge below 0 °C. The firmware doesn't warn about that.
 - Keep the E22 permanently powered and use its sleep mode rather than switching its supply, to avoid back-driving it through the SPI pins (Hayes Ch 5 §5.4, p33).
 
 ## Cost and sourcing
@@ -144,7 +144,7 @@ Standard only takes boards of 70 x 70 mm and up, so two transmitters sit side by
 rerun [`hardware/tools/jlcpcb`](../tools/jlcpcb/README.md). KiCad's checks give 0 errors and 0 unconnected on it, and each board's copper is the
 same as the single board's apart from a trim round the break holes.
 
-**Before ordering:** plug a real e-paper panel into an AFC07-S24FCA-00 socket, or at least check its contacts face down as it folds in. The contact side is only checked on paper. Use the order files in this repo as they are now: any made before 2026-12-22's D2 move put a diode in the ribbon's way.
+**Before ordering:** use the order files in this repo as they are now: any made before 2026-12-22's D2 move put a diode in the ribbon's way.
 
 **On JLCPCB's order form:**
 
@@ -174,6 +174,6 @@ Do it before plugging anything in.
 
 ## Open questions
 
-- Does a real e-paper screen's ribbon make contact in J1 the way it folds in the case? On paper, yes.
+- Does the e-paper ribbon's fold fit the case comfortably? J1's contact side and pin order are confirmed from the makers' documents ([`STATUS.md`](STATUS.md#e-paper-interface-and-connector-check-2026-12-23)), but no screen has been fitted yet.
 - Does unplugging USB with the cell at about 3.5 V leave the board running? Simulated only.
 - Optional changes from the review, not decided: a 300 mA charge current like the receiver's (R7 3.3 k), wider battery and VBUS tracks, more 3V3 vias at C5, a board notch at the ESP32 antenna, and a MODE option on the TPS63802. Any of these means remaking the order files.

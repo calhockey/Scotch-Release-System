@@ -1,0 +1,10 @@
+partdown 2
+part "LiPo battery" {
+  mass 30 g
+  color "#8f98a3"
+  bought
+  designation "803450 LiPo, 3.7 V 1500 mAh, with protection board"
+  sketch plan on xz(-23.5) { cell = rect(34, 50, center: [-9.8, 40], corner: 2) }
+  cell = extrude(plan, 8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

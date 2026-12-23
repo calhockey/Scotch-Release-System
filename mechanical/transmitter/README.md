@@ -1,6 +1,6 @@
 # Transmitter housing (handheld remote)
 
-> **Status (2026-12-23):** modelled, not printed. It has a few [known faults](#known-faults) to fix before a final print. The receiver's latch review doesn't affect it.
+> **Status (2026-12-23):** modelled, not printed. The inspection's [faults](#known-faults) are fixed in the model. The receiver's redesign doesn't affect it.
 
 A 3D-printed case (PETG or ASA) for the transmitter PCB ([`hardware/Scotch`](../../hardware/Scotch/README.md)): **landscape, 91 × 80 × 30 mm** without the antenna, with the e-paper behind a UV-stabilised polycarbonate window. Hold it with the antenna end on the right: ARM is under your left thumb, FIRE under your right.
 
@@ -40,15 +40,16 @@ Total depth: 3 mm lid + 1 mm foam + 8.5 mm battery space + 0.5 mm + 1.6 mm PCB +
 
 The case doesn't need to be waterproof (Cal, 2026-12-23), so the inspection's gasket and screw-sealing findings are left out. The gasket, USB bung and O-ring have since been removed from the model, build steps and parts list.
 
-From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw). **None of these is fixed in the model yet.** The one fault it found on the board, a diode in the way of the screen's ribbon, is fixed.
+The faults from the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) are fixed in the model (2026-12-23), not yet printed:
 
-| Fault | Suggested fix |
+| Fault | What changed |
 |---|---|
-| The screen frame's opening is 12.0 mm and the real ribbon is 12.5 mm wide (the model has 9.6 mm) | Open it to at least 13.5 mm |
-| The USB-C socket clears the wall by only about 0.03 mm as the board goes in | A relief channel from the USB opening to the back rim |
-| A FIRE button at the old 20 mm depth limit leaves its terminals 0.1 mm from the lid, with no room for wires | Buy one that is 16 mm at most behind the panel, terminals included (the parts list below now says so) |
-| The display pocket has 0.2 mm per side, the same as the panel's own tolerance | 0.35 to 0.4 mm per side |
-| The antenna cable's tail clears the screen frame by 0.89 mm | Acceptable. Check it on the first print |
+| The screen frame's opening was 12.0 mm and the real ribbon is 12.5 mm wide | The opening is 14.5 mm, and the ribbon is modelled at its real width |
+| The USB-C socket cleared the wall by only about 0.03 mm as the board went in | A 0.6 mm deep relief from the USB opening to the back rim |
+| A FIRE button at the old 20 mm depth limit left no room for wires | The limit is 16 mm behind the panel, in the model and the parts list |
+| The display pocket had 0.2 mm per side, the same as the panel's own tolerance | 0.35 mm per side |
+
+Still to check on the first print: the antenna cable's tail clears the screen frame by 0.89 mm, and the ribbon's loop passes close over Q1 (about 1.1 mm tall).
 
 The [printing report](https://claude.ai/artifact/N4auEwcDgAFiLK8JK6Kb8o) found the case prints without supports. It suggests small changes: stepped ledges for the window, FIRE and ARM recesses, 45° chamfers at the bed, and thicker lid hooks.
 
@@ -74,7 +75,7 @@ Tools: soldering iron with an M3 insert tip, 2 mm hex key, craft knife.
 2. **Window:** clean the pocket and the PC with IPA. Stick the VHB ring into the pocket, press the window in and hold it for 30 s. The tape only holds it in; it doesn't need to seal, so a few dots of clear silicone or CA around the edge also work. Stick a 0.5 mm closed-cell foam ring on the end of the tunnel.
 3. **Light pipe:** push the 3 mm rod in from the front so it is flush, and fix it from inside with a dot of CA or UV glue.
 4. **Controls:** fit ARM (lever up = ARMED) and FIRE with their nuts inside. Snap the POWER rocker in from outside (solder its leads first, or use one with 4.8 mm tabs and crimp receptacles). Fit the CAB.011 bulkhead from inside: hex against the wall, flat on the thread lined up with the hole's flat. Outside, put on the washer and nut, and tighten the nut. That leaves about 6.6 mm of thread for the antenna's nut (it needs about 4.6). Screw the antenna on finger tight. Solder the ARM/FIRE harness to the JST-PH 3-pin plug and the POWER harness to the JST-ZH 2-pin plug.
-5. **Screen frame and e-paper:** stick the 0.5 mm foam ring on the end of the light tunnel and press the printed screen frame over the tunnel until it bottoms on the foam (four crush ribs grip it; add a dot of CA if it's loose). On the board, put a 0.5 mm foam pad on top of the E22 and two thin double-sided foam pads under the right half of the glass. Fold the FPC into J1 and lock it, then press the glass onto the pads so it rides with the board.
+5. **Screen frame and e-paper:** stick the 0.5 mm foam ring on the end of the light tunnel and press the printed screen frame over the tunnel until it bottoms on the foam (four crush ribs grip it; add a dot of CA if it's loose). On the board, put a 0.5 mm foam pad on top of the E22 and two thin double-sided foam pads under the right half of the glass. Slide J1's latch open first. Then fold the ribbon back under the glass and plug it into J1 in one go: let it curve backward in one smooth loop of about 1.7 mm radius, which reaches about 3.6 mm past the glass. Never go under 0.5 mm radius, don't crease it, and only bend it once (Good Display's usage guidelines, page 6). Close the latch, then press the glass onto the pads so it rides with the board.
 6. **PCB:** plug in J3 (ARM/FIRE), J6 (POWER), the IPEX pigtail and the battery on J5 **while the board is still in your hand**. J5 is on the front of the board and can't be reached once the board is in. Lower the board face down onto the four bosses, with the battery lead going round the end of the board. The glass drops into the frame's pocket on the way down (the pocket has a 0.6 mm lead-in), so it ends up located by its edges, pressed onto the foam ring from behind by the board, and its FPC leaves through the frame's open side.
 7. **Battery:** lay the LiPo on the back of the board, lead end toward the left end (away from the antenna). Stick 1 mm foam inside the lid's battery ribs.
 8. **Lid:** hook the lid in at the antenna end first, then swing it shut. Fit 4 × M3 × 20 countersunk screws through the standoffs and the board into the PCB bosses, and 2 × M3 × 10 into the control-strip corners. Tighten until the lid is flat, then stop, because the inserts strip easily in printed plastic.
@@ -136,7 +137,7 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 
 The STEP files are B-rep solids with no feature history. They open as components in Fusion, Onshape, SolidWorks and FreeCAD. For history, edit `params.py` and run `python3 export.py && python3 render.py` (needs `pip install cadquery`).
 
-Clearance check, made against the board layout of commit 7111e9c: no part intersects the shell, lid or screen frame. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm). The board has changed since (diode D2 moved, and the BOOT and RESET buttons are 0.7 mm lower). Its outline, connectors and holes are the same, but re-run `pcb_envelope.py` and the check before printing.
+Clearance check, made on 2026-12-23 against the current board layout: no part intersects the shell, lid or screen frame, and the board goes in from the back without touching. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm). Part heights are typical figures. Re-run `pcb_envelope.py` and the check after a layout change.
 
 ## Open points
 

@@ -1,0 +1,14 @@
+partdown 2
+part "Closing loop" {
+  material "Dyneema SK78" (density: 0.0008 g/mm3)
+  color "#d6336c"
+  made by cut then "knotting"
+  param released: count = 0 in 0..2 "0 held, 1 or 2 let go"
+  // Goes over the small ring, in through the window and round the pin
+  let held_path = [[-16.8, -1, 22.6], [-16.8, -12.6, 22.6], [-18.4, -12.6, 30.4], [-18.4, -3, 30.4], [-18.4, -1.1, 30.4], [-13.6, -1.1, 30.4], [-13.6, -3, 30.4], [-13.6, -12.6, 30.4], [-15.2, -12.6, 22.6], [-15.2, -1, 22.6]]
+  let free_path = [[-16.8, -1, 22.6], [-16.8, -10.5, 22.6], [-18, -13.4, 20.8], [-18, -14.6, 17.4], [-14, -14.6, 17.4], [-14, -13.4, 20.8], [-15.2, -10.5, 22.6], [-15.2, -1, 22.6]]
+  loop = tube(along: [held_path, free_path, free_path][released], d: 1.5, bend: 0.76)
+  sketch knot_plan on xz(2.4) { knot = circle(d: 5, center: [-16, 22]) }
+  knot = extrude(knot_plan, 2.6, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

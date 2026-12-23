@@ -149,6 +149,11 @@ def shell():
            .slot2D(uw, uh, 0).extrude(6))
     s = s.cut(usb)
 
+    # relief channel from the USB opening to the back rim, for board insertion
+    rw, rd, rz = p.USB_RELIEF
+    xa, xb = p.USB_SIDE * (p.IN_X - 1.0), p.USB_SIDE * (p.IN_X + rd)
+    s = s.cut(_box(min(xa, xb), p.USB_Y - rw / 2, zb - 1, max(xa, xb), p.USB_Y + rw / 2, p.USB_SHELL_H + rz))
+
     # SMA bulkhead hole (D-flat) in the left wall
     sma = cq.Workplane("YZ").workplane(offset=-XO - 1).center(p.SMA_Y, p.SMA_Z).circle(p.SMA_HOLE / 2).extrude(p.WALL + 2)
     if p.SMA_FLAT:
@@ -283,7 +288,7 @@ def screen_frame():
               .center((gx0 + gx1) / 2, (gy0 + gy1) / 2).rect(gx1 - gx0 + 1.2, gy1 - gy0 + 1.2)
               .workplane(offset=0.6).rect(gx1 - gx0, gy1 - gy0).loft())
     # FPC side open (the glass's bottom edge, toward J1)
-    f = f.cut(_box(p.EPD_CX - 6.0, oy0 - 1, p.FRAME_Z0 - 1, p.EPD_CX + 6.0, gy0 + 0.01, p.FRAME_Z1 + 1))
+    f = f.cut(_box(p.EPD_CX - p.FRAME_FPC_OPEN / 2, oy0 - 1, p.FRAME_Z0 - 1, p.EPD_CX + p.FRAME_FPC_OPEN / 2, gy0 + 0.01, p.FRAME_Z1 + 1))
     # notch round J3 (courtyard x >= 15.55, y 5.7..11.2) + 0.3 mm
     f = f.cut(_box(15.25, 5.4, p.FRAME_Z0 - 1, ox1 + 1, 11.5, p.FRAME_Z1 + 1))
     # crush ribs: one per side, 0.25 into the sleeve gap

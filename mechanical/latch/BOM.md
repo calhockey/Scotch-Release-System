@@ -1,10 +1,10 @@
-# Receiver: parts list (one unit)
+# Receiver with the solenoid latch: parts list (one unit)
 
-> **Don't buy or make the latch parts yet (2026-12-23).** The hook, catch plates, pawls, sear and lever below are modelled in steel, but how they will be made isn't decided (3D print or AliExpress only). That waits on home tests, and the box will change with it. See the [README](README.md#what-happens-next). The electronics, battery and antenna don't depend on the hook, but the solenoid does: a three-ring release would probably use a servo.
+> **Fallback only: don't buy or make these parts (2026-12-23).** The receiver has moved to a [three-ring release](../three-ring/README.md#the-box), which has its own list of parts to buy. The battery, antenna and antenna cable are expected to carry over. The latch parts, solenoid, printed box and board v0.2 are for the solenoid version only.
 
 This is the list for one **receiver** as modelled in this folder: the hook jaw that grips the two soft shackles at a highline joint, with the sear stage and an Adafruit 412 solenoid, in the box that hangs symmetrically (65 wide × 74 tall × 55 mm deep).
 
-By calculation the solenoid has a margin at the 400 N release target of about 1.7× as designed on the receiver board's 19.7 V dump, but only about 1.0× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch). It should release up to about 700 N, or about 410 to 420 N in that worst case. The steel hook starts to bend at about 570 N. None of this has been measured. The model's [known faults](README.md#known-faults) are not fixed in the STLs. How the design changed is in [`HISTORY.md`](HISTORY.md).
+By calculation the solenoid has a margin at the 400 N release target of about 1.7× as designed on the receiver board's 19.7 V dump, but only about 1.0× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch). It should release up to about 700 N, or about 410 to 420 N in that worst case. The steel hook starts to bend at about 570 N. None of this has been measured. The release margin and the hook are the main [faults still open](README.md#known-faults). How the design changed is in [`HISTORY.md`](HISTORY.md).
 
 ## 1. Made parts (files in `out/`)
 
@@ -14,7 +14,7 @@ Parts marked **not decided** are listed as they are modelled. They are not ready
 |---|---|---|---|
 | `housing_tub.stl` | 1 | 65 wide × 106 tall × 49 (74 tall without the tab, the antenna's chimney and the keeper) | PETG. Stand it on its back opening, so the tab, the chimney, the antenna's shelf and the walls print upright and the bulkhead bridges. Supports under the bulkhead and the catch pin's boss behind it, the USB-C recess and the keeper's roof. The tab's back slope and the chimney need none. 5 perimeters, 40 % gyroid or more |
 | `housing_front_cover.stl` | 1 | 65 × 74 × 9 outside (catch and hook pin bosses 5 mm proud), 19.5 with the sear pillar and the solenoid's clamp pad inside | PETG. Print it inside face up (the pad and pillar stand up from the bed; the outside bosses then need supports), or outside face up with supports under the pad and pillar. Countersinks need no support when the outside faces up |
-| `housing_back_lid.stl` | 1 | 65 × 74 × 2.5 | PETG, flat (no gasket groove since 2026-12-23) |
+| `housing_back_lid.stl` | 1 | 65 × 74 × 2.5, 13.2 with the battery ribs and light-pipe tube | PETG, outer face on the bed. The battery clips are small overhangs and need no support if they bridge cleanly |
 | `housing_antenna_cap.stl` | 1 | Ø15 dome on a Ø12.2 spigot, 12.3 tall | PETG, dome up, 100 %. Pushed into the antenna's chimney, held by a dab of silicone or glue |
 | Rear catch plate (`catch_plate_rear.stl` for a bench print) | 1 | 27 × 26 × 3 | **Not decided.** Modelled in 3 mm stainless (see the note on steel below). The plate with the switch lobe. The notch face is tilted 22° so the load pushes the pawl open: keep that face flat and its corners sharp |
 | Front catch plate (`catch_plate_front.stl` for a bench print) | 1 | 26 × 26 × 3 | **Not decided.** Modelled in 3 mm stainless. The catch spring's leg hole is 1.0 mm, drilled |
@@ -69,6 +69,11 @@ bulkhead holes should be a press fit.
 | Torsion spring: catch. 0.5 mm music wire, 5.5 mm mean coil, 4 turns | 1 | Opens the catch. In the pocket inside the front cover. Moving leg: radial to 4.2 mm, then 2 mm axial back into the 0.9 mm hole in the front catch plate. Fixed leg: radial to 4.6 mm, then axial forward out through the arc slot in the cover (stands 3 mm proud of the cover, beside the catch boss). Wound 57° into the bay at the end of the slot: about 9 N·mm latched, 3 N·mm open |
 | Torsion spring: pawl. 0.6 mm music wire, 6 mm mean coil, 3 turns | 1 | Pushes the pawl into the notch. On the pawl pin above the pawl. Moving leg: radial 5 mm along the top edge of the pawl tail, then bent 2.5 mm down so it presses on that edge (no hole in the steel pawl). Fixed leg: straight radial, 7.5 mm, resting on the post on the bulkhead. **Keep it light: about 3 N·mm latched (about 8° of preload).** A stiffer spring raises the line load below which the pawl won't open after the sear trips (9 N with 3 N·mm) |
 | Torsion spring: sear. 0.5 mm music wire, 4.8 mm mean coil, 3 turns | 1 | **New.** Turns the sear back over the pawl tail when you re-latch. On the sear pin in front of the sear. Moving leg: radial, then bent 1 mm back into the 1.0 mm hole in the sear. Fixed leg: radial, bent forward, resting on top of the stop block on the tub's right wall. About 2 N·mm latched |
+| M2 brass heat-set insert, 3.2 mm hole, up to 4 mm long | 2 | Board standoffs |
+| M2 × 5 socket cap screw, stainless (3.8 mm head) | 2 | Receiver board |
+| M2 × 10 screw and M2 nut (4 mm across flats) | 2 each | Latch switch, on slots. The nuts sit in pockets on the back of the bulkhead |
+| 2 mm clear acrylic or polycarbonate rod | 2 | LED light pipes, pushed into the back lid. Flush outside, ending about 0.6 mm short of the LEDs |
+| 1 mm double-sided foam tape | 1 strip | Holds the LiPo to the back lid |
 | Optional: 1.5 mm stainless strap | 1 | Only if 1 kN has to be held for hours: puts the pin loads in metal (README, Strength in PETG) |
 
 The leg shapes above are what the model and the anchors expect. For the first
@@ -82,18 +87,19 @@ snaps open with no load and the pawl drops firmly into the notch.
 The custom receiver board ([`hardware/Receiver/`](../../hardware/Receiver/README.md))
 already has the 19.7 V boost, the 1000 µF dump capacitor and the coil driver.
 Its solenoid and latch-switch plug J3 (JST-PH, 4 pins) is wired **1 SOL-,
-2 SOL+, 3 GND, 4 LATCH** (board v0.2): make the harness to match. The list
-below is for the Heltec bench build.
+2 SOL+, 3 GND, 4 LATCH** (board v0.2): make the harness to match. The box
+only fits this board. The Heltec parts are for a bench build outside the box.
 
 | Part | Qty | Notes |
 |---|---|---|
-| Heltec WiFi LoRa 32 V4.3.1 (915 MHz) | 1 | Already bought |
-| 1S LiPo, about 1500 mAh, 803450 size (50 × 34 × 8), with protection board, JST-PH 1.25 or 2.0 lead to suit the Heltec | 1 | Check the Heltec's battery connector before ordering |
+| Receiver board v0.2 | 1 | [Order files and parts list](../../hardware/Receiver/README.md). The solenoid version, don't order it. The current board is in [`hardware/ReceiverServo`](../../hardware/ReceiverServo/README.md) |
+| Heltec WiFi LoRa 32 V4.3.1 (915 MHz), bench build only | 1 | Already bought |
+| 1S LiPo, about 1500 mAh, 803450 size (50 × 34 × 8), with protection board, JST-PH 1.25 or 2.0 lead to suit the Heltec | 1 | JST-PH 2.0 for the receiver board (pin 1 = +); check the Heltec's own connector for the bench build |
 | Taoglas **TI.08.C.0111**, 868/915 MHz stub, SMA male straight, 54.5 × 7 mm (DigiKey, about NZ$15.60) | 1 | Inside the box: screws onto the bulkhead on its shelf and stands vertical, top in the chimney. Drop it in through the chimney, start it by hand through the open back, nip with an 8 mm spanner. Datasheet in `hardware/Scotch/reference/`. Watch for RP-SMA look-alikes: they won't mate |
 | Taoglas CAB.011, U.FL (IPEX MHF I) to SMA female rear-mount bulkhead, 95 mm of 1.13 coax | 1 | Pushed up through the shelf's D-hole from below (hex under the shelf), washer and nut on top. The coax bends off at the bottom of the strip and runs to the board's LoRa U.FL socket (about 25 mm spare: tuck it against the bulkhead, away from C19). Keep the solenoid, switch and battery wires out of the antenna's strip |
 | Neutral-cure silicone or glue | a dab | Holds the antenna cap in its chimney (cut it to swap the antenna) |
 | **Adafruit 412** open-frame push-pull solenoid, 12 V, 40 Ω, 0.3 A (Chaocheng TAU0730TM-14). Core Electronics, about A$16 | 1 | Push mode, lying across the top of the box (cap toward the sear's trip arm), back plate and ears in a pocket in the bulkhead, clamped by the cover's pad. Datasheet and drawing in `hardware/Scotch/reference/`. **Shorten its stroke to 1.7 mm** with the stroke spacer below. Its cap then sits 0.3 mm under the sear's nub (check with a feeler gauge; sand the spacer to adjust) |
-| Stroke spacer, 4.6 OD × 3.4 ID tube, about 3.7 mm long | 1 | On the rod between the frame and the brass cap. A closed tube can't pass the solenoid's pressed-on cap, so print it in PETG as a C-shaped clip (the model, `solenoid_stroke_spacer`, is still a tube). Cut it to the energised cap-to-frame gap minus 1.7 mm |
+| Stroke clip (`solenoid_stroke_clip.stl`), C-shaped, 6.4 OD × 3.4 ID, 2.9 mm mouth, about 3.7 mm long | 1 | Printed in PETG. Snaps onto the rod from the side, between the frame and the brass cap (a closed tube can't pass the pressed-on cap). It passes the sear by about 0.1 mm at the end of the stroke, so clean off any stringing. File it to the energised cap-to-frame gap minus 1.7 mm |
 | TPS61040 boost converter (SOT-23-5) with 10 µH inductor, Schottky diode and feedback resistors set for 20 V, or a small ready-made boost module that reaches 20 V | 1 | Enable pin driven by a Heltec GPIO, on only while ARMED |
 | 1000 µF 25 V low-ESR electrolytic, 10 × 16 mm | 1 | Pulse capacitor |
 | AO3400A logic-level N-MOSFET (SOT-23) | 1 | Low-side switch for the coil, gate on GPIO6 |
@@ -103,7 +109,7 @@ below is for the Heltec bench build.
 | 1 MΩ + 100 kΩ resistors | 1 pair | Capacitor-voltage divider to an ADC pin |
 | 470 kΩ resistor | 1 | Bleeds the capacitor when disarmed |
 | Omron **D2F-01L** ultra-subminiature hinge-lever switch, gold-alloy crossbar contacts, 12.8 × 5.8 × 6.5 mm, solder terminals (D2F-01L-D3, or D2F-01L-D for the compact tabs) | 1 | Latch sensor, closed when latched. Rated 0.1 A at 30 VDC; Omron's minimum load is 1 mA at 5 VDC. The custom board's 3.3 kΩ pull-up gives 1 mA at 3.3 V, a little under Omron's stated voltage, so the gold contacts matter: don't fit a silver-contact D2F-L. Hinge lever OF 0.78 N max, RF 0.05 N min (D2F-01FL is the 0.25 N low-force version). This is the size the model has; the "SS-5GL style" written here before was wrong, because the SS series is 19.8 mm long and silver-contact at 5 A |
-| Small perfboard or a 15 × 11 mm PCB | 1 | Carries the boost, cap and driver beside the Heltec |
+| Small perfboard | 1 | Carries the boost, cap and driver on the bench build |
 | 26–28 AWG silicone wire | short lengths | Coil and switch leads through the bulkhead |
 
 ## 4. On the highline
@@ -117,8 +123,6 @@ join the webbing sections. The model assumes they make a bundle about 12 × 8 mm
 - A sensor that shows the sear has re-armed. The latch switch reads the catch, so it
   shows "closed" even if the sear hasn't clicked back over the pawl tail. A Hall sensor
   on the sear (or on the pawl's seat) would be the better signal.
-- Mounts and a light pipe for the custom receiver board, a battery pocket and a mount for the
-  latch switch (see the README's known faults).
 - The dogbone, roller biner and curtain line.
 
 ## 6. Check before printing

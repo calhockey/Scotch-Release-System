@@ -159,6 +159,16 @@ void RemoteLogic::cycleTarget() {
   target_ = TARGET_ALL;
 }
 
+void RemoteLogic::targetAll() {
+  if (phase_ == Phase::Idle || phase_ == Phase::Done) target_ = TARGET_ALL;
+}
+
+bool RemoteLogic::radioGap(uint32_t nowMs) const {
+  if (phase_ == Phase::Firing) return false;
+  if (phase_ == Phase::Collecting && !reached(nowMs, releaseAtMs_)) return true;
+  return reached(nowMs, busyUntilMs_);
+}
+
 void RemoteLogic::startRound(Phase phase, uint32_t nowMs) {
   phase_ = phase;
   firstSent_ = false;

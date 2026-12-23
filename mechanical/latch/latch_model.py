@@ -141,6 +141,10 @@ def z_hook():
     return p.Z_CATCH + p.CATCH_T / 2 - p.HOOK_T / 2
 
 
+KEEPER_TIP_Y = -34.0   # hang y of the keeper finger's tip: its cheeks overlap the jaw's floor (top at -33.0
+                       # under the finger) by 1 mm on both sides. It stopped 2.9 mm short of it before 2026-12-23
+
+
 def keeper(y_floor):
     """Fixed keeper under the floor: a roof over the jaw and a finger down its
     open side, as two cheeks either side of the hook plate (the hook passes
@@ -148,14 +152,10 @@ def keeper(y_floor):
     coordinates (y_floor is a hang y); to_core() it for the housing."""
     jx, jy = p.JAW_C
     x_in = jx + p.JAW_RI + 0.8          # finger's inner face, just outside the jaw's inside
+    tip = KEEPER_TIP_Y                  # past the jaw floor's top, so the closed jaw has no gap to work a strand out of
     roof_y = jy + p.JAW_RI + 0.3
-    pts = [(jx - 1.0, y_floor), (x_in + 5.0, y_floor), (x_in + 5.0, jy - 0.5), (x_in, jy - 0.5), (x_in, roof_y), (jx - 1.0, roof_y)]
+    pts = [(jx - 1.0, y_floor), (x_in + 5.0, y_floor), (x_in + 5.0, tip), (x_in, tip), (x_in, roof_y), (jx - 1.0, roof_y)]
     prof = lambda z: cq.Workplane("XY").workplane(offset=z).polyline(pts).close()
-    _unused = (
-        cq.Workplane("XY")
-        .moveTo(jx - 1.0, y_floor).lineTo(x_in + 5.0, y_floor).lineTo(x_in + 5.0, jy - 0.5)
-        .lineTo(x_in, jy - 0.5).lineTo(x_in, roof_y).lineTo(jx - 1.0, roof_y).close()
-    )
     z0 = z_hook()
     cheek = 3.5
     a = prof(z0 - 0.4 - cheek).extrude(cheek)
@@ -186,10 +186,10 @@ def catch():
     # and the sear holds the pawl
     body = body.cut(notch_cut(p.Z_CATCH, p.CATCH_T, 0.0))
     # lobe that presses the latch microswitch when latched
-    lobe_a = math.radians(150)
+    lobe_a = math.radians(p.LOBE_ANGLE)
     lobe = (
         wp.center(p.CATCH_R * math.cos(lobe_a), p.CATCH_R * math.sin(lobe_a))
-        .circle(2.5)
+        .circle(p.LOBE_R)
         .extrude(p.CATCH_PLATE_T)
     )
     body = body.union(lobe)
@@ -205,10 +205,11 @@ def catch():
     return body
 
 
-def notch_cut(z0, h, c):
+def notch_cut(z0, h, c, floor=None):
     """Solid of the notch, from z0 for h: the region between the locking face
     (moved c mm into the notch) and NOTCH_ANGLE + 45 deg, outside the notch
-    floor (radius CATCH_R - NOTCH_DEPTH + c)."""
+    floor (radius CATCH_R - NOTCH_DEPTH + floor, or + c)."""
+    floor = c if floor is None else floor
     fin, uf, L, nf = p.notch_face()
     a = (fin[0] + c * nf[0], fin[1] + c * nf[1])
     near = (a[0] - 10 * uf[0], a[1] - 10 * uf[1])
@@ -218,18 +219,24 @@ def notch_cut(z0, h, c):
     pts = [near, far] + [(R * math.cos(a0 + (a1 - a0) * i / 12), R * math.sin(a0 + (a1 - a0) * i / 12)) for i in range(1, 13)] + [(0, 0)]
     wp = cq.Workplane("XY").workplane(offset=z0)
     wedge = wp.polyline(pts).close().extrude(h)
-    return wedge.cut(wp.circle(p.CATCH_R - p.NOTCH_DEPTH + c).extrude(h))
+    return wedge.cut(wp.circle(p.CATCH_R - p.NOTCH_DEPTH + floor).extrude(h))
 
 
 def catch_clearance():
-    """The latched catch's outline grown by 0.15 mm, as a solid to cut from the
+    """The latched catch's outline grown by 0.15 mm (PAWL_FLOOR_CLR at the notch floor), as a solid to cut from the
     pawls: the full rim except in the notch, where only the notch floor is kept,
     so the pawl tip fills the notch and bears on its locking face. (Before
     2026-12-21 the pawls were cut by the whole rim circle, which left the tip
     sitting ON the rim with no engagement at all; Cal spotted it.)"""
     c = 0.15
     rim = cq.Workplane("XY").circle(p.CATCH_R + c).extrude(p.STACK_T)
-    return rim.cut(notch_cut(0.0, p.STACK_T, c))
+    rim = rim.cut(notch_cut(0.0, p.STACK_T, c, p.PAWL_FLOOR_CLR))
+    # nothing of the tip may lap over the rim past the locking face's outer corner: it landed there
+    # after 0.7 deg and kept the unloaded pawl from dropping in far enough to re-arm the sear
+    fin, uf, L, nf = p.notch_face()
+    at = lambda s, d: (fin[0] + s * uf[0] + d * nf[0], fin[1] + s * uf[1] + d * nf[1])
+    lap = cq.Workplane("XY").polyline([at(L - 0.4, c), at(L + 6, c), at(L + 6, -8), at(L - 0.4, -8)]).close().extrude(p.STACK_T)
+    return rim.union(lap)
 
 
 def nose_relief():
@@ -473,16 +480,17 @@ def plunger(lift=0.0):
 
 
 def sol_spacer():
-    """Stroke spacer: a 3.4 x 4.6 mm tube on the rod between the frame and the
-    cap, so the return stroke stops SOL_STOP from closed. Cut it to (gap measured
-    with the coil energised) - SOL_STOP."""
+    """Stroke spacer: a C-shaped clip on the rod between the frame and the
+    pressed-on cap, so the return stroke stops SOL_STOP from closed. It snaps on
+    from the front (print it flat, in PETG). Its length is (gap measured with the
+    coil energised) - SOL_STOP."""
     ax, az = p.SOL_AXIS
     top = p.sol_frame_top()
     cap_bot = p.SEAR_NUB_Y - p.SOL_PREGAP - p.SOL_CAP_L
-    return (
-        cq.Workplane("XZ", origin=(0, cap_bot - 0.05, 0)).center(ax, az)
-        .circle(2.3).circle(1.7).extrude(cap_bot - 0.05 - top - 0.05)
-    )
+    od, bore, mouth = p.SOL_CLIP
+    y1, y0 = cap_bot - 0.05, top + 0.05
+    c = cq.Workplane("XZ", origin=(0, y1, 0)).center(ax, az).circle(od / 2).circle(bore / 2).extrude(y1 - y0)
+    return c.cut(cq.Workplane("XY").box(mouth, y1 - y0 + 2, od, centered=(True, True, False)).translate((ax, (y0 + y1) / 2, az)))
 
 
 def _wire(a, b, d):
@@ -601,20 +609,63 @@ def pivots():
     )
 
 
+SW_RISE = 0.36     # lever tip height at the switch, latched, over its height at the lobe's peak (from the geometry)
+
+
+def switch_frame():
+    """The latch switch's own axes on the bulkhead: the lever's contact point on
+    the lobe (latched), u along the switch from its hinge end toward the lever's
+    tip, v from its hole line toward the lobe. The lobe comes in from the hinge
+    end, so it rides up under the lever."""
+    a = math.radians(p.SW_ANGLE)
+    r = p.CATCH_R + p.LOBE_R - SW_RISE
+    return (r * math.cos(a), r * math.sin(a)), (math.sin(a), -math.cos(a)), (-math.cos(a), -math.sin(a))
+
+
+def sw_xy(u, v):
+    """A point in the switch's axes: u from the contact point, v from the hole line."""
+    c, eu, ev = switch_frame()
+    h = p.SW_OP - p.SW_OVER
+    return (c[0] + u * eu[0] + (v - h) * ev[0], c[1] + u * eu[1] + (v - h) * ev[1])
+
+
+SW_TIP = 1.0                                   # the lobe bears this far in from the lever's tip
+SW_U1 = SW_TIP - 10.8                          # the hinge-end hole (datasheet: 10.8 from the lever's tip)
+
+
+def switch_holes():
+    return [sw_xy(SW_U1, 0.0), sw_xy(SW_U1 + p.SW_HOLES, 0.0)]
+
+
 def microswitch():
-    """Omron D2F-01L (12.8 x 5.8 x 6.5 mm, gold contacts) left of the catch, pressed
-    by the catch lobe when latched."""
-    a = math.radians(150)
-    lx, ly = (p.CATCH_R + 3.0) * math.cos(a), (p.CATCH_R + 3.0) * math.sin(a)
-    body = (
-        cq.Workplane("XY").workplane(offset=p.BASE_T)
-        .center(lx - 2.0, ly + 8.5).rect(5.8, 12.8).extrude(6.5)
-    )
-    lever = (
-        cq.Workplane("XY").workplane(offset=p.Z_CATCH + 1)
-        .center(lx + 0.3, ly + 3.0).rect(0.8, 6.0).extrude(3.0)
-    )
+    """Omron D2F-01L (12.7 long, 6.5 tall, 5.8 thick, gold contacts) lying on the
+    bulkhead, its lever pressed by the catch's lobe when latched. The lever is
+    drawn pressed. Three solder terminals stick out away from the catch."""
+    wp = lambda z: cq.Workplane("XY").workplane(offset=z)
+    q = lambda u0, u1, v0, v1: [sw_xy(u0, v0), sw_xy(u1, v0), sw_xy(u1, v1), sw_xy(u0, v1)]
+    ub = SW_U1 - 3.1                           # hinge end of the body
+    z0 = p.BASE_T
+    body = wp(z0).polyline(q(ub, ub + 12.7, -1.5, 5.0)).close().extrude(5.8)
+    body = body.cut(wp(z0 - 1).pushPoints(switch_holes()).circle(1.05).extrude(8))
+    for u in (ub + 1.25, ub + 6.3, ub + 11.4):
+        body = body.union(wp(z0 + 2.7).polyline(q(u - 0.45, u + 0.45, -5.2, -1.4)).close().extrude(0.4))
+    h = p.SW_OP - p.SW_OVER
+    lever = wp(z0 + 1.4).polyline([sw_xy(ub + 1.0, 5.05), sw_xy(ub + 1.0, 5.35), sw_xy(SW_TIP, h), sw_xy(SW_TIP, h - 0.3)]).close().extrude(3.0)
     return body, lever
+
+
+def switch_screws():
+    """Two M2 x 10 pan-head screws and nuts holding the latch switch."""
+    out = None
+    for x, y in switch_holes():
+        z1 = p.BASE_T + 5.8
+        s = cq.Workplane("XY").workplane(offset=z1 - 10.0).center(x, y).circle(0.98).extrude(10.0)
+        s = s.union(cq.Workplane("XY").workplane(offset=z1).center(x, y).circle(1.9).extrude(1.5))
+        a = math.degrees(math.atan2(switch_frame()[2][1], switch_frame()[2][0]))
+        nut = cq.Workplane("XY").workplane(offset=0.2).center(x, y).transformed(rotate=(0, 0, a)).polygon(6, 4.0 / 0.866).circle(1.0).extrude(1.6)
+        s = s.union(nut)
+        out = s if out is None else out.union(s)
+    return out
 
 
 def hook(phi=0.0):
@@ -835,6 +886,7 @@ def build(state="latched", with_cover=False, with_tape=True):
     sw, lever = microswitch()
     add("microswitch", sw, (0.1, 0.1, 0.1))
     add("switch_lever", lever, steel)
+    add("switch_screws", switch_screws(), steel)
     add("bottom_wall", bottom_wall(), (0.16, 0.17, 0.2))
     add("hook", hook(phi), (0.55, 0.58, 0.64))
     add("tail_roller", tail_roller(phi), (0.75, 0.76, 0.8))
@@ -890,6 +942,8 @@ def printable_parts():
         "pawl": pw,
         "pawl_front": pawl_front().translate((0, 0, -(p.Z_COVER - p.GAP - p.CATCH_PLATE_T))),
         "sear": sear().translate((0, 0, -z_sear())),
+        # stroke clip laid flat
+        "solenoid_stroke_clip": sol_spacer().translate((-p.SOL_AXIS[0], 0, -p.SOL_AXIS[1])).rotate((0, 0, 0), (1, 0, 0), 90),
         "housing_tub": housing.tub(),
         "housing_front_cover": housing.front_cover(),
         "housing_back_lid": housing.back_lid(),

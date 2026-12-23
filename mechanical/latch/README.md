@@ -1,6 +1,6 @@
-# Receiver latch and box
+# Receiver solenoid latch and its box (fallback)
 
-> **Under review: don't make these parts yet (2026-12-23).** The latch below is modelled with stainless steel parts, but how they will be made isn't decided: "only 3D print or AliExpress" (Cal). That waits on home tests, and the release may change with it. See [What happens next](#what-happens-next). Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
+> **Fallback only: don't make these parts (2026-12-23).** The receiver has moved to a [three-ring release](../three-ring/README.md) with a servo (Cal, 2026-12-23), with its own box and board. This solenoid latch stays here in case that release fails its tests. Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
 
 This folder models one **receiver** (nickname Scotch): the latch that holds and drops the highline, and the box round it with the electronics. The latch is based on a cabinet-style electric lock. A hook jaw grips the soft shackles that already join two highline sections. A catch, a pawl and a small sear hold the hook shut with no power, and a short solenoid pulse trips the sear. The line load does the rest, and nothing is left on the highline.
 
@@ -10,35 +10,37 @@ How the design got here, including the dropped tape-loop version, is in [`HISTOR
 
 ## What happens next
 
-Cal is testing options at home with a LineScale 3 load cell before choosing. The [routine](https://claude.ai/artifact/5y3qjpMMHx6A1rdFbmiaXE) covers three:
+Nothing, unless the three-ring release fails its tests. The home tests of a forged carbon hook and a thick PETG hook are dropped (Cal, 2026-12-23).
 
-| Option | What it would mean |
-|---|---|
-| **Forged carbon hook**, moulded in 3D-printed moulds (recommended before testing) | Keeps the single-stage latch, the solenoid and the receiver board. Steel is bonded in where the pawl bears. About 10 mm thick |
-| **Thick PETG hook** | The simplest to make. Needs a much deeper jaw than the steel one. Expected to break near 1 kN |
-| **Three-ring release** | Bought welded rings and Dyneema. The line load goes through cord, not the box. The small solenoid is probably too weak, so it would likely need a servo and a redesigned receiver board. It releases in several stages, and Cal prefers one |
+If this latch comes back, two things need settling first:
 
-The other parts also need a new way to be made. As plain prints, the hook, catch plates, pawls and sear drawn here are not safe: the hook would see about 140 MPa at 400 N, and PETG's friction at the notch (about 0.3 to 0.5) is over the 0.26 limit, so the pawl might not open. The manual lever can be printed.
+- **The [open faults](#known-faults)** below.
+- **How to make the load-carrying parts.** They are drawn in stainless steel, and can only be 3D printed or bought from AliExpress and similar shops. As plain prints, the hook, catch plates, pawls and sear are not safe: the hook would see about 140 MPa at 400 N, and PETG's friction at the notch (about 0.3 to 0.5) is over the 0.26 limit, so the pawl might not open. The manual lever can be printed.
 
 The review of what to print and what to buy, with print-time savings, is in the [printing report](https://claude.ai/artifact/N4auEwcDgAFiLK8JK6Kb8o).
 
 ## Known faults
 
-From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) and the hook stress check after it. **None of these is fixed in the model, STLs or STEP files yet.** The box doesn't need to be waterproof (Cal, 2026-12-23), so the gasket and screw-sealing findings are left out; the gasket, the USB plug recess and the seals are gone from the model.
+From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) and the hook stress check after it. **Still open**, to fix if this latch is used:
 
 | Fault | Suggested fix |
 |---|---|
 | **The solenoid has almost no margin in the worst case at the 400 N release target.** It is about 1.7× as designed (1.6× with a dry sear pin), but only about 1.0× with the coil at 60 °C, a dry sear pin and the pawl tip bearing at the edge of the notch, where it can release only about 410 to 420 N. The force needed rises from 1.7 N at the first push to 4.1 N just before the trip, because the roller's leverage grows as it crosses the ledge | A smaller lock angle or ledge overlap |
 | **The steel hook starts to bend at about 570 N** (annealed 316), so it doesn't hold the 1 kN target without a permanent bend | A deeper back wall and bigger inside corners |
-| **The sear may not click back when re-latched.** The pawl tip has only 0.15 mm to spare; with 0.2 mm of print error, about 1 build in 4 fails | 0.40 mm of clearance (about 1 in 80 fail) |
 | **The latch switch can't tell** whether the sear has re-armed, because it reads the catch | A sensor on the sear |
-| **The box has no mounts for the custom board:** no M2 standoffs, peg or LED light pipe, and the USB slot is the Heltec's. The board's USB shell catches the wall going in | Add them, and a relief for the shell. Positions are in the [board README](../../hardware/Receiver/README.md#layout-v02-2026-12-22) |
-| The closed jaw leaves a 2.9 mm gap at the tip, so a slack 3 mm shackle could work out | A longer finger, gap under about 1.5 mm |
-| Three cover holes are the same size as their pins and must all line up at once | Open them to 4.2, 4.2 and 3.2 mm |
-| The latch switch has no mount, and its trip point varies by ±1.5 mm | A Hall sensor, or a switch on a slotted mount |
-| The stroke spacer is a closed tube that can't pass the solenoid's pressed-on cap | Print it as a C-shaped clip |
-| The 3 mm wire hole is too tight for four wires | About 5 mm |
-| Nothing holds the battery | A pocket or strap |
+
+**Fixed in the model on 2026-12-23**, not yet printed or tried:
+
+| Fault | What changed |
+|---|---|
+| The sear might not click back when re-latched: about 1 build in 4 with 0.2 mm of print error | 0.40 mm of clearance under the pawl tip (was 0.15), and the tip no longer laps over the rim outside the notch, which stopped it just as early. About 1 build in 80 fails now (simulated) |
+| No mounts for the custom board, and the USB slot was the Heltec's | Two M2 standoffs, a peg, two LED light pipes through the back lid, a USB opening for the board's port, and a relief from it to the back rim so the USB shell slides in |
+| The closed jaw left a 2.9 mm gap at the tip | The keeper's finger is longer and its cheeks pass each side of the hook's tip, 0.4 mm clear, so there is no gap in line with the shackles |
+| Three cover holes were the same size as their pins | 4.2 (catch), 4.2 (hook) and 3.2 mm (sear) |
+| The latch switch had no mount | Two slots in the bulkhead: 1.5 mm of adjustment each way, M2 screws and nuts |
+| The stroke spacer was a closed tube | A C-shaped clip |
+| The 3 mm wire hole was too tight for four wires | 5 mm |
+| Nothing held the battery | Ribs on the back lid, two clips and a strip of foam tape |
 
 | Latched | Released |
 |---|---|
@@ -76,7 +78,8 @@ From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7
 | `anim.py` | Looping animation of attach, release, reattach (`renders/latch_cycle.gif` and `.mp4`) |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
 | `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, hook slot, dogbone tab and the antenna's shelf, chimney and cap. `python3 housing.py` exports their STLs |
-| `electronics.py` | Envelopes of the board, battery, boost, capacitor, SMA bulkhead and the 54 mm antenna. `python3 electronics.py` prints the box size and the antenna's clearances |
+| `board_envelope.py`, `board_envelope.json` | Reads the receiver board's outline, holes and part sizes from the `.kicad_pcb`. Re-run it after a layout change: `python3 board_envelope.py ../../hardware/Receiver/Receiver.kicad_pcb` |
+| `electronics.py` | Envelopes of the receiver board, plugs, battery, light pipes, SMA bulkhead and the 54 mm antenna. `python3 electronics.py` prints the box size and the antenna's clearances |
 | `analysis.py` | Loads, release force, drive energy and housing stress (and the old tape loop's strength). `python3 analysis.py` prints its tables and draws the charts. |
 | `viewer_export.py`, `viewer/` | Browser 3D viewer. Serve the folder with `python3 -m http.server` and open it |
 
@@ -141,17 +144,17 @@ Everything goes in along one axis, from the front, into the tub. The springs are
 
 1. **Inserts:** heat-set the 12 M3 inserts (6 in the front bosses, 6 in the back bosses).
 2. **Pins:** press the catch pin (4 × 36, into the boss behind the bulkhead), pawl pin (3 × 28, e-clip groove facing out), hook pin (4 × 30) and sear pin (3 × 26) into their blind holes in the bulkhead. The holes stop 0.5 mm short of the back face, so the pins can't walk out the back. Use a printed jig or the front cover (with no screws in) to hold the pins square while you press.
-3. **Solenoid and latch switch:** energise the Adafruit 412 on 12 V and measure the gap between its brass cap and the frame. Cut the stroke spacer to that gap minus 1.7 mm (about 3.7 mm) and slip it onto the rod under the cap. Drop the solenoid into its pocket in the bulkhead, cap toward the sear, with the ear plate at the back so the frame and both ears sit in the pocket. Stick a 0.5 mm silicone or foam pad on its front plate (the cover's pad clamps it). Fit the switch. Feed both wire pairs through the 3 mm pass-through into the electronics bay.
+3. **Solenoid and latch switch:** energise the Adafruit 412 on 12 V and measure the gap between its brass cap and the frame. Print or file the C-shaped stroke clip to that gap minus 1.7 mm (about 3.7 mm) and snap it onto the rod under the cap from the side. Drop the solenoid into its pocket in the bulkhead, cap toward the sear, with the ear plate at the back so the frame and both ears sit in the pocket. Stick a 0.5 mm silicone or foam pad on its front plate (the cover's pad clamps it). Push two M2 nuts into the pockets on the back of the bulkhead, and fit the latch switch over them with two M2 × 10 screws, finger tight. Feed both wire pairs through the 5 mm hole into the electronics bay.
 4. **Catch, rear half:** put the rear catch plate on the catch pin. Put the hub sleeve over the pin and the spacer sleeve and 3 × 18 dowel in the plate's spacer hole.
 5. **Pawl:** slide the rear pawl onto the pawl pin and drop the coupling dowel into its second hole. Then fit the pawl spring: moving leg resting on the top edge of the pawl tail, fixed leg pointing up. Swing the fixed leg round the post with a pick so it rests against the right-hand side of the post.
 6. **Hook:** fit the roller halves on the tail pin, either side of the hook. Lower the hook onto its pin so the rear roller half drops into the rear plate's slot (catch in the latched position). Then fit the hook spring on the hook pin: moving leg on top of the tail, fixed leg wound round onto the side of the screw boss up and right of the pivot (in the drawings; it is the boss on the left wall as the box hangs) with a pick.
 7. **Catch, front half:** fit the front catch plate over the pin, sleeve and spacer dowel, with its slot over the front roller half. Then slide the front pawl onto the pawl pin and the coupling dowel, level with the front plate.
 8. **Sear:** press the 1.5 × 6 axle (hanging back) and the 2 × 11 sear dowel (standing forward) into the sear. Slide the brass spacer and then the bearing onto the axle. With the pawl latched, lower the sear onto its pin so the bearing drops onto the ledge at the end of the pawl tail and the sear's ear sits under the stop block. Fit the sear spring on the sear pin in front of the sear: moving leg into the sear's hole, fixed leg swung round onto the top of the stop block.
-9. **Latch it:** push the hook closed by hand until the pawl clicks into the notch and the sear clicks over the tail. Push the plunger up with a pick: the sear should trip. With no load the pawl stays in, so lift the pawl tail to open the hook, then re-latch. Leave it latched: the pawl holds the catch still while you wind the catch spring.
+9. **Latch it:** push the hook closed by hand until the pawl clicks into the notch and the sear clicks over the tail. Push the plunger up with a pick: the sear should trip. With no load the pawl stays in, so lift the pawl tail to open the hook, then re-latch. Now slide the switch toward the catch until it clicks just before the pawl drops in, check with a multimeter that it opens again when the hook swings open, and tighten its screws. Don't push it further: at the end of its slots the body touches the catch. Leave it latched: the pawl holds the catch still while you wind the catch spring.
 10. **Front cover:** push the magnet into its pocket (a drop of CA). Drop the catch spring into the pocket on the inside of the cover, moving leg pointing back. Fit the cover: the sear pin goes into the pillar, the moving leg into the hole in the front plate, and the fixed leg comes out at the free (clockwise) end of the arc slot. The pad inside the cover presses the solenoid into its pocket. Fit the 6 countersunk M3 screws.
 11. **Wind the catch spring:** with pliers, push the fixed leg anticlockwise along the slot (about 57°) and let it spring outward into the bay at the end. To service it, lift it back out of the bay.
 12. **Manual lever:** press the trip pin into the lever (flush with its outer face). Feed the trip pin through the arc slot so it sits under the sear dowel, seat the lever on the pawl pin, and fit the e-clip. Pull the lever: the sear should trip. Re-latch.
-13. **Electronics bay:** fit the board and battery. Screw the back lid on with 6 M3 screws.
+13. **Electronics bay:** heat-set two M2 inserts in the board standoffs (before step 2 is easiest). Plug the latch, power switch and antenna leads into the board, slide it in over the peg with its USB shell in the relief, and fit two M2 × 5 screws. Push two 2 mm clear rods into the tube on the back lid. Tape the LiPo between the lid's ribs and clips, plug it into J5, and screw the lid on with 6 M3 screws. Don't trap the leads between the battery and the plugs.
 
 **Magnets: where they're worth it.** The lever detent magnet is the only one in the model. It does a job nothing else does cheaply: it holds the lever flush when there's no load. One more is worth considering when the custom board is laid out. A 3 × 2 mm magnet in the rear catch plate and a low-power Hall switch (DRV5032 class, under 1 µA) on the board, right behind the 4 mm bulkhead, would replace the microswitch. That gets rid of the switch's wires through the bulkhead and its moving lever in the wet bay. The magnet is about 6 mm from the board through the bulkhead, so check the field strength before committing. Magnets as push-fit fasteners for the covers aren't worth it: the screws and inserts already hold the covers, and the box must not come open in a fall.
 
@@ -161,9 +164,9 @@ Everything goes in along one axis, from the front, into the tub. The springs are
 
 - **`out/step/scotch_receiver_assembly.step`**: the whole receiver, latched, as a nested assembly. Fusion, SolidWorks, Onshape and FreeCAD open it as components:
   - `housing`: tub, front_cover, back_lid (PETG)
-  - `latch`: hook, hook_tail_roller, catch_plate_rear, catch_plate_front, catch_hub_sleeve, catch_spacer_sleeve, pawl, pawl_front, pawl_coupling_dowel_3x18.5, sear, sear_roller_bearing_681X_1.5x4x2, sear_roller_pin_1.5x6, sear_roller_spacer, sear_dowel_2x11, manual_release_lever, manual_trip_pin_3x11, the Adafruit 412 solenoid (frame, coil, armature and cap), solenoid_stroke_spacer, microswitch and lever, the four torsion springs with their legs
+  - `latch`: hook, hook_tail_roller, catch_plate_rear, catch_plate_front, catch_hub_sleeve, catch_spacer_sleeve, pawl, pawl_front, pawl_coupling_dowel_3x18.5, sear, sear_roller_bearing_681X_1.5x4x2, sear_roller_pin_1.5x6, sear_roller_spacer, sear_dowel_2x11, manual_release_lever, manual_trip_pin_3x11, the Adafruit 412 solenoid (frame, coil, armature and cap), solenoid_stroke_clip, microswitch, its lever and screws, the four torsion springs with their legs
   - `fasteners`: pin_catch_4x36, pin_pawl_3x28_eclip, pin_hook_4x30, pin_sear_3x26, the lever's detent magnet, twelve M3 heat-set inserts
-  - `electronics`: envelopes for the Heltec V4, LiPo, boost board and capacitor (the custom board will replace these), and the SMA bulkhead, nut and the 54 mm antenna inside
+  - `electronics`: envelopes for the receiver board and its tall parts, its screws, the mated plugs, the LED light pipes and the LiPo, and the SMA bulkhead, nut and the 54 mm antenna inside
   - `highline_reference`: the two soft shackles and webbing, for fit only
 - **`out/step/parts/<name>.step`**: each part you make (housing, hook, roller, catch plates and sleeves, pawls, sear, manual lever) on its own, in the same coordinates as the assembly. A part edited in CAD drops straight back into place.
 
@@ -277,23 +280,21 @@ The custom receiver board uses the boost and capacitor ([values and reasons](../
 
 | Part | Size (mm) | Source |
 |---|---|---|
-| Heltec WiFi LoRa 32 V4 | 51.7 × 25.4 × 10.7 | [heltec.org](https://heltec.org/project/wifi-lora-32-v4/) |
+| Receiver board v0.2, with 8 mm for parts and mated plugs | 69 × 38.5 × 1.6 | [board file](../../hardware/Receiver/README.md#layout-v02-2026-12-22), read by `board_envelope.py` |
 | 1S LiPo, about 1500 mAh (803450 size) | 50 × 34 × 8 | design doc estimates about 975 mAh a week with the LNA bypassed |
 | Taoglas TI.08.C.0111 868/915 MHz stub, SMA male | 54.5 ± 3 long, 7 ± 1 dia | Taoglas drawing |
 | Taoglas CAB.011 pigtail, U.FL to SMA female rear-mount bulkhead | 8 hex × 3.4, 11.4 thread, crimp and heat-shrink 17 ± 5 behind the hex | Taoglas drawing |
-| Boost converter, MOSFET, diode | about 15 × 11 × 3 board | TPS61040 class |
 | Adafruit 412 solenoid (TAU0730TM-14), across the top of the latch bay | frame 14 × 29.7 × 17, 52 long with cap and tail | maker's drawing |
-| 1000 µF 25 V capacitor | 10 dia × 16 | typical |
+| 1000 µF 25 V capacitor (C19), on the board | 10 dia × 10.2 | board parts list |
 
 Layout, with the box hanging from the dogbone:
 
 - The latch is at the front, standing on its end (2026-12-22): hook pivot at the bottom, catch above it, the Adafruit 412 lying across the top. The hook's jaw hangs out through the floor, under the middle of the box.
-- The Heltec stands behind the latch's base plate, 5 mm back to clear the catch pin's rear boss, with the capacitor and boost board beside it in the same layer. Its USB-C faces down through the floor.
+- The receiver board stands on its end behind the latch's base plate, on 2.5 mm standoffs, with a hole round the catch pin's rear boss. Its USB-C faces down through the floor, so charge the unit off the line.
 - The LiPo stands at the back.
-- The custom board would stand on its end in the same bay with USB-C facing down, so charge the unit off the line. Its hole round the catch pin's boss would save the Heltec's 5 mm setback, though the mated plugs take 1.5 to 2 mm of that back.
 - The antenna stands upright in the strip beside the board and battery, on a shelf inside the tub; its top stands in a chimney on the top face under a domed cap.
 
-**Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the antenna's dome.** The depth is the biggest dimension: 27 mm latch stack, 5 mm for the catch boss, 11 mm Heltec, 8 mm battery, and walls.
+**Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the antenna's dome.** The depth is the biggest dimension: 27.5 mm from the back of the bulkhead to the front of the cover for the latch, and 27.7 mm behind it for the board, plugs, battery and back lid.
 
 **Antenna fitting.** The bulkhead's 8 mm hex goes under the shelf, with the washer and nut on top and its stiff tail hanging down to 4 mm above the floor. Drop the antenna in through the chimney, start it by hand through the open back and nip it with an 8 mm spanner. The 95 mm cable reaches the board's U.FL socket with about 25 mm spare: tuck the slack against the bulkhead, away from the tall capacitor C19. Keep the solenoid, switch and battery wires out of the antenna's strip. The cap is held by a dab of silicone or glue; cut it to swap the antenna.
 
@@ -303,9 +304,7 @@ Further ways to shrink it:
 
 | Change | Saves |
 |---|---|
-| Custom board with a 10 mm hole round the catch boss (`SETBACK = 0`) | 5 mm of depth |
-| Heltec without the OLED, or a custom board (about 35 × 25 × 4) | about 6 mm more |
-| 5 V coil straight off the cell, if the sear's margin allows. No boost converter | the cap and boost board |
+| Side-entry battery and solenoid plugs on the board, in place of the upright ones | probably 2 to 3 mm of depth (not modelled) |
 
 ## Housing (PETG)
 
@@ -326,15 +325,15 @@ The catch return spring is a small torsion spring (6 mm OD, 0.5 mm wire) round t
 
 **Inside:**
 - The catch turns on a **4 mm hardened steel dowel**, the pawl and sear on 3 mm ones, the hook on 4 mm. Each dowel sits in a blind hole in the bulkhead and another in the front cover, so the cover traps them. Only the pawl pin needs an e-clip, for the manual lever.
-- The solenoid's back plate and both ears sit in a 1.8 mm pocket in the bulkhead, and the cover's pad clamps its front plate. The latch switch is glued or screwed beside the catch.
-- The Heltec, cap and boost board sit on standoffs on the back of the bulkhead, with the Heltec pushed against the floor (the left wall in the drawings) for the USB-C port. The LiPo goes behind them in a foam pad, under the back lid.
+- The solenoid's back plate and both ears sit in a 1.8 mm pocket in the bulkhead, and the cover's pad clamps its front plate. The latch switch screws to the bulkhead beside the catch, on slots.
+- The [receiver board](../../hardware/Receiver/README.md) sits on two 2.5 mm standoffs and a peg on the back of the bulkhead, with its USB-C port at the floor (the left wall in the drawings). The LiPo sits behind it, held on the back lid by ribs, two clips and 1 mm foam tape. Two 2 mm clear rods in the lid show the red and green LEDs. The box no longer fits a Heltec.
 
 **Water:** the box isn't waterproof and doesn't need to be (Cal, 2026-12-23).
 - The latch bay is open at the bottom (the hook's slot). There is a second small hole in the floor at the other end.
 - Everything electronic is behind the bulkhead, under the back lid. Nothing is sealed.
 - The antenna's chimney is closed by its cap. The SMA bulkhead is inside the box, on its shelf.
-- The solenoid and switch wires go through one 3 mm hole in the bulkhead.
-- **Charging:** the Heltec sits against the floor so its USB-C port lines up with a slot in it, facing down. The Heltec charges the LiPo from any USB-C charger or power bank.
+- The solenoid and switch wires go through one 5 mm hole in the bulkhead.
+- **Charging:** the board's USB-C port lines up with an opening in the floor, facing down. The board charges the LiPo from any USB-C charger or power bank.
 
 ![usb](renders/housing_usb.png)
 
@@ -359,7 +358,7 @@ PETG takes about 40 MPa in bearing for a short pull and about 12 MPa held for da
 
 If more is needed later, a 1.5 mm stainless strap on the outside of the front cover, through the catch and pawl pins and up to the tab, puts the load in metal and leaves the PETG only locating.
 
-The model has been checked for interference between every pair of parts (latch, electronics, housing, pins). Re-checked on 2026-12-22 for the symmetric layout (latch on its end, solenoid clamped in its pocket), before that for the Adafruit 412 in its pod, after the tab, 4 mm catch pin and SMA turret (the antenna inside was checked against everything near it: no overlaps), and on 2026-12-21 for the sear stage: latched; fired with the plunger at its stop; the manual lever pulled; the pawl opening in steps to 16.9°; the hook swinging open in steps to 48°; and the re-arm, with the pawl coming home. All clear, for perfect parts; print error is covered in [Known faults](#known-faults). Past 48.5° the jaw's back meets the end of its slot, which is the hook's stop. The one contact is meant: at the instant of the trip, the roller rolling over the ledge corner needs the pawl to close about 0.2° (lifting the load a hair). That's the sear's 2° lock, and the hook and catch have room to close that far. The only overlaps left are parts inside their own assembly, like the coil and armature inside the solenoid frame, the inserts melted into their holes, and the shackle bundle resting on the jaw.
+The model has been checked for interference between every pair of parts (latch, electronics, housing, pins). Re-checked on 2026-12-23 with the receiver board, its mounts, the switch and the longer keeper: latched, tripped, the pawl opening, the hook swinging to 48°, the re-arm, and the board and the lid going in from the back. The part heights are typical figures; measure the mated plugs on the real board. Before that it was checked on 2026-12-22 for the symmetric layout (latch on its end, solenoid clamped in its pocket), before that for the Adafruit 412 in its pod, after the tab, 4 mm catch pin and SMA turret (the antenna inside was checked against everything near it: no overlaps), and on 2026-12-21 for the sear stage: latched; fired with the plunger at its stop; the manual lever pulled; the pawl opening in steps to 16.9°; the hook swinging open in steps to 48°; and the re-arm, with the pawl coming home. All clear, for perfect parts; print error is covered in [Known faults](#known-faults). Past 48.5° the jaw's back meets the end of its slot, which is the hook's stop. The one contact is meant: at the instant of the trip, the roller rolling over the ledge corner needs the pawl to close about 0.2° (lifting the load a hair). That's the sear's 2° lock, and the hook and catch have room to close that far. The only overlaps left are parts inside their own assembly, like the coil and armature inside the solenoid frame, the inserts melted into their holes, and the shackle bundle resting on the jaw.
 
 Hardware per receiver: see [BOM.md](BOM.md).
 
@@ -373,10 +372,10 @@ Ideas not built yet:
 - After FIRE, stop the pulse as soon as the switch opens and report RELEASED. If it is still closed at the end, report STUCK, and perhaps retry once after the capacitor recharges.
 - Read a sensor on the sear, so a unit that hasn't re-armed can't be loaded.
 
-## Next steps on the bench
+## Bench steps, if this latch is used
 
-1. Run the [home tests](https://claude.ai/artifact/5y3qjpMMHx6A1rdFbmiaXE) of the carbon hook, PETG hook and three-ring release, then choose. The LineScale reads in 10 N steps, so use water and a kitchen scale for small forces.
-2. If the solenoid stays, measure its force at a 1.4 mm gap, at 12 V and on the 19.7 V capacitor dump. Check the plunger's 0.3 mm free travel with a feeler gauge.
+1. Decide how to make the hook, catch plates, pawls and sear, and fix the [open faults](#known-faults).
+2. Measure the solenoid's force at a 1.4 mm gap, at 12 V and on the 19.7 V capacitor dump. Check the plunger's 0.3 mm free travel with a feeler gauge.
 3. With the chosen parts, hang weights from the hook and find: the load at which the solenoid stalls (cold and warm coil), the lowest load at which the pawl still opens after a trip, and that the sear clicks back every time you re-latch. Repeat with the notch faces wet and gritty.
 4. Measure the dogbone load on a real rig, before and after tensioning the mainline.
 5. Have a qualified person review the latch and load-test it before any use over people.

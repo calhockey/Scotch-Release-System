@@ -88,6 +88,20 @@ NOTCH_ANGLE = 30.0      # deg, where the pawl engages the catch rim when latched
 NOTCH_DEPTH = 2.5       # Cal (2026-12-21): 1.8 looked too little to hold. With twin pawls the
                         # bearing area is 2 x 2.5 x 3 = 15 mm2 (was 5.4), and the parts are steel
 
+# lobe on the rear catch plate that presses the latch switch when latched
+LOBE_ANGLE = 130.0      # deg, latched (was 150, where the switch's lever would have met the lobe end-on)
+SW_ANGLE = 122.0        # deg from the catch pivot to the switch: 8 deg past the lobe, so the lever is still
+                        # climbing the lobe when the catch comes home, and the switch clicks close to home
+LOBE_R = 2.5            # lobe radius, centred on the rim
+# Latch switch: Omron D2F-01L, sizes from its datasheet p4. It lies on the bulkhead on
+# two M2 x 10 screws with nuts trapped in slots in the back of the bulkhead; slide it in or
+# out until it clicks just before the catch is home (its operating position is +-1.5 mm)
+SW_HOLES = 6.5          # between its two mounting holes
+SW_OP = 6.8             # hole line to the lever where it operates
+SW_OVER = 0.3           # lever pressed this far past that when latched (overtravel is 0.55 min)
+SW_ADJ = 1.5            # slot travel each way
+SW_NUT = (4.2, 1.9)     # nut slot in the back of the bulkhead: width (M2 nut 4.0 across flats), depth
+
 # --- Pawl ----------------------------------------------------------------------
 PAWL_ARM = 10.0         # pawl pivot to tip contact (r_p)
 PAWL_TAIL = 18.0        # pawl pivot to solenoid pin (r_s); 18 keeps the stroke under 5.5 mm with the 2.5 mm notch
@@ -127,6 +141,7 @@ SOL_CLIP_W = 10.4       # e-clip on the tail; the return spring sits under it
 SOL_EAR_OFF, SOL_EAR_R = 2.1, 4.0    # ear hole centre beyond the frame's side; ear radius
 SOL_EAR_CAP, SOL_EAR_HEAD = 7.8, 6.3  # ear hole centres from the cap-end and head-end faces
 SOL_EAR_SLOT = (3.5, 4.4)
+SOL_CLIP = (6.4, 3.4, 2.9)  # stroke spacer, a C-shaped clip: OD, bore, mouth (snaps over the 3.2 rod)
 SOL_PREGAP = 0.3        # cap to the nub under the sear's trip arm, at rest
 SOL_STOP = 1.7          # cap travel from rest to closed: a spacer tube on the rod, under the cap, stops
                         # the return stroke here instead of at 4.9 mm. The sear has tripped after about 1.1 mm
@@ -150,6 +165,9 @@ NOSE_F = 0.75           # where the pawl tip bears on that face: 0 = notch floor
                         # The tip face is relieved NOSE_RELIEF deg inboard of this point, so the
                         # contact (and so the pawl's lean) is set by the drawing, not by tolerances
 NOSE_RELIEF = 3.0
+PAWL_FLOOR_CLR = 0.40   # pawl tip to the notch floor, loaded (was 0.15). Unloaded, the pawl drops this far
+                        # further in, which is what lets the sear click back; 0.15 left about 1 printed
+                        # build in 4 that couldn't re-arm, 0.40 about 1 in 80 (2026-12-22 inspection, estimate)
 TAIL_END = 2.8          # square tail end, this far past T
 LEDGE_L = 3.5           # ledge cut into the top of the tail end, measured from the corner
 SEAR_S = (29.5, 9.0)    # sear pivot (3 mm pin), below the tail

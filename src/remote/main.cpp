@@ -1,10 +1,17 @@
 // Porterhouse: the handheld remote.
 //
+// Two builds: `remote` for the Heltec (OLED) and `transmitter_board` for the custom
+// board (e-paper, red and green lights). display.h hides the difference in the screen.
+//
 // Controls:
 //   ARM switch (toggle, GPIO4 to GND): on = arm the target, off = disarm.
 //   FIRE button (GPIO6 to GND): hold 1 s to fire. Only works while every
-//     target has answered ARMED, which is when the ARMED LED (GPIO35) is on.
-//   PRG: short press cycles the target (ALL, then each Scotch); long press pings.
+//     target has answered ARMED, which is when the ARMED LED is on (GPIO35 on the
+//     Heltec, the red one on the custom board).
+//     While ARM is off, a tap cycles the target (ALL, then each Scotch) and a hold
+//     goes back to ALL.
+//   PRG: short press cycles the target too; long press pings. On the custom board
+//     this is BOOT, inside the case.
 // Serial console mirrors these for bench work: h for help.
 // Phone: advertises over Bluetooth LE as "SCOTCH Porterhouse" for the status
 //   dashboard (dashboard/index.html). Read-only status plus a "poll now"; arming
@@ -12,13 +19,14 @@
 
 #include <Arduino.h>
 #include <Preferences.h>
-#include <U8g2lib.h>
 
 #include "board.h"
+#include "display.h"
 #include "link.h"
 #include "phone_ble.h"
 #include "phone_status.h"
 #include "remote_logic.h"
+#include "remote_panel.h"
 
 #if __has_include("secrets.h")
 #include "secrets.h"
@@ -28,14 +36,13 @@
 
 namespace {
 
-constexpr uint8_t FW_VERSION = 4;
+constexpr uint8_t FW_VERSION = 5;
 // The Scotch units in this kit. Adding a receiver means adding its ID here.
 // Number them 1, 2, 3 ... with no gaps, in order along the line: one that can't hear
 // us is reached through the nearest number first, and every round waits for the highest ID's slot.
 constexpr uint8_t RECEIVER_IDS[] = {1, 2};
 static_assert(logic::validIds(RECEIVER_IDS, sizeof RECEIVER_IDS),
               "RECEIVER_IDS: 1 to MAX_RECEIVERS different IDs, each from 1 to MAX_RECEIVERS");
-constexpr uint32_t FIRE_HOLD_MS = 1000;
 constexpr uint32_t PRG_LONG_MS = 1500;
 constexpr uint32_t POLL_MS = 30000;
 constexpr uint32_t DEBOUNCE_MS = 50;
@@ -44,11 +51,12 @@ constexpr uint32_t BATTERY_PERIOD_MS = 10000;
 constexpr uint16_t LOW_BATTERY_MV = 3500;
 
 Preferences prefs;
-U8G2_SSD1306_128X64_NONAME_F_HW_I2C oled(U8G2_R0, pins::OLED_RST, pins::OLED_SCL, pins::OLED_SDA);
 logic::RemoteLogic *remote = nullptr;
 uint32_t seqReservedUpTo = 0;
 bool serialArm = false;  // arm from the console, as if the switch were on
 uint16_t ownBatteryMv = 0;
+int radioStatus = 0;
+logic::FireControl fireControl;
 
 struct Debounced {
   explicit Debounced(int p) : pin(p) {}
@@ -82,59 +90,11 @@ void reserveSeq() {
   }
 }
 
-const char *targetName(char *buf, size_t n) {
-  if (remote->target() == logic::TARGET_ALL) return "ALL";
-  snprintf(buf, n, "S%u", remote->target());
-  return buf;
-}
-
-void draw(uint32_t now) {
-  char buf[40], t[8];
-  oled.clearBuffer();
-  oled.setFont(u8g2_font_6x10_tf);
-  const char *phase = logic::phaseName(remote->phase());
-  if (remote->phase() == logic::Phase::Armed && remote->fireAllowed(now)) phase = "HOLD FIRE";
-  if (remote->phase() == logic::Phase::Firing) {
-    snprintf(buf, sizeof buf, "FIRING %.1fs", (int32_t)(remote->releaseAtMs() - now) / 1000.0f);
-    phase = buf;
-  }
-  char head[40];
-  snprintf(head, sizeof head, "%s > %s", targetName(t, sizeof t), phase);
-  oled.drawStr(0, 9, head);
-  if (remote->phase() == logic::Phase::Arming) {
-    snprintf(buf, sizeof buf, "%d/%d", remote->countResult(logic::Result::Armed), remote->countTargeted());
-    oled.drawStr(98, 9, buf);
-  }
-  // Five lines fit. With more receivers, show the four that most need attention
-  // and a count of all of them.
-  constexpr int LINES = 5;
-  int order[LINES];
-  bool all = remote->rowCount() <= LINES;
-  int shown = remote->attentionOrder(order, all ? LINES : LINES - 1);
-  if (all)
-    for (int i = 0; i < shown; ++i) order[i] = i;  // keep the line order
-  for (int i = 0; i < shown; ++i) {
-    const logic::ReceiverRow &r = remote->rows()[order[i]];
-    const char *word = logic::rowWord(r);
-    if (r.heard) {
-      unsigned age = (now - r.lastHeardMs) / 1000;
-      snprintf(buf, sizeof buf, "S%-2u %-7.7s%4u%c%4d %us", r.id, word, r.batteryMv, r.lowBattery ? '!' : ' ',
-               r.rssiDown, age > 999 ? 999 : age);
-      if (r.via)  // the signal column gives way to who passes its messages along
-        snprintf(buf, sizeof buf, "S%-2u %-7.7s%4u%c>S%-2u %us", r.id, word, r.batteryMv, r.lowBattery ? '!' : ' ',
-                 r.via, age > 999 ? 999 : age);
-    } else {
-      snprintf(buf, sizeof buf, "S%-2u %-7.7s not heard", r.id, word);
-    }
-    oled.drawStr(0, 21 + i * 10, buf);
-  }
-  if (!all) {
-    snprintf(buf, sizeof buf, "of %d: %dA %dR %dfail", remote->rowCount(), remote->countState(proto::RxState::Armed),
-             remote->countState(proto::RxState::Released), remote->countResult(logic::Result::Failed));
-    oled.drawStr(0, 21 + (LINES - 1) * 10, buf);
-  }
-  oled.sendBuffer();
-}
+#if defined(BOARD_SCOTCH_TRANSMITTER)
+#define ROT_HELP ", rot (turn the screen)"
+#else
+#define ROT_HELP ""
+#endif
 
 void printRows() {
   for (int i = 0; i < remote->rowCount(); ++i) {
@@ -148,6 +108,42 @@ void printRows() {
 }
 
 void applyArm(uint32_t now) { remote->armSwitch(armSw.state || serialArm, now); }
+
+logic::PanelInfo panelInfo() {
+  logic::PanelInfo p;
+  p.batteryMv = ownBatteryMv;
+  p.lowBattery = ownBatteryMv > 0 && ownBatteryMv < LOW_BATTERY_MV;
+  p.armSwitchOn = armSw.state || serialArm;
+  p.radioError = radioStatus;
+#if defined(BOARD_SCOTCH_TRANSMITTER)
+  p.usb = board::usbPresent();
+#endif
+  return p;
+}
+
+void lights(uint32_t now) {
+#if defined(BOARD_SCOTCH_TRANSMITTER)
+  logic::Lights l = logic::panelLights(*remote, now);
+  board::redLed(l.red);
+  board::led(l.green);
+#else
+  // The ARMED light: every target has confirmed, or the release is under way.
+  board::led(remote->fireAllowed(now) || remote->phase() == logic::Phase::Firing);
+#endif
+}
+
+void readBattery() {
+  ownBatteryMv = board::batteryMillivolts();
+#if defined(BOARD_SCOTCH_TRANSMITTER)
+  static logic::BatteryCutoff cutoff;
+  logic::PanelInfo p = panelInfo();
+  if (!cutoff.update(ownBatteryMv, p.usb, p.armSwitchOn, remote->phase())) return;
+  Serial.printf("Battery flat (%u mV): switching off until USB is plugged in\n", ownBatteryMv);
+  display::showFlatBattery(ownBatteryMv);
+  radiolink::sleep();
+  board::sleepUntilUsb();
+#endif
+}
 
 void handleSerial(uint32_t now) {
   static String line;
@@ -176,9 +172,19 @@ void handleSerial(uint32_t now) {
       radiolink::setOutputDbm(line.substring(2).toInt());
     } else if (line == "s") {
       Serial.printf("Phase %s\n", logic::phaseName(remote->phase()));
+      Serial.printf("Radio %d, own battery %u mV, ARM %s, FIRE %s\n", radioStatus, board::batteryMillivolts(),
+                    armSw.state ? "on" : "off", fireBtn.state ? "pressed" : "up");
+      display::print();
       printRows();
+#if defined(BOARD_SCOTCH_TRANSMITTER)
+    } else if (line == "rot") {
+      uint8_t turns = (prefs.getUChar("rot", display::DEFAULT_TURNS) + 1) % 4;
+      prefs.putUChar("rot", turns);
+      display::setRotation(turns);
+      Serial.printf("Screen turned to %u, and saved\n", turns);
+#endif
     } else if (line.length()) {
-      Serial.println("Commands: arm, disarm, fire, ping, t (target), w <dBm>, s (status)");
+      Serial.println("Commands: arm, disarm, fire, ping, t (target), w <dBm>, s (status)" ROT_HELP);
     }
     line = "";
   }
@@ -189,11 +195,12 @@ void handleSerial(uint32_t now) {
 void setup() {
   board::requireRightBoard();
   board::init();
-  // Pull-ups for the Heltec only. The custom transmitter board has its own 10k
-  // ones: its build must use plain INPUT here, because on a receiver board these
-  // same pins switch the solenoid supply and the coil.
+#if !defined(BOARD_SCOTCH_TRANSMITTER)
+  // Pull-ups for the Heltec only. The custom board has its own, and on a receiver
+  // board these same pins switch the solenoid supply and the coil.
   pinMode(pins::ARM_SWITCH, INPUT_PULLUP);
   pinMode(pins::FIRE_BUTTON, INPUT_PULLUP);
+#endif
   Serial.begin(115200);
   prefs.begin("porterhouse", false);
   uint32_t firstSeq = prefs.getUInt("seq", 0);
@@ -202,7 +209,7 @@ void setup() {
   radiolink::Settings ls;
   ls.outputDbm = 0;  // bench default; `w <dBm>` for field tests
   const proto::Key key = {SCOTCH_KIT_KEY};
-  int st = radiolink::begin(ls, SCOTCH_KIT_ID, key);
+  radioStatus = radiolink::begin(ls, SCOTCH_KIT_ID, key);
 
   logic::RemoteConfig cfg;
   cfg.kit = SCOTCH_KIT_ID;
@@ -213,9 +220,10 @@ void setup() {
   remote = new logic::RemoteLogic(cfg, firstSeq);
   reserveSeq();
 
-  board::vext(true);
-  delay(20);
-  oled.begin();
+  display::begin();
+#if defined(BOARD_SCOTCH_TRANSMITTER)
+  display::setRotation(prefs.getUChar("rot", display::DEFAULT_TURNS));
+#endif
 
   // Read the switch once: if it is already on, RemoteLogic ignores it until it
   // has been switched off.
@@ -226,7 +234,7 @@ void setup() {
   remote->armSwitch(armSw.state, millis());
 
   Serial.printf("\n=== PORTERHOUSE remote fw %u ===\nkit %04X, radio %d, seq from %lu, airtime %lu ms\n", FW_VERSION,
-                SCOTCH_KIT_ID, st, (unsigned long)firstSeq, (unsigned long)cfg.air.longest);
+                SCOTCH_KIT_ID, radioStatus, (unsigned long)firstSeq, (unsigned long)cfg.air.longest);
   Serial.printf("Up to %d receivers can pass messages along at this radio setting\n", remote->maxHelpers());
   if (armSw.state) Serial.println("ARM switch is on at power-up: switch it off, then on, to arm.");
   ownBatteryMv = board::batteryMillivolts();
@@ -245,12 +253,14 @@ void loop() {
   }
 
   fireBtn.update(now);
-  static bool fireUsed = false;
-  if (fireBtn.state && !fireUsed && now - fireBtn.since >= FIRE_HOLD_MS) {
-    fireUsed = true;
-    Serial.println(remote->fireButton(now) ? "FIRE: countdown started" : "FIRE refused: not every target armed");
+  switch (fireControl.update(fireBtn.state, armSw.state || serialArm, now)) {
+    case logic::FireControl::Event::Fire:
+      Serial.println(remote->fireButton(now) ? "FIRE: countdown started" : "FIRE refused: not every target armed");
+      break;
+    case logic::FireControl::Event::NextTarget: remote->cycleTarget(); break;
+    case logic::FireControl::Event::TargetAll: remote->targetAll(); break;
+    case logic::FireControl::Event::None: break;
   }
-  if (!fireBtn.state) fireUsed = false;
 
   static bool prgLongDone = false;
   if (prgBtn.update(now) && !prgBtn.state) {
@@ -268,8 +278,13 @@ void loop() {
     remote->ping(now);
   }
 
+  // The screen goes first: on the custom board it only refreshes in a gap in the radio
+  // traffic, and the radio then waits for it. Except for FIRE, which waits for nothing.
+  display::loop(now, *remote, panelInfo(), fireBtn.raw || fireBtn.state);
+  bool screenBusy = display::busy() && remote->phase() != logic::Phase::Firing;
+
   proto::Packet out;
-  if (remote->nextTx(now, out)) {
+  if (!screenBusy && remote->nextTx(now, out)) {
     int st = radiolink::send(out);
     Serial.printf("TX %s to %u", proto::typeName(out.type), out.dst);
     if (out.via) Serial.printf(" through S%u", out.via);
@@ -292,7 +307,7 @@ void loop() {
   static uint32_t lastBattery = 0;
   if (now - lastBattery > BATTERY_PERIOD_MS) {
     lastBattery = now;
-    ownBatteryMv = board::batteryMillivolts();
+    readBattery();
   }
 
   static bool phoneWasConnected = false;
@@ -304,11 +319,12 @@ void loop() {
     Serial.println("Phone asked for a poll");
     remote->ping(now);
   }
+  logic::PanelInfo own = panelInfo();
   phone::RemoteInfo info;
   info.fwVersion = FW_VERSION;
-  info.batteryMv = ownBatteryMv;
-  info.lowBattery = ownBatteryMv > 0 && ownBatteryMv < LOW_BATTERY_MV;
-  info.armSwitchOn = armSw.state || serialArm;
+  info.batteryMv = own.batteryMv;
+  info.lowBattery = own.lowBattery;
+  info.armSwitchOn = own.armSwitchOn;
   info.pollPeriodS = POLL_MS / 1000;
   phoneble::loop(now, *remote, info);
 
@@ -320,12 +336,6 @@ void loop() {
     printRows();
   }
 
-  static uint32_t lastDraw = 0;
-  if (now - lastDraw > 200) {
-    lastDraw = now;
-    draw(now);
-  }
-  // The ARMED light: every target has confirmed, or the release is under way.
-  board::led(remote->fireAllowed(now) || remote->phase() == logic::Phase::Firing);
+  lights(now);
   handleSerial(now);
 }

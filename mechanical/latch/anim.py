@@ -38,7 +38,7 @@ SIZE = (1340, 960)   # main view 900 wide on the left, sear close-up and status 
 MAIN = (900, 960)
 ZOOM = (420, 430)
 ZOOM_HIDE = ("pawl_front", "manual_lever", "hook", "tail_roller", "shackles", "hook_spring", "hook_spring_leg",
-             "catch_spring", "catch_spring_leg", "switch_lever", "microswitch")
+             "catch_spring", "catch_spring_leg", "switch_lever", "microswitch", "switch_screws")
 STOP = p.HOOK_STOP
 RIM_ROT = p.PAWL_RELEASE_ROT - 0.4  # tip resting on the rim (the tip is trimmed to clear the rim at the release angle)
 S0 = lm.shackle_seat(0.0)   # core coordinates, like every pose here; render shows them hanging

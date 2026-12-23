@@ -1,0 +1,11 @@
+partdown 2
+part "Pin return spring" {
+  material "304 stainless"
+  color "#9aa0a6"
+  bought
+  designation "Compression spring, 0.4 mm wire, 5 mm outside, 25 mm free"
+  param length: length = 17.5 in 5..25 "Length now"
+  // Keeps the pin down through the cord loop
+  coil = tube(along: helix(d: 4.4, pitch: length / 10, turns: 10, about: place(origin: [-16, -3.5, 53.3], z: [0, 0, 1], x: [1, 0, 0])), d: 0.4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

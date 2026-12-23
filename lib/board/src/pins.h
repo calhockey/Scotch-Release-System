@@ -1,6 +1,7 @@
 #pragma once
 // Pins for the board this build is for. BOARD_SCOTCH_RECEIVER (env receiver_board)
-// is the custom receiver board; without it, the Heltec.
+// is the custom receiver board, BOARD_SCOTCH_TRANSMITTER (env transmitter_board)
+// the custom transmitter board; without either, the Heltec.
 
 #if defined(BOARD_SCOTCH_RECEIVER)
 
@@ -33,6 +34,43 @@ constexpr int USB_DET = 2;     // HIGH = USB plugged in
 constexpr int LED_GREEN = 21;  // HIGH = on
 constexpr int LED_RED = 38;    // HIGH = on
 constexpr int BUTTON_PRG = 0;  // BOOT button, active LOW
+
+}  // namespace pins
+
+#elif defined(BOARD_SCOTCH_TRANSMITTER)
+
+// Custom transmitter board, ESP32-S3-WROOM-1-N8 + E22-900M22S + e-paper.
+// Source: hardware/Scotch/Scotch.kicad_sch.
+namespace pins {
+
+// SX1262 inside the E22, on the same pins as the Heltec
+constexpr int LORA_NSS = 8;    // 10k pull-up
+constexpr int LORA_SCK = 9;    // shared with the e-paper
+constexpr int LORA_MOSI = 10;  // shared with the e-paper
+constexpr int LORA_MISO = 11;
+constexpr int LORA_RST = 12;
+constexpr int LORA_BUSY = 13;
+constexpr int LORA_DIO1 = 14;
+constexpr int LORA_RXEN = 7;         // HIGH while listening. TXEN is tied to DIO2 on the board
+constexpr float LORA_TCXO_V = 1.8f;  // TCXO powered from SX1262 DIO3
+
+// Switches to GND with 10k pull-ups on the board. Plain INPUT only: on a receiver
+// board these pins switch the solenoid supply and the coil.
+constexpr int ARM_SWITCH = 4;   // toggle, LOW = armed
+constexpr int FIRE_BUTTON = 6;  // push button, LOW = pressed
+
+// E-paper, GDEM0154D67WT (SSD1681). Write only, on the radio's SCK and MOSI.
+constexpr int EPD_CS = 15;  // 10k pull-up
+constexpr int EPD_DC = 16;
+constexpr int EPD_RST = 17;   // LOW = reset
+constexpr int EPD_BUSY = 18;  // HIGH = busy
+
+constexpr int VBAT_ADC = 1;
+constexpr float VBAT_DIVIDER = 2.0f;
+constexpr int USB_DET = 5;     // HIGH = USB plugged in
+constexpr int LED_GREEN = 21;  // HIGH = on
+constexpr int LED_RED = 38;    // HIGH = on
+constexpr int BUTTON_PRG = 0;  // BOOT button, active LOW. Inside the case
 
 }  // namespace pins
 
