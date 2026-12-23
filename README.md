@@ -34,7 +34,7 @@ It has three parts:
 - Radio link aimed at about 5 km.
 - Target of at least a week per charge on a receiver; every reply carries its battery voltage.
 - Keep the receiver box as small as possible (the model is 65 wide × 74 tall × 55 mm deep, plus the dogbone tab, the jaw and the antenna's dome), hanging symmetrically, with nothing on it that can snag.
-- Every made part is 3D printed or bought from AliExpress and similar shops. Laser cutting is not an option (Cal, 2026-12-23).
+- Every made part is 3D printed or bought from AliExpress and similar shops (Cal, 2026-12-23).
 - Enclosures are 3D printed, most likely in light-coloured PETG (ASA also works). Never metal or carbon-filled, which would block or detune the antennas. A printed shell is cheap to reprint after an impact.
 - The boxes don't need to be waterproof (Cal, 2026-12-23).
 - Both units use the same antenna, a 54 mm stub (Taoglas TI.08.C.0111). It is inside the box on the receiver and on an SMA socket on the transmitter.
@@ -49,7 +49,7 @@ It has three parts:
 | Firmware for the custom receiver board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board** | `receiver_board` in `platformio.ini` |
 | Firmware for the custom transmitter board | Not started | |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
-| Receiver latch | **Under review.** The model is a laser-cut steel latch, which can't be made now that laser cutting is ruled out. The replacement waits on home tests of a forged carbon hook, a thick PETG hook and a three-ring release | [`mechanical/latch/`](mechanical/latch/README.md) |
+| Receiver latch | **Under review.** The model has a steel latch, and how its parts will be made isn't decided. That waits on home tests of a forged carbon hook, a thick PETG hook and a three-ring release | [`mechanical/latch/`](mechanical/latch/README.md) |
 | Receiver box | Modelled. Depends on the latch, and has [known faults](mechanical/latch/README.md#known-faults) to fix, including no mounts for the custom board | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
 | Transmitter box | Modelled. A few [known faults](mechanical/transmitter/README.md#known-faults) to fix before printing a final one | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
 | Transmitter board | Laid out and reviewed, order files ready. **Before ordering, try a real e-paper screen in its connector (J1)** | [`hardware/Scotch/`](hardware/Scotch/README.md), log in [`STATUS.md`](hardware/Scotch/STATUS.md) |

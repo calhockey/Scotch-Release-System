@@ -1,40 +1,42 @@
 # Receiver: parts list (one unit)
 
-> **Don't buy or make the latch parts yet (2026-12-23).** The hook, catch plates, pawls, sear and lever below are drawn as laser-cut steel, and Cal has ruled out laser cutting. The replacement is waiting on home tests, and the box will change with it. See the [README](README.md#what-happens-next). The electronics, battery and antenna don't depend on the hook, but the solenoid does: a three-ring release would probably use a servo.
+> **Don't buy or make the latch parts yet (2026-12-23).** The hook, catch plates, pawls, sear and lever below are modelled in steel, but how they will be made isn't decided (3D print or AliExpress only). That waits on home tests, and the box will change with it. See the [README](README.md#what-happens-next). The electronics, battery and antenna don't depend on the hook, but the solenoid does: a three-ring release would probably use a servo.
 
 This is the list for one **receiver** as modelled in this folder: the hook jaw that grips the two soft shackles at a highline joint, with the sear stage and an Adafruit 412 solenoid, in the box that hangs symmetrically (65 wide × 74 tall × 55 mm deep).
 
 By calculation the solenoid has a margin at 300 N of about 2.3× as designed on the receiver board's 19.7 V dump, and about 1.3 to 1.4× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch). It should release up to about 700 N, or about 410 to 420 N in that worst case. The steel hook starts to bend at about 570 N. None of this has been measured. The model's [known faults](README.md#known-faults) are not fixed in the STLs. How the design changed is in [`HISTORY.md`](HISTORY.md).
 
-## 1. Printed and cut parts (STLs and DXFs in `out/`)
+## 1. Made parts (files in `out/`)
 
-| File | Qty | Size (mm) | Print notes |
+Parts marked **not decided** are listed as they are modelled. They are not ready to make or order.
+
+| Part | Qty | Size (mm) | Notes |
 |---|---|---|---|
 | `housing_tub.stl` | 1 | 65 wide × 106 tall × 49 (74 tall without the tab, the antenna's chimney and the keeper) | PETG. Stand it on its back opening, so the tab, the chimney, the antenna's shelf and the walls print upright and the bulkhead bridges. Supports under the bulkhead and the catch pin's boss behind it, the USB-C recess and the keeper's roof. The tab's back slope and the chimney need none. 5 perimeters, 40 % gyroid or more |
 | `housing_front_cover.stl` | 1 | 65 × 74 × 9 outside (catch and hook pin bosses 5 mm proud), 19.5 with the sear pillar and the solenoid's clamp pad inside | PETG. Print it inside face up (the pad and pillar stand up from the bed; the outside bosses then need supports), or outside face up with supports under the pad and pillar. Countersinks need no support when the outside faces up |
 | `housing_back_lid.stl` | 1 | 65 × 74 × 2 | PETG, flat, gasket groove up |
 | `housing_antenna_cap.stl` | 1 | Ø15 dome on a Ø12.2 spigot, 12.3 tall | PETG, dome up, 100 %. Pushed into the antenna's chimney over a bead of neutral-cure silicone |
-| `catch_plate_rear_ss_3mm.dxf` (`.stl` for a bench print) | 1 | 27 × 26 × 3 | **Laser-cut 3 mm stainless** (see the note on steel below). The plate with the switch lobe. The notch face is tilted 22° so the load pushes the pawl open: keep that face flat and its corners sharp |
-| `catch_plate_front_ss_3mm.dxf` (`.stl` for a bench print) | 1 | 26 × 26 × 3 | **Laser-cut 3 mm stainless.** Drill the catch spring's leg hole 1.0 mm after cutting |
+| Rear catch plate (`catch_plate_rear.stl` for a bench print) | 1 | 27 × 26 × 3 | **Not decided.** Modelled in 3 mm stainless (see the note on steel below). The plate with the switch lobe. The notch face is tilted 22° so the load pushes the pawl open: keep that face flat and its corners sharp |
+| Front catch plate (`catch_plate_front.stl` for a bench print) | 1 | 26 × 26 × 3 | **Not decided.** Modelled in 3 mm stainless. The catch spring's leg hole is 1.0 mm, drilled |
 | `catch_hub_sleeve.stl` | 1 | Ø6.4 × 12.3, 4.3 bore | Spaces the plates on the 4 mm pivot pin. Print upright, 100 % |
 | `catch_spacer_sleeve.stl` | 1 | Ø4.5 × 12.3 | Spaces the plates on the spacer dowel. Print upright, 100 % |
-| `hook_stainless_5mm.stl` / `.dxf` | 1 | about 58 × 25 × 5, L-shaped (tail up, jaw down as it hangs) | **Laser-cut from 5 mm 316 stainless** (send the DXF). Starts to bend at about 570 N of line load in annealed 316. A PETG print is fine for a bench test at low load only |
-| `manual_lever_420ss_2mm.dxf` | 1 | about 49 × 16 × 2 | **Manual release lever. Laser-cut from 2 mm 420 stainless** (magnetic, so the detent magnet holds it; 316 is not). Now has a short right arm that carries the trip pin. Order with the hook |
-| `pawl_rear_ss_3mm.dxf` (`pawl.stl` for a bench print) | 1 | about 23 × 14 × 3 | **Laser-cut 3 mm stainless.** Rear pawl. The square end of its tail has the ledge the sear's roller sits on: keep the ledge's outer corner sharp (edge break 0.2 mm at most), because the sear trips when the roller rolls over that corner |
-| `pawl_front_ss_3mm.dxf` (`pawl_front.stl`) | 1 | about 15 × 14 × 3 | **Laser-cut 3 mm stainless.** Front pawl: holds the front catch plate. Turns with the rear pawl on the pawl pin and the coupling dowel |
-| `sear_ss_3mm.dxf` (`sear.stl` for a bench print) | 1 | about 15 × 16 × 3 | **Laser-cut 3 mm stainless. New.** The sear: pivot hole (3 mm, turns on the sear pin), roller pin hole (1.5 mm press fit), dowel hole (2 mm press fit), spring leg hole (1.0 mm, drill after cutting) |
+| Hook (`hook_stainless_5mm.stl`) | 1 | about 58 × 25 × 5, L-shaped (tail up, jaw down as it hangs) | **Not decided.** Modelled in 5 mm 316 stainless. Starts to bend at about 570 N of line load in annealed 316. A PETG print is fine for a bench test at low load only |
+| Manual release lever | 1 | about 49 × 16 × 2 | **Not decided.** Modelled in 2 mm 420 stainless (magnetic, so the detent magnet holds it; 316 is not). Now has a short right arm that carries the trip pin. |
+| Rear pawl (`pawl.stl` for a bench print) | 1 | about 23 × 14 × 3 | **Not decided.** Modelled in 3 mm stainless. The square end of its tail has the ledge the sear's roller sits on: keep the ledge's outer corner sharp (edge break 0.2 mm at most), because the sear trips when the roller rolls over that corner |
+| Front pawl (`pawl_front.stl` for a bench print) | 1 | about 15 × 14 × 3 | **Not decided.** Modelled in 3 mm stainless. Holds the front catch plate. Turns with the rear pawl on the pawl pin and the coupling dowel |
+| Sear (`sear.stl` for a bench print) | 1 | about 15 × 16 × 3 | **Not decided.** Modelled in 3 mm stainless. Pivot hole (3 mm, turns on the sear pin), roller pin hole (1.5 mm press fit), dowel hole (2 mm press fit), spring leg hole (1.0 mm, drilled) |
 
-**Which steel for the catch plates, pawls and sear.** The latch now relies on
+**If the catch plates, pawls and sear stay steel.** The modelled latch relies on
 the line load sliding the pawl's nose up the tilted notch face, which works
 while the friction there stays under about 0.26. Bare 316 on 316 can gall and
-go well above that. For the first build, 316 is fine if the notch faces, the
+go well above that. 316 is fine for a first build if the notch faces, the
 pawl noses and the tail ledge get a dry-film lube (PTFE or MoS2 spray, not
-grease, which collects grit). For field units, cut them from a harder grade
-(17-4PH aged to H900 after cutting, or 420 hardened) and keep the dry film.
+grease, which collects grit). Field units need a harder grade
+(17-4PH aged to H900, or 420 hardened) and the dry film as well.
 
 The two catch plates are joined by the 4 mm pivot pin and the 3 mm spacer
 dowel through their sleeves, so they can only line up one way. The catch
-plates' pivot holes are cut 4.1 mm; ream any hole that is tight 0.1 mm over.
+plates' pivot holes are 4.1 mm; ream any hole that is tight 0.1 mm over.
 The pivot holes in the plates and the pawl should turn freely, and the
 bulkhead holes should be a press fit.
 
@@ -114,7 +116,7 @@ join the webbing sections. The model assumes they make a bundle about 12 × 8 mm
 
 ## 5. Not yet in this list
 
-- The parts that replace the laser-cut steel, once the release is chosen.
+- How the hook, catch plates, pawls, sear and lever will be made, once the release is chosen.
 - A sensor that shows the sear has re-armed. The latch switch reads the catch, so it
   shows "closed" even if the sear hasn't clicked back over the pawl tail. A Hall sensor
   on the sear (or on the pawl's seat) would be the better signal.
