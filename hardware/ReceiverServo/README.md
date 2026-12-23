@@ -1,10 +1,11 @@
-# Scotch receiver board, three-ring version
+# Scotch receiver board, pull-pin version
 
-KiCad 10 project for the receiver that lets go with a [three-ring release](../../mechanical/three-ring) (Cal, 2026-12-23:
-"Redesign the board and box"). A small servo (MG90S size) pulls a pin, instead of a solenoid tripping a latch.
+KiCad 10 project for the receiver that lets go by [pulling out a pin](../../mechanical/pull-pin/README.md). A small servo (MG90S size) pulls the
+pin, instead of a solenoid tripping a latch. The board was drawn for a three-ring release (Cal, 2026-12-23: "Redesign the board and box"). Later that day
+Cal chose a plain pin instead. The electronics, holes and plugs are the same for both; only the name printed on the board changed.
 
 It is a separate board. The solenoid board in [`../Receiver`](../Receiver/README.md) is unchanged and stays the fallback, because the
-three-ring release has not been tested yet. **Status: designed and checked in KiCad, not ordered, never built. It has no firmware yet.**
+pin release has not been tested yet. **Status: designed and checked in KiCad, not ordered, never built. It has no firmware yet.**
 Don't flash the `receiver_board` build: that is for the solenoid board. It would report "armed" and then not release, because it never
 switches the servo's power on.
 
@@ -79,9 +80,9 @@ The current limit is there for the same reason: at 1.16 A the supply would colla
 
 ## Pin sensor
 
-U9 is a DRV5055A1 magnetic sensor at latch (7.5, 14.2), on the battery side. A 5 x 2 mm N52 magnet moves with the pin. The box model
-calculates 8.3 mT with the pin home, 5.9 mT at 1 mm raised, 3.9 mT at 2 mm and -0.3 mT fully raised. At 60 mV/mT that is about 0.5 V
-from the 1.65 V middle with the pin home, and nothing when raised. The pin leaves the cord loop at about 5 mm.
+U9 is a DRV5055A1 magnetic sensor at latch (7.5, 14.2), on the battery side. A 4 x 2 mm N52 magnet moves sideways with the pin. By rough
+scaling the box gives about 10 mT with the pin home and about 0 with it out. At 60 mV/mT that is about 0.6 V from the 1.65 V middle, and nothing with the pin
+out. The sensor reads up to 21 mT, so there is room for a stronger magnet. Nothing here is measured.
 
 It reports how far the pin has moved, not just open or closed, so firmware can warn about a pin that is only partly home. A missing
 magnet or a broken sensor reads "not home". Magnets vary, so store each unit's own home reading.
@@ -91,12 +92,16 @@ magnet or a broken sensor reads "not home". Magnets vary, so store each unit's o
 1. **Check the board:** IO17 reads low against the ESP32's pull-up here, and high on the solenoid board.
 2. **ARM:** refuse if the pin isn't home or the cell is under about 3.6 V. Start the boost, check `SRV_ADC` is about 2.0 V, then turn it
    off again so the radio stays quiet while it listens.
-3. **FIRE:** `PWR_HOLD` high, boost on (starts in about 0.7 ms), pulses at the "home" angle, `SRV_FIRE` high, then the "release" angle. After
-   about 0.8 s check the pin is up, and turn everything off in the reverse order.
-4. **Pin still home, or `SRV_FLT` low:** try again, and report a failed release.
-5. Never enable the ESP32's pull-ups on IO4, IO6 or IO17, except for the short board check on IO17.
+3. **FIRE:** `PWR_HOLD` high, boost on (starts in about 0.7 ms), pulses at the "release" angle (150 degrees from home), then `SRV_FIRE` high. After
+   about 0.8 s check the pin is out, and turn everything off in the reverse order. **Leave the arm there.** The strop can be slack for a moment, and
+   a pin that springs back could catch it.
+4. **Pin not out, or `SRV_FLT` low:** try again the same way, and report a failed release. Don't go back to "home" between tries.
+5. **RESET:** drive the arm "home" for about 0.8 s, only when a person asks for it and is holding the pin out with the knob. Never do it by itself at
+   power-up: if the board restarted in the middle of a release, that would let the pin spring back. How a person asks for it is still to be decided.
+6. Never enable the ESP32's pull-ups on IO4, IO6 or IO17, except for the short board check on IO17.
 
-After a release the servo has no power and the pin stays up. Pushing the knob down by hand turns the servo back.
+After a release the servo has no power. The arm stops just past centre, which should hold the pin out on its own (not tested). While the arm is there the pin
+can't read "home", so a box that hasn't been reset can't be armed.
 
 ## v0.2: review fixes (2026-12-23)
 
@@ -117,7 +122,7 @@ can sit anywhere from 2.92 to 3.10 V. D5 is needed because of R38; the transmitt
 
 - The last 6 mm of the ESP32 module sits over air. Don't press on it.
 - The hole at (103.5, 128.8) is now 2.3 mm from the cut edge. Use a nylon M2 screw with a head no wider than 4 mm, and no washer.
-- The release pin passes about 5 mm in front of the antenna and a steel screw runs beside it, so Wi-Fi and Bluetooth range will still be poor.
+- One of the box's steel back screws runs a few millimetres from the antenna, which will still cost some Wi-Fi and Bluetooth range.
   The receiver uses neither today: its radio link is the E22.
 
 ## Layout (v0.2, 2026-12-23)
@@ -156,15 +161,15 @@ After changing the board, run `python3 hardware/tools/jlcpcb/order_files.py Rece
 
 ## Before ordering
 
-1. **Test the release** under load, including light loads.
-2. **Test the servo on a bench 5 V supply:** its stall current must stay under 0.8 A, and it must pull the loaded pin.
-3. **Test the servo signal:** some cheap servos twitch when power arrives. This one is only powered during a release, but check that it
-   starts from "home" and doesn't stall against the guard.
+1. **Do the [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX)** of the release, at very light loads too.
+2. **Repeat it with a real MG90S on a bench 5 V supply:** its stall current must stay under 0.8 A, and it must pull the pin at the
+   [loads the box can see](../../mechanical/pull-pin/README.md#loads).
+3. **Time the 150 degree swing.** The firmware allows about 0.8 s. Some cheap servos also twitch when power arrives, so check that it goes straight to "release".
 
 ## At first power-up
 
 1. Switch it on from a battery with no USB plugged in. The 3.3 V supply (TP7) must come up: that checks D5.
 2. With nothing in J3, start the boost and measure TP12: about 5.06 V. TP13 should stay at 0 V until `SRV_FIRE` goes high.
 3. Release on a cell near 3.5 V and check that the board doesn't reset.
-4. Note `PIN_ADC` with the pin home, partly up and fully up.
+4. Note `PIN_ADC` with the pin home, partly out and fully out.
 5. The [solenoid board's checks](../Receiver/README.md#before-ordering-and-at-bring-up) for USB unplugging and the radio apply here too, and for the battery cutoff, which is 3.01 V off and 3.31 V on here.

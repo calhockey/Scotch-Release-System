@@ -5,7 +5,7 @@ Rerun it after any change to the board or its parts. It runs inside KiCad 10's o
 
 ```
 python3 hardware/tools/jlcpcb/order_files.py Receiver        # solenoid version
-python3 hardware/tools/jlcpcb/order_files.py ReceiverServo   # servo version
+python3 hardware/tools/jlcpcb/order_files.py ReceiverServo   # pull-pin version, with a servo
 python3 hardware/tools/jlcpcb/order_files.py Scotch
 ```
 

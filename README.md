@@ -445,7 +445,7 @@ Every build checks which board it is on before it drives or pulls any pin (flash
 
 ### Custom receiver board: how it arms
 
-**The servo board has no firmware yet.** What it has to do is in [its README](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do). In short, ARM is refused unless the pin is home, the battery is above about 3.6 V and the servo supply works. FIRE powers the servo for about 0.8 s, pulls the pin and checks that it moved. The servo then stays where it is, holding the pin back, until someone resets the box.
+**The servo board has no firmware yet.** What it has to do is in [its README](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do). In short, ARM is refused unless the pin is home, the battery is above about 3.6 V and the servo supply works. FIRE powers the servo for about 0.8 s, pulls the pin and checks that it moved. The servo arm then stays there, holding the pin out, until a person asks for a reset. It never goes back by itself, even at power-up. How a person asks for that reset isn't decided yet.
 
 > **Never flash `receiver_board` on the servo board.** That build is for the [solenoid board](hardware/Receiver/README.md#solenoid-supply-and-driver). It would pass the board check and report "armed", but never release.
 
