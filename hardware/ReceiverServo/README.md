@@ -103,6 +103,14 @@ magnet or a broken sensor reads "not home". Magnets vary, so store each unit's o
 After a release the servo has no power. The arm stops just past centre, which should hold the pin out on its own (not tested). While the arm is there the pin
 can't read "home", so a box that hasn't been reset can't be armed.
 
+**What this board can't tell:**
+
+- **Whether the box fell.** It only knows that the pin came out. `FIRED` means "pin out", so the transmitter shouldn't word it as "released", and someone still has to look at the line.
+- **Whether a derig carabiner is still on.** For the derig, a carabiner [clips the strop back to itself](../../mechanical/pull-pin/README.md#reattaching). That box can't release by
+  radio or by the knob, but its pin can still be home, so it arms and reports `FIRED` as normal. Take every carabiner off before relying on a release.
+
+At the release the box hangs upside down under the tight highline, with its antenna pointing down. The servo and the pin sensor work the same either way up.
+
 ## v0.2: review fixes (2026-12-23)
 
 Cal asked for the findings in the [transmitter board review](../reviews/transmitter-schematic-and-pcb-review-2026-12-22.pdf) to be fixed. These are the ones that also applied here, plus a fault found
