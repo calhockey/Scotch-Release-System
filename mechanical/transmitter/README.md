@@ -91,7 +91,7 @@ To service it, take out 6 screws and lift the lid. The battery lifts out on its 
 | `screen_frame` | PETG or ASA, black | Sleeve top on the bed, pocket up | 0.15 mm layers, 100 % infill. About 2 g. Test-fit on the tunnel; scale the crush ribs in `params.py` if it's too tight or loose |
 | `usb_bung_tpu` | TPU 95A | On its side | 100 % infill |
 | `sun_cover_optional` | PETG or ASA | Outer face on the bed | Glue the magnets in after printing |
-| window | 1.5 mm UV-stabilised polycarbonate | 35 × 35 mm, R1 corners (outline in `out/window_pc_1.5mm.dxf`). Laser cutting is ruled out, so buy it cut to size or saw and file it from sheet | Plain clear PETG/PLA/acrylic passes UV. Get UV-stabilised PC, or stick UV-cut film to the inside |
+| window | 1.5 mm UV-stabilised polycarbonate | 35 × 35 mm, R1 corners (outline in `out/window_pc_1.5mm.dxf`). Buy it cut to size, or saw and file it from sheet | Plain clear PETG/PLA/acrylic passes UV. Get UV-stabilised PC, or stick UV-cut film to the inside |
 
 **PETG notes** (Cal plans to print in PETG, 2026-12-22):
 - Settings: about 240 °C nozzle, 80 °C bed, 30-50 % fan, no enclosure. Dry the filament first (4 h at 65 °C), because wet PETG strings and leaves bubbles, which spoil the gasket face and the window pocket.

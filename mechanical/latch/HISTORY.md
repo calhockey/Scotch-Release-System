@@ -1,6 +1,6 @@
 # Receiver latch: design history
 
-Notes on earlier versions, kept for the reasoning. **The current design and its known faults are in [`README.md`](README.md).** Numbers here are as written at the time. In particular, the 3.3× solenoid margin and 1.1 kN release load below were corrected on 2026-12-22 to about 2.3× and 700 N (1.3 to 1.4× and 410 to 420 N in the worst case), and laser cutting was ruled out on 2026-12-23.
+Notes on earlier versions, kept for the reasoning. **The current design and its known faults are in [`README.md`](README.md).** Numbers here are as written at the time. In particular, the 3.3× solenoid margin and 1.1 kN release load below were corrected on 2026-12-22 to about 2.3× and 700 N (1.3 to 1.4× and 410 to 420 N in the worst case). How the steel parts would be made is no longer decided: since 2026-12-23 it's 3D print or AliExpress only.
 
 "Scotch" means a receiver. "The notes at the top" and "the top note" mean the first notes on this page.
 
@@ -64,7 +64,7 @@ Cal looked at the 3D model and said there wasn't enough engagement to hold. Cal 
 - **The tip drops into the notch.** The pawl is cut clear of the catch's real outline (0.15 mm), so the tip fills the notch and bears on its radial face. The back of the tip is trimmed so that it clears the rim once the pawl has turned the release angle.
 - **Deeper notch: 2.5 mm** (was 1.8). The pawl turns 16.9° to release. The tail is now 18 mm (was 20), so the solenoid stroke stays at 5.2 mm, inside its 5.5 mm.
 - **Twin pawls.** A second pawl on the front catch plate means both plates are held, not just the rear one. It sits on the same pawl pin, and a dowel through both pawls makes them turn together.
-- **Stainless load path.** The catch plates and both pawls are laser-cut from 3 mm 316, the same order as the hook, with DXFs in `out/`. A printed notch edge rounds over under the pawl tip, and an 8 mm roller on a printed plate is far past ASA's strength.
+- **Stainless load path.** The catch plates and both pawls became 3 mm 316 stainless, like the hook. A printed notch edge rounds over under the pawl tip, and an 8 mm roller on a printed plate is far past ASA's strength.
 
 | At the notch | Before | Now |
 |---|---|---|
