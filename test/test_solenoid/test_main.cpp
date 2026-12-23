@@ -233,6 +233,8 @@ void test_transmitter_shows_supply_fault_and_live_capacitor() {
   c.kit = kKit;
   RemoteLogic m(c, 0);
   proto::Packet p;
+  m.ping(0);
+  TEST_ASSERT_TRUE(m.nextTx(0, p));  // p.seq is now the one a reply carries
   p.type = Type::Status;
   p.kit = kKit;
   p.src = 1;

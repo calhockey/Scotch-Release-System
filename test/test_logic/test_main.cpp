@@ -413,7 +413,7 @@ struct LineSim {
     RemoteConfig c = mcfg();
     c.receiverCount = n;
     for (int i = 0; i < n; ++i) c.receiverIds[i] = i + 1;
-    c.airtimeMs = AIR;
+    c.air = {AIR, 259, AIR, AIR};
     c.slotMs = SLOT;
     return c;
   }

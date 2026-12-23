@@ -6,9 +6,51 @@ using proto::Packet;
 using proto::RxState;
 using proto::Type;
 
+namespace {
+constexpr uint32_t PASS_ON_LIMIT_MS = 500;  // a copy not sent by now is dropped
+constexpr uint32_t RELEASE_CLEAR_MS = 30;   // a FIRE copy must be off the air this long before the release
+}  // namespace
+
+// When everyone has heard this command, including those who need the passed-on copy.
+uint32_t ReceiverLogic::passedOnEndMs(const Packet &req, uint32_t nowMs) const {
+  if (!req.via || req.passedOn) return nowMs;
+  return nowMs + proto::TURNAROUND_MS + cfg_.air.longestVia;
+}
+
 uint32_t ReceiverLogic::replyTime(const Packet &req, uint32_t nowMs) const {
+  uint32_t end = passedOnEndMs(req, nowMs);
   // Broadcasts get one slot per receiver ID so replies don't collide.
-  return req.dst == proto::ADDR_ALL ? nowMs + cfg_.id * cfg_.slotMs : nowMs + 20;
+  return req.dst == proto::ADDR_ALL ? end + cfg_.id * cfg_.slotMs : end + proto::TURNAROUND_MS;
+}
+
+void ReceiverLogic::queuePassOn(const Packet &p, uint32_t endMs) {
+  passOn_ = true;
+  passOnPacket_ = p;
+  passOnPacket_.passedOn = true;
+  passOnRxEndMs_ = endMs;
+}
+
+bool ReceiverLogic::nextPassOn(uint32_t nowMs, Packet &out) {
+  if (!passOn_ || !reached(nowMs, passOnRxEndMs_ + proto::TURNAROUND_MS)) return false;
+  passOn_ = false;
+  uint32_t waited = nowMs - passOnRxEndMs_;
+  if (waited > PASS_ON_LIMIT_MS) return false;
+  uint32_t doneMs = nowMs + cfg_.air.longestVia;
+  if (passOnPacket_.type == Type::Fire) {
+    // The countdown runs from the end of the packet: take off the time it waited
+    // here and the time this copy takes to send.
+    proto::FirePayload f;
+    if (!proto::get(passOnPacket_, f)) return false;
+    uint32_t used = waited + cfg_.air.fireVia;
+    if (f.countdownMs < used + RELEASE_CLEAR_MS) return false;
+    f.countdownMs -= used;
+    proto::put(passOnPacket_, f);
+    doneMs = nowMs + cfg_.air.fireVia;
+  }
+  // Sending holds up everything else, and my own release must not be late.
+  if (scheduled_ && reached(doneMs + RELEASE_CLEAR_MS, releaseAtMs_)) return false;
+  out = passOnPacket_;
+  return true;
 }
 
 uint8_t ReceiverLogic::armSecondsLeft(uint32_t nowMs) const {
@@ -37,7 +79,10 @@ Reply ReceiverLogic::status(const Packet &req, const RxInfo &rx) {
   r.packet.kit = cfg_.kit;
   r.packet.src = cfg_.id;
   r.packet.dst = proto::ADDR_REMOTE;
-  r.packet.seq = ++mySeq_;
+  r.packet.seq = req.seq;
+  // Back the way it came. After a broadcast every receiver answers direct, in its
+  // slot: there is no room for passed-on answers between the slots.
+  if (req.dst != proto::ADDR_ALL) r.packet.via = req.via;
   proto::StatusPayload s{};
   s.state = reportedState(rx.charged);
   s.batteryMv = rx.batteryMv;
@@ -53,11 +98,39 @@ Reply ReceiverLogic::status(const Packet &req, const RxInfo &rx) {
 
 Reply ReceiverLogic::onPacket(const Packet &p, const RxInfo &rx) {
   Reply none;
-  if (p.kit != cfg_.kit || p.src != proto::ADDR_REMOTE) return none;
+  if (p.kit != cfg_.kit) return none;
+  const bool passForSender = p.via == cfg_.id && !p.passedOn;
+
+  if (p.src != proto::ADDR_REMOTE) {
+    // Another receiver's answer: pass it back only if I just passed on the command
+    // it answers, and only once.
+    if (passForSender && p.type == Type::Status && p.dst == proto::ADDR_REMOTE && answerFrom_ && p.src == answerFrom_ &&
+        p.seq == answerSeq_) {
+      answerFrom_ = 0;
+      queuePassOn(p, rx.endMs);
+    }
+    return none;
+  }
+
+  // Never send an older message once the transmitter has moved on (ARM off, say).
+  if (passOn_ && !p.passedOn && p.seq > passOnPacket_.seq) passOn_ = false;
+
   bool forMe = p.dst == cfg_.id || p.dst == proto::ADDR_ALL;
-  if (!forMe) return none;
+  if (p.via == cfg_.id && (p.passedOn || p.dst == cfg_.id)) return none;  // my own copy, or nonsense
+  if (!forMe && !passForSender) return none;
   if (p.type == Type::Reset && p.dst != cfg_.id) return none;  // RESET is never broadcast
   if (!replay_.accept(p.seq)) return none;
+
+  if (passForSender) {
+    bool one = p.dst != proto::ADDR_ALL;
+    bool ok = p.type == Type::Fire || p.type == Type::Disarm || (one && (p.type == Type::Arm || p.type == Type::Ping));
+    if (ok) {
+      queuePassOn(p, rx.endMs);
+      answerFrom_ = one && p.type != Type::Fire ? p.dst : 0;
+      answerSeq_ = p.seq;
+    }
+    if (!forMe) return none;
+  }
 
   tick(rx.endMs);  // disarm first if contact was lost
 
@@ -135,7 +208,7 @@ Reply ReceiverLogic::fired(uint32_t nowMs, uint16_t batteryBeforeMv, uint16_t ba
   r.packet.kit = cfg_.kit;
   r.packet.src = cfg_.id;
   r.packet.dst = proto::ADDR_REMOTE;
-  r.packet.seq = ++mySeq_;
+  r.packet.seq = replay_.last();
   if (batteryBeforeMv) {
     lastBefore_ = batteryBeforeMv;
     lastMin_ = batteryMinMv;

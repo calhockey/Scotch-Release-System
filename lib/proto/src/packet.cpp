@@ -8,6 +8,8 @@
 namespace proto {
 
 namespace {
+constexpr uint8_t TYPE_PASSED_ON = 0x80, TYPE_VIA = 0x40, TYPE_MASK = 0x3F;
+
 void put16(uint8_t *p, uint16_t v) {
   p[0] = v;
   p[1] = v >> 8;
@@ -71,16 +73,19 @@ const char *stateName(RxState s) {
 
 size_t encode(const Packet &p, const Key &key, uint8_t *out, size_t cap) {
   if (p.payloadLen > MAX_PAYLOAD) return 0;
-  size_t len = HEADER_LEN + p.payloadLen + TAG_LEN;
+  if (p.passedOn && !p.via) return 0;
+  size_t head = HEADER_LEN + (p.via ? 1 : 0);
+  size_t len = head + p.payloadLen + TAG_LEN;
   if (cap < len) return 0;
   out[0] = VERSION;
-  out[1] = (uint8_t)p.type;
+  out[1] = (uint8_t)p.type | (p.via ? TYPE_VIA : 0) | (p.passedOn ? TYPE_PASSED_ON : 0);
   put16(out + 2, p.kit);
   out[4] = p.src;
   out[5] = p.dst;
   put32(out + 6, p.seq);
-  memcpy(out + HEADER_LEN, p.payload, p.payloadLen);
-  tag(key, out, HEADER_LEN + p.payloadLen, out + HEADER_LEN + p.payloadLen);
+  if (p.via) out[HEADER_LEN] = p.via;
+  memcpy(out + head, p.payload, p.payloadLen);
+  tag(key, out, head + p.payloadLen, out + head + p.payloadLen);
   return len;
 }
 
@@ -92,15 +97,23 @@ DecodeError decode(const uint8_t *buf, size_t len, uint16_t kit, const Key &key,
   uint8_t expect[TAG_LEN];
   tag(key, buf, body, expect);
   if (!tagEqual(expect, buf + body)) return DecodeError::BadTag;
-  if (!validType(buf[1])) return DecodeError::BadType;
-  out.type = (Type)buf[1];
+  if (!validType(buf[1] & TYPE_MASK)) return DecodeError::BadType;
+  bool hasVia = buf[1] & TYPE_VIA;
+  bool passedOn = buf[1] & TYPE_PASSED_ON;
+  size_t head = HEADER_LEN + (hasVia ? 1 : 0);
+  if (body < head || body - head > MAX_PAYLOAD) return DecodeError::BadLength;
+  uint8_t via = hasVia ? buf[HEADER_LEN] : 0;
+  if (hasVia ? via == 0 || via == ADDR_ALL : passedOn) return DecodeError::BadType;
+  out.type = (Type)(buf[1] & TYPE_MASK);
+  out.via = via;
+  out.passedOn = passedOn;
   out.kit = kit;
   out.src = buf[4];
   out.dst = buf[5];
   out.seq = get32(buf + 6);
-  out.payloadLen = body - HEADER_LEN;
+  out.payloadLen = body - head;
   memset(out.payload, 0, MAX_PAYLOAD);
-  memcpy(out.payload, buf + HEADER_LEN, out.payloadLen);
+  memcpy(out.payload, buf + head, out.payloadLen);
   return DecodeError::Ok;
 }
 
@@ -163,6 +176,16 @@ uint32_t airtimeMs(size_t payloadLen, uint8_t sf, uint32_t bwHz, uint8_t cr, uin
   double nPayload = 8 + fmax(ceil(num / den) * cr, 0.0);
   double t = (preamble + 4.25) * tsym + nPayload * tsym;
   return (uint32_t)ceil(t);
+}
+
+Airtimes airtimes(uint8_t sf, uint32_t bwHz, uint8_t cr, uint16_t preamble) {
+  constexpr size_t FIRE_LEN = HEADER_LEN + 6 + TAG_LEN;
+  Airtimes a;
+  a.longest = airtimeMs(MAX_PACKET - 1, sf, bwHz, cr, preamble);
+  a.longestVia = airtimeMs(MAX_PACKET, sf, bwHz, cr, preamble);
+  a.fire = airtimeMs(FIRE_LEN, sf, bwHz, cr, preamble);
+  a.fireVia = airtimeMs(FIRE_LEN + 1, sf, bwHz, cr, preamble);
+  return a;
 }
 
 }  // namespace proto

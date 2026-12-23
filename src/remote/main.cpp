@@ -28,9 +28,10 @@
 
 namespace {
 
-constexpr uint8_t FW_VERSION = 3;
+constexpr uint8_t FW_VERSION = 4;
 // The Scotch units in this kit. Adding a receiver means adding its ID here.
-// Number them 1, 2, 3 ... with no gaps: every round waits for the highest ID's slot.
+// Number them 1, 2, 3 ... with no gaps, in order along the line: one that can't hear
+// us is reached through the nearest number first, and every round waits for the highest ID's slot.
 constexpr uint8_t RECEIVER_IDS[] = {1, 2};
 static_assert(logic::validIds(RECEIVER_IDS, sizeof RECEIVER_IDS),
               "RECEIVER_IDS: 1 to MAX_RECEIVERS different IDs, each from 1 to MAX_RECEIVERS");
@@ -119,6 +120,9 @@ void draw(uint32_t now) {
       unsigned age = (now - r.lastHeardMs) / 1000;
       snprintf(buf, sizeof buf, "S%-2u %-7.7s%4u%c%4d %us", r.id, word, r.batteryMv, r.lowBattery ? '!' : ' ',
                r.rssiDown, age > 999 ? 999 : age);
+      if (r.via)  // the signal column gives way to who passes its messages along
+        snprintf(buf, sizeof buf, "S%-2u %-7.7s%4u%c>S%-2u %us", r.id, word, r.batteryMv, r.lowBattery ? '!' : ' ',
+                 r.via, age > 999 ? 999 : age);
     } else {
       snprintf(buf, sizeof buf, "S%-2u %-7.7s not heard", r.id, word);
     }
@@ -139,6 +143,7 @@ void printRows() {
                   proto::stateName(r.state), logic::resultName(r.result),
                   r.supplyFault ? " SOLENOID SUPPLY FAULT" : "", r.capLive ? " CAPACITOR LIVE" : "", r.batteryMv,
                   r.lowBattery ? " LOW" : "", r.rssiUp, r.snrUp, r.rssiDown, r.snrDown);
+    if (r.via) Serial.printf("      reached through S%u\n", r.via);
   }
 }
 
@@ -203,8 +208,8 @@ void setup() {
   cfg.kit = SCOTCH_KIT_ID;
   cfg.receiverCount = sizeof RECEIVER_IDS;
   for (int i = 0; i < cfg.receiverCount; ++i) cfg.receiverIds[i] = RECEIVER_IDS[i];
-  cfg.airtimeMs = radiolink::airtimeMs();
-  cfg.slotMs = cfg.airtimeMs + 50;
+  cfg.air = radiolink::airtimes();
+  cfg.slotMs = cfg.air.longest + 50;
   remote = new logic::RemoteLogic(cfg, firstSeq);
   reserveSeq();
 
@@ -221,7 +226,8 @@ void setup() {
   remote->armSwitch(armSw.state, millis());
 
   Serial.printf("\n=== PORTERHOUSE remote fw %u ===\nkit %04X, radio %d, seq from %lu, airtime %lu ms\n", FW_VERSION,
-                SCOTCH_KIT_ID, st, (unsigned long)firstSeq, (unsigned long)cfg.airtimeMs);
+                SCOTCH_KIT_ID, st, (unsigned long)firstSeq, (unsigned long)cfg.air.longest);
+  Serial.printf("Up to %d receivers can pass messages along at this radio setting\n", remote->maxHelpers());
   if (armSw.state) Serial.println("ARM switch is on at power-up: switch it off, then on, to arm.");
   ownBatteryMv = board::batteryMillivolts();
   phoneble::begin("SCOTCH Porterhouse");
@@ -265,7 +271,9 @@ void loop() {
   proto::Packet out;
   if (remote->nextTx(now, out)) {
     int st = radiolink::send(out);
-    Serial.printf("TX %s to %u seq %lu -> %d\n", proto::typeName(out.type), out.dst, (unsigned long)out.seq, st);
+    Serial.printf("TX %s to %u", proto::typeName(out.type), out.dst);
+    if (out.via) Serial.printf(" through S%u", out.via);
+    Serial.printf(" seq %lu -> %d\n", (unsigned long)out.seq, st);
     reserveSeq();
   }
 
@@ -273,8 +281,9 @@ void loop() {
   if (radiolink::poll(in)) {
     if (in.error == proto::DecodeError::Ok) {
       remote->onPacket(in.packet, in.rssi, in.snr, in.endMs);
-      Serial.printf("RX %s from S%u (%d dBm, %.1f dB)\n", proto::typeName(in.packet.type), in.packet.src, in.rssi,
-                    in.snr);
+      Serial.printf("RX %s from S%u", proto::typeName(in.packet.type), in.packet.src);
+      if (in.packet.passedOn) Serial.printf(" through S%u", in.packet.via);
+      Serial.printf(" (%d dBm, %.1f dB)\n", in.rssi, in.snr);
     } else {
       Serial.printf("RX dropped: %s\n", proto::decodeErrorName(in.error));
     }

@@ -21,7 +21,7 @@ It has three parts:
 ### How a release goes
 
 1. **Holding.** The latch is held shut mechanically (a pawl, held in turn by a small sear), so a receiver holds the highline with no power. Receivers only listen; they never transmit on their own.
-2. **Arm.** The operator flips ARM. The transmitter sends ARM to every receiver and waits until each one answers "armed" with its battery voltage. If any unit stays silent, FIRE is blocked.
+2. **Arm.** The operator flips ARM. The transmitter sends ARM to every receiver and waits until each one answers "armed" with its battery voltage. A unit that can't hear the transmitter is asked through one of its neighbours. If any unit stays silent, FIRE is blocked.
 3. **Fire.** Once the ARMED light is on, the operator holds FIRE for 1 s. The transmitter sends a countdown to a release instant about 3 s ahead and repeats it, so every unit fires at the same moment (within about 1 ms) even if it missed a packet.
 4. **Release.** Each receiver pulses its solenoid, which trips the sear. The line load then opens the pawl and swings the hook open and the highline falls clear. Only the highline's own fibre joint goes with it; nothing of the box is left on the highline. Each unit reports FIRED back.
 5. **Retrieve.** The boxes stay on the curtain line. A stopper is fixed at the far end of that line, so hauling it in from the near end drags the stopper along, and it collects the boxes one by one until they all stack up at the near end.
@@ -95,7 +95,7 @@ Receivers sit every 50 m, with a few 100 m gaps in the middle of bigger lines (C
 | 1 km | 19 |
 | 4 km | 79 |
 
-The firmware handles up to **80 receivers, a line of 4 km** with every gap 50 m. Number them 1, 2, 3 and so on with no gaps, because each one answers in a time slot set by its ID. The build stops if the ID list is too long, repeats an ID or has one above 80.
+The firmware handles up to **80 receivers, a line of 4 km** with every gap 50 m. Number them 1, 2, 3 and so on **in order along the line**, with no gaps: each one answers in a time slot set by its ID, and one that can't hear the transmitter is reached through the nearest number first. The build stops if the ID list is too long, repeats an ID or has one above 80.
 
 There is no time limit on arming. The more receivers there are, and the worse the signal, the longer the ARMED light takes to come on. These times are simulated at SF9 with a 0.5 s capacitor charge, not measured:
 
@@ -157,6 +157,51 @@ stateDiagram-v2
     ARMED --> RELEASED: FIRE
     RELEASED --> HOLDING: RESET after the latch is re-set by hand
 ```
+
+### When a receiver can't hear the transmitter
+
+Receivers pass messages along as a backup (Cal, 2026-12-23).
+
+1. **Direct first.** The transmitter asks every receiver itself, three times.
+2. **Through a neighbour.** If one stays silent, the transmitter asks a receiver that does answer, nearest number first, to repeat ARM to it and send its answer back. Once a way works, it is kept until ARM goes off.
+3. **FIRE** still goes out to everyone. Each copy also names one helper, which repeats it with the countdown worked out again, so everyone still releases at the same instant.
+4. **ARM off** goes out through the helpers too.
+
+```mermaid
+sequenceDiagram
+    participant TX as Transmitter
+    participant R6 as Receiver 6
+    participant R7 as Receiver 7 (can't hear TX)
+    TX-xR7: ARM (three tries, no answer)
+    TX->>R6: ARM for 7, please pass it on
+    R6->>R7: the same ARM
+    R7-->>R6: armed
+    R6-->>TX: receiver 7 is armed
+    Note over TX: all confirmed: ARMED light on
+    TX->>R6: FIRE to everyone, 6 repeats it
+    R6->>R7: the same FIRE, with the time left now
+    Note over R6,R7: release at the same instant
+```
+
+A passed-on message gets the same checks as a direct one. It keeps the transmitter's sequence number and is signed, so an old or repeated copy is ignored, and a receiver that hears both copies acts on one. A helper repeats a message once, drops it if the transmitter has said something newer, and doesn't change its own state. FIRE still needs every receiver to have confirmed, and a receiver that nobody can reach still blocks it.
+
+Limits:
+
+- **One hop.** The helper must hear the transmitter itself. A message isn't passed from helper to helper.
+- **Up to 4 helpers at once at SF9**, 2 at SF10, 1 at SF11 and none at SF12, because their FIRE copies have to fit in the countdown.
+- **The countdown is longer with 2 or more helpers**: 4.6 s with 2, 6.7 s with 3, 8.9 s with 4, instead of 3 s.
+- **Arming takes longer.** Simulated at SF9:
+
+| Line | ARMED light on, no lost packets | Typical, 1 packet in 10 lost each way |
+|---|---|---|
+| 19 receivers, 1 blocked | 10 s | 15 s |
+| 19 receivers, 6 blocked | 28 s | 40 s |
+| 79 receivers, 5 blocked | 46 s | 95 s |
+| 79 receivers, 20 blocked | 2 min | 4 min |
+
+In the simulation every receiver released on the same millisecond. On real radios each repeat may add a few milliseconds, which hasn't been measured. Passing along costs a receiver nothing while it waits: helpers only send while the line is armed, and the 30 s poll is never passed along, so a blocked receiver shows as not heard until ARM goes on.
+
+The radio format changed with this (protocol version 2). **Flash the transmitter and every receiver together**: units with older firmware ignore the new ones, so FIRE stays blocked.
 
 Receivers never transmit unprompted. The transmitter polls them (every 30 s while its screen is on) and shows each one's state, battery, signal strength and time since last heard.
 

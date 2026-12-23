@@ -59,6 +59,7 @@ constexpr uint8_t SUMMARY_ARM_SWITCH_ON = 0x04;
 constexpr uint8_t NODE_HEARD = 0x01;
 constexpr uint8_t NODE_LOW_BATTERY = 0x02;
 constexpr uint8_t NODE_TARGETED = 0x04;
+constexpr uint8_t NODE_PASSED_ON = 0x08;  // reached through another receiver
 
 constexpr uint16_t AGE_NEVER = 0xFFFF;
 
