@@ -15,7 +15,7 @@
 ## How it works
 
 1. **Hauling out.** The curtain line is on top and the highline hangs below it, through the box. One 3 mm Dyneema cord does the holding. One end is fixed to a steel bar in the box. The other end is the strop: it goes through the soft shackle and back to the box, where its spliced eye sits on a 5 mm steel pin. A spring keeps the pin in, so it holds with no power.
-2. **Tensioned.** The highline pulls tight and ends up on top. The slack curtain line now hangs below it, with each box **upside down** under its shackle. Cal hasn't confirmed this position yet; it follows from the highline staying up while the curtain line drops.
+2. **Tensioned.** The highline pulls tight and ends up on top. The slack curtain line now hangs below it, with each box **upside down** under its shackle. Cal confirmed this position on 2026-12-23.
 3. **Release.** The servo pulls the pin 10 mm sideways. The box and curtain line start to fall and leave the eye behind. The strop runs out over the shackle and falls with the box. The highline stays up, with nothing left on it.
 4. **By hand.** Pull the red knob on the side of the box. It moves the same pin.
 
