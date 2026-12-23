@@ -43,6 +43,7 @@ Datasheets for the parts on both custom boards (transmitter here, receivers in `
 | `AO3401A_AOS_P-FET_datasheet.pdf` | Alpha & Omega AO3401A | Q1, Q3, both boards. 30 V, VGS 12 V max, 85 mOhm at 2.5 V |
 | `AO3400A_AOS_N-FET_datasheet.pdf` | Alpha & Omega AO3400A | Receiver Q2 solenoid switch. 30 V, 48 mOhm at 2.5 V |
 | `B5819W_JSCJ_Schottky_datasheet.pdf` | JSCJ B5819W | Receiver D7 boost rectifier. 40 V, 1 A |
+| `1N4148WS_JSCJ_diode_datasheet.pdf` | JSCJ 1N4148WS (SOD-323) | Three-ring receiver D5: lets `PWR_HOLD` lift the regulator's enable pin but not hold it down |
 | `BAV99_Nexperia_dual_diode_datasheet.pdf` | Nexperia BAV99 | Transmitter D5, D6 (ARM and FIRE) and receiver D5 (latch) input clamps |
 | `KT-0603R_Kento_red_LED_datasheet.pdf` | Kento KT-0603R | D1, D3, both boards |
 | `APT1608CGCK_Kingbright_green_LED_datasheet.pdf` | Kingbright APT1608CGCK | D4, both boards |
