@@ -1,6 +1,6 @@
 # Reference documents
 
-Datasheets for the parts on both custom boards (transmitter here, receiver in `../../Receiver`), plus the course notes the design cites. The master copy also lives in the project files; add new datasheets to both.
+Datasheets for the parts on both custom boards (transmitter here, receivers in `../../Receiver` and `../../ReceiverServo`), plus the course notes the design cites. The master copy also lives in the project files; add new datasheets to both.
 
 | File | Covers | Used for |
 |---|---|---|
@@ -20,7 +20,13 @@ Datasheets for the parts on both custom boards (transmitter here, receiver in `.
 | `Si1308EDL_Vishay_N-FET_datasheet.pdf` | Vishay Si1308EDL (SC-70) | E-paper boost MOSFET. Rated 30 V V_DS, ±12 V V_GS |
 | `MBR0530_onsemi_Schottky_datasheet.pdf` | onsemi MBR0530 | Transmitter: e-paper boost Schottky diodes |
 | `BAV99_onsemi_dual_diode_datasheet.pdf` | onsemi BAV99L (SOT-23) | Clamp diodes until 2026-12-22 (Hayes Fig 5.6). Pin 1 anode, 2 cathode, 3 common |
-| `TPS61040_TI_boost_datasheet.pdf` | TI TPS61040 (SLVS413L) | Receiver: 20 V solenoid boost U7. Fig 7-1 values, eq 5 FB divider, Table 7-2/7-3 parts |
+| `TPS61040_TI_boost_datasheet.pdf` | TI TPS61040 (SLVS413L) | Solenoid receiver: 20 V solenoid boost U7. Fig 7-1 values, eq 5 FB divider, Table 7-2/7-3 parts |
+| `TPS61023_TI_boost_datasheet.pdf` | TI TPS61023 (SLVSF14B) | Three-ring receiver: U6, 5 V servo boost. Fig 10-1 layout, 0.595 V reference |
+| `TPS2553_TI_current-limit_switch_datasheet.pdf` | TI TPS2553 (SLVS841G) | Three-ring receiver: U7, servo power switch. Current limit from eq 2 |
+| `SN74AHCT1G125_TI_buffer_datasheet.pdf` | TI SN74AHCT1G125 (SCLS378P) | Three-ring receiver: U8, 3.3 V to 5 V servo signal |
+| `DRV5055_TI_linear_Hall_sensor_datasheet.pdf` | TI DRV5055A1 (SBAS640C) | Three-ring receiver: U9, pin sensor. 60 mV/mT at 3.3 V |
+| `FNR-S_Changjiang_inductor_series_datasheet.pdf` | Changjiang FNR-S series, FNR4030S1R0 | Three-ring receiver: L2, 1 uH. 5.26 A minimum saturation (p9) |
+| `SER0039_DFRobot_9g_servo_datasheet.pdf` | DFRobot SER0039, an MG90S-size servo | Release servo, for size and speed. It gives 0.3 A stalled; an MG90S was [measured at 0.7 A](https://protosupplies.com/product/servo-motor-micro-mg90s/), which the board is sized for |
 | `TPS22917_TI_load_switch_datasheet.pdf` | TI TPS22917 (SLVSDW8B) | Receiver: U6 soft-start switch in front of the boost. CT slew (eq 5-6), QOD |
 | `DMN3404L_Diodes_N-FET_datasheet.pdf` | Diodes Inc DMN3404L (DS31787) | Receiver Q2 until 2026-12-22, replaced by the AO3400A |
 | `TLV775_TI_LDO_datasheet.pdf` | TI TLV775 LDO | Compared against the TPS63802; not on the board |
@@ -42,7 +48,7 @@ Datasheets for the parts on both custom boards (transmitter here, receiver in `.
 | `ANR3015_APV_inductor_series_datasheet.pdf` | APV ANR series, ANR3015T100M and ANR3015T470M | L2: 10 uH on the receiver, 47 uH on the transmitter |
 | `DFE201612E_Murata_inductor_datasheet.pdf` | Murata DFE201612E-R47M | L1, both boards |
 | `NR_Taiyo-Yuden_inductor_series_datasheet.pdf` | Taiyo Yuden NR series, NR3015T470M | Transmitter L2 until 2026-12-22, replaced by the ANR3015T470M |
-| `PH_JST_connector_datasheet.pdf` | JST PH: B2B, B3B and B4B-PH-K-S | J3, J5. 2 A, 24 AWG max |
+| `PH_JST_connector_datasheet.pdf` | JST PH: B2B, B3B and B4B-PH-K-S | J3, J5 on every board. 2 A, 24 AWG max |
 | `ZH_JST_connector_datasheet.pdf` | JST ZH: B2B-ZR | J6 |
 | `AFC07-S24FCA-00_Jushuo_FPC_connector_drawing.pdf` | Jushuo AFC07-S24FCA-00 | Transmitter J1. The "F" means lower contacts |
 | `EVQPN_Panasonic_button_datasheet.pdf` | Panasonic EVQPE1, EVQPN and EVQ5P | Transmitter SW1, SW2: EVQPE104K. Not fitted on the receiver |

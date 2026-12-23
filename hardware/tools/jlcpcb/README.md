@@ -1,10 +1,11 @@
 # JLCPCB order files
 
-One command draws a board's panel, checks it and writes everything JLCPCB needs, for the receiver or the transmitter.
+One command draws a board's panel, checks it and writes everything JLCPCB needs, for either receiver board or the transmitter.
 Rerun it after any change to the board or its parts. It runs inside KiCad 10's own Python, from the repo root:
 
 ```
-python3 hardware/tools/jlcpcb/order_files.py Receiver
+python3 hardware/tools/jlcpcb/order_files.py Receiver        # solenoid version
+python3 hardware/tools/jlcpcb/order_files.py ReceiverServo   # three-ring version
 python3 hardware/tools/jlcpcb/order_files.py Scotch
 ```
 

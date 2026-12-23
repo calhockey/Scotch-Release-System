@@ -2,6 +2,7 @@
 
 Run inside KiCad 10's Python from the repo root:
   python3 hardware/tools/jlcpcb/order_files.py Receiver
+  python3 hardware/tools/jlcpcb/order_files.py ReceiverServo
   python3 hardware/tools/jlcpcb/order_files.py Scotch
 
 It draws the panel (panel.py), stops if KiCad's checks find an error, then
