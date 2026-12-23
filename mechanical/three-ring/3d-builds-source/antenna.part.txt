@@ -1,0 +1,24 @@
+partdown 2
+part "915 MHz antenna" {
+  mass 9 g
+  color "#565b61"
+  bought
+  designation "Taoglas TI.08.C.0111 stub on a CAB.011 bulkhead pigtail"
+  sketch whip_plan on xy(33.1) { whip = circle(d: 7, center: [19, 13]) }
+  whip = extrude(whip_plan, 54.5)
+  tip = fillet(edges(whip.end), 3)
+  sketch hex_plan on xy(33.1) { hex = move(ngon(6, across: 8), by: [19, 13]) }
+  hex = extrude(hex_plan, 5)
+  sketch nut_plan on xy(28.3) { nut = move(ngon(6, across: 8), by: [19, 13]) }
+  nut = extrude(nut_plan, 2.3)
+  color nut "#c9a24a"
+  sketch thread_plan on xy(26.3) { thread = circle(d: 6.2, center: [19, 13]) & rect(10, 10, center: [19, 10.4]) }
+  thread = extrude(thread_plan, 11)
+  color thread "#c9a24a"
+  sketch under_plan on xy(26.3) { under = move(ngon(6, across: 8), by: [19, 13]) }
+  under = extrude(under_plan, 3.4, down: true)
+  color under "#c9a24a"
+  sketch tail_plan on xy(23) { tail = circle(d: 2.4, center: [19, 13]) }
+  tail = extrude(tail_plan, 17, down: true)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

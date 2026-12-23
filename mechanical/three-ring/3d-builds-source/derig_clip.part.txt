@@ -1,0 +1,12 @@
+partdown 2
+part "Derig clip" {
+  material "316 stainless"
+  color "#d8dde2"
+  bought
+  designation "Spring-gate carabiner, 5 x 50 mm, stainless, marked with its load rating"
+  // rough: plain oval, with the gate drawn shut
+  param wire: length = 5 in 4..6 "Wire thickness"
+  let y = -18.84
+  body = tube(along: spline([[-14, y - 10, -48], [-14, y - 9, -33], [-14, y, -25.6], [-14, y + 9, -33], [-14, y + 10, -48], [-14, y + 9, -63], [-14, y, -70.6], [-14, y - 9, -63], [-14, y - 10, -48]]), d: wire)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

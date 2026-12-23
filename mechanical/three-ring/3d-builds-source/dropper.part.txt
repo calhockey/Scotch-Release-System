@@ -1,0 +1,11 @@
+partdown 2
+part "Curtain line dropper" {
+  material "Dyneema SK78" (density: 0.0008 g/mm3)
+  color "#5aa9e6"
+  bought
+  designation "4 mm HMPE from the curtain rod line, with a spliced eye"
+  // Eye linked through the harness's top eye
+  side_a = tube(along: [[0, -5.5, 91], [0, -10, 91], [0, -10, 106], [0, -5.5, 114], [0, -5.5, 150]], d: 4, bend: 4)
+  side_b = tube(along: [[0, -5.5, 91], [0, -1, 91], [0, -1, 106], [0, -5.5, 114], [0, -5.5, 150]], d: 4, bend: 4)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

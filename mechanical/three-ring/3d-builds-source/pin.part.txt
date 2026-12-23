@@ -1,0 +1,12 @@
+partdown 2
+part "Release pin" {
+  material "304 stainless"
+  color "#aeb4ba"
+  bought
+  designation "3 mm ground stainless rod, cut to 66 mm, one end rounded, 5 mm flat filed for the grub screw"
+  // Holds the cord loop. The top end carries the knob between two shaft collars
+  sketch rod_plan on xy(25) { rod = circle(d: 3, center: [-16, -3.5]) }
+  rod = extrude(rod_plan, 66)
+  tip = fillet(edges(rod.start), 0.8)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
