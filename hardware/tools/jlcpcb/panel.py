@@ -21,7 +21,7 @@ import pcbnew
 # capacitors, mounting holes and parts that hang over the edge.
 BOARDS = {
     "Receiver": {"title": "SCOTCH RECEIVER v0.2", "side_by_side": False, "top": (114.0, 147.5), "bottom": (114.0, 147.5)},
-    "ReceiverServo": {"title": "SCOTCH RECEIVER 3-RING v0.2", "side_by_side": False, "top": (114.0, 147.5), "bottom": (114.0, 147.5)},
+    "ReceiverServo": {"title": "SCOTCH RECEIVER PULL-PIN v0.2", "side_by_side": False, "top": (114.0, 147.5), "bottom": (114.0, 147.5)},
     # The transmitter's top tabs also stay clear of its antenna notch.
     "Scotch": {"title": "SCOTCH TRANSMITTER v0.2", "side_by_side": True, "top": (108.5, 143.5), "bottom": (112.5, 127.0)},
 }
