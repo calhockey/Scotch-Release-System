@@ -1,6 +1,6 @@
-# Receiver: parts list (one unit)
+# Receiver with the solenoid latch: parts list (one unit)
 
-> **Don't buy or make the latch parts yet (2026-12-23).** The hook, catch plates, pawls, sear and lever below are modelled in steel, but how they will be made isn't decided (3D print or AliExpress only). That waits on home tests, and the box will change with it. See the [README](README.md#what-happens-next). The electronics, battery and antenna don't depend on the hook, but the solenoid does: a three-ring release would probably use a servo.
+> **Fallback only: don't buy or make these parts (2026-12-23).** The receiver is being redesigned around a [three-ring release](../three-ring/README.md) with a servo, and its parts list will come with that design. The battery, antenna and antenna cable are expected to carry over. The latch parts, solenoid, printed box and board v0.2 are for the solenoid version only.
 
 This is the list for one **receiver** as modelled in this folder: the hook jaw that grips the two soft shackles at a highline joint, with the sear stage and an Adafruit 412 solenoid, in the box that hangs symmetrically (65 wide × 74 tall × 55 mm deep).
 
@@ -92,7 +92,7 @@ only fits this board. The Heltec parts are for a bench build outside the box.
 
 | Part | Qty | Notes |
 |---|---|---|
-| Receiver board v0.2 | 1 | [Order files and parts list](../../hardware/Receiver/README.md). Don't order until the latch is chosen |
+| Receiver board v0.2 | 1 | [Order files and parts list](../../hardware/Receiver/README.md). The solenoid version, don't order it: a servo version is being drawn |
 | Heltec WiFi LoRa 32 V4.3.1 (915 MHz), bench build only | 1 | Already bought |
 | 1S LiPo, about 1500 mAh, 803450 size (50 × 34 × 8), with protection board, JST-PH 1.25 or 2.0 lead to suit the Heltec | 1 | JST-PH 2.0 for the receiver board (pin 1 = +); check the Heltec's own connector for the bench build |
 | Taoglas **TI.08.C.0111**, 868/915 MHz stub, SMA male straight, 54.5 × 7 mm (DigiKey, about NZ$15.60) | 1 | Inside the box: screws onto the bulkhead on its shelf and stands vertical, top in the chimney. Drop it in through the chimney, start it by hand through the open back, nip with an 8 mm spanner. Datasheet in `hardware/Scotch/reference/`. Watch for RP-SMA look-alikes: they won't mate |

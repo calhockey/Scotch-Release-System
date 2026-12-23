@@ -1,6 +1,6 @@
 # Transmitter board: design notes
 
-This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../Receiver/README.md) board, which hangs on the curtain line and fires the latch solenoid, is a separate KiCad project (Cal, 2026-12-21) that started as a copy of this one. Both share the same core: ESP32-S3, E22, power and USB. They replace the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
+This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../Receiver/README.md) board, which hangs on the curtain line and drives the release, is a separate KiCad project (Cal, 2026-12-21) that started as a copy of this one. Both share the same core: ESP32-S3, E22, power and USB. They replace the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
 
 **Status (2026-12-23):** laid out (52 × 84 mm, 4 layers), reviewed, with JLCPCB order files ready. Not ordered or built. Before ordering, [try a real e-paper screen in J1](#ordering-from-jlcpcb-2026-12-22).
 

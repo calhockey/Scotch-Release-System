@@ -1,8 +1,8 @@
 # Receiver board
 
-**Status (2026-12-23):** laid out and reviewed (v0.2), with JLCPCB order files ready. Not ordered, built or measured.
-**Don't order it yet.** It is designed to fire a 12 V solenoid, and the latch that solenoid trips is [under review](../../mechanical/latch/README.md).
-If the three-ring release wins the home tests, it would probably need a servo, which this board can't power or drive.
+**Status (2026-12-23): being redesigned, don't order this version.** The board in this folder is v0.2, which fires a 12 V solenoid. It is laid out and reviewed,
+with JLCPCB order files ready, but not ordered, built or measured. The receiver is moving to a [three-ring release](../../mechanical/three-ring/README.md) with a servo (Cal, 2026-12-23), so the
+solenoid supply and driver are being replaced by a 5 V servo supply, and the latch switch by a pin sensor. v0.2 stays in this folder as the fallback, and everything below describes it. The servo version is a separate KiCad project, `hardware/ReceiverServo/`, which isn't in the repo yet.
 
 KiCad 10 project for the receiver (the unit on the highline that fires the latch solenoid).
 It is a copy of the transmitter project in [`../Scotch`](../Scotch/README.md) (Cal, 2026-12-21:
@@ -172,7 +172,7 @@ Boost, charger and E22 distances are pad edge to pad edge. Scripts: `hardware/to
 ## Ordering from JLCPCB (parts reviewed 2026-12-22)
 
 Costs and the reason for each part are in the [parts review](https://claude.ai/artifact/EAYFUrN1HQYfMaqZj57ofM): JLCPCB fits every part,
-the ESP32 and plugs included, on the Standard service (decided 2026-12-22). **Don't order until the latch is chosen and the solenoid's pull is measured**, see
+the ESP32 and plugs included, on the Standard service (decided 2026-12-22). **Don't order v0.2 unless the solenoid latch comes back and its pull has been measured**, see
 [Before ordering](#before-ordering-and-at-bring-up).
 
 Standard only takes boards of 70 x 70 mm and up, so two receivers are joined in a 75 x 97 mm panel,
@@ -221,7 +221,7 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 
 ## Before ordering and at bring-up
 
-1. **Before ordering:** wait for the latch choice. If it isn't this solenoid, the supply and driver need a redesign.
+1. **Before ordering:** order this version only if the three-ring release is dropped. The servo version is being drawn.
 2. **Before ordering:** measure the pull of the Adafruit 412 solenoid at a 1.4 mm gap on the
    19.7 V dump. It needs about 2.8 N to release 400 N, and 4.3 N in the worst case; 4.4 N is calculated.
 3. **Before ordering:** if the layout changes, re-run `mechanical/latch/board_envelope.py` and check the box again. Measure a mated JST-PH plug:

@@ -13,23 +13,23 @@ SCOTCH drops a long highline off its curtain line by radio, so nobody has to rol
 It has three parts:
 
 1. **The rigging.** A 4 mm HMPE curtain line runs above the highline. Every 50 m, with a few 100 m gaps in the middle of bigger lines, a roller biner rides on it, and a spliced dogbone (about 400 mm) hangs from the biner down to a receiver box.
-2. **The receivers** (the "magic box"). Each one hangs from its dogbone by the attachment point on top and holds the highline in a hook jaw underneath, round the fibre joint (soft shackles) that already links two highline sections. Inside: the electronics, a LiPo cell, a solenoid-tripped latch and the antenna. The proof of concept has two; a real line needs one every 50 m (see [How many receivers](#how-many-receivers)).
+2. **The receivers** (the "magic box"). Each one hangs from its dogbone by the attachment point on top and holds the highline underneath, by the fibre joint (soft shackles) that already links two highline sections. Inside: the electronics, a LiPo cell, the release and the antenna. The release is being changed to a [three-ring release](mechanical/three-ring/README.md) worked by a servo, with a strop that passes through the soft shackles. The proof of concept has two receivers; a real line needs one every 50 m (see [How many receivers](#how-many-receivers)).
 3. **The transmitter.** The operator holds a remote with an ARM switch and a FIRE button. It talks to every receiver over LoRa.
 
 **Range.** The first lines are 200 m to 1 km, but lines of 1 km and more are expected (the highline world record is 4 km). The target for the radio link is therefore about **5 km**, the farthest a receiver could be from the transmitter. With the antennas chosen, the estimate is 3 to 4.5 km at today's radio setting and about 5 km at slower ones. Nothing has been measured yet, see [Radio link budget](#radio-link-budget).
 
 ### How a release goes
 
-1. **Holding.** The latch is held shut mechanically (a pawl, held in turn by a small sear), so a receiver holds the highline with no power. Receivers only listen; they never transmit on their own.
+1. **Holding.** The release is held shut mechanically, by a pin through the last of the three rings, so a receiver holds the highline with no power. Receivers only listen; they never transmit on their own.
 2. **Arm.** The operator flips ARM. The transmitter sends ARM to every receiver and waits until each one answers "armed" with its battery voltage. A unit that can't hear the transmitter is asked through one of its neighbours. If any unit stays silent, FIRE is blocked.
 3. **Fire.** Once the ARMED light is on, the operator holds FIRE for 1 s. The transmitter sends a countdown to a release instant about 3 s ahead and repeats it, so every unit fires at the same moment (within about 1 ms) even if it missed a packet.
-4. **Release.** Each receiver pulses its solenoid, which trips the sear. The line load then opens the pawl and swings the hook open and the highline falls clear. Only the highline's own fibre joint goes with it; nothing of the box is left on the highline. Each unit reports FIRED back.
+4. **Release.** Each receiver's servo pulls its pin. The line load then flips the rings through one another, the strop slides out of the soft shackles and the highline falls clear. Only the highline's own fibre joint goes with it; nothing of the box is left on the highline. Each unit reports FIRED back.
 5. **Retrieve.** The boxes stay on the curtain line. A stopper is fixed at the far end of that line, so hauling it in from the near end drags the stopper along, and it collects the boxes one by one until they all stack up at the near end.
 
 ### Design rules
 
 - Fail-secure: losing power or a flat battery never drops the highline. Only a signed, armed FIRE does.
-- Nothing metal stays on the highline, and the release must not damage either line (no burn wire). The latch is reset by hand after each release.
+- Nothing metal stays on the highline, and the release must not damage either line (no burn wire). The release is reset by hand each time.
 - Every command is signed with a per-kit key and carries a sequence number, so other kits, stray packets and replayed recordings are ignored.
 - Radio link aimed at about 5 km.
 - Target of at least a week per charge on a receiver; every reply carries its battery voltage.
@@ -46,14 +46,15 @@ It has three parts:
 | Part | Status | Where |
 |---|---|---|
 | Firmware for the Heltec boards | Written, all unit tests pass. Bench test of the full arm/fire flow still to do | [Firmware](#firmware), `lib/`, `src/`, `test/` |
-| Firmware for the custom receiver board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board** | `receiver_board` in `platformio.ini` |
-| Firmware for the custom transmitter board | Not started | |
+| Firmware for the custom receiver board | Written for the solenoid board (v0.2), compiles for the ESP32, unit tests pass. Not yet flashed or run on a board. **Needs changing for the servo and pin sensor** | `receiver_board` in `platformio.ini` |
+| Firmware for the custom transmitter board | In progress, started 2026-12-23 | |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
-| Receiver latch | **Under review.** The model has a steel latch, and how its parts will be made isn't decided. That waits on home tests of a forged carbon hook, a thick PETG hook and a three-ring release | [`mechanical/latch/`](mechanical/latch/README.md) |
-| Receiver box | Modelled. Depends on the latch, and has [three faults still open](mechanical/latch/README.md#known-faults): release margin, hook strength and no sear sensor | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
+| Receiver release | **Being redesigned as a three-ring release** worked by a servo (Cal, 2026-12-23). A concept so far, not bench-tested | [`mechanical/three-ring/`](mechanical/three-ring/README.md) |
+| Solenoid latch | The fallback, kept in the repo. It has [three faults still open](mechanical/latch/README.md#known-faults): release margin, hook strength and no sear sensor | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
+| Receiver box | **Being redesigned** around the three-ring release. The box in the repo fits the solenoid latch and board v0.2 | [`mechanical/latch/`](mechanical/latch/README.md) |
 | Transmitter box | Modelled, with the inspection's faults fixed. Not printed | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
 | Transmitter board | Laid out and reviewed, order files ready. **Before ordering, try a real e-paper screen in its connector (J1)** | [`hardware/Scotch/`](hardware/Scotch/README.md), log in [`STATUS.md`](hardware/Scotch/STATUS.md) |
-| Receiver board | Laid out and reviewed (v0.2), order files ready. **Don't order until the latch is chosen**: a three-ring release would probably need a servo, which this board can't drive | [`hardware/Receiver/`](hardware/Receiver/README.md) |
+| Receiver board | **Being redesigned** with a servo supply and a pin sensor. It will be a new project, `hardware/ReceiverServo/`. v0.2 in the repo is the solenoid version, laid out and reviewed. **Don't order it** | [`hardware/Receiver/`](hardware/Receiver/README.md) |
 | Board reviews | One PDF per board. The transmitter's predates its last change (moving D2) | [`hardware/reviews/`](hardware/reviews/) |
 | Original comms design | Approved 2026-12-09, notes updated 2026-12-23 | [`docs/design/2026-12-09-comms-poc-design.md`](docs/design/2026-12-09-comms-poc-design.md) |
 | Retrieval | Open. The stopper and haul-in above are the current plan; hauling could be by hand or a drill-driven reel | |
@@ -61,7 +62,7 @@ It has three parts:
 Development runs in two hardware stages:
 
 1. **Proof of concept on Heltec WiFi LoRa 32 V4.3.1 boards** (one transmitter, two receivers). `bringup`, `remote` and `receiver` target these.
-2. **Two custom boards**, transmitter and receiver, sharing one core: an ESP32-S3-WROOM-1 with an Ebyte E22-900M22S LoRa module (SX1262), USB-C charging and a buck-boost 3.3 V supply. The transmitter adds a 1.54" e-paper screen; the receiver adds the solenoid supply and has no screen. The LoRa pins match the Heltec's, so the radio code carries over. See [Custom boards](#custom-boards).
+2. **Two custom boards**, transmitter and receiver, sharing one core: an ESP32-S3-WROOM-1 with an Ebyte E22-900M22S LoRa module (SX1262), USB-C charging and a buck-boost 3.3 V supply. The transmitter adds a 1.54" e-paper screen; the receiver adds the release drive and has no screen. The LoRa pins match the Heltec's, so the radio code carries over. See [Custom boards](#custom-boards).
 
 ## How the system works
 
@@ -223,7 +224,7 @@ Australian LIPD rules cap output at 1 W EIRP (28 dBm conducted with a 2 dBi ante
 
 ## Proof-of-concept hardware (Heltec)
 
-Every unit, transmitter and receiver, is the same Heltec WiFi LoRa 32 V4.3.1. The receiver adds a release driver on GPIO6: a MOSFET into a test LED for the bench, then the solenoid that trips the latch.
+Every unit, transmitter and receiver, is the same Heltec WiFi LoRa 32 V4.3.1. The receiver adds a release driver on GPIO6: a MOSFET into a test LED for the bench. The release itself will be driven by the custom board.
 
 ```mermaid
 flowchart LR
@@ -246,14 +247,14 @@ flowchart LR
     PWR --> HELTEC
     FEM --> ANT(("Antenna<br/>~2 dBi, max 28 dBm out"))
     MCU -- "release GPIO6<br/>pull-down on gate" --> DRV["MOSFET driver<br/>(receiver only)"]
-    DRV --> ACT["Test LED on the bench,<br/>latch solenoid in the box"]
+    DRV --> ACT["Test LED on the bench"]
 ```
 
 Receivers listen with the front-end LNA bypassed (about 5.8 mA instead of about 13 mA), which uses about 975 mAh a week. The 1500 mAh cell that fits the receiver box gives about 1.5 weeks against the 1 week target; light sleep between packets (see Next) should stretch that. Battery voltage goes back to the transmitter in every STATUS and FIRED reply, with a low-battery flag below 3.5 V.
 
 ## Custom boards
 
-Two KiCad 10 projects: the **transmitter** in [`hardware/Scotch/`](hardware/Scotch/README.md) and the **receiver** in [`hardware/Receiver/`](hardware/Receiver/README.md), which started as a copy of it. Both are laid out, reviewed and have JLCPCB order files; neither has been ordered. The design notes and reasons for each part choice are in those READMEs. The diagram shows both, with the parts only one board has labelled.
+Two KiCad 10 projects: the **transmitter** in [`hardware/Scotch/`](hardware/Scotch/README.md) and the **receiver** in [`hardware/Receiver/`](hardware/Receiver/README.md), which started as a copy of it. Both are laid out, reviewed and have JLCPCB order files; neither has been ordered. **The receiver described in this section is v0.2, the solenoid version.** It is being redesigned for the [three-ring release](mechanical/three-ring/README.md#being-designed-now): the solenoid supply and driver, the capacitor and the latch switch will be replaced by a 5 V servo supply and a pin sensor. The design notes and reasons for each part choice are in those READMEs. The diagram shows both, with the parts only one board has labelled.
 
 ```mermaid
 flowchart LR
@@ -313,7 +314,7 @@ ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. Design not
 | LEDs | LED_GREEN | IO21 | 23 | |
 | LEDs | LED_RED | IO38 | 31 | |
 
-**Receiver only**
+**Receiver only** (v0.2, the solenoid version)
 
 | Block | Signal | GPIO | Module pin | Notes |
 |---|---|---|---|---|
@@ -338,7 +339,7 @@ ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. Design not
 
 Avoid IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). IO43/IO44 are UART0, on test pads for debugging. Spare on both: IO39 to IO42, IO47 and IO48, plus IO2 on the transmitter and IO15, IO17 and IO18 on the receiver.
 
-The receiver board has its own build, `receiver_board`. The transmitter board still needs one (LEDs, e-paper, no KCT8103L front end). It must:
+The receiver board has its own build, `receiver_board`. The transmitter board's is being written (LEDs, e-paper, no KCT8103L front end). It must:
 
 - read ARM and FIRE as plain inputs. The board has its own 10 k pull-ups, and the ESP32's pull-ups on those pins would switch on the solenoid supply and coil driver if the build ever ran on a receiver board.
 - never refresh the screen while the radio is sending or waiting for a reply, because the screen's boost converter is 4.8 mm from the radio.
@@ -412,6 +413,8 @@ Every build checks which board it is on before it drives or pulls any pin (flash
 
 ### Custom receiver board: how it arms
 
+This is the firmware for the solenoid board, v0.2. It will change for the servo version.
+
 ARM turns the 20 V supply on. The receiver only answers "armed" once the capacitor reads 17.6 V, about half a second later, which is usually before its turn to answer. If not, the transmitter asks it again. After that the supply pauses until the voltage sags to 18.2 V, which keeps it quiet for the radio most of the time. If it doesn't charge within 1 s, or goes above 23 V, the receiver disarms and the transmitter shows FAULT. FIRE is ignored unless the capacitor is charged. After a disarm the transmitter shows LIVE until the capacitor is below 1.5 V, about 26 s.
 
 LEDs: red is on whenever the capacitor is live. Green blips every 5 s when holding, is steady when armed, flashes slowly when released, and flashes fast when the unit has no ID. `s` on the serial console prints the capacitor voltage and the latch switch.
@@ -454,15 +457,16 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 
 ## Next
 
-**Latch (holds up the receiver box and board)**
-- Run the home tests with the LineScale 3 load cell: forged carbon hook, thick PETG hook and three-ring release. The [routine](https://claude.ai/artifact/5y3qjpMMHx6A1rdFbmiaXE) covers the order and what to record. Then choose the release.
-- If the solenoid stays, measure its pull at a 1.4 mm gap on the 19.7 V supply. Releasing 400 N takes at least 2.8 N, and about 4.3 N in the worst case.
-- Redesign the latch and box round the choice, and fix the [faults still open](mechanical/latch/README.md#known-faults).
+**Receiver**
+- Finish the box and board for the [three-ring release](mechanical/three-ring/README.md), then change the receiver firmware to drive the servo and read the pin sensor.
+- Splice a loop and [test the release](mechanical/three-ring/README.md#first-tests) by hand, at light and heavy load. This decides whether the design works, so do it before ordering the new board.
+- Measure the opening through the soft shackles on the real rig.
+- If the three-ring release fails its tests, go back to the solenoid latch and fix its [open faults](mechanical/latch/README.md#known-faults) first.
 
 **Transmitter**
 - Try a real e-paper screen in an AFC07-S24FCA-00 connector, then order the board.
 - Print the [case](mechanical/transmitter/README.md) and check the fit.
-- Write the firmware build for the custom transmitter board.
+- Finish the firmware build for the custom transmitter board, then try it on a real one.
 
 **Firmware and radio**
 - Bench test the arm/fire flow on three Heltec boards, including the synchronised release (needs a scope or logic analyser on two receiver outputs, which Cal doesn't have).

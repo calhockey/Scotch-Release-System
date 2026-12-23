@@ -1,6 +1,6 @@
-# Receiver latch and box
+# Receiver solenoid latch and its box (fallback)
 
-> **Under review: don't make these parts yet (2026-12-23).** The latch below is modelled with stainless steel parts, but how they will be made isn't decided: "only 3D print or AliExpress" (Cal). That waits on home tests, and the release may change with it. See [What happens next](#what-happens-next). Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
+> **Fallback only: don't make these parts (2026-12-23).** The receiver is being redesigned around a [three-ring release](../three-ring/README.md) with a servo (Cal, 2026-12-23), and its box and board with it. This solenoid latch stays here in case that release fails its tests. Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
 
 This folder models one **receiver** (nickname Scotch): the latch that holds and drops the highline, and the box round it with the electronics. The latch is based on a cabinet-style electric lock. A hook jaw grips the soft shackles that already join two highline sections. A catch, a pawl and a small sear hold the hook shut with no power, and a short solenoid pulse trips the sear. The line load does the rest, and nothing is left on the highline.
 
@@ -10,21 +10,18 @@ How the design got here, including the dropped tape-loop version, is in [`HISTOR
 
 ## What happens next
 
-Cal is testing options at home with a LineScale 3 load cell before choosing. The [routine](https://claude.ai/artifact/5y3qjpMMHx6A1rdFbmiaXE) covers three:
+Nothing, unless the three-ring release fails its tests. The home tests of a forged carbon hook and a thick PETG hook are dropped (Cal, 2026-12-23).
 
-| Option | What it would mean |
-|---|---|
-| **Forged carbon hook**, moulded in 3D-printed moulds (recommended before testing) | Keeps the single-stage latch, the solenoid and the receiver board. Steel is bonded in where the pawl bears. About 10 mm thick |
-| **Thick PETG hook** | The simplest to make. Needs a much deeper jaw than the steel one. Expected to break near 1 kN |
-| **Three-ring release** | Bought welded rings and Dyneema. The line load goes through cord, not the box. The small solenoid is probably too weak, so it would likely need a servo and a redesigned receiver board. It releases in several stages, and Cal prefers one |
+If this latch comes back, two things need settling first:
 
-The other parts also need a new way to be made. As plain prints, the hook, catch plates, pawls and sear drawn here are not safe: the hook would see about 140 MPa at 400 N, and PETG's friction at the notch (about 0.3 to 0.5) is over the 0.26 limit, so the pawl might not open. The manual lever can be printed.
+- **The [open faults](#known-faults)** below.
+- **How to make the load-carrying parts.** They are drawn in stainless steel, and can only be 3D printed or bought from AliExpress and similar shops. As plain prints, the hook, catch plates, pawls and sear are not safe: the hook would see about 140 MPa at 400 N, and PETG's friction at the notch (about 0.3 to 0.5) is over the 0.26 limit, so the pawl might not open. The manual lever can be printed.
 
 The review of what to print and what to buy, with print-time savings, is in the [printing report](https://claude.ai/artifact/N4auEwcDgAFiLK8JK6Kb8o).
 
 ## Known faults
 
-From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) and the hook stress check after it. **Still open**, because they depend on the home tests:
+From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) and the hook stress check after it. **Still open**, to fix if this latch is used:
 
 | Fault | Suggested fix |
 |---|---|
@@ -377,10 +374,10 @@ Ideas not built yet:
 - After FIRE, stop the pulse as soon as the switch opens and report RELEASED. If it is still closed at the end, report STUCK, and perhaps retry once after the capacitor recharges.
 - Read a sensor on the sear, so a unit that hasn't re-armed can't be loaded.
 
-## Next steps on the bench
+## Bench steps, if this latch is used
 
-1. Run the [home tests](https://claude.ai/artifact/5y3qjpMMHx6A1rdFbmiaXE) of the carbon hook, PETG hook and three-ring release, then choose. The LineScale reads in 10 N steps, so use water and a kitchen scale for small forces.
-2. If the solenoid stays, measure its force at a 1.4 mm gap, at 12 V and on the 19.7 V capacitor dump. Check the plunger's 0.3 mm free travel with a feeler gauge.
+1. Decide how to make the hook, catch plates, pawls and sear, and fix the [open faults](#known-faults).
+2. Measure the solenoid's force at a 1.4 mm gap, at 12 V and on the 19.7 V capacitor dump. Check the plunger's 0.3 mm free travel with a feeler gauge.
 3. With the chosen parts, hang weights from the hook and find: the load at which the solenoid stalls (cold and warm coil), the lowest load at which the pawl still opens after a trip, and that the sear clicks back every time you re-latch. Repeat with the notch faces wet and gritty.
 4. Measure the dogbone load on a real rig, before and after tensioning the mainline.
 5. Have a qualified person review the latch and load-test it before any use over people.

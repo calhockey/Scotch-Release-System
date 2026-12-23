@@ -1,10 +1,12 @@
 # Receiver latch: design history
 
-Notes on earlier versions, kept for the reasoning. **The current design and its known faults are in [`README.md`](README.md).** Numbers here are as written at the time. In particular, the 3.3× solenoid margin and 1.1 kN release load below were corrected on 2026-12-22 to about 2.3× and 700 N (1.3 to 1.4× and 410 to 420 N in the worst case). How the steel parts would be made is no longer decided: since 2026-12-23 it's 3D print or AliExpress only. The release target was 300 N until 2026-12-23, when Cal raised it to 400 N.
+Notes on earlier versions, kept for the reasoning. **The latest version of this latch and its known faults are in [`README.md`](README.md). It is now the fallback for the [three-ring release](../three-ring/README.md).** Numbers here are as written at the time. In particular, the 3.3× solenoid margin and 1.1 kN release load below were corrected on 2026-12-22 to about 2.3× and 700 N (1.3 to 1.4× and 410 to 420 N in the worst case). How the steel parts would be made is no longer decided: since 2026-12-23 it's 3D print or AliExpress only. The release target was 300 N until 2026-12-23, when Cal raised it to 400 N.
 
 "Scotch" means a receiver. "The notes at the top" and "the top note" mean the first notes on this page.
 
 ## Version notes, newest first
+
+**Now the fallback (2026-12-23).** Cal decided to redesign the receiver's board and box around a [three-ring release](../three-ring/README.md) with a servo, and dropped the home tests of the carbon and PETG hooks. The model stays as it was after the inspection fixes below.
 
 **Inspection fixes and the custom board (2026-12-23).** The box is now drawn round the custom receiver board; the Heltec, separate capacitor and boost board are gone from it. Outside size unchanged.
 

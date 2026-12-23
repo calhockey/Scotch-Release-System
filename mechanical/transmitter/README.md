@@ -1,6 +1,6 @@
 # Transmitter housing (handheld remote)
 
-> **Status (2026-12-23):** modelled, not printed. The inspection's [faults](#known-faults) are fixed in the model. The receiver's latch review doesn't affect it.
+> **Status (2026-12-23):** modelled, not printed. The inspection's [faults](#known-faults) are fixed in the model. The receiver's redesign doesn't affect it.
 
 A 3D-printed case (PETG or ASA) for the transmitter PCB ([`hardware/Scotch`](../../hardware/Scotch/README.md)): **landscape, 91 × 80 × 30 mm** without the antenna, with the e-paper behind a UV-stabilised polycarbonate window. Hold it with the antenna end on the right: ARM is under your left thumb, FIRE under your right.
 
