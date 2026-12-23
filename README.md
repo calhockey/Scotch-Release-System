@@ -398,7 +398,7 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 
 **Latch (holds up the receiver box and board)**
 - Run the home tests with the LineScale 3 load cell: forged carbon hook, thick PETG hook and three-ring release. The [routine](https://claude.ai/artifact/5y3qjpMMHx6A1rdFbmiaXE) covers the order and what to record. Then choose the release.
-- If the solenoid stays, measure its pull at a 1.4 mm gap on the 19.7 V supply. It must be at least 2 N.
+- If the solenoid stays, measure its pull at a 1.4 mm gap on the 19.7 V supply. Releasing 400 N takes at least 2.8 N, and about 4.3 N in the worst case.
 - Redesign the latch and box round the choice, and fix the [known faults](mechanical/latch/README.md#known-faults).
 
 **Transmitter**

@@ -97,17 +97,17 @@ Both GPIOs have pull-downs, so nothing moves during reset.
 
 ## Is the solenoid strong enough?
 
-**This section applies only if the solenoid latch is kept.** By calculation it is, but the margin at 300 N is about **2.3x** as designed
-and only about **1.3 to 1.4x** in the worst case (coil at 60 C, dry sear pin, pawl tip bearing at the edge of its notch), not the 3.3x first worked out.
+**This section applies only if the solenoid latch is kept.** At the 400 N release target (raised from 300 N on 2026-12-23) the calculated margin is about **1.7x** as designed,
+but only about **1.0x** in the worst case (coil at 60 C, dry sear pin, pawl tip bearing at the edge of its notch). So the sear needs an easier trip before this board and latch are built.
 
-The sear in the latch (`mechanical/latch`) needs 1.3 N at the first push, with a 1.4 mm gap, but the need rises to about 3.3 N just before it trips.
+The sear in the latch (`mechanical/latch`) needs 1.7 N at the first push, with a 1.4 mm gap, but the need rises to about 4.1 N just before it trips.
 The Adafruit 412 is a Chaocheng TAU0730TM-14. Its [datasheet](../Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_datasheet.pdf) gives about 0.5 N at 4 mm
-and at least 5 N closed, at 12 V. A curve through those two points gives 1.6 N at 1.4 mm on 12 V, and about 4.4 N on the 19.7 V dump, rising to about 7.3 N
+and at least 5 N closed, at 12 V. A curve through those two points gives 1.6 N at 1.4 mm on 12 V, and about 4.4 N on the 19.7 V dump, rising to about 7.2 N
 where the sear trips. The most line load it should release is about 700 N, or about 410 to 420 N
 in the worst case.
-On 12 V alone it would not release 300 N, so the 19.7 V supply is needed.
+On 12 V alone it would release only about 250 N, so the 19.7 V supply is needed.
 
-These are estimates. **Measure the pull on the bench before ordering:** at least 2 N at a 1.4 mm gap on the 19.7 V dump, and then a real release at 300 N with a warm coil.
+These are estimates. **Measure the pull on the bench before ordering:** at a 1.4 mm gap on the 19.7 V dump, a cold coil needs about 2.8 N to release 400 N with a dry sear pin, and about 4.3 N to cover the worst case. The calculation expects 4.4 N. Then try a real release at 400 N with a warm coil.
 
 The [drawing](../Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf) gives a 29.7 x 17 x 14 mm frame, 51.9 mm long over the
 plunger, and the box model now has it at that size. The datasheet rates
@@ -223,7 +223,7 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 
 1. **Before ordering:** wait for the latch choice. If it isn't this solenoid, the supply and driver need a redesign.
 2. **Before ordering:** measure the pull of the Adafruit 412 solenoid at a 1.4 mm gap on the
-   19.7 V dump. It needs at least 2 N; 4.4 N is calculated.
+   19.7 V dump. It needs about 2.8 N to release 400 N, and 4.3 N in the worst case; 4.4 N is calculated.
 3. **Before ordering:** add this board's mounts to the box model and check the opening round the USB shell. The inspection found
    that the shell catches the side wall going in.
 4. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage

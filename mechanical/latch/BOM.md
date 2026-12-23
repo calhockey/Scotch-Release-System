@@ -4,7 +4,7 @@
 
 This is the list for one **receiver** as modelled in this folder: the hook jaw that grips the two soft shackles at a highline joint, with the sear stage and an Adafruit 412 solenoid, in the box that hangs symmetrically (65 wide × 74 tall × 55 mm deep).
 
-By calculation the solenoid has a margin at 300 N of about 2.3× as designed on the receiver board's 19.7 V dump, and about 1.3 to 1.4× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch). It should release up to about 700 N, or about 410 to 420 N in that worst case. The steel hook starts to bend at about 570 N. None of this has been measured. The model's [known faults](README.md#known-faults) are not fixed in the STLs. How the design changed is in [`HISTORY.md`](HISTORY.md).
+By calculation the solenoid has a margin at the 400 N release target of about 1.7× as designed on the receiver board's 19.7 V dump, but only about 1.0× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch). It should release up to about 700 N, or about 410 to 420 N in that worst case. The steel hook starts to bend at about 570 N. None of this has been measured. The model's [known faults](README.md#known-faults) are not fixed in the STLs. How the design changed is in [`HISTORY.md`](HISTORY.md).
 
 ## 1. Made parts (files in `out/`)
 
@@ -60,7 +60,7 @@ bulkhead holes should be a press fit.
 | 681X-2Z stainless ball bearing, 1.5 × 4 × 2 mm | 1 | **Sear roller.** Sits on the ledge at the end of the pawl tail. A plain roller would roughly double the solenoid force needed (README section 2) |
 | 1.5 mm × 6 mm dowel pin, stainless | 1 | Roller axle, press fit in the sear, hanging back toward the bulkhead |
 | 2 mm OD brass tube (0.2 mm wall), 1.3 mm long | 1 | Spacer between the bearing and the sear, on the roller axle (clears the bearing's shield) |
-| 5 × 1 mm N52 disc magnet | 1 | Push fit in the pocket floor under the manual lever. Holds the lever flush. With the sear, the lever only needs about 3 N at 300 N, so the magnet is most of what holds it home; if it feels too light on the bench, use a 6 × 2 mm magnet (deepen the pocket) |
+| 5 × 1 mm N52 disc magnet | 1 | Push fit in the pocket floor under the manual lever. Holds the lever flush. With the sear, the lever only needs about 4 N at 400 N, so the magnet is most of what holds it home; if it feels too light on the bench, use a 6 × 2 mm magnet (deepen the pocket) |
 | 3 mm × 18 mm dowel pin | 1 | Catch spacer dowel (through both plates) |
 | 4 mm × 30 mm hardened dowel pin | 1 | Hook pivot (was 4 × 28): blind holes in the boss on the front of the bulkhead and in the 5 mm boss on the front cover (7 mm of bearing). It carries about 1.1× the line load since the latch stands on its end |
 | 4 mm × 18 mm stainless pin | 1 | Hook tail pin |

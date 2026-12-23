@@ -45,7 +45,7 @@ def wind_load(s, v):
     return q * CD_STRIP * WEB_W_M * N_WEBBINGS * s
 
 
-DESIGN_RELEASE_N = 300.0  # must release cleanly at this line load
+DESIGN_RELEASE_N = 400.0  # must release cleanly at this line load (Cal, 2026-12-23; was 300)
 DESIGN_HOLD_N = 1000.0    # must hold this without slipping or breaking
 
 
@@ -374,7 +374,7 @@ def main():
     print("\n## 2. Solenoid force to release\n")
     print(f"Solenoid fit: F = {SOL_F0} N x ({SOL_X0:.2f} / (gap + {SOL_X0:.2f}))^2 at 12 V; x{SOL_OVERDRIVE:.1f} overdriven")
     print("First push only, except the last three columns, which take the worst point of the stroke.")
-    print("| Design | Stroke | Needed at 300 N | Available 12 V | Available 20 V dump | Margin at 300 N, 20 V | Max release 12 V | Max release 20 V |")
+    print(f"| Design | Stroke | Needed at {DESIGN_RELEASE_N:.0f} N | Available 12 V | Available 20 V dump | Margin at {DESIGN_RELEASE_N:.0f} N, 20 V | Max release 12 V | Max release 20 V |")
     print("|---|---|---|---|---|---|---|---|")
     for name, d in DESIGNS.items():
         f, N = solenoid_force(DESIGN_RELEASE_N, d)
@@ -469,7 +469,7 @@ def charts(rows):
     ax.set_title("Load on each receiver, main + backup webbing at 35 g/m", loc="left", color=text, pad=30)
     ax.grid(axis="y", color=grid, lw=0.8, zorder=0)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.set_ylim(0, 400)
+    ax.set_ylim(0, 450)
     ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(-0.01, 1.0), ncols=4)
     fig.tight_layout()
     fig.savefig(os.path.join(RENDERS, "loads.png"))
@@ -494,7 +494,7 @@ def charts(rows):
     ax.set_xlim(0, 800)
     ax.set_xlabel("Line load on the hook (N)")
     ax.set_ylabel("Solenoid force available / needed, worst point (log)")
-    ax.set_title("Adafruit 412 on the 19.7 V capacitor dump: only the sear stage releases at 300 N", loc="left", color=text)
+    ax.set_title(f"Adafruit 412 on the 19.7 V capacitor dump: only the sear stage releases at {DESIGN_RELEASE_N:.0f} N", loc="left", color=text)
     ax.grid(color=grid, lw=0.8, which="major")
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, loc="upper right", fontsize=8.5, ncol=2)
