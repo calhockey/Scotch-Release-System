@@ -53,7 +53,7 @@ It has three parts:
 | Solenoid latch | The fallback, kept in the repo. It has [three faults still open](mechanical/latch/README.md#known-faults): release margin, hook strength and no sear sensor | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
 | Receiver box | **Being redesigned** around the three-ring release. The box in the repo fits the solenoid latch and board v0.2 | [`mechanical/latch/`](mechanical/latch/README.md) |
 | Transmitter box | Modelled, with the inspection's faults fixed. Not printed | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
-| Transmitter board | Laid out and reviewed, order files ready. **Before ordering, try a real e-paper screen in its connector (J1)** | [`hardware/Scotch/`](hardware/Scotch/README.md), log in [`STATUS.md`](hardware/Scotch/STATUS.md) |
+| Transmitter board | Laid out and reviewed, order files ready. The e-paper connector and circuit match the makers' documents, so no board change is needed. Not ordered or built | [`hardware/Scotch/`](hardware/Scotch/README.md), log in [`STATUS.md`](hardware/Scotch/STATUS.md) |
 | Receiver board | **Being redesigned** with a servo supply and a pin sensor. It will be a new project, `hardware/ReceiverServo/`. v0.2 in the repo is the solenoid version, laid out and reviewed. **Don't order it** | [`hardware/Receiver/`](hardware/Receiver/README.md) |
 | Board reviews | One PDF per board. The transmitter's predates its last change (moving D2) | [`hardware/reviews/`](hardware/reviews/) |
 | Original comms design | Approved 2026-12-09, notes updated 2026-12-23 | [`docs/design/2026-12-09-comms-poc-design.md`](docs/design/2026-12-09-comms-poc-design.md) |
@@ -464,7 +464,7 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 - If the three-ring release fails its tests, go back to the solenoid latch and fix its [open faults](mechanical/latch/README.md#known-faults) first.
 
 **Transmitter**
-- Try a real e-paper screen in an AFC07-S24FCA-00 connector, then order the board.
+- Order the board, and fit the first e-paper screen when it arrives.
 - Print the [case](mechanical/transmitter/README.md) and check the fit.
 - Finish the firmware build for the custom transmitter board, then try it on a real one.
 
