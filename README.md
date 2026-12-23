@@ -67,17 +67,17 @@ It has three parts:
 | Part | Status | Where |
 |---|---|---|
 | Firmware for the Heltec boards | Written, all unit tests pass. Bench test of the full arm/fire flow still to do | [Firmware](#firmware), `lib/`, `src/`, `test/` |
-| Firmware for the three-ring receiver board | **Not started.** `receiver_board` is for the solenoid board (v0.2) only: it compiles and its unit tests pass, but it has never run on a board. [Don't flash it on the three-ring board](#custom-receiver-board-how-it-arms) | `receiver_board` in `platformio.ini`, [what the new build must do](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do) |
+| Firmware for the three-ring receiver board | **Not started.** `receiver_board` is for the solenoid board only: it compiles and its unit tests pass, but it has never run on a board. [Don't flash it on the three-ring board](#custom-receiver-board-how-it-arms) | `receiver_board` in `platformio.ini`, [what the new build must do](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do) |
 | Firmware for the custom transmitter board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board**, and never tried with a real screen | `transmitter_board` in `platformio.ini`, [how it works](#custom-transmitter-board-screen-lights-and-buttons) |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
 | Receiver release | **Three-ring release** worked by a servo (Cal, 2026-12-23). Modelled, not tested. The strop's end isn't chosen: a welded steel ring is the default, a Dyneema loop in TPU sleeves is the other option, and the [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX) decides | [`mechanical/three-ring/`](mechanical/three-ring/README.md#two-ends-to-try) |
-| Receiver box | Three-ring version drawn, with print files. Not printed. The older box in `mechanical/latch/` fits the solenoid latch and board v0.2 | [`mechanical/three-ring/`](mechanical/three-ring/README.md#the-box) |
+| Receiver box | Three-ring version drawn, with print files. Not printed. The older box in `mechanical/latch/` fits the solenoid latch and its board | [`mechanical/three-ring/`](mechanical/three-ring/README.md#the-box) |
 | Transmitter box | Modelled, with the inspection's faults fixed. Not printed | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
 | Transmitter board | v0.2, with every review finding that needed a board change fixed. Order files ready, not ordered or built. **Don't use v0.1 order files** | [`hardware/Scotch/`](hardware/Scotch/README.md), log in [`STATUS.md`](hardware/Scotch/STATUS.md) |
-| Receiver board | Three-ring version, laid out with order files ready, not built. **Don't order it until the hand test and a servo test pass** | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
+| Receiver board | Three-ring version v0.2, laid out with order files ready, not built. **Don't order it until the hand test and a servo test pass, and never from v0.1 files**: by calculation that board would not have switched on | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
 | Solenoid latch | The fallback, kept in the repo. It has [three faults still open](mechanical/latch/README.md#known-faults): release margin, hook strength and no sear sensor | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
-| Solenoid receiver board | v0.2, the fallback. Don't order it | [`hardware/Receiver/`](hardware/Receiver/README.md) |
-| Board reviews | The transmitter's is up to date with v0.2. The other covers the solenoid receiver board. The three-ring board has no separate review yet | [`hardware/reviews/`](hardware/reviews/) |
+| Solenoid receiver board | The fallback (its own v0.2). Don't order it | [`hardware/Receiver/`](hardware/Receiver/README.md) |
+| Board reviews | The transmitter's is up to date with v0.2. The other covers the solenoid receiver board. The findings that also apply to the three-ring board are fixed in its v0.2, but it has had no full review of its own | [`hardware/reviews/`](hardware/reviews/) |
 | Original comms design | Approved 2026-12-09, notes updated 2026-12-23 | [`docs/design/2026-12-09-comms-poc-design.md`](docs/design/2026-12-09-comms-poc-design.md) |
 | Retrieval | Open. The stopper and haul-in above are the current plan; hauling could be by hand or a drill-driven reel | |
 
@@ -276,7 +276,7 @@ Receivers listen with the front-end LNA bypassed (about 5.8 mA instead of about 
 
 ## Custom boards
 
-Three KiCad 10 projects: the **transmitter** in [`hardware/Scotch/`](hardware/Scotch/README.md), the **three-ring receiver** in [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md), and the older **solenoid receiver** (v0.2) in [`hardware/Receiver/`](hardware/Receiver/README.md), kept as the fallback. All are laid out and have JLCPCB order files; none has been ordered. The design notes and reasons for each part choice are in those READMEs. The diagram shows the transmitter and the three-ring receiver, with the parts only one board has labelled.
+Three KiCad 10 projects: the **transmitter** in [`hardware/Scotch/`](hardware/Scotch/README.md), the **three-ring receiver** in [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md), and the older **solenoid receiver** in [`hardware/Receiver/`](hardware/Receiver/README.md), kept as the fallback. All are laid out and have JLCPCB order files; none has been ordered. The design notes and reasons for each part choice are in those READMEs. The diagram shows the transmitter and the three-ring receiver, with the parts only one board has labelled.
 
 ```mermaid
 flowchart LR
