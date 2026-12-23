@@ -2,12 +2,12 @@
 
 This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../Receiver/README.md) board, which hangs on the curtain line and drives the release, is a separate KiCad project (Cal, 2026-12-21) that started as a copy of this one. Both share the same core: ESP32-S3, E22, power and USB. They replace the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
 
-**Status (2026-12-23):** laid out (52 × 84 mm, 4 layers), reviewed, with JLCPCB order files ready. Not ordered or built.
+**Status (2026-12-23):** board v0.2, laid out (52 × 84 mm, 4 layers), every review finding that needed a board change fixed, with JLCPCB order files ready. Not ordered or built.
 
 - KiCad 10 project: `Scotch.kicad_pro` / `.kicad_sch` / `.kicad_pcb`
 - Project libraries: `lib/Scotch.kicad_sym` and `lib/Scotch.pretty`, loaded through `${KIPRJMOD}` so the project opens on any clone
 - What is left to do, and the log of every change and check: [`STATUS.md`](STATUS.md)
-- Schematic and layout review: [`../reviews`](../reviews/transmitter-schematic-and-pcb-review-2026-12-22.pdf) (from before D2 moved)
+- Schematic and layout review: [`../reviews`](../reviews/transmitter-schematic-and-pcb-review-2026-12-22.pdf) (updated for board v0.2)
 - Case: [`mechanical/transmitter`](../../mechanical/transmitter/README.md)
 - JLCPCB order files: [Ordering from JLCPCB](#ordering-from-jlcpcb-2026-12-22)
 - Power path sketch: [`docs/power_path.png`](docs/power_path.png)
@@ -47,10 +47,10 @@ USB-C ──USBLC6── VBUS ──┬── MCP73831 charger ── V_BATT (1S
 | MCU | ESP32-S3-WROOM-1 (PCB antenna) | Cal used it on the FYP board; same chip family as the Heltec; native USB. MINI-1 is smaller but WROOM is familiar. WROOM-2 rejected (octal PSRAM takes GPIOs) | 2026-12-19 |
 | Radio | Ebyte E22-900M22S | SX1262 like the Heltec, 22 dBm, cheap, on LCSC. Antenna through the module's IPX connector so no 50 Ω trace is needed on the board; ANT pin 21 is soldered but unrouted (a trace would be a stub, Hayes Ch 15 p123) | 2026-12-19 |
 | 3.3 V supply | TI TPS63802 buck-boost, fed from V_SYS | Holds 3.3 V to a nearly flat cell (an LDO such as the TLV775 drops out below about 3.6 V at 500 mA) and gives about 2 A of headroom for radio and Wi-Fi peaks. Cal chose it over the LDO | 2026-12-19 |
-| Charger | Microchip MCP73831T-2ACI/OT, PROG 2.2 k (about 450 mA) | Single-cell, SOT-23-5, stock KiCad part. 2.2 k rather than 2.0 k keeps the SOT-23 out of thermal foldback. Charge LED from VBUS (on while charging) | 2026-12-19 |
+| Charger | Microchip MCP73831T-2ACI/OT, PROG 3.3 k (about 300 mA) | Single-cell, SOT-23-5, stock KiCad part. 3.3 k (2.2 k before v0.2) matches the receiver, charges the cell at 0.2 C in about 5 to 6 hours and roughly cuts the charger's heat by a third. Charge LED from VBUS (on while charging) | 2026-12-19, current changed 2026-12-23 |
 | Power path | VBUS through a 1 A low-leakage Schottky (STPS1H100A) to V_SYS; P-FET (AO3401A since 2026-12-22) with S on V_SYS, D on V_BATT, gate on VBUS with 10 k to GND | Board runs from USB with no battery, and the charger is not loaded by the system while charging. Body diode must point from V_BATT to V_SYS, otherwise USB charges the cell around the charger | 2026-12-19, wiring fixed 2026-12-21 |
 | Battery | 1S LiPo 1500 mAh 3.7 V with protection PCB, same cell as the receivers (Cal, 2026-12-21) on J5 (JST-PH 2-pin, pin 1 = BAT+), Q3 P-FET reverse-polarity protection | Awake time dominates, not the screen. Margin for multi-day use and cold | 2026-12-21 |
-| On/off | SPST panel switch in the housing on J6 (JST-ZH 2-pin): V_SYS via 1 M to the switch, back via 1 k to TPS63802 EN, 510 k pull-down + 220 nF at EN (also a 2.96 V low-battery cutoff, 3.26 V restart) | Reached without opening the case, true off for transport at a few uA, switch carries only uA, charging still works when off. JST-ZH so it can't be confused with the JST-PH battery lead | 2026-12-21 (Cal) |
+| On/off | SPST panel switch in the housing on J6 (JST-ZH 2-pin): V_SYS via 200 k to the switch, back via 1 k to TPS63802 EN, 100 k pull-down + 1 µF at EN (also a 3.01 V low-battery cutoff, 3.31 V restart) | Reached without opening the case, true off for transport at a few uA, switch carries only uA (about 14 uA while on), charging still works when off. JST-ZH so it can't be confused with the JST-PH battery lead | 2026-12-21 (Cal) |
 | USB | USB-C 16P (GCT USB4105), CC1 and CC2 each 5.1 k to GND, SBU no-connect, USBLC6-2SC6 at the connector | Native USB on IO19/IO20 for flashing and serial. Separate CC resistors so C-to-C chargers supply 5 V. TVS at the connector for an external cable (Hayes Ch 5 Fig 5.7, p33) | 2026-12-19 |
 | Boot / reset | BOOT button on IO0 with 10 k pull-up; RESET on EN with 10 k / 1 µF | Carried over from the FYP (Hayes Ch 1, p7) | 2026-12-19 |
 | Battery sense | 1 M / 1 M divider from V_BATT to IO1 (ADC1_CH0), 100 nF at the pin | About 2 µA drain. IO1 matches the Heltec firmware. PG on the TPS63802 is not a charge indicator and is left unconnected | 2026-12-19 |
@@ -125,6 +125,7 @@ The build is `transmitter_board` ([how it works](../../README.md#custom-transmit
 - `setDio2AsRfSwitch(true)` as on the Heltec, and `lib/board` drives RXEN.
 - TCXO at 1.8 V on DIO3. The Ebyte manual does not state it; change it if `begin()` reports a TCXO error.
 - The TPS63802 keeps running down to about 1.25 V input, far below a safe LiPo cutoff. The firmware switches off at 3.25 V on BATT_ADC (with ARM off); buy cells with a protection board as a backstop.
+- MODE on the TPS63802 is tied to GND through R37 (0 Ω), so it saves power at light load. To try forced PWM, move the 0 Ω link from R37 to R38, the empty pads just right of the PWREN test pad. Never fit both: that shorts 3V3 to GND.
 - The MCP73831 has no temperature input, so it will charge below 0 °C. The firmware doesn't warn about that.
 - Keep the E22 permanently powered and use its sleep mode rather than switching its supply, to avoid back-driving it through the SPI pins (Hayes Ch 5 §5.4, p33).
 
@@ -144,7 +145,7 @@ Standard only takes boards of 70 x 70 mm and up, so two transmitters sit side by
 rerun [`hardware/tools/jlcpcb`](../tools/jlcpcb/README.md). KiCad's checks give 0 errors and 0 unconnected on it, and each board's copper is the
 same as the single board's apart from a trim round the break holes.
 
-**Before ordering:** use the order files in this repo as they are now: any made before 2026-12-22's D2 move put a diode in the ribbon's way.
+**Before ordering:** use the order files in this repo as they are now: anything marked v0.1 is the old board, and files from before 2026-12-22's D2 move also put a diode in the ribbon's way.
 
 **On JLCPCB's order form:**
 
@@ -176,4 +177,3 @@ Do it before plugging anything in.
 
 - Does the e-paper ribbon's fold fit the case comfortably? J1's contact side and pin order are confirmed from the makers' documents ([`STATUS.md`](STATUS.md#e-paper-interface-and-connector-check-2026-12-23)), but no screen has been fitted yet.
 - Does unplugging USB with the cell at about 3.5 V leave the board running? Simulated only.
-- Optional changes from the review, not decided: a 300 mA charge current like the receiver's (R7 3.3 k), wider battery and VBUS tracks, more 3V3 vias at C5, a board notch at the ESP32 antenna, and a MODE option on the TPS63802. Any of these means remaking the order files.

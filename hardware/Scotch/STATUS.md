@@ -3,12 +3,12 @@
 KiCad 10 project for the transmitter (the remote: ARM/FIRE + e-paper), built on an ESP32-S3-WROOM-1 and an Ebyte E22-900M22S. Design notes, part choices and the full pin map: [`README.md`](README.md). The receiver is its own project in [`../Receiver`](../Receiver/README.md).
 
 ## Where it stands (2026-12-23)
-- Schematic, layout (52 x 84 mm, 4 layers), review and JLCPCB order files are done and on `main`. KiCad's checks give 0 errors and 0 unconnected.
+- Board v0.2: schematic, layout (52 x 84 mm, 4 layers), review and JLCPCB order files are done. KiCad's checks give 0 errors and 0 unconnected.
 - Nothing has been ordered, built or measured.
 - `Scotch.kicad_pcb` is the source of truth. Don't rerun the scripts in `hardware/tools/layout` over it.
 
 ## Still to do
-- **After ordering, on the bench:** fit the first e-paper screen (fold its ribbon once only, see the last section); unplug USB with the cell at about 3.5 V and check the board doesn't reset; measure the battery cutoff (2.96 V off, 3.26 V on planned); check the LEDs in sunlight; compare packet loss with and without a screen refresh.
+- **After ordering, on the bench:** fit the first e-paper screen (fold its ribbon once only, see the last section); unplug USB with the cell at about 3.5 V and check the board doesn't reset; measure the battery cutoff (3.01 V off, 3.31 V on planned); check the LEDs in sunlight; compare packet loss with and without a screen refresh.
 - **Firmware:** the `transmitter_board` build is written but has never run on a board, see [`README.md`](README.md#firmware-notes-for-the-new-board).
 - In KiCad, "Update PCB from Schematic" must have "Delete footprints with no symbols" unticked, or the four mounting holes go.
 
@@ -165,3 +165,16 @@ Cal asked for the maker's recommended interface and connector. Checked against G
 - **Fold (estimate from the drawings, not measured):** with the glass where the case holds it, the loop has a radius of about 1.7 mm (Good Display asks for over 0.5) and reaches about 3.6 mm past the glass, to y 169. Good Display shows 1.0 to 1.5 mm for a ribbon glued to the back of its own glass, which a screen 3.6 mm above the board can't do.
 - **Handling:** fold the ribbon backward, once only, and never toward the front. Slide J1's latch open first, and never plug or unplug it with the power on.
 - **Firmware:** Good Display recommends at least 180 s between updates, a full refresh after every 5 partial ones, and deep sleep in between.
+
+## Remaining review findings fixed, board v0.2 (2026-12-23)
+Cal asked for the rest of the review's findings to be fixed, including the optional ones. Where this differs from the notes above, this section is current. Connectors, mounting holes and the outer 52 x 84 mm size have not moved.
+- **Charge current (finding 6):** R7 2.2k to 3.3k, 455 to 303 mA (MCP73831 datasheet, 1000 V / R). Same as the receivers.
+- **Battery cutoff (7):** R24 1M to 200k and R23 510k to 100k. The TPS63802's EN pin can leak up to 0.2 uA, which moved the old cutoff by up to 0.2 V and now moves it by 0.04 V. Cutoff 3.01 V, restart 3.31 V. C25 went from 220 nF to 1 uF so EN keeps the same hold-up (67 ms) through a USB unplug. The divider takes about 14 uA while the switch is on, nothing when off.
+- **Battery and USB power tracks (8):** 0.4 mm to 0.72-0.8 mm on the battery path (J5, Q3, Q1, U3) and the main VBUS run down the left edge to D2 and the charger. Shorter necks remain at pads and between U5 and J2 (0.5-0.6 mm), and 0.4 mm where only a test pad, Q1's gate or the 0.3 A charge current is fed. BATT_IN now runs straight down from Q3, and C26 is fed from the VBAT test pad side.
+- **3.3 V output (9):** three more vias at C5, so five carry the output to the 3V3 plane.
+- **ESP32 antenna (10):** the board is cut away under and beside the antenna: a notch from x 113 to 139.5, 6 mm deep, 1 mm inside corners. Espressif asks for this when the antenna can't hang past the board edge. The last 6 mm of the module now sits over air: don't press on it.
+- **MODE (11):** R37 (0R, fitted) ties MODE to GND as before. R38 (not fitted) would tie it to 3V3 for forced PWM. Fit one, never both.
+- **E-paper boost (15):** C27, 1 uF 50 V 0603, sits beside D7. D7 moved 1.15 mm left, R32 0.2 mm and R20 0.15 mm right to make room.
+- **Also:** TP8 (PWREN) moved to (130.6, 169.4), and three GND vias moved. `panel.py` can now cut a panel whose top edge has a notch; the tabs did not move.
+- **Checks:** KiCad 10 DRC 0 errors, 0 unconnected; the PCB matches the schematic apart from the four mounting holes. Order files remade: all 168 parts land within 0.3 mm of their pads in JLCPCB's own drawings (no drawing exists for L2), and the panel's copper matches the board's apart from the trim at the break holes.
+- **Not a board change:** the firmware pins (13) and keeping screen refreshes out of radio traffic (14) are done in the `transmitter_board` build. The packet-loss comparison is still a bench test.
