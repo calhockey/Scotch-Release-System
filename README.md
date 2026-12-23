@@ -365,7 +365,7 @@ The solenoid board uses these pins differently, see [its pin map](hardware/Recei
 | E-paper display | EPD_BUSY | IO18 | 11 | |
 | E-paper display | EPD_SCLK / EPD_SDI | IO9 / IO10 | 17 / 18 | Shares the LoRa SCK and MOSI lines |
 
-Avoid IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). IO43/IO44 are UART0, on test pads for debugging. Spare on both: IO39 to IO42, plus IO2, IO47 and IO48 on the transmitter and IO15 on the receiver. The receiver also brings out IO37, which only works on modules without PSRAM on that pin.
+Avoid IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). IO43/IO44 are UART0, on test pads for debugging. Spare on both: IO39 to IO42, plus IO2, IO47 and IO48 on the transmitter and IO15 on the receiver. The receiver also brings out IO37, which is free there because its module has no PSRAM.
 
 The transmitter's build is `transmitter_board`. The three-ring receiver has none yet: `receiver_board` is for the solenoid board. Two rules to keep when changing the transmitter's:
 
