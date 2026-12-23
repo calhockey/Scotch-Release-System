@@ -1,0 +1,49 @@
+{
+ "title": "Large ring, 600 N",
+ "format": "2.127",
+ "target": 1.25,
+ "body": "large_ring",
+ "dependsOn": [
+  "strop",
+  "strop_eye",
+  "middle_ring"
+ ],
+ "partMaterial": "316 stainless",
+ "partMade": {
+  "formedBy": "Bought",
+  "mark": 3637985209,
+  "figuresMark": 4020342310,
+  "yieldWhenRun": 205,
+  "others": "dchbhq42166136261:0wlaq x7xs9 nyp8k 0.00695 9900 5.2 0.2 -2.4 24.3,1y3aj,26gw2,2hyzw,4h9r5,593qj,5gu83,5rywu,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,gwwew,hp2qs,ience,m83mg,n9ypy 6hhr4 r2ugj 0.0022 42700 0 11.5 2.9 -62.6,q1ybk dlfej 4zma9 0.0004 1430 0 0 0 -25.1,qradu,qusya,r7baz,sd6xh,stak5,talwn,xkiuz,xxjmy",
+  "touchedWhenRun": [0.28,1],
+  "ranOn": "dchbhq42166136261z 67341577 3709331282 [0.046,0,0.999] 2624577901 1"
+ },
+ "partBox": [
+  [-18.5,-3,-18.5],
+  [18.49,3,18.49]
+ ],
+ "partUp": [0.046,0,0.999],
+ "down": [0,0,-1],
+ "clamps": [
+  {
+   "name": "Middle ring",
+   "faces": [
+    "ring curved [0,0,0] from [-18.5,-3,-18.5] to [18.49,3,18.49] 0t7z-lpm3-134-@dn86"
+   ],
+   "between": {
+    "x": [-3,3],
+    "z": [0,18.49]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Strop",
+   "faces": [
+    "ring curved [0,0,0] from [-18.5,-3,-18.5] to [18.49,3,18.49] 0t7z-lpm3-134-@dn86"
+   ],
+   "spot": [0,0,-12.5],
+   "newtons": [0,0,-600]
+  }
+ ]
+}

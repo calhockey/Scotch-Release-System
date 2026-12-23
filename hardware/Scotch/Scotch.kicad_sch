@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "SCOTCH RELEASE SYSTEM SCHEMATIC")
-		(date "19/12/2026")
-		(rev "1")
+		(date "23/12/2026")
+		(rev "2")
 		(company "CALLUM HOCKEY")
 	)
 	(lib_symbols
@@ -7281,6 +7281,46 @@
 	)
 	(wire
 		(pts
+			(xy 386.08 69.85) (xy 386.08 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46e5c2f8-0f76-414f-bbb8-167ac9f5c9b1")
+	)
+	(wire
+		(pts
+			(xy 377.19 69.85) (xy 386.08 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "065fd614-d17b-4136-8910-ac163e152cf5")
+	)
+	(wire
+		(pts
+			(xy 91.44 190.5) (xy 91.44 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57f20282-67f3-4427-a6f0-dd4dcdd17092")
+	)
+	(wire
+		(pts
+			(xy 36.83 182.88) (xy 36.83 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58396d6c-6778-443b-95fb-405025c430f2")
+	)
+	(wire
+		(pts
 			(xy 151.13 93.98) (xy 152.4 93.98)
 		)
 		(stroke
@@ -9101,16 +9141,6 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 182.88) (xy 36.83 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b23cd5c9-6568-4630-af2d-06c84e486406")
-	)
-	(wire
-		(pts
 			(xy 63.5 27.94) (xy 63.5 33.02)
 		)
 		(stroke
@@ -9978,6 +10008,26 @@
 			(type default)
 		)
 		(uuid "ffba0015-d7cf-4d2a-b07c-23478598f638")
+	)
+	(label "MODE"
+		(at 91.44 193.04 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e842d835-efa3-4928-a724-af89f347bf8b")
+	)
+	(label "MODE"
+		(at 36.83 186.69 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9db807cd-44ac-4134-9c03-e2435ee0e5ce")
 	)
 	(label "EPD_DC"
 		(at 43.18 96.52 180)
@@ -12726,6 +12776,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 91.44 185.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e5c2e84f-fad5-4078-af0a-e8bd9528095c")
+		(property "Reference" "#PWR082"
+			(at 91.44 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 91.44 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 91.44 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 91.44 185.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d0be17b2-5eee-475d-ae03-bb5e93d3ad06")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR082")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 104.14 231.14 0)
 		(unit 1)
@@ -15318,7 +15446,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2k"
+		(property "Value" "3.3k"
 			(at 106.68 227.3299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15340,7 +15468,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C4190.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22978.pdf"
 			(at 104.14 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -15351,7 +15479,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "Charge current 1000 V / 3.3k = 303 mA, 0.2 C for the 1500 mAh cell (MCP73831 DS20001984 section 5.1.2)"
 			(at 104.14 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -15373,7 +15501,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2201T5E"
+		(property "MPN" "0603WAF3301T5E"
 			(at 104.14 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -15384,7 +15512,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4190"
+		(property "LCSC" "C22978"
 			(at 104.14 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -19823,7 +19951,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "510k"
+		(property "Value" "100k"
 			(at 162.05 274.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19845,7 +19973,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C23192.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -19856,7 +19984,7 @@
 				)
 			)
 		)
-		(property "Description" "Bottom of the EN divider: battery cutoff at 2.96 V, restart at 3.26 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
+		(property "Description" "Bottom of the EN divider: battery cutoff 3.01 V, restart 3.31 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -19878,7 +20006,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF5103T5E"
+		(property "MPN" "0603WAF1003T5E"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -19889,7 +20017,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23192"
+		(property "LCSC" "C25803"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -19937,7 +20065,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "200k"
 			(at 179.83 261.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19959,7 +20087,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25811.pdf"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -19970,7 +20098,7 @@
 				)
 			)
 		)
-		(property "Description" "Top of the EN divider (with R25) and current limit for the switch wiring. With R23 499k the TPS63802 EN threshold (1.1 V rising, 1.0 V falling) turns 3V3 on above 3.3 V and off below 3.0 V"
+		(property "Description" "Top of the EN divider (with R25). TPS63802 EN 1.1 V rising, 1.0 V falling: 3V3 on above 3.31 V, off below 3.01 V. Low value so EN leakage (0.2 uA max) moves the cutoff by only 0.04 V"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -19992,7 +20120,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1004T5E"
+		(property "MPN" "0603WAF2003T5E"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -20003,7 +20131,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22935"
+		(property "LCSC" "C25811"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -20024,6 +20152,234 @@
 			(project "Scotch"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
 					(reference "R24")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 91.44 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "fbed5e88-f9a4-43a0-9c9f-6201ee574057")
+		(property "Reference" "R38"
+			(at 93.47 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 93.47 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 91.44 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21189.pdf"
+			(at 91.44 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "MODE link, not fitted: to try forced PWM, remove R37 and fit R38. Never fit both (shorts 3V3 to GND)"
+			(at 91.44 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 91.44 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 91.44 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 91.44 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "104d67ed-16dc-4abd-bd09-c3a8ea8a5b43")
+		)
+		(pin "2"
+			(uuid "19428452-25ed-45b6-bce3-a9545c17529d")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "R38")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 36.83 190.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e2eb8b0e-3b71-4500-94b8-780f3b9b6a78")
+		(property "Reference" "R37"
+			(at 38.86 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 38.86 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 36.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C21189.pdf"
+			(at 36.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "MODE link, fitted: MODE to GND = power save at light load, PWM at heavy load"
+			(at 36.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 36.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0603WAF0000T5E"
+			(at 36.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21189"
+			(at 36.83 190.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2750e28b-96fe-45f2-9629-d23ea674d6ad")
+		)
+		(pin "2"
+			(uuid "9fb2ca29-c9bb-429c-b5be-fe9352f92830")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "R37")
 					(unit 1)
 				)
 			)
@@ -21899,6 +22255,120 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C_Small")
+		(at 386.08 74.93 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f8bea3c3-036c-4ce3-bd5e-a433e2b8e811")
+		(property "Reference" "C27"
+			(at 388.62 73.66 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF/50V"
+			(at 388.62 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 386.08 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15849.pdf"
+			(at 386.08 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Short boost loop: right beside D7. X5R 50 V"
+			(at 386.08 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 386.08 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A105KB8NNNC"
+			(at 386.08 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
+			(at 386.08 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d0a7ee1d-5675-4c90-8493-51a7cc2d42ed")
+		)
+		(pin "2"
+			(uuid "609b6d99-04db-42c0-8af2-8c17eb0f27e2")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "C27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 292.1 264.16 0)
 		(unit 1)
@@ -23199,6 +23669,83 @@
 			(project "Scotch"
 				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
 					(reference "#PWR064")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 386.08 77.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7a88d46a-f0d5-41aa-9b5b-8aabe8b4b7dc")
+		(property "Reference" "#PWR083"
+			(at 386.08 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 386.08 82.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 386.08 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 386.08 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 386.08 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d02a28de-9ed6-4595-ad39-4e07225b09b6")
+		)
+		(instances
+			(project "Scotch"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -25483,7 +26030,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220nF"
+		(property "Value" "1uF"
 			(at 148.844 274.574 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25505,7 +26052,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C21120.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15849.pdf"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -25516,7 +26063,7 @@
 				)
 			)
 		)
-		(property "Description" "Holds EN through the USB-unplug dip, absorbs ESD on the switch line"
+		(property "Description" "Holds EN through the USB-unplug dip (67k x 1 uF = 67 ms), absorbs ESD on the switch line"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -25538,7 +26085,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B224KA8NNNC"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -25549,7 +26096,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21120"
+		(property "LCSC" "C15849"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)

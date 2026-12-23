@@ -1,0 +1,96 @@
+partdown 2
+assembly "Pull-pin release receiver" {
+  // 0 is rigged, 1 is just after a release, 2 is clipped back up for the derig
+  param released: count = 0 in 0..2 "0 held, 1 released, 2 derig carabiner"
+  let open = released * (2 - released)
+
+  use front = part("front_body.part")
+  use shell = part("back_shell.part")
+  use cap = part("antenna_cap.part")
+  use cover = part("servo_cover.part")
+  use harness = part("harness.part")
+  use dropper = part("dropper.part")
+  use strop = part("strop.part", released: released)
+  use carrier = part("carrier.part")
+  use magnet = part("magnet.part")
+  use collars = part("collar.part", copies: 2)
+  use knob = part("knob.part")
+  use servo = part("servo.part")
+  use clip = part("derig_clip.part", copies: released * (released - 1) / 2)
+  use horn = part("horn.part")
+  use pin = part("pin.part")
+  use bar = part("anchor_bar.part")
+  use board = part("board.part")
+  use switch = part("power_switch.part")
+  use spacers = part("board_spacer.part", copies: 3)
+  use battery = part("battery.part")
+  use antenna = part("antenna.part")
+  use shackles = part("shackles.part")
+  use web_back = part("webbing.part")
+  use web_front = part("webbing.part")
+  use cover_screws = part("screw.part", length: 10, copies: 4)
+  use back_screws = part("screw.part", length: 28, copies: 4)
+
+  // The box and what stays still on it
+  joint shell_seat = fixed(front.home, shell.home, same_way: true)
+  frame cap_place = place(origin: [19, 13, 85.6], z: [0, 0, 1], x: [1, 0, 0])
+  joint cap_seat = fixed(cap_place, cap.home, same_way: true)
+  joint cover_seat = fixed(front.home, cover.home, same_way: true)
+  joint harness_seat = fixed(front.home, harness.home, same_way: true)
+  joint dropper_seat = fixed(front.home, dropper.home, same_way: true)
+  joint bar_seat = fixed(front.home, bar.home, same_way: true)
+  // The servo lies with its shaft pointing down at the pin
+  frame servo_place = place(origin: [42.8, 0, 54.9], z: [-1, 0, 0], x: [0, 0, 1])
+  joint servo_seat = fixed(servo_place, servo.home, same_way: true)
+  joint board_seat = fixed(front.home, board.home, same_way: true)
+  joint switch_seat = fixed(front.home, switch.home, same_way: true)
+  frame spacer_a = place(origin: [6.3, 1, 29.7], z: [0, 1, 0])
+  frame spacer_b = place(origin: [-10.45, 1, 18.15], z: [0, 1, 0])
+  frame spacer_c = place(origin: [-1.5, 1, 68.5], z: [0, 1, 0])
+  joint spacer_a_seat = fixed(spacer_a, spacers[0].seat, same_way: true)
+  joint spacer_b_seat = fixed(spacer_b, spacers[1].seat, same_way: true)
+  joint spacer_c_seat = fixed(spacer_c, spacers[2].seat, same_way: true)
+  joint battery_seat = fixed(front.home, battery.home, same_way: true)
+  joint antenna_seat = fixed(front.home, antenna.home, same_way: true)
+
+  // The servo arm pushes the pin out of the strop's eye
+  joint servo_turn = revolute(servo.shaft_end, horn.hub, same_way: true, limit: -75..75 deg, at: -75 deg + 150 deg * open)
+  joint pin_slide = prismatic(front.slide_axis, pin.slide_axis, same_way: true, limit: 0..10.6, at: 10.3 * open)
+  joint carrier_seat = fixed(pin.home, carrier.home, same_way: true)
+  joint magnet_seat = fixed(pin.home, magnet.home, same_way: true)
+  joint knob_seat = fixed(pin.home, knob.home, same_way: true)
+  joint collar_low_seat = fixed(pin.home, collars[0].seat, same_way: true, offset_a: place(origin: [-33.4, -12, 33], z: [-1, 0, 0], x: [0, 0, 1]))
+  joint collar_top_seat = fixed(pin.home, collars[1].seat, same_way: true, offset_a: place(origin: [-43.9, -12, 33], z: [-1, 0, 0], x: [0, 0, 1]))
+
+
+  // The strop, with a plain eye on its end. For the derig a carabiner clips that eye round the strop's own long leg, which makes a noose on the shackle
+  frame clip_place = place(origin: [4.7, 0, -240.9], z: [-0.15, 0, 1], x: [1, 0, 0.15])
+  joint clip_seat = fixed(clip_place, clip.home, same_way: true)
+  joint strop_seat = fixed(front.home, strop.home, same_way: true)
+
+
+  // The highline: the strop goes through the shackles, under their top strands. This is drawn as for the haul, with the curtain line on top. Turn it over for the release: the highline is then tight and on top, and the box falls away from it
+  frame line_place = place(origin: [[0, -9, -138.7], [0, -9, -370], [0, -9, -283.3]][released], z: [1, 0, 0], x: [0, 0, 1])
+  frame line_place_front = place(origin: [[0, -9, -138.7], [0, -9, -370], [0, -9, -283.3]][released], z: [1, 0, 0], x: [0, 0, -1])
+  joint shackle_seat = fixed(line_place, shackles.middle, same_way: true)
+  joint web_back_seat = fixed(line_place, web_back.middle, same_way: true)
+  joint web_front_seat = fixed(line_place_front, web_front.middle, same_way: true)
+
+  // Screws
+  frame cover_a = place(origin: [26, -27.5, 30], z: [0, -1, 0])
+  frame cover_b = place(origin: [-26, -27.5, 30], z: [0, -1, 0])
+  frame cover_c = place(origin: [26.8, -27.5, 68.4], z: [0, -1, 0])
+  frame cover_d = place(origin: [-26.8, -27.5, 68.4], z: [0, -1, 0])
+  joint cover_screw_a = fixed(cover_a, cover_screws[0].seat, same_way: true)
+  joint cover_screw_b = fixed(cover_b, cover_screws[1].seat, same_way: true)
+  joint cover_screw_c = fixed(cover_c, cover_screws[2].seat, same_way: true)
+  joint cover_screw_d = fixed(cover_d, cover_screws[3].seat, same_way: true)
+  frame back_a = place(origin: [27.6, 24, 4.6], z: [0, 1, 0])
+  frame back_b = place(origin: [-27.6, 24, 4.6], z: [0, 1, 0])
+  frame back_c = place(origin: [27.6, 24, 69.3], z: [0, 1, 0])
+  frame back_d = place(origin: [-27.6, 24, 69.3], z: [0, 1, 0])
+  joint back_screw_a = fixed(back_a, back_screws[0].seat, same_way: true)
+  joint back_screw_b = fixed(back_b, back_screws[1].seat, same_way: true)
+  joint back_screw_c = fixed(back_c, back_screws[2].seat, same_way: true)
+  joint back_screw_d = fixed(back_d, back_screws[3].seat, same_way: true)
+}

@@ -1,0 +1,64 @@
+{
+ "title": "Box at 1 kN haul",
+ "format": "2.127",
+ "target": 1.5,
+ "body": "front",
+ "dependsOn": [
+  "pin",
+  "bar",
+  "strop",
+  "harness"
+ ],
+ "partMaterial": "PETG",
+ "partMade": {
+  "formedBy": "",
+  "others": "df0gmtq2166136261:1y3aj,26gw2,2hyzw,4h9r5,593qj,5rywu,5whc5 trl4k nf8xa 0.00373 599 0 19.2 -12 50,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,n9ypy rc33x ny5yp 0.00332 86600 0 1.4 -10.8 -48.2,qradu ensh3 fpcdu 0.00207 57900 0 1.2 -10.5 43.9,qusya,r7baz,sd6xh,stak5,talwn hm198 6cjbu 0.0113 1820 0 -13.2 -12 33,xkiuz,xxjmy",
+  "touchedWhenRun": [1,1,1,0.81],
+  "ranOn": "df0gmtq2166136261z 2705301846 382509824 [0,0,1] 3449665714 1"
+ },
+ "partBox": [
+  [-42.8,-24.5,0],
+  [32.5,1,74]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600,
+ "clamps": [
+  {
+   "name": "Hanging bar left",
+   "faces": [
+    "bar_bore hole [-1,0,0] from [6.2,-14.55,47.45] to [13.8,-9.45,52.55] 0t7z-m3x4-314-2l75-@1azt"
+   ],
+   "between": {
+    "x": [7,13.8],
+    "z": [51,52.55]
+   }
+  },
+  {
+   "name": "Hanging bar right",
+   "faces": [
+    "bar_bore hole [-1,0,0] from [19,-14.55,47.45] to [32.5,-9.45,52.55] 0t7z-s0yb-314-2l75-@1azt"
+   ],
+   "between": {
+    "x": [19,31],
+    "z": [51,52.55]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pin, left guide",
+   "faces": [
+    "pin_bore hole [1,0,0] from [4.6,-14.65,30.35] to [13.8,-9.35,35.65] 0t7z-rmna-314-52fy-52fy-@yx5n"
+   ],
+   "newtons": [0,0,-300]
+  },
+  {
+   "name": "Pin, right guide",
+   "faces": [
+    "pin_bore hole [1,0,0] from [19,-14.65,30.35] to [25.5,-9.35,35.65] 0t7z-e7qj-314-52fy-52fy-@yx5n"
+   ],
+   "newtons": [0,0,-300]
+  }
+ ]
+}

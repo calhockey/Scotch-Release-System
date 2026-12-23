@@ -1,0 +1,20 @@
+partdown 2
+part "Release knob" {
+  material "PETG"
+  color "#c0392b"
+  made by print(walls: 5, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Big enough for a gloved hand. Round, so a stray cord has nothing to hook
+  sketch plan on yz(-33.2) { knob = circle(d: 24, center: [-12, 37.5]) }
+  knob = extrude(plan, 17, down: true)
+  crown = fillet(edges(knob.end), 3)
+  // Turns freely on the pin, between a collar in each recess
+  bore = hole(knob.end, at: [-50.2, -12, 33], d: 5.3)
+  sketch low_plan on yz(-33.2) { low = circle(d: 11, center: [-12, 33]) }
+  low_recess = cut(low_plan, depth: 6.4)
+  top_recess = hole(knob.end, at: [-50.2, -12, 33], d: 11, depth: 6.4)
+  // Fits over the post on the box. Pulled out and turned, the knob rests on the post instead
+  sketch post_plan on yz(-33.2) { post = circle(d: 5, center: [-12, 44]) }
+  post_hole = cut(post_plan, depth: 11)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

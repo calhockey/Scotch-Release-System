@@ -21,8 +21,9 @@ import pcbnew
 # capacitors, mounting holes and parts that hang over the edge.
 BOARDS = {
     "Receiver": {"title": "SCOTCH RECEIVER v0.2", "side_by_side": False, "top": (114.0, 147.5), "bottom": (114.0, 147.5)},
-    "ReceiverServo": {"title": "SCOTCH RECEIVER 3-RING v0.1", "side_by_side": False, "top": (114.0, 147.5), "bottom": (114.0, 147.5)},
-    "Scotch": {"title": "SCOTCH TRANSMITTER v0.1", "side_by_side": True, "top": (108.5, 143.5), "bottom": (112.5, 127.0)},
+    "ReceiverServo": {"title": "SCOTCH RECEIVER PULL-PIN v0.2", "side_by_side": False, "top": (114.0, 147.5), "bottom": (114.0, 147.5)},
+    # The transmitter's top tabs also stay clear of its antenna notch.
+    "Scotch": {"title": "SCOTCH TRANSMITTER v0.2", "side_by_side": True, "top": (108.5, 143.5), "bottom": (112.5, 127.0)},
 }
 
 GAP = 2.0              # between boards and rails, cut with a 2 mm router bit
@@ -61,15 +62,18 @@ class Cutter:
 
 
 def straight_edges(board):
-    """The board's long top and bottom edges, as (shape, x0, x1, y)."""
+    """The straight parts of the board's top and bottom edges, each as (shape, x0, x1, y).
+
+    The transmitter's top edge is in two parts, either side of the antenna notch. The
+    notch's own edges are neither at the top nor at the bottom, so they are left alone.
+    """
     flat = []
     for d in board.GetDrawings():
         if d.GetLayer() == pcbnew.Edge_Cuts and d.GetShape() == pcbnew.SHAPE_T_SEGMENT and d.GetStart().y == d.GetEnd().y:
             x = sorted((pcbnew.ToMM(d.GetStart().x), pcbnew.ToMM(d.GetEnd().x)))
             flat.append((d, x[0], x[1], pcbnew.ToMM(d.GetStart().y)))
-    flat.sort(key=lambda e: e[3])
-    assert len(flat) == 2, "expected one straight top edge and one straight bottom edge"
-    return flat
+    y0, y1 = min(e[3] for e in flat), max(e[3] for e in flat)
+    return [e for e in flat if e[3] == y0], [e for e in flat if e[3] == y1]
 
 
 def copy_board(board, dx, dy):
@@ -162,11 +166,13 @@ def main(name):
     shutil.copy(source, target)
 
     board = pcbnew.LoadBoard(str(target))
-    (top, tx0, tx1, y0), (bottom, bx0, bx1, y1) = straight_edges(board)
+    top, bottom = straight_edges(board)
+    y0, y1 = top[0][3], bottom[0][3]
     box = board.GetBoardEdgesBoundingBox()
     left, right = (round(pcbnew.ToMM(v), 2) for v in (box.GetCenter().x - box.GetWidth() / 2, box.GetCenter().x + box.GetWidth() / 2))
     left, right = left + 0.05, right - 0.05  # the box includes the width of the edge line
-    board.Remove(top); board.Remove(bottom)
+    for edge in top + bottom:
+        board.Remove(edge[0])
     dx, dy = (right - left + GAP, 0) if shape["side_by_side"] else (0, y1 - y0 + GAP)
     copy_board(board, dx, dy)
 
@@ -174,7 +180,7 @@ def main(name):
     x0, x1 = left - MARGIN, right + dx + MARGIN
     head, foot = y0 - GAP - RAIL, y1 + dy + GAP + RAIL
     copies = (0, dx) if dx else (0,)
-    top_edges, bottom_edges = ([(a + d, b + d) for d in copies] for a, b in ((tx0, tx1), (bx0, bx1)))
+    top_edges, bottom_edges = ([(e[1] + d, e[2] + d) for d in copies for e in side] for side in (top, bottom))
     top_tabs, bottom_tabs = ([t + d for d in copies for t in shape[side]] for side in ("top", "bottom"))
     slot(cut, y0 - GAP, y0, [(x0, x1)], top_edges, top_tabs)
     if dy:
@@ -183,6 +189,10 @@ def main(name):
     slot(cut, y1 + dy, y1 + dy + GAP, bottom_edges, [(x0, x1)], bottom_tabs)
     for far, near in ((head, y0 - GAP), (foot, foot - RAIL)):
         cut.line((x0, far), (x1, far)); cut.line((x0, far), (x0, near)); cut.line((x1, far), (x1, near))
+
+    for y, sides, tabs in ((y0, top_edges, top_tabs), (y1, bottom_edges, bottom_tabs)):
+        for tab in tabs:
+            assert any(a <= tab - TAB / 2 - GAP / 2 and tab + TAB / 2 + GAP / 2 <= b for a, b in sides), f"tab {tab} is not on a straight edge"
 
     # Break holes sit on each board's edge, so a tab snaps off almost flush.
     rows = [(y0, top_tabs), (y1, bottom_tabs)]

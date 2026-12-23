@@ -1,0 +1,13 @@
+partdown 2
+part "Release pin" {
+  material "304 stainless"
+  color "#aeb4ba"
+  bought
+  designation "5 mm ground stainless rod, cut to 73 mm, inner end rounded and polished, 5 mm flat filed for the grub screw"
+  // Goes through the strop's eye. The left end carries the knob between two shaft collars
+  sketch rod_plan on yz(-49.7) { rod = circle(d: 5, center: [-12, 33]) }
+  rod = extrude(rod_plan, 73)
+  tip = fillet(edges(rod.end), 1.2)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide_axis = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 0, 1])
+}

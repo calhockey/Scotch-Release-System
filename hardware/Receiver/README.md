@@ -1,10 +1,10 @@
 # Receiver board
 
 **Status (2026-12-23): the fallback, don't order this version.** The board in this folder is v0.2, which fires a 12 V solenoid. It is laid out and reviewed,
-with JLCPCB order files ready, but not ordered, built or measured. The receiver has moved to a [three-ring release](../../mechanical/three-ring/README.md) with a servo (Cal, 2026-12-23),
+with JLCPCB order files ready, but not ordered, built or measured. The receiver has moved to a [pull-out pin](../../mechanical/pull-pin/README.md) worked by a servo (Cal, 2026-12-23),
 which has its own board in [`../ReceiverServo`](../ReceiverServo/README.md). Everything below describes the solenoid version.
 
-KiCad 10 project for the receiver (the unit on the highline that fires the latch solenoid).
+KiCad 10 project for the receiver (the unit on the curtain line that fires the latch solenoid).
 It is a copy of the transmitter project in [`../Scotch`](../Scotch/README.md) (Cal, 2026-12-21:
 two separate projects), with these changes:
 
@@ -19,7 +19,7 @@ two separate projects), with these changes:
   **1 SOL- (`SOL_N`), 2 SOL+ (`V_CAP`), 3 GND, 4 latch switch** (closed to GND = latched). 4 pins, so it
   cannot take the 2-pin battery lead. This order matters: SOL- must never sit beside GND, because a short
   there fires the coil with no command, and LATCH must never sit beside SOL+. A 3-4 short reads "latched".
-- **Charger:** R7 is 3.3k for 303 mA (the transmitter still has 2.2k, 455 mA).
+- **Charger:** R7 is 3.3k for 303 mA, the same as the transmitter since its v0.2.
 - **Regulator mode:** solder link JP1 on the back sets U3's MODE pin. It comes bridged to GND (power-save,
   best battery life). If supply ripple hurts the radio, cut it and bridge the other side to 3V3.
 - `USB_DET` moved from IO5 to IO2 (still an RTC pin, so USB-in can still wake the chip).
@@ -77,7 +77,7 @@ V_CAP -> C18 1 uF + C19 1000 uF -> J3.1 coil J3.2 -> Q2 AO3400A -> GND, D6 flyba
 Peak current into the 12 V 40 Ohm solenoid (Adafruit 412) is about 0.5 A. Q2, D6 and the JST-PH contacts
 (2 A) also cover a larger coil down to about 10 Ohm at 20 V.
 
-**Firmware:** build `receiver_board` (see the [main README](../../README.md#custom-receiver-board-how-it-arms)). It compiles for
+**Firmware:** build `receiver_board`. It is for this board only, never the [servo board](../ReceiverServo/README.md). It compiles for
 the ESP32 but has not been run on a board yet. Flash it with `pio run -e receiver_board -t upload`.
 
 - ARM drives `SOL_ARM` (IO4) high. The receiver answers "armed" only once `CAP_ADC` passes 1.6 V (V_CAP 17.6 V).
@@ -87,7 +87,9 @@ the ESP32 but has not been run on a board yet. Flash it with `pio run -e receive
 - It disarms if `CAP_ADC` passes 2.1 V (V_CAP 23 V), in case R19 fails open. C19 is rated 25 V.
 - FIRE is ignored unless armed and charged, then pulses `SOL_FIRE` (IO6) for 80 ms.
 - After a disarm the receiver reports the capacitor as live until it is under 1.5 V, about 26 s, and keeps the red
-  LED on until then. Treat it as live for 30 s.
+  LED on until then. Treat it as live for 30 s. The transmitter shows FAULT if the supply fails and LIVE while the capacitor drains.
+- Green LED: blips every 5 s when holding, steady when armed, flashes slowly when released, flashes fast when the unit has no ID.
+  `s` on the serial console prints the capacitor voltage and the latch switch.
 - Never enable the ESP32's pull-ups on IO4 or IO6: that alone turns the supply and the coil driver on. Every build
   checks which board it is on first and stops on the wrong one.
 
@@ -221,7 +223,7 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 
 ## Before ordering and at bring-up
 
-1. **Before ordering:** order this version only if the three-ring release is dropped. The servo version is in [`../ReceiverServo`](../ReceiverServo/README.md).
+1. **Before ordering:** order this version only if the pull-out pin is dropped. The servo version is in [`../ReceiverServo`](../ReceiverServo/README.md).
 2. **Before ordering:** measure the pull of the Adafruit 412 solenoid at a 1.4 mm gap on the
    19.7 V dump. It needs about 2.8 N to release 400 N, and 4.3 N in the worst case; 4.4 N is calculated.
 3. **Before ordering:** if the layout changes, re-run `mechanical/latch/board_envelope.py ../../hardware/Receiver/Receiver.kicad_pcb` and check the box again. Measure a mated JST-PH plug:

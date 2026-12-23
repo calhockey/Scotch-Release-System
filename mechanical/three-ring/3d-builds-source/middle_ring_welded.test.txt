@@ -1,0 +1,59 @@
+{
+ "title": "Middle ring, welded ring on it",
+ "format": "2.127",
+ "target": 1.25,
+ "body": "middle_ring",
+ "dependsOn": [
+  "harness",
+  "strop",
+  "large_ring"
+ ],
+ "partMaterial": "316 stainless",
+ "partMade": {
+  "formedBy": "Bought",
+  "mark": 3637985209,
+  "figuresMark": 4020342310,
+  "yieldWhenRun": 205,
+  "others": "dchbhq42166136261:0wlaq gq5kk pfabc 0.023 34600 14.7 0.5 4.6 -2.6,1y3aj,26gw2,2hyzw,4h9r5,593qj,5gu83,5rywu,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,gwwew,hp2qs,ience,m83mg,n9ypy hzrpc tntfp 0.0022 226000 0 15.2 44.9 -67.9,q1ybk,qradu ityii zonre 0.00281 260000 0 13.4 -16.7 31.8,qusya,r7baz,sd6xh,stak5,talwn,xkiuz,xxjmy",
+  "touchedWhenRun": [1,0,1],
+  "ranOn": "dchbhq42166136261z 2006554014 3709331282 [0,-0.484,0.875] 3090630919 1"
+ },
+ "partBox": [
+  [-11.5,-2,-11.49],
+  [11.5,2,11.5]
+ ],
+ "partUp": [0,-0.484,0.875],
+ "down": [0,0.4842,-0.875],
+ "clamps": [
+  {
+   "name": "Cord eye",
+   "faces": [
+    "ring curved [0,0,0] from [-11.5,-2,-11.49] to [11.5,2,11.5] 0t7z-lpm3-142-@dn86"
+   ],
+   "between": {
+    "x": [-3.25,3.25],
+    "z": [-11.49,0]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Large ring, left side",
+   "faces": [
+    "ring curved [0,0,0] from [-11.5,-2,-11.49] to [11.5,2,11.5] 0t7z-lpm3-142-@dn86"
+   ],
+   "spot": [-5.66,0,-4.92],
+   "newtons": [0,145,-262],
+   "supports": false
+  },
+  {
+   "name": "Large ring, right side",
+   "faces": [
+    "ring curved [0,0,0] from [-11.5,-2,-11.49] to [11.5,2,11.5] 0t7z-lpm3-142-@dn86"
+   ],
+   "spot": [5.66,0,-4.92],
+   "newtons": [0,145,-262],
+   "supports": false
+  }
+ ]
+}

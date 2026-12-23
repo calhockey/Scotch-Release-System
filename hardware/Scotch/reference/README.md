@@ -24,11 +24,11 @@ Datasheets for the parts on both custom boards (transmitter here, receivers in `
 | `MBR0530_onsemi_Schottky_datasheet.pdf` | onsemi MBR0530 | Transmitter: e-paper boost Schottky diodes |
 | `BAV99_onsemi_dual_diode_datasheet.pdf` | onsemi BAV99L (SOT-23) | Clamp diodes until 2026-12-22 (Hayes Fig 5.6). Pin 1 anode, 2 cathode, 3 common |
 | `TPS61040_TI_boost_datasheet.pdf` | TI TPS61040 (SLVS413L) | Solenoid receiver: 20 V solenoid boost U7. Fig 7-1 values, eq 5 FB divider, Table 7-2/7-3 parts |
-| `TPS61023_TI_boost_datasheet.pdf` | TI TPS61023 (SLVSF14B) | Three-ring receiver: U6, 5 V servo boost. Fig 10-1 layout, 0.595 V reference |
-| `TPS2553_TI_current-limit_switch_datasheet.pdf` | TI TPS2553 (SLVS841G) | Three-ring receiver: U7, servo power switch. Current limit from eq 2 |
-| `SN74AHCT1G125_TI_buffer_datasheet.pdf` | TI SN74AHCT1G125 (SCLS378P) | Three-ring receiver: U8, 3.3 V to 5 V servo signal |
-| `DRV5055_TI_linear_Hall_sensor_datasheet.pdf` | TI DRV5055A1 (SBAS640C) | Three-ring receiver: U9, pin sensor. 60 mV/mT at 3.3 V |
-| `FNR-S_Changjiang_inductor_series_datasheet.pdf` | Changjiang FNR-S series, FNR4030S1R0 | Three-ring receiver: L2, 1 uH. 5.26 A minimum saturation (p9) |
+| `TPS61023_TI_boost_datasheet.pdf` | TI TPS61023 (SLVSF14B) | Servo receiver: U6, 5 V servo boost. Fig 10-1 layout, 0.595 V reference |
+| `TPS2553_TI_current-limit_switch_datasheet.pdf` | TI TPS2553 (SLVS841G) | Servo receiver: U7, servo power switch. Current limit from eq 2 |
+| `SN74AHCT1G125_TI_buffer_datasheet.pdf` | TI SN74AHCT1G125 (SCLS378P) | Servo receiver: U8, 3.3 V to 5 V servo signal |
+| `DRV5055_TI_linear_Hall_sensor_datasheet.pdf` | TI DRV5055A1 (SBAS640C) | Servo receiver: U9, pin sensor. 60 mV/mT at 3.3 V |
+| `FNR-S_Changjiang_inductor_series_datasheet.pdf` | Changjiang FNR-S series, FNR4030S1R0 | Servo receiver: L2, 1 uH. 5.26 A minimum saturation (p9) |
 | `SER0039_DFRobot_9g_servo_datasheet.pdf` | DFRobot SER0039, an MG90S-size servo | Release servo, for size and speed. It gives 0.3 A stalled; an MG90S was [measured at 0.7 A](https://protosupplies.com/product/servo-motor-micro-mg90s/), which the board is sized for |
 | `TPS22917_TI_load_switch_datasheet.pdf` | TI TPS22917 (SLVSDW8B) | Receiver: U6 soft-start switch in front of the boost. CT slew (eq 5-6), QOD |
 | `DMN3404L_Diodes_N-FET_datasheet.pdf` | Diodes Inc DMN3404L (DS31787) | Receiver Q2 until 2026-12-22, replaced by the AO3400A |
@@ -43,6 +43,7 @@ Datasheets for the parts on both custom boards (transmitter here, receivers in `
 | `AO3401A_AOS_P-FET_datasheet.pdf` | Alpha & Omega AO3401A | Q1, Q3, both boards. 30 V, VGS 12 V max, 85 mOhm at 2.5 V |
 | `AO3400A_AOS_N-FET_datasheet.pdf` | Alpha & Omega AO3400A | Receiver Q2 solenoid switch. 30 V, 48 mOhm at 2.5 V |
 | `B5819W_JSCJ_Schottky_datasheet.pdf` | JSCJ B5819W | Receiver D7 boost rectifier. 40 V, 1 A |
+| `1N4148WS_JSCJ_diode_datasheet.pdf` | JSCJ 1N4148WS (SOD-323) | Servo receiver D5: lets `PWR_HOLD` lift the regulator's enable pin but not hold it down |
 | `BAV99_Nexperia_dual_diode_datasheet.pdf` | Nexperia BAV99 | Transmitter D5, D6 (ARM and FIRE) and receiver D5 (latch) input clamps |
 | `KT-0603R_Kento_red_LED_datasheet.pdf` | Kento KT-0603R | D1, D3, both boards |
 | `APT1608CGCK_Kingbright_green_LED_datasheet.pdf` | Kingbright APT1608CGCK | D4, both boards |

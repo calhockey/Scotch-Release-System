@@ -5,9 +5,9 @@
 	(uuid "f4c94b23-6527-40b1-a292-d6b2f2b8e423")
 	(paper "A3")
 	(title_block
-		(title "SCOTCH RECEIVER, THREE-RING")
+		(title "SCOTCH RECEIVER, PULL-PIN")
 		(date "23/12/2026")
-		(rev "1")
+		(rev "2")
 		(company "CALLUM HOCKEY")
 	)
 	(lib_symbols
@@ -1716,6 +1716,194 @@
 						)
 					)
 					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:D"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "D"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_0_1"
+				(polyline
+					(pts
+						(xy -1.27 1.27) (xy -1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -15849,7 +16037,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "510k"
+		(property "Value" "100k"
 			(at 162.05 274.32 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15871,7 +16059,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C23192.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -15882,7 +16070,7 @@
 				)
 			)
 		)
-		(property "Description" "Bottom of the EN divider: battery cutoff at 2.96 V, restart at 3.26 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
+		(property "Description" "Bottom of the EN divider: battery cutoff at 3.01 V, restart at 3.31 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -15904,7 +16092,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF5103T5E"
+		(property "MPN" "0603WAF1003T5E"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -15915,7 +16103,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23192"
+		(property "LCSC" "C25803"
 			(at 160.02 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -15963,7 +16151,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1M"
+		(property "Value" "200k"
 			(at 179.83 261.62 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15985,7 +16173,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C25811.pdf"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -15996,7 +16184,7 @@
 				)
 			)
 		)
-		(property "Description" "Top of the EN divider (with R25) and current limit for the switch wiring. With R23 499k the TPS63802 EN threshold (1.1 V rising, 1.0 V falling) turns 3V3 on above 3.3 V and off below 3.0 V"
+		(property "Description" "Top of the EN divider (with R25) and current limit for the switch wiring. With R23 100k the TPS63802 EN threshold (1.1 V rising, 1.0 V falling) turns 3V3 on above 3.31 V and off below 3.01 V"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -16018,7 +16206,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1004T5E"
+		(property "MPN" "0603WAF2003T5E"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -16029,7 +16217,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22935"
+		(property "LCSC" "C25811"
 			(at 177.8 260.35 0)
 			(hide yes)
 			(show_name no)
@@ -17257,7 +17445,7 @@
 				)
 			)
 		)
-		(property "Description" "Bottom of the EN divider: battery cutoff at 2.96 V, restart at 3.26 V (TPS63802 precise enable, SLVSEU9 section 9.3.2). Holds EN low when the switch is open"
+		(property "Description" "Top of U3 feedback divider: 0.5 V x (1 + 510k/91k) = 3.30 V"
 			(at 62.23 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -19484,7 +19672,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220nF"
+		(property "Value" "1uF"
 			(at 148.844 274.574 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19506,7 +19694,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C21120.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C15849.pdf"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -19539,7 +19727,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B224KA8NNNC"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -19550,7 +19738,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21120"
+		(property "LCSC" "C15849"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -25887,7 +26075,7 @@
 				)
 			)
 		)
-		(property "Description" "IO48 high keeps the 3.3 V regulator on while the servo pulls V_SYS below the 2.96 V cutoff. No effect while IO48 is an input"
+		(property "Description" "IO48 high keeps the 3.3 V regulator on while the servo pulls V_SYS below the 3.01 V cutoff. Feeds EN through D5"
 			(at 384.81 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -25968,27 +26156,160 @@
 	)
 	(wire
 		(pts
-			(xy 384.81 124.46) (xy 384.81 127)
+			(xy 384.81 124.46) (xy 384.81 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b650d1a6-ec64-5f26-81fe-587c9a2f1635")
+		(uuid "a6b9145a-2694-5e45-9bad-8f9b979fc76c")
+	)
+	(wire
+		(pts
+			(xy 384.81 134.62) (xy 387.35 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b25b9d7a-b519-50dd-8f61-d1f2172f4723")
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 391.16 134.62 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "314d93ba-e000-5c8e-81bc-fcad5e98bfb1")
+		(property "Reference" "D5"
+			(at 391.16 137.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 391.16 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 391.16 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C2128.pdf"
+			(at 391.16 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Lets IO48 pull EN up but never down. Without it the unpowered ESP32 holds EN low through R38 and the board does not start"
+			(at 391.16 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JSCJ"
+			(at 391.16 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "1N4148WS"
+			(at 391.16 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2128"
+			(at 391.16 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "334e0af9-08e7-5077-a445-dc2b9d8078ae")
+		)
+		(pin "1"
+			(uuid "3a54fc00-5abf-5b79-b301-bc16e8188da6")
+		)
+		(instances
+			(project "ReceiverServo"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "D5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 394.97 134.62) (xy 397.51 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28aa48d1-d245-52e8-ae60-d4c74558def2")
 	)
 	(label "PWR_EN"
-		(at 384.81 127 270)
+		(at 397.51 134.62 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "83e2ae5d-8515-51f4-b656-7cf354b139ae")
+		(uuid "66e0a9c0-d510-5ef0-801c-d1ae4fd69b08")
 	)
-	(text "Two switches and a pulse train must all be right before the servo can move.\nSRV_ARM (IO4) starts the boost. Check SRV_ADC reads about 2.0 V, then turn it off\nagain so the radio stays quiet. SRV_FIRE (IO17) powers the servo, only during a release\n(about 0.8 s). SRV_PWM (IO6) carries the release angle. All three have pull-downs, so\nnothing moves during reset. PWR_HOLD (IO48) goes high before a release and back to an\ninput after it: the servo can dip V_SYS below the battery cutoff."
+	(text "Two switches and a pulse train must all be right before the servo can move.\nSRV_ARM (IO4) starts the boost. Check SRV_ADC reads about 2.0 V, then turn it off\nagain so the radio stays quiet. SRV_FIRE (IO17) powers the servo, only during a release\n(about 0.8 s). SRV_PWM (IO6) carries the release angle. All three have pull-downs, so\nnothing moves during reset. PWR_HOLD (IO48) goes high before a release and back to an\ninput after it: the servo can dip V_SYS below the battery cutoff. D5 lets it hold EN\nup but never pull it down."
 		(exclude_from_sim yes)
-		(at 304.8 152.4 0)
+		(at 304.8 154.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -27181,7 +27502,7 @@
 				)
 			)
 		)
-		(property "Description" "Reads the magnet on the release pin through the box wall. 1.65 V with no magnet, about 0.7 V away from that with the pin home"
+		(property "Description" "Reads the magnet on the release pin through the box wall. 1.65 V with no magnet, about 0.6 V away from that with the pin home"
 			(at 176.53 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -27571,7 +27892,7 @@
 			)
 		)
 	)
-	(text "IO47 powers U9 (6 mA), only while reading. Pin home: about\n0.5 V from 1.65 V (8.3 mT calculated), either way round.\nStore each unit's own home reading in firmware."
+	(text "IO47 powers U9 (6 mA), only while reading. Pin home: about\n0.6 V from 1.65 V (10 mT, estimated), either way round.\nStore each unit's own home reading in firmware."
 		(exclude_from_sim yes)
 		(at 160 154.5 0)
 		(effects

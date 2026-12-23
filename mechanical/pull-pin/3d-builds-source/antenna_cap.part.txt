@@ -1,0 +1,11 @@
+partdown 2
+part "Antenna cap" {
+  material "PETG"
+  color "#cfccc2"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  // Dome over the antenna's tip
+  sketch half on xz { section = path([5.5, 0], line([7.5, 0]), arc([0, 7.5], center: [0, 0], way: ccw), line([0, 5.5]), arc([5.5, 0], center: [0, 0], way: cw)) }
+  dome = revolve(half, axis: y)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

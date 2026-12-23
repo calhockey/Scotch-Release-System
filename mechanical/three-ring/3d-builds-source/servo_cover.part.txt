@@ -17,9 +17,6 @@ part "Servo cover" {
 
   ear_low = hole(posts.right.near([-2.7, -15, 39.3]), at: [-2.7, -15, 39.3], d: 1.6, depth: 5)
   ear_high = hole(posts.right.near([-2.7, -15, 67.3]), at: [-2.7, -15, 67.3], d: 1.6, depth: 5)
-  // Name on the front
-  sketch name_plan on plate.front { name = text("SCOTCH", height: 7, font: bold, at: [0, 50.2], align: center) }
-  name = cut(name_plan, depth: 0.6)
   screw_holes = hole(plate.front, at: [[26, 38.8], [-26, 38.8], [26.8, 68.4], [-26.8, 68.4]], d: 3.4)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(plate.front, at: [0, 54])

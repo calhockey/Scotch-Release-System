@@ -12,7 +12,7 @@ A unit counts as **online** if the transmitter heard it within 2.5 poll periods 
 
 The record format and UUIDs are in `lib/logic/src/phone_status.h`. The page's decoder must match it.
 
-On the custom receiver board, a unit also reports a solenoid supply fault or a capacitor that is still charged. The transmitter's own screen shows these as FAULT and LIVE; this page doesn't show them yet.
+On the solenoid receiver board (the fallback), a unit also reports a solenoid supply fault or a capacitor that is still charged. The transmitter's own screen shows these as FAULT and LIVE; this page doesn't show them yet.
 
 ## Opening it
 
