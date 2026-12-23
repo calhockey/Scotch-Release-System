@@ -509,9 +509,9 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 ## Next
 
 **Receiver, in this order**
-1. Do the [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX), which has a shopping list. It shows whether the eye slips off the pin with almost no load, and whether it comes out through a real, tight soft shackle.
+1. Do the [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX), which has a shopping list and needs three printed parts (front, carrier and knob). It shows whether the eye slips off the pin with almost no load, and whether it comes out through a real, tight soft shackle.
 2. Repeat it with a real MG90S servo on a bench 5 V supply. It must stall under 0.8 A. Test it at the load the last box could hold, about 85 N on a 1 km line and 170 N on 2 km: by estimate a weak servo might stop at about 75 N.
-3. Print the [box](mechanical/pull-pin/README.md#the-box), front solid, and check the fit.
+3. Print the rest of the [box](mechanical/pull-pin/README.md#the-box) and check the fit.
 4. Order the [board](hardware/ReceiverServo/README.md), once steps 1 and 2 have passed, and write [its firmware](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do).
 5. Load test every box to 1,000 N, and have a qualified person review the design before any use over people.
 
