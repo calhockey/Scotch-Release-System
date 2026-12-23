@@ -194,7 +194,7 @@ def catch():
     )
     body = body.union(lobe)
     body = body.cut(wp.circle(p.CATCH_PIN_D / 2 + 0.05).extrude(p.CATCH_T))  # 4 mm pivot pin, running fit
-    body = body.cut(wp.center(*p.CSPRING_LEG_PLATE).circle(0.5).extrude(p.CATCH_T))  # catch spring leg: 1.0 mm, drilled after laser cutting
+    body = body.cut(wp.center(*p.CSPRING_LEG_PLATE).circle(0.5).extrude(p.CATCH_T))  # catch spring leg: 1.0 mm, drilled
     # twin plates (like the cabinet lock's catch, doubled) joined by a hub tube
     # round the pin and one spacer pin: the toggle spans the gap between plates
     gap0, gap1 = p.Z_CATCH + p.CATCH_PLATE_T, p.Z_COVER - p.GAP - p.CATCH_PLATE_T
@@ -899,15 +899,6 @@ def printable_parts():
     }
 
 
-def flat(part, t):
-    """Mid-thickness outline of a flat part lying on z = 0..t, for a laser-cut
-    DXF. (Workplane.section() cuts relative to the part's own workplane, which
-    for most parts here is offset, so slice on a fresh XY workplane.)"""
-    out = cq.Workplane("XY").add(part.val()).section(t / 2)
-    assert out.edges().size() > 0, "empty DXF section"
-    return out
-
-
 def export():
     os.makedirs(OUT, exist_ok=True)
     asm = cq.Assembly(name="scotch_latch")
@@ -917,22 +908,6 @@ def export():
     for old in ("catch.stl", "base_plate.stl"):
         if os.path.exists(os.path.join(OUT, old)):
             os.remove(os.path.join(OUT, old))
-    hk = hook().translate((0, 0, -z_hook()))
-    cq.exporters.export(flat(hk, p.HOOK_T), os.path.join(OUT, "hook_stainless_5mm.dxf"))
-    lv = manual_lever()
-    z = lv.val().BoundingBox().zmin
-    cq.exporters.export(flat(lv.translate((0, 0, -z)), p.MAN_T), os.path.join(OUT, "manual_lever_420ss_2mm.dxf"))
-    # load-path parts laser-cut from 3 mm hardened stainless (Cal 2026-12-21: more
-    # engagement; sear stage 2026-12-21: hard, dry-film lubed contact faces)
-    for old in ("catch_plate_rear_316_3mm", "catch_plate_front_316_3mm", "pawl_rear_316_3mm", "pawl_front_316_3mm"):
-        if os.path.exists(os.path.join(OUT, old + ".dxf")):
-            os.remove(os.path.join(OUT, old + ".dxf"))
-    rear, front, _, _ = catch_plates()
-    for name, part, t in (("catch_plate_rear_ss_3mm", rear, p.CATCH_PLATE_T), ("catch_plate_front_ss_3mm", front, p.CATCH_PLATE_T),
-                          ("pawl_rear_ss_3mm", pawl().translate((0, 0, -p.Z_CATCH)), p.PAWL_T),
-                          ("pawl_front_ss_3mm", pawl_front().translate((0, 0, -(p.Z_COVER - p.GAP - p.CATCH_PLATE_T))), p.PAWL_T),
-                          ("sear_ss_3mm", sear().translate((0, 0, -z_sear())), p.SEAR_T)):
-        cq.exporters.export(flat(part, t), os.path.join(OUT, f"{name}.dxf"))
     for n, s in printable_parts().items():
         bb = s.val().BoundingBox()
         print(f"{n:22s} {bb.xlen:6.1f} x {bb.ylen:6.1f} x {bb.zlen:5.1f} mm  vol {s.val().Volume()/1000:5.2f} cm3")
