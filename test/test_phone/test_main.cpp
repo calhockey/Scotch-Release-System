@@ -81,11 +81,14 @@ void test_node_not_heard() {
 
 void test_node_heard() {
   RemoteLogic r(cfg(), 0);
+  proto::Packet ping;
+  r.ping(0);
+  TEST_ASSERT_TRUE(r.nextTx(0, ping));  // seq 1, which the answer carries
   r.onPacket(status(2, proto::RxState::Armed, 3480, proto::STATUS_FLAG_LOW_BATTERY, -97, -22), -103, 6.25f, 10000);
   uint8_t b[phone::RECORD_LEN];
   TEST_ASSERT_EQUAL(phone::RECORD_LEN, phone::encodeNode(r, 1, 52999, b, sizeof b));
   TEST_ASSERT_EQUAL(2, b[2]);
-  TEST_ASSERT_EQUAL(phone::NODE_HEARD | phone::NODE_LOW_BATTERY, b[3]);
+  TEST_ASSERT_EQUAL(phone::NODE_HEARD | phone::NODE_LOW_BATTERY | phone::NODE_TARGETED, b[3]);
   TEST_ASSERT_EQUAL((uint8_t)proto::RxState::Armed, b[4]);
   TEST_ASSERT_EQUAL((uint8_t)Result::None, b[5]);
   TEST_ASSERT_EQUAL(3480, u16(b + 6));

@@ -130,7 +130,7 @@ const PHONE_PROTO = 1, RECORD_LEN = 16;
 const REC_SUMMARY = 1, REC_NODE = 2;
 const CMD_SNAPSHOT = 1, CMD_PING = 2;
 const SUMMARY_FIRE_ALLOWED = 0x01, SUMMARY_LOW_BATTERY = 0x02, SUMMARY_ARM_SWITCH_ON = 0x04;
-const NODE_HEARD = 0x01, NODE_LOW_BATTERY = 0x02, NODE_TARGETED = 0x04;
+const NODE_HEARD = 0x01, NODE_LOW_BATTERY = 0x02, NODE_TARGETED = 0x04, NODE_PASSED_ON = 0x08;
 const AGE_NEVER = 0xFFFF;
 const PHASES = ['IDLE', 'ARMING', 'ARMED', 'FIRING', 'CHECKING', 'DONE', 'DISARMING'];
 const STATES = ['HOLDING', 'ARMED', 'RELEASED'];
@@ -154,7 +154,7 @@ function decodeRecord(dv) {
     const flags = dv.getUint8(3), age = dv.getUint16(13, true);
     return {
       type, index: dv.getUint8(1), id: dv.getUint8(2), heard: !!(flags & NODE_HEARD),
-      lowBattery: !!(flags & NODE_LOW_BATTERY), targeted: !!(flags & NODE_TARGETED),
+      lowBattery: !!(flags & NODE_LOW_BATTERY), targeted: !!(flags & NODE_TARGETED), passedOn: !!(flags & NODE_PASSED_ON),
       state: dv.getUint8(4), result: dv.getUint8(5), batteryMv: dv.getUint16(6, true),
       rssiDown: dv.getInt16(8, true), snrDown: dv.getInt8(10) / 4, rssiUp: dv.getInt8(11),
       snrUp: dv.getInt8(12) / 4, ageS: age === AGE_NEVER ? null : age, attempts: dv.getUint8(15),
@@ -374,7 +374,8 @@ function render() {
       <div class="grid">
         <div class="k">Last heard</div><div class="v">${ago(age)}</div>
         <div class="k">Remote hears it</div><div class="v">${n.heard ? `${signalBars(n.rssiDown, n.snrDown)}${n.rssiDown} dBm · ${n.snrDown.toFixed(1)} dB` : '–'}</div>
-        <div class="k">It hears remote</div><div class="v">${n.heard ? `${signalBars(n.rssiUp, n.snrUp)}${n.rssiUp} dBm · ${n.snrUp.toFixed(1)} dB` : '–'}</div>
+        <div class="k">${n.passedOn ? 'It hears its helper' : 'It hears remote'}</div><div class="v">${n.heard ? `${signalBars(n.rssiUp, n.snrUp)}${n.rssiUp} dBm · ${n.snrUp.toFixed(1)} dB` : '–'}</div>
+        ${n.passedOn ? '<div class="k">Reached through</div><div class="v">another receiver</div>' : ''}
         ${n.targeted && n.attempts ? `<div class="k">Tries this round</div><div class="v">${n.attempts}</div>` : ''}
       </div>
     </article>`;

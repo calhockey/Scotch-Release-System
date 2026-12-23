@@ -2,7 +2,8 @@
 //
 // Listens all the time (front-end LNA bypassed), answers the Porterhouse, and
 // releases only after ARM followed by FIRE while still armed, at the
-// instant the FIRE countdown points to. Never transmits unprompted.
+// instant the FIRE countdown points to. Never transmits unprompted. Repeats a
+// message for another receiver when the Porterhouse asks it to.
 //
 // Two builds: `receiver` for the Heltec (OLED, MOSFET on GPIO6) and
 // `receiver_board` for the custom board (no screen, 20 V solenoid supply that
@@ -29,7 +30,7 @@
 
 namespace {
 
-constexpr uint8_t FW_VERSION = 3;
+constexpr uint8_t FW_VERSION = 4;
 constexpr uint32_t BATTERY_PERIOD_MS = 10UL * 60 * 1000;
 constexpr uint32_t LONG_PRESS_MS = 3000;
 
@@ -183,7 +184,8 @@ void setup() {
   ls.rxPath = board::RxPath::Bypass;
   const proto::Key key = {SCOTCH_KIT_KEY};
   int st = radiolink::begin(ls, SCOTCH_KIT_ID, key);
-  cfg.slotMs = radiolink::airtimeMs() + 50;
+  cfg.air = radiolink::airtimes();
+  cfg.slotMs = cfg.air.longest + 50;
   rx = new logic::ReceiverLogic(cfg, lastSeq);
 
   readBattery();
@@ -226,6 +228,11 @@ void loop() {
   }
   output::arm(rx->state() == proto::RxState::Armed);
 
+  proto::Packet copy;
+  if (rx->nextPassOn(millis(), copy)) {
+    radiolink::send(copy);
+    Serial.printf("Passed on %s from %u to %u\n", proto::typeName(copy.type), copy.src, copy.dst);
+  }
   if (queued.valid && logic::reached(millis(), queued.sendAtMs)) {
     rx->refresh(queued, millis(), output::charged(), output::statusFlags());
     radiolink::send(queued.packet);

@@ -88,9 +88,8 @@ bool poll(Received &out) {
   return true;
 }
 
-uint32_t airtimeMs(size_t payloadLen) {
-  return proto::airtimeMs(proto::HEADER_LEN + payloadLen + proto::TAG_LEN, g_settings.sf,
-                          (uint32_t)(g_settings.bwKHz * 1000), g_settings.cr, g_settings.preamble);
+proto::Airtimes airtimes() {
+  return proto::airtimes(g_settings.sf, (uint32_t)(g_settings.bwKHz * 1000), g_settings.cr, g_settings.preamble);
 }
 
 }  // namespace radiolink

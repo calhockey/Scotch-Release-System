@@ -56,6 +56,7 @@ size_t encodeNode(const logic::RemoteLogic &remote, int index, uint32_t nowMs, u
   if (r.heard) flags |= NODE_HEARD;
   if (r.lowBattery) flags |= NODE_LOW_BATTERY;
   if (r.targeted) flags |= NODE_TARGETED;
+  if (r.via) flags |= NODE_PASSED_ON;
   out[3] = flags;
   out[4] = (uint8_t)r.state;
   out[5] = (uint8_t)r.result;
