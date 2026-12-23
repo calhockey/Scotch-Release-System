@@ -1,4 +1,8 @@
-# Scotch receiver board
+# Receiver board
+
+**Status (2026-12-23):** laid out and reviewed (v0.2), with JLCPCB order files ready. Not ordered, built or measured.
+**Don't order it yet.** It is designed to fire a 12 V solenoid, and the latch that solenoid trips is [under review](../../mechanical/latch/README.md).
+If the three-ring release wins the home tests, it would probably need a servo, which this board can't power or drive.
 
 KiCad 10 project for the receiver (the unit on the highline that fires the latch solenoid).
 It is a copy of the transmitter project in [`../Scotch`](../Scotch/README.md) (Cal, 2026-12-21:
@@ -9,7 +13,7 @@ two separate projects), with these changes:
 - **Latch input:** the old ARM input (R16, D5, R17, C13) now reads the latch switch. Net `LATCH_IN`
   at the connector, `LATCH_SW` at IO5. R16 is 3.3k, so 1 mA flows while latched: at 1M, damp leakage under
   about 330k read as "latched". It needs a gold-contact switch (Omron D2F-01L, see
-  [`mechanical/latch/BOM.md`](../../mechanical/latch/BOM.md), changed in PR 14). BAV99 clamp + 1k + 10 nF as before (Hayes Ch5 Fig 5.6 p33).
+  [`mechanical/latch/BOM.md`](../../mechanical/latch/BOM.md)). BAV99 clamp + 1k + 10 nF as before (Hayes Ch5 Fig 5.6 p33).
 - **Solenoid supply and driver** (new, right-hand side of the sheet), see below.
 - **J3 SOL_LATCH**, JST-PH 4-pin to the solenoid and latch switch through the bulkhead:
   **1 SOL- (`SOL_N`), 2 SOL+ (`V_CAP`), 3 GND, 4 latch switch** (closed to GND = latched). 4 pins, so it
@@ -73,8 +77,8 @@ V_CAP -> C18 1 uF + C19 1000 uF -> J3.1 coil J3.2 -> Q2 AO3400A -> GND, D6 flyba
 Peak current into the 12 V 40 Ohm solenoid (Adafruit 412) is about 0.5 A. Q2, D6 and the JST-PH contacts
 (2 A) also cover a larger coil down to about 10 Ohm at 20 V.
 
-**Firmware:** build `receiver_board` (see the [main README](../../README.md#custom-receiver-board-how-it-arms)). It has
-not been run on a board yet.
+**Firmware:** build `receiver_board` (see the [main README](../../README.md#custom-receiver-board-how-it-arms)). It compiles for
+the ESP32 but has not been run on a board yet. Flash it with `pio run -e receiver_board -t upload`.
 
 - ARM drives `SOL_ARM` (IO4) high. The receiver answers "armed" only once `CAP_ADC` passes 1.6 V (V_CAP 17.6 V).
   Over 1 s without charging is a fault, which also catches a shorted coil wire or a failed Q2.
@@ -93,23 +97,29 @@ Both GPIOs have pull-downs, so nothing moves during reset.
 
 ## Is the solenoid strong enough?
 
-By calculation, yes, but with less margin than first thought. The sear-stage latch (`mechanical/latch`)
-needs 1.7 to 2.0 N at a 1.4 mm gap with 300 N on the line. The Adafruit 412 is a Chaocheng TAU0730TM-14, and its
-[datasheet](../Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_datasheet.pdf) gives about 0.5 N at **4 mm** and at least
-5 N closed, at 12 V. The shop listing had led us to put the 0.5 N at 5.5 mm. The same curve through the datasheet's two points
-gives 1.6 N at 1.4 mm on 12 V and about **4.4 N** on the 19.7 V dump (it was 5.6 N), so 2.2 to 2.6 times what the sear needs.
-**Measure it on the bench before ordering:** it must be at least 2 N.
+**This section applies only if the solenoid latch is kept.** By calculation it is, but the margin at 300 N is about **2.3x** as designed
+and only about **1.3 to 1.4x** in the worst case (coil at 60 C, dry sear pin, pawl tip bearing at the edge of its notch), not the 3.3x first worked out.
 
-The [drawing](../Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf) also shows a 29.7 x 17 x 14 mm frame, 51.9 mm long over the
-plunger. The latch model draws a 20 x 13 x 11 mm frame, so this solenoid does not fit the box as modelled. The datasheet rates
+The sear in the latch (`mechanical/latch`) needs 1.3 N at the first push, with a 1.4 mm gap, but the need rises to about 3.3 N just before it trips.
+The Adafruit 412 is a Chaocheng TAU0730TM-14. Its [datasheet](../Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_datasheet.pdf) gives about 0.5 N at 4 mm
+and at least 5 N closed, at 12 V. A curve through those two points gives 1.6 N at 1.4 mm on 12 V, and about 4.4 N on the 19.7 V dump, rising to about 7.3 N
+where the sear trips. The most line load it should release is about 700 N, or about 410 to 420 N
+in the worst case.
+On 12 V alone it would not release 300 N, so the 19.7 V supply is needed.
+
+These are estimates. **Measure the pull on the bench before ordering:** at least 2 N at a 1.4 mm gap on the 19.7 V dump, and then a real release at 300 N with a warm coil.
+
+The [drawing](../Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf) gives a 29.7 x 17 x 14 mm frame, 51.9 mm long over the
+plunger, and the box model now has it at that size. The datasheet rates
 it for -5 to 60 C, half-time duty and 50,000 cycles.
 
 ## Layout, v0.2 (2026-12-22)
 
 69 x 38.5 mm, 1.6 mm, 4 layers (F signal + GND pour, In1 solid GND, In2 3V3 plane, B signal + GND pour,
 as Hayes Table 13.2 p109), JLCPCB stackup JLC04161H-7628, set in the board file. KiCad
-10.0.9 DRC: **0 errors, 0 unconnected**, matches the schematic. All parts are on the back-lid side except SW1, JP1 and the test pads. It fits the latch box's dry bay with `SETBACK = 0` (`mechanical/latch`),
-so x = 136 - x_latch and y = 124.5 - y_latch.
+10.0.9 DRC: **0 errors, 0 unconnected**, matches the schematic. All parts are on the back-lid side except SW1, JP1 and the test pads. Its outline fits the latch box's dry bay with `SETBACK = 0` (`mechanical/latch`). **The box model doesn't have
+this board's mounts yet**: the standoffs, peg, light pipe and USB opening below still have to be added, and it is still drawn for the Heltec. In latch coordinates
+x = 136 - x_latch and y = 124.5 - y_latch.
 
 ![top](docs/layout/receiver-top-3d.png)
 ![bottom](docs/layout/receiver-bottom-3d.png)
@@ -127,7 +137,7 @@ so x = 136 - x_latch and y = 124.5 - y_latch.
   all 8 mm (usual figure, measure a real plug) and sit under the battery, so the dry bay should be 1.5-2 mm deeper than `SETBACK = 0`. C19 is 10.2 mm tall and
   stands beside the battery at the USB end.
 - Leave the J4 spare-pin header unfitted in the box: with pins fitted it is taller than the 8 mm.
-- USB-C centre at y 125.2 (y_latch -0.7), on the right edge in KiCad (the box's left wall). Its shell reaches
+- USB-C centre at y 125.2 (y_latch -0.7), on the right edge in KiCad (the left wall in the latch drawings, which is the floor as the box hangs, so the port faces down). Its shell reaches
   x 170.07, 0.57 mm past the board edge, so the box opening must clear the shell.
 - **Bond C19 to the board with neutral-cure silicone** at assembly. It is a 10 mm can on two solder pads, in a unit
   that gets dropped. The note is on the F.Fab layer.
@@ -162,7 +172,7 @@ Boost, charger and E22 distances are pad edge to pad edge. Scripts: `hardware/to
 ## Ordering from JLCPCB (parts reviewed 2026-12-22)
 
 Costs and the reason for each part are in the [parts review](https://claude.ai/artifact/EAYFUrN1HQYfMaqZj57ofM): JLCPCB fits every part,
-the ESP32 and plugs included, on the Standard service (decided 2026-12-22). **Don't order until the solenoid's pull is measured**, see
+the ESP32 and plugs included, on the Standard service (decided 2026-12-22). **Don't order until the latch is chosen and the solenoid's pull is measured**, see
 [Before ordering](#before-ordering-and-at-bring-up).
 
 Standard only takes boards of 70 x 70 mm and up, so two receivers are joined in a 75 x 97 mm panel,
@@ -211,17 +221,20 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 
 ## Before ordering and at bring-up
 
-1. **Before ordering:** measure the pull of the Adafruit 412 solenoid (chosen 2026-12-22, in a taller box) at a 1.4 mm gap on the
+1. **Before ordering:** wait for the latch choice. If it isn't this solenoid, the supply and driver need a redesign.
+2. **Before ordering:** measure the pull of the Adafruit 412 solenoid at a 1.4 mm gap on the
    19.7 V dump. It needs at least 2 N; 4.4 N is calculated.
-2. **Before ordering:** check the box opening round the USB shell.
-3. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage
+3. **Before ordering:** add this board's mounts to the box model and check the opening round the USB shell. The inspection found
+   that the shell catches the side wall going in.
+4. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage
    can raise it by 0.2 V; if so, lower R24 and R23 together.
-4. **First power-up:** unplug USB with a cell near 3.5 V and check that the board doesn't reset.
-5. **Radio:** compare signal strength and lost packets with `SOL_ARM` on and off at the same distance, in the closed box. While the
+5. **First power-up:** unplug USB with a cell near 3.5 V and check that the board doesn't reset.
+6. **Radio:** compare signal strength and lost packets with `SOL_ARM` on and off at the same distance, in the closed box. While the
    board is sending, also check that the latch reading doesn't flicker: the antenna is beside J3's wires.
-6. **Latch switch:** check that `s` on the serial console follows the switch. The D2F-01L is rated for at least 1 mA at
+7. **Latch switch:** check that `s` on the serial console follows the switch. The D2F-01L is rated for at least 1 mA at
    5 V, and this is 1 mA at 3.3 V.
 
 ## Still to do
 
-- Optional: Hall switch (DRV5032) instead of the microswitch, per the latch README.
+- A sensor that shows the sear has re-armed. The latch switch reads the catch, so it can't tell. A Hall sensor (DRV5032 class) on
+  the sear would also replace the microswitch.
