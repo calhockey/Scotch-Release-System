@@ -1,6 +1,27 @@
 # Scotch-Release-System (SCOTCH)
 
-SCOTCH drops a long highline off its curtain line by radio, so nobody has to roll out along the line to unclip it. This repo holds the firmware, the latch and housing models, the phone dashboard and the custom PCB.
+SCOTCH drops a long highline off its curtain line by radio, so nobody has to roll out along the line to unclip it. One handheld transmitter arms a row of receivers, checks that every one is ready, and then releases them all together. This repo holds the firmware, the mechanical models, the circuit boards and the phone dashboard.
+
+> **Nothing custom has been built or tested yet (2026-12-23).** The boards, boxes and release are designs checked on the computer. **Do not hang anything over people on it.** See [Where things are up to](#where-things-are-up-to).
+
+| Receiver, holding the highline | Transmitter |
+|---|---|
+| ![receiver](docs/images/receiver-three-ring.png) | ![transmitter](mechanical/transmitter/renders/front_iso.png) |
+
+**Find your way round**
+
+| To read about | Go to |
+|---|---|
+| The whole project on one page, with 3D models | [Overview page](https://claude.ai/artifact/3gFFGUovGwsLLkc9Qdrbap) (private to Cal) |
+| What works, what doesn't and what is next | [Where things are up to](#where-things-are-up-to), [Next](#next) |
+| Arming, firing and passing messages along | [How the system works](#how-the-system-works) |
+| The release and the receiver's box | [`mechanical/three-ring/`](mechanical/three-ring/README.md) |
+| The receiver's board | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
+| The transmitter's board and case | [`hardware/Scotch/`](hardware/Scotch/README.md), [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
+| Building and flashing the firmware | [Firmware](#firmware) |
+| The phone page | [`dashboard/`](dashboard/README.md) |
+| The older solenoid receiver, kept as the fallback | [`mechanical/latch/`](mechanical/latch/README.md), [`hardware/Receiver/`](hardware/Receiver/README.md) |
+| Datasheets and course notes | [`hardware/Scotch/reference/`](hardware/Scotch/reference/README.md) |
 
 **Names.** While the system is in development the two kinds of unit are called the **receiver** (hangs on the curtain line, holds the highline, fires the release) and the **transmitter** (the operator's handheld remote with ARM and FIRE). Their nicknames are **Scotch** (receiver) and **Porterhouse** (transmitter), because the scotch always beats the porterhouse. Some names in the repo are older than that decision:
 
@@ -13,7 +34,7 @@ SCOTCH drops a long highline off its curtain line by radio, so nobody has to rol
 It has three parts:
 
 1. **The rigging.** A 4 mm HMPE curtain line runs above the highline. Every 50 m, with a few 100 m gaps in the middle of bigger lines, a roller biner rides on it, and a spliced dogbone (about 400 mm) hangs from the biner down to a receiver box.
-2. **The receivers** (the "magic box"). Each one hangs from its dogbone by the attachment point on top and holds the highline underneath, by the fibre joint (soft shackles) that already links two highline sections. Inside: the electronics, a LiPo cell, the release and the antenna. The release is being changed to a [three-ring release](mechanical/three-ring/README.md) worked by a servo, with a strop that passes through the soft shackles. The proof of concept has two receivers; a real line needs one every 50 m (see [How many receivers](#how-many-receivers)).
+2. **The receivers** (the "magic box"). Each one hangs from its dogbone by the attachment point on top and holds the highline underneath, by the fibre joint (soft shackles) that already links two highline sections. Inside: the electronics, a LiPo cell, the release and the antenna. A [three-ring release](mechanical/three-ring/README.md) worked by a small servo holds a strop that passes through the soft shackles. The proof of concept has two receivers; a real line needs one every 50 m (see [How many receivers](#how-many-receivers)).
 3. **The transmitter.** The operator holds a remote with an ARM switch and a FIRE button. It talks to every receiver over LoRa.
 
 **Range.** The first lines are 200 m to 1 km, but lines of 1 km and more are expected (the highline world record is 4 km). The target for the radio link is therefore about **5 km**, the farthest a receiver could be from the transmitter. With the antennas chosen, the estimate is 3 to 4.5 km at today's radio setting and about 5 km at slower ones. Nothing has been measured yet, see [Radio link budget](#radio-link-budget).
@@ -23,7 +44,7 @@ It has three parts:
 1. **Holding.** The release is held shut mechanically, by a pin through the last of the three rings, so a receiver holds the highline with no power. Receivers only listen; they never transmit on their own.
 2. **Arm.** The operator flips ARM. The transmitter sends ARM to every receiver and waits until each one answers "armed" with its battery voltage. A unit that can't hear the transmitter is asked through one of its neighbours. If any unit stays silent, FIRE is blocked.
 3. **Fire.** Once the ARMED light is on, the operator holds FIRE for 1 s. The transmitter sends a countdown to a release instant about 3 s ahead and repeats it, so every unit fires at the same moment (within about 1 ms) even if it missed a packet.
-4. **Release.** Each receiver's servo pulls its pin. The line load then flips the rings through one another, the strop slides out of the soft shackles and the highline falls clear. Only the highline's own fibre joint goes with it; nothing of the box is left on the highline. Each unit reports FIRED back.
+4. **Release.** Each receiver's servo lifts its pin. The line load then flips the rings through one another, the strop pulls back out of the soft shackles and the highline falls clear. Only the highline's own fibre joint goes with it; nothing of the box is left on the highline. Each unit reports FIRED back. A red knob on the box pulls the same pin by hand if the electronics fail.
 5. **Retrieve.** The boxes stay on the curtain line. A stopper is fixed at the far end of that line, so hauling it in from the near end drags the stopper along, and it collects the boxes one by one until they all stack up at the near end.
 
 ### Design rules
@@ -33,7 +54,7 @@ It has three parts:
 - Every command is signed with a per-kit key and carries a sequence number, so other kits, stray packets and replayed recordings are ignored.
 - Radio link aimed at about 5 km.
 - Target of at least a week per charge on a receiver; every reply carries its battery voltage.
-- Keep the receiver box as small as possible (the model is 65 wide × 74 tall × 55 mm deep, plus the dogbone tab, the jaw and the antenna's dome), hanging symmetrically, with nothing on it that can snag.
+- Keep the receiver box as small as possible (the model is 65 wide × 74 tall × 54 mm deep, plus the rings' tongue, the knob and the antenna's dome), hanging symmetrically, with nothing on it that can snag.
 - Every made part is 3D printed or bought from AliExpress and similar shops (Cal, 2026-12-23).
 - Enclosures are 3D printed, most likely in light-coloured PETG (ASA also works). Never metal or carbon-filled, which would block or detune the antennas. A printed shell is cheap to reprint after an impact.
 - The boxes don't need to be waterproof (Cal, 2026-12-23).
@@ -41,7 +62,7 @@ It has three parts:
 
 ## Where things are up to
 
-**As of 2026-12-23, nothing custom has been built.** The boards and boxes are designs checked on the computer; no latch, box or custom board has been made or measured. **Do not hang anything over people on it.**
+**As of 2026-12-23, nothing custom has been built.** The boards and boxes are designs checked on the computer; no release, box or custom board has been made or measured.
 
 | Part | Status | Where |
 |---|---|---|
@@ -49,13 +70,14 @@ It has three parts:
 | Firmware for the three-ring receiver board | **Not started.** `receiver_board` is for the solenoid board (v0.2) only: it compiles and its unit tests pass, but it has never run on a board. [Don't flash it on the three-ring board](#custom-receiver-board-how-it-arms) | `receiver_board` in `platformio.ini`, [what the new build must do](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do) |
 | Firmware for the custom transmitter board | Written, compiles for the ESP32, unit tests pass. **Not yet flashed or run on a board**, and never tried with a real screen | `transmitter_board` in `platformio.ini`, [how it works](#custom-transmitter-board-screen-lights-and-buttons) |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
-| Receiver release | **Three-ring release** worked by a servo (Cal, 2026-12-23). Modelled, not bench-tested | [`mechanical/three-ring/`](mechanical/three-ring/README.md) |
-| Solenoid latch | The fallback, kept in the repo. It has [three faults still open](mechanical/latch/README.md#known-faults): release margin, hook strength and no sear sensor | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
+| Receiver release | **Three-ring release** worked by a servo (Cal, 2026-12-23). Modelled, not tested. The strop's end isn't chosen: a welded steel ring is the default, a Dyneema loop in TPU sleeves is the other option, and the [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX) decides | [`mechanical/three-ring/`](mechanical/three-ring/README.md#two-ends-to-try) |
 | Receiver box | Three-ring version drawn, with print files. Not printed. The older box in `mechanical/latch/` fits the solenoid latch and board v0.2 | [`mechanical/three-ring/`](mechanical/three-ring/README.md#the-box) |
 | Transmitter box | Modelled, with the inspection's faults fixed. Not printed | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
-| Transmitter board | Laid out and reviewed, order files ready. The e-paper connector and circuit match the makers' documents, so no board change is needed. Not ordered or built | [`hardware/Scotch/`](hardware/Scotch/README.md), log in [`STATUS.md`](hardware/Scotch/STATUS.md) |
-| Receiver board | Three-ring version (v0.1) laid out, JLCPCB files ready, not built. **Don't order it until the release and servo are tested.** The solenoid version (v0.2) is kept as the fallback | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md), fallback in [`hardware/Receiver/`](hardware/Receiver/README.md) |
-| Board reviews | One PDF per board. The transmitter's predates its last change (moving D2) | [`hardware/reviews/`](hardware/reviews/) |
+| Transmitter board | v0.2, with every review finding that needed a board change fixed. Order files ready, not ordered or built. **Don't use v0.1 order files** | [`hardware/Scotch/`](hardware/Scotch/README.md), log in [`STATUS.md`](hardware/Scotch/STATUS.md) |
+| Receiver board | Three-ring version, laid out with order files ready, not built. **Don't order it until the hand test and a servo test pass** | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
+| Solenoid latch | The fallback, kept in the repo. It has [three faults still open](mechanical/latch/README.md#known-faults): release margin, hook strength and no sear sensor | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
+| Solenoid receiver board | v0.2, the fallback. Don't order it | [`hardware/Receiver/`](hardware/Receiver/README.md) |
+| Board reviews | The transmitter's is up to date with v0.2. The other covers the solenoid receiver board. The three-ring board has no separate review yet | [`hardware/reviews/`](hardware/reviews/) |
 | Original comms design | Approved 2026-12-09, notes updated 2026-12-23 | [`docs/design/2026-12-09-comms-poc-design.md`](docs/design/2026-12-09-comms-poc-design.md) |
 | Retrieval | Open. The stopper and haul-in above are the current plan; hauling could be by hand or a drill-driven reel | |
 
@@ -119,7 +141,7 @@ While the light is on, the transmitter keeps checking each receiver, about every
 
 An armed receiver that hears nothing from the transmitter for 2 minutes disarms itself, in case the transmitter breaks, goes flat or goes out of range. This never limits the operator while the transmitter is working. **There is no timer for a forgotten ARM switch:** the line stays armed, with the capacitors charged, until ARM is switched off.
 
-All receivers release at the same instant. FIRE carries a countdown: the transmitter picks a release moment about 3 s ahead and repeats FIRE until then, each copy carrying the time left, so a receiver that missed the first copy still releases with the others (within about 1 ms). A receiver that hears no copy does not fire and shows as FAILED. Every command is signed with the kit key and carries a sequence number, so stray packets, other people's kit and replayed recordings are ignored.
+All receivers get their release signal at the same instant. The three-ring servo then takes a moment to lift the pin, and how much that varies between units hasn't been measured. FIRE carries a countdown: the transmitter picks a release moment about 3 s ahead and repeats FIRE until then, each copy carrying the time left, so a receiver that missed the first copy still releases with the others (within about 1 ms). A receiver that hears no copy does not fire and shows as FAILED. Every command is signed with the kit key and carries a sequence number, so stray packets, other people's kit and replayed recordings are ignored.
 
 ```mermaid
 sequenceDiagram
@@ -141,7 +163,7 @@ sequenceDiagram
         TX->>R1: FIRE (id, ms left)
         TX->>R2: FIRE (id, ms left)
     end
-    Note over R1,R2: both release at the same instant, output pulses (200 ms Heltec, 80 ms custom board)
+    Note over R1,R2: both release at the same instant, output fires (200 ms pulse on the Heltec)
     R1-->>TX: FIRED + battery during pulse (own time slot)
     R2-->>TX: FIRED + battery during pulse (own time slot)
     Note over TX: missing FIRED: PING asks for state, then FIRED or FAILED
@@ -156,7 +178,7 @@ stateDiagram-v2
     HOLDING --> ARMED: ARM
     ARMED --> HOLDING: DISARM, or no contact for 2 min
     ARMED --> RELEASED: FIRE
-    RELEASED --> HOLDING: RESET after the latch is re-set by hand
+    RELEASED --> HOLDING: RESET after the release is reset by hand
 ```
 
 ### When a receiver can't hear the transmitter
@@ -254,7 +276,7 @@ Receivers listen with the front-end LNA bypassed (about 5.8 mA instead of about 
 
 ## Custom boards
 
-Three KiCad 10 projects: the **transmitter** in [`hardware/Scotch/`](hardware/Scotch/README.md), the **three-ring receiver** in [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md), and the older **solenoid receiver** (v0.2) in [`hardware/Receiver/`](hardware/Receiver/README.md), kept as the fallback. All are laid out and have JLCPCB order files; none has been ordered. **The diagram and pin table below show the solenoid receiver.** The three-ring board swaps its solenoid supply, capacitor and latch switch for a 5 V servo supply and a pin sensor, and its pins are in [its own README](hardware/ReceiverServo/README.md#what-changed-from-the-solenoid-board). The design notes and reasons for each part choice are in those READMEs. The diagram shows both, with the parts only one board has labelled.
+Three KiCad 10 projects: the **transmitter** in [`hardware/Scotch/`](hardware/Scotch/README.md), the **three-ring receiver** in [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md), and the older **solenoid receiver** (v0.2) in [`hardware/Receiver/`](hardware/Receiver/README.md), kept as the fallback. All are laid out and have JLCPCB order files; none has been ordered. The design notes and reasons for each part choice are in those READMEs. The diagram shows both, with the parts only one board has labelled.
 
 ```mermaid
 flowchart LR
@@ -271,7 +293,7 @@ flowchart LR
     E22 --> ANT(("915 MHz antenna<br/>via IPX"))
     BAT -. "1M/1M divider, IO1" .-> MCU
     MCU --- LED["Green LED IO21<br/>Red LED IO38"]
-    MCU -- "receiver" --> REL["20 V solenoid supply IO4<br/>coil driver IO6, latch switch IO5"]
+    MCU -- "receiver" --> REL["5 V servo boost IO4, power switch IO17<br/>servo pulses IO6, pin sensor IO5"]
     MCU -- "transmitter" --> TXIO["ARM IO4, FIRE IO6<br/>1.54 in e-paper IO15-18"]
 ```
 
@@ -282,12 +304,12 @@ What it changes from the Heltec:
 - **USB:** native USB on the ESP32-S3 handles flashing and the serial console, with BOOT (IO0) and RESET (EN) buttons. No USB-UART chip.
 - **Indicators:** green and red LEDs on both units. Red only ever means "live" (armed or firing).
 - **Transmitter screen:** a Good Display GDEM0154D67WT 1.54" e-paper panel, the −25 °C wide-temperature version, sharing SCK and MOSI with the radio. It holds its last screen with no power and is readable in sun; 0.3 s partial refresh is quick enough for the FIRE countdown.
-- **Receivers** have no screen. The solenoid version adds a 19.7 V supply with a 1000 µF capacitor, the solenoid driver and the latch switch input. The three-ring version adds a 5 V servo supply, which is off except during a release, and a pin sensor.
+- **Receivers** have no screen. They add a 5 V servo supply, which is off except for about 0.8 s during a release, and a magnetic sensor that sees whether the pin is home. The boost, the power switch and the servo pulses must all be right before the servo can move, and all three are off while the ESP32 starts.
 - **Battery:** both use the same 1500 mAh 1S LiPo (803450, with its own protection board).
 
 ### Custom board pin map
 
-ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. Design notes for each pin are in the [transmitter](hardware/Scotch/README.md#pin-map) and [receiver](hardware/Receiver/README.md#pin-map-changes-from-the-transmitter) board READMEs.
+ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. Design notes for each pin are in the [transmitter](hardware/Scotch/README.md#pin-map) and [receiver](hardware/ReceiverServo/README.md#what-changed-from-the-solenoid-board) board READMEs.
 
 **Both units**
 
@@ -314,15 +336,21 @@ ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. Design not
 | LEDs | LED_GREEN | IO21 | 23 | |
 | LEDs | LED_RED | IO38 | 31 | |
 
-**Receiver only** (v0.2, the solenoid version)
+**Receiver only**
 
 | Block | Signal | GPIO | Module pin | Notes |
 |---|---|---|---|---|
-| Release | SOL_ARM | IO4 | 4 | Turns on the 19.7 V solenoid supply, pull-down |
-| Release | SOL_FIRE | IO6 | 6 | Solenoid MOSFET gate, pull-down |
-| Release | LATCH_SW | IO5 | 5 | Latch microswitch, 1 k + clamp |
-| Release | CAP_ADC | IO16 | 9 | Capacitor voltage ÷ 11 |
+| Release | SRV_ARM | IO4 | 4 | Starts the 5 V servo boost, pull-down |
+| Release | SRV_FIRE | IO17 | 10 | Servo power switch. Its 10 k pull-down also tells firmware which board this is |
+| Release | SRV_PWM | IO6 | 6 | Servo pulses, lifted to 5 V, pull-down |
+| Release | SRV_FLT | IO18 | 11 | Low when the servo switch is limiting. Needs the ESP32's own pull-up |
+| Release | SRV_ADC | IO16 | 9 | Boost voltage × 0.4 |
+| Release | PWR_HOLD | IO48 | 25 | High during a release, so a sagging battery can't switch the board off |
+| Pin sensor | PIN_ADC | IO5 | 5 | Magnetic sensor: how far the pin has moved |
+| Pin sensor | HALL_PWR | IO47 | 24 | Powers the sensor while it is read |
 | USB | USB_DET | IO2 | 38 | High when USB is plugged in |
+
+The solenoid board uses these pins differently, see [its pin map](hardware/Receiver/README.md#pin-map-changes-from-the-transmitter).
 
 **Transmitter only**
 
@@ -337,11 +365,11 @@ ESP32-S3-WROOM-1 pins, checked against the datasheet v1.8, Table 3-1. Design not
 | E-paper display | EPD_BUSY | IO18 | 11 | |
 | E-paper display | EPD_SCLK / EPD_SDI | IO9 / IO10 | 17 / 18 | Shares the LoRa SCK and MOSI lines |
 
-Avoid IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). IO43/IO44 are UART0, on test pads for debugging. Spare on both: IO39 to IO42, IO47 and IO48, plus IO2 on the transmitter and IO15, IO17 and IO18 on the receiver.
+Avoid IO3, IO45, IO46 (strapping) and IO35 to IO37 (PSRAM on R8 modules). IO43/IO44 are UART0, on test pads for debugging. Spare on both: IO39 to IO42, plus IO2, IO47 and IO48 on the transmitter and IO15 on the receiver. The receiver also brings out IO37, which only works on modules without PSRAM on that pin.
 
-Each board has its own build, `receiver_board` and `transmitter_board`. Two rules to keep when changing the transmitter's:
+The transmitter's build is `transmitter_board`. The three-ring receiver has none yet: `receiver_board` is for the solenoid board. Two rules to keep when changing the transmitter's:
 
-- Read ARM and FIRE as plain inputs. The board has its own 10 k pull-ups, and the ESP32's pull-ups on those pins would switch on the solenoid supply and coil driver if the build ever ran on a receiver board.
+- Read ARM and FIRE as plain inputs. The board has its own 10 k pull-ups, and the ESP32's pull-ups on those pins would switch on the release supply and its driver if the build ever ran on a receiver board.
 - Never refresh the screen while the radio is sending or waiting for a reply, because the screen's boost converter is 4.8 mm from the radio.
 
 ## Firmware
@@ -390,7 +418,7 @@ PlatformIO (VS Code extension or `pip install platformio`), Arduino framework, R
 ```sh
 pio run -e receiver               # compile one build, flash nothing
 pio run -e bringup -t upload      # build and flash the bring-up firmware
-pio run -e receiver_board -t upload   # build and flash the custom receiver board
+pio run -e receiver_board -t upload   # solenoid receiver board only, NOT the three-ring board
 pio run -e transmitter_board -t upload   # build and flash the custom transmitter board
 pio device monitor                # serial console, 115200 baud
 pio test -e native                # unit tests on the laptop
@@ -407,21 +435,17 @@ If upload can't find the board, hold PRG, tap RST, release PRG to enter the boot
 | `bringup` | Board check and link test. Same build on every board. |
 | `remote` | The transmitter |
 | `receiver` | A receiver on the curtain line (Heltec) |
-| `receiver_board` | A receiver on the custom board in `hardware/Receiver`: charges the 20 V solenoid supply on ARM, no screen. Compiles, not yet run on hardware |
+| `receiver_board` | A receiver on the **solenoid** board in `hardware/Receiver`, never the three-ring one: charges the 20 V solenoid supply on ARM, no screen. Compiles, not yet run on hardware |
 | `transmitter_board` | The transmitter on the custom board in `hardware/Scotch`: e-paper screen, red and green lights. Compiles, not yet run on hardware |
 | `native` | Unit tests on the laptop |
 
-Every build checks which board it is on before it drives or pulls any pin (flash size, then the resistors on GPIO4 and GPIO6). On the wrong one it stops and prints `STOPPED: this firmware is for the ...`. This matters because GPIO4 and GPIO6 are switches on the transmitter but turn on the solenoid supply and the coil on the custom receiver board.
+Every build checks which board it is on before it drives or pulls any pin (flash size, then the resistors on GPIO4 and GPIO6). On the wrong one it stops and prints `STOPPED: this firmware is for the ...`. This matters because GPIO4 and GPIO6 are switches on the transmitter but drive the release on the custom receiver boards. The check doesn't yet tell the two receiver boards apart.
 
 ### Custom receiver board: how it arms
 
-This is the firmware for the solenoid board, v0.2.
+**The three-ring board has no firmware yet.** What it has to do is in [its README](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do). In short, ARM is refused unless the pin is home, the battery is above about 3.6 V and the servo supply works. FIRE powers the servo for about 0.8 s, lifts the pin and checks that it moved.
 
-> **Never flash `receiver_board` on the three-ring board.** It would pass the board check and report "armed", but never release. That board needs its own build, which isn't written yet.
-
-ARM turns the 20 V supply on. The receiver only answers "armed" once the capacitor reads 17.6 V, about half a second later, which is usually before its turn to answer. If not, the transmitter asks it again. After that the supply pauses until the voltage sags to 18.2 V, which keeps it quiet for the radio most of the time. If it doesn't charge within 1 s, or goes above 23 V, the receiver disarms and the transmitter shows FAULT. FIRE is ignored unless the capacitor is charged. After a disarm the transmitter shows LIVE until the capacitor is below 1.5 V, about 26 s.
-
-LEDs: red is on whenever the capacitor is live. Green blips every 5 s when holding, is steady when armed, flashes slowly when released, and flashes fast when the unit has no ID. `s` on the serial console prints the capacitor voltage and the latch switch.
+> **Never flash `receiver_board` on the three-ring board.** That build is for the [solenoid board](hardware/Receiver/README.md#solenoid-supply-and-driver). It would pass the board check and report "armed", but never release.
 
 ### Custom transmitter board: screen, lights and buttons
 
@@ -459,7 +483,7 @@ Bench output defaults to about 0 dBm at the antenna. `w <dBm>` changes it; the c
 1. Generate the kit key once: `python3 tools/gen_secrets.py`. It writes `include/secrets.h` (gitignored). Every board in the kit must be flashed from the same file.
 2. Flash `receiver` to each receiver, open the monitor and type `id 1`, `id 2`, ... (one ID per unit, stored in flash).
 3. List the IDs (1 to 80, no gaps) in `RECEIVER_IDS` in `src/remote/main.cpp` and flash `remote` to the transmitter.
-4. Wiring: transmitter ARM toggle between GPIO4 and GND, FIRE push button between GPIO6 and GND. Receiver release output GPIO6 drives the MOSFET gate, with a pull-down resistor (10 kOhm to GND) so it stays off during reset. For the bench the MOSFET drives an LED and resistor. On the custom receiver board all of this is on the board: flash `receiver_board` instead of `receiver`, and `transmitter_board` instead of `remote`.
+4. Wiring: transmitter ARM toggle between GPIO4 and GND, FIRE push button between GPIO6 and GND. Receiver release output GPIO6 drives the MOSFET gate, with a pull-down resistor (10 kOhm to GND) so it stays off during reset. For the bench the MOSFET drives an LED and resistor. On the custom boards all of this is on the board. Flash `transmitter_board` instead of `remote`; the three-ring receiver's build isn't written yet.
 
 Console commands: transmitter `arm`, `disarm`, `fire`, `ping`, `t` (target), `w <dBm>`, `s`, `rot` (turn the e-paper image a quarter, custom board only); receiver `id <n>`, `s`.
 
@@ -474,7 +498,7 @@ From Heltec's pinout and Meshtastic's `heltec_v4` variant:
 - LED GPIO35, PRG button GPIO0.
 - Project I/O: GPIO4 (transmitter ARM switch) and GPIO6 (transmitter FIRE button, receiver release output). Both are plain ADC1 pins on the header, not strapping pins.
 
-The custom boards keep the SX1262 pins, BATT on IO1 and GPIO6 (FIRE button on the transmitter, coil driver on the receiver). GPIO4 is still ARM on the transmitter, but on the receiver board it switches on the solenoid supply. See the [custom board pin map](#custom-board-pin-map).
+The custom boards keep the SX1262 pins, BATT on IO1 and GPIO6 (FIRE button on the transmitter, servo pulses on the receiver). GPIO4 is still ARM on the transmitter, but on the receiver board it switches on the servo supply. See the [custom board pin map](#custom-board-pin-map).
 
 ## Reference material
 
@@ -482,22 +506,24 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 
 ## Next
 
-**Receiver**
-- Write the firmware build for the [three-ring receiver board](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do): drive the servo, read the pin sensor, and refuse to run on the solenoid board.
-- Print the [three-ring box](mechanical/three-ring/README.md#the-box) and check the fit.
-- Test the servo on a bench 5 V supply: it must pull the loaded pin and stall under 0.8 A.
-- Splice a loop and [test the release](mechanical/three-ring/README.md#first-tests) by hand, at light and heavy load. This decides whether the design works, so do it before ordering the new board.
-- Measure the opening through the soft shackles on the real rig.
-- If the three-ring release fails its tests, go back to the solenoid latch and fix its [open faults](mechanical/latch/README.md#known-faults) first.
+**Receiver, in this order**
+1. Do the [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX) of the rings with both strop ends, at about 3, 20 and 41 kg, through a real soft shackle. It picks the ring or the sleeved loop, and shows whether the release works at all.
+2. Measure the opening through the soft shackles on the real rig. The steel ring needs about 40 mm between the webbing loops, and the photos show about 20 mm.
+3. Repeat the 400 N release with a real MG90S servo on a bench 5 V supply. It must stall under 0.8 A.
+4. Print the [box](mechanical/three-ring/README.md#the-box) and check the fit.
+5. Order the [board](hardware/ReceiverServo/README.md), once steps 1 and 3 have passed, and write [its firmware](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do).
+
+If the three-ring release fails, go back to the solenoid latch and fix its [open faults](mechanical/latch/README.md#known-faults) first.
 
 **Transmitter**
-- Order the board, and fit the first e-paper screen when it arrives.
+- Order the board (v0.2 files only), and fit the first e-paper screen when it arrives.
 - Print the [case](mechanical/transmitter/README.md) and check the fit.
 - Flash `transmitter_board` on the first board. Check the screen is the right way up (`rot` turns it), then compare packet loss with and without a screen refresh.
 
 **Firmware and radio**
 - Bench test the arm/fire flow on three Heltec boards, including the synchronised release (needs a scope or logic analyser on two receiver outputs, which Cal doesn't have).
 - Compare signal strength with the stub inside the printed receiver box and in free air.
+- Raise the transmit power before any range test. Every build starts at 0 dBm, a bench setting, and a receiver has no command to change it.
 - Range test mode on the transmitter, then a field test at 1 km and beyond.
 - Light sleep on the receivers between packets, then measure listening current.
 - Host the phone dashboard somewhere with https.

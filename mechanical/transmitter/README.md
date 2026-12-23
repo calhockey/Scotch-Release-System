@@ -137,7 +137,7 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 
 The STEP files are B-rep solids with no feature history. They open as components in Fusion, Onshape, SolidWorks and FreeCAD. For history, edit `params.py` and run `python3 export.py && python3 render.py` (needs `pip install cadquery`).
 
-Clearance check, made on 2026-12-23 against the current board layout: no part intersects the shell, lid or screen frame, and the board goes in from the back without touching. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm). Part heights are typical figures. Re-run `pcb_envelope.py` and the check after a layout change.
+Clearance check, made on 2026-12-23 against board v0.1: no part intersects the shell, lid or screen frame, and the board goes in from the back without touching. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm). Part heights are typical figures. Board v0.2 keeps the same outline, holes and plugs. Its parts were checked against the shell, lid and screen frame and none touch. The notch it has at the ESP32 antenna isn't in this model yet. Re-run `pcb_envelope.py` and the check after a layout change.
 
 ## Open points
 

@@ -1,6 +1,6 @@
 # Transmitter board: status and change log
 
-KiCad 10 project for the transmitter (the remote: ARM/FIRE + e-paper), built on an ESP32-S3-WROOM-1 and an Ebyte E22-900M22S. Design notes, part choices and the full pin map: [`README.md`](README.md). The receiver is its own project in [`../Receiver`](../Receiver/README.md).
+KiCad 10 project for the transmitter (the remote: ARM/FIRE + e-paper), built on an ESP32-S3-WROOM-1 and an Ebyte E22-900M22S. Design notes, part choices and the full pin map: [`README.md`](README.md). The receiver is its own project in [`../ReceiverServo`](../ReceiverServo/README.md).
 
 ## Where it stands (2026-12-23)
 - Board v0.2: schematic, layout (52 x 84 mm, 4 layers), review and JLCPCB order files are done. KiCad's checks give 0 errors and 0 unconnected.

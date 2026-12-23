@@ -1,6 +1,6 @@
 # Transmitter board: design notes
 
-This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../Receiver/README.md) board, which hangs on the curtain line and drives the release, is a separate KiCad project (Cal, 2026-12-21) that started as a copy of this one. Both share the same core: ESP32-S3, E22, power and USB. They replace the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
+This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../ReceiverServo/README.md) board, which hangs on the curtain line and drives the release, is a separate KiCad project (Cal, 2026-12-21) that started as a copy of this one. Both share the same core: ESP32-S3, E22, power and USB. They replace the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
 
 **Status (2026-12-23):** board v0.2, laid out (52 × 84 mm, 4 layers), every review finding that needed a board change fixed, with JLCPCB order files ready. Not ordered or built.
 
@@ -119,7 +119,7 @@ The receiver uses IO2, IO4, IO5, IO6 and IO16 differently, see [its pin map](../
 
 The build is `transmitter_board` ([how it works](../../README.md#custom-transmitter-board-screen-lights-and-buttons)). It compiles and its logic is tested on a computer, but it has never run on a board. The rules it follows, and what is left:
 
-- Read ARM (IO4) and FIRE (IO6) as plain inputs, never with the ESP32's pull-ups. The board has its own, and on a receiver board those pins switch on the solenoid supply and the coil.
+- Read ARM (IO4) and FIRE (IO6) as plain inputs, never with the ESP32's pull-ups. The board has its own, and on a receiver board those pins switch on the release supply and its driver.
 - Don't refresh the screen while the radio is sending or waiting for a reply: the e-paper boost is 4.8 mm from the radio. Compare packet loss with a refresh on and off.
 - SPI clock at or below 10 MHz (E22 manual §2.3); RadioLib's default 2 MHz is fine.
 - `setDio2AsRfSwitch(true)` as on the Heltec, and `lib/board` drives RXEN.
