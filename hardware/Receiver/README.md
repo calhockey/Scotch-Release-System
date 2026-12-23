@@ -117,7 +117,7 @@ it for -5 to 60 C, half-time duty and 50,000 cycles.
 
 69 x 38.5 mm, 1.6 mm, 4 layers (F signal + GND pour, In1 solid GND, In2 3V3 plane, B signal + GND pour,
 as Hayes Table 13.2 p109), JLCPCB stackup JLC04161H-7628, set in the board file. KiCad
-10.0.9 DRC: **0 errors, 0 unconnected**, matches the schematic. All parts are on the back-lid side except SW1, JP1 and the test pads. Its outline fits the latch box's dry bay with `SETBACK = 0` (`mechanical/latch`). The [box model](../../mechanical/latch/README.md) has
+10.0.9 DRC: **0 errors, 0 unconnected**, matches the schematic. All parts are on the back-lid side except SW1, JP1 and the test pads. Its outline fits the latch box's dry bay. The [box model](../../mechanical/latch/README.md) has
 this board's mounts, light pipes and USB opening since 2026-12-23. In latch coordinates
 x = 136 - x_latch and y = 124.5 - y_latch.
 
@@ -224,7 +224,7 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 1. **Before ordering:** order this version only if the three-ring release is dropped. The servo version is being drawn.
 2. **Before ordering:** measure the pull of the Adafruit 412 solenoid at a 1.4 mm gap on the
    19.7 V dump. It needs about 2.8 N to release 400 N, and 4.3 N in the worst case; 4.4 N is calculated.
-3. **Before ordering:** if the layout changes, re-run `mechanical/latch/board_envelope.py` and check the box again. Measure a mated JST-PH plug:
+3. **Before ordering:** if the layout changes, re-run `mechanical/latch/board_envelope.py ../../hardware/Receiver/Receiver.kicad_pcb` and check the box again. Measure a mated JST-PH plug:
    the box allows 8 mm over the board, and there is 4.6 mm from the plugs to the battery.
 4. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage
    can raise it by 0.2 V; if so, lower R24 and R23 together.

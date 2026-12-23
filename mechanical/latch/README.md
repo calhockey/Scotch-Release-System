@@ -280,23 +280,21 @@ The custom receiver board uses the boost and capacitor ([values and reasons](../
 
 | Part | Size (mm) | Source |
 |---|---|---|
-| Heltec WiFi LoRa 32 V4 | 51.7 × 25.4 × 10.7 | [heltec.org](https://heltec.org/project/wifi-lora-32-v4/) |
+| Receiver board v0.2, with 8 mm for parts and mated plugs | 69 × 38.5 × 1.6 | [board file](../../hardware/Receiver/README.md#layout-v02-2026-12-22), read by `board_envelope.py` |
 | 1S LiPo, about 1500 mAh (803450 size) | 50 × 34 × 8 | design doc estimates about 975 mAh a week with the LNA bypassed |
 | Taoglas TI.08.C.0111 868/915 MHz stub, SMA male | 54.5 ± 3 long, 7 ± 1 dia | Taoglas drawing |
 | Taoglas CAB.011 pigtail, U.FL to SMA female rear-mount bulkhead | 8 hex × 3.4, 11.4 thread, crimp and heat-shrink 17 ± 5 behind the hex | Taoglas drawing |
-| Boost converter, MOSFET, diode | about 15 × 11 × 3 board | TPS61040 class |
 | Adafruit 412 solenoid (TAU0730TM-14), across the top of the latch bay | frame 14 × 29.7 × 17, 52 long with cap and tail | maker's drawing |
-| 1000 µF 25 V capacitor | 10 dia × 16 | typical |
+| 1000 µF 25 V capacitor (C19), on the board | 10 dia × 10.2 | board parts list |
 
 Layout, with the box hanging from the dogbone:
 
 - The latch is at the front, standing on its end (2026-12-22): hook pivot at the bottom, catch above it, the Adafruit 412 lying across the top. The hook's jaw hangs out through the floor, under the middle of the box.
-- The Heltec stands behind the latch's base plate, 5 mm back to clear the catch pin's rear boss, with the capacitor and boost board beside it in the same layer. Its USB-C faces down through the floor.
+- The receiver board stands on its end behind the latch's base plate, on 2.5 mm standoffs, with a hole round the catch pin's rear boss. Its USB-C faces down through the floor, so charge the unit off the line.
 - The LiPo stands at the back.
-- The custom board would stand on its end in the same bay with USB-C facing down, so charge the unit off the line. Its hole round the catch pin's boss would save the Heltec's 5 mm setback, though the mated plugs take 1.5 to 2 mm of that back.
 - The antenna stands upright in the strip beside the board and battery, on a shelf inside the tub; its top stands in a chimney on the top face under a domed cap.
 
-**Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the antenna's dome.** The depth is the biggest dimension: 27 mm latch stack, 5 mm for the catch boss, 11 mm Heltec, 8 mm battery, and walls.
+**Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the antenna's dome.** The depth is the biggest dimension: 27.5 mm from the back of the bulkhead to the front of the cover for the latch, and 27.7 mm behind it for the board, plugs, battery and back lid.
 
 **Antenna fitting.** The bulkhead's 8 mm hex goes under the shelf, with the washer and nut on top and its stiff tail hanging down to 4 mm above the floor. Drop the antenna in through the chimney, start it by hand through the open back and nip it with an 8 mm spanner. The 95 mm cable reaches the board's U.FL socket with about 25 mm spare: tuck the slack against the bulkhead, away from the tall capacitor C19. Keep the solenoid, switch and battery wires out of the antenna's strip. The cap is held by a dab of silicone or glue; cut it to swap the antenna.
 
