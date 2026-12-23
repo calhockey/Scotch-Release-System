@@ -27,18 +27,13 @@ RHO_AIR = 1.2
 CD_STRIP = 1.2          # flat strip broadside to the wind (ASSUMED)
 WEB_W_M = 0.025
 
-CASES = [  # (gap m, Scotch count)
-    (200, 5),
-    (500, 10),
-    (1000, 10),
-    (1000, 5),
-    (1000, 50),
-]
+# Receivers sit every 50 m, with a few 100 m gaps in the middle of bigger lines (Cal, 2026-12-23).
+CASES = [(50, 50), (50, 100), (100, 100)]  # the gap on each side of the receiver, m
 
 
-def spacing(gap, n):
-    """Scotches split the gap into n+1 bays (anchors at both ends)."""
-    return gap / (n + 1)
+def carried(left, right):
+    """Length of line one receiver carries: half of each gap beside it."""
+    return (left + right) / 2
 
 
 def static_load(s):
@@ -50,7 +45,7 @@ def wind_load(s, v):
     return q * CD_STRIP * WEB_W_M * N_WEBBINGS * s
 
 
-DESIGN_RELEASE_N = 300.0  # must release cleanly at this line load
+DESIGN_RELEASE_N = 400.0  # must release cleanly at this line load (Cal, 2026-12-23; was 300)
 DESIGN_HOLD_N = 1000.0    # must hold this without slipping or breaking
 
 
@@ -67,6 +62,7 @@ DESIGNS = {
     "D: B + 3-ring stage (1:15)": dict(_P, mu=0.15, ratio=1 / 15, stroke=5.2),
     "E: sear stage (this model), bearing roller, sear pin greased": dict(sear_model=True, mu_rp=p.SEAR_ROLLER_MU, mu_sp=0.15),
     "E: same, sear pin dry": dict(sear_model=True, mu_rp=p.SEAR_ROLLER_MU, mu_sp=0.25),
+    "E: worst case: dry, 60 C coil, pawl tip bearing at the rim": dict(sear_model=True, mu_rp=p.SEAR_ROLLER_MU, mu_sp=0.25, f=1.0, derate=0.75),
     "E: fallback, plain roller on a dry pin": dict(sear_model=True, mu_rp=0.25, mu_sp=0.25),
 }
 
@@ -76,10 +72,15 @@ DESIGNS = {
 #   M_open = (C - P) x N (n_f - mu u_f)
 # A roller on the sear sits on a ledge at the tail end and holds it, with
 #   F_sear = M_open / ((C0 - P) x n_ledge)        (worst case: mu_tip = 0)
-# Tripping the sear means rolling it SEAR_E + SEAR_CLEAR over the ledge against
-# its lock lean and the friction in the roller's pin and the sear's pin:
-#   M_trip = F_sear (rho (sin lock + mu_rp r_pin / r_roller) + mu_sp r_sear_pin) + sear spring
+# Tripping the sear means rolling it SEAR_E along the ledge and over the tail's
+# corner. The roller's load line starts SEAR_LOCK past the sear pin and moves
+# away from it as the roller rolls, so its lever arm h grows from 0.38 mm to
+# about 1.4 mm at the corner, then falls again as the roller goes over:
+#   M_trip = F_sear (h + rho mu_rp r_pin / r_roller) + R mu_sp r_sear_pin + sear spring
+#   R = the sear pin's load: the roller's push and the solenoid's, added as vectors
 #   F_solenoid = M_trip / (S_x - plunger_x)
+# The solenoid gets stronger as its gap closes, so what counts is the worst
+# ratio of available to needed force anywhere in the stroke, not the first push.
 PSPRING_NMM = 3.0     # pawl spring torque, latched (ASSUMED: spec it this light, the sear holds the pawl)
 SSPRING_NMM = 2.0     # sear spring torque at the trip point (ASSUMED)
 MU_TIP = 0.15         # pawl tip on the locking face, hardened stainless with dry-film lube (ASSUMED)
@@ -104,15 +105,69 @@ def pawl_open_moment(F_line, mu_tip, f=None, mu_pivot=0.0):
     return M, N
 
 
-def sear_numbers(F_line, mu_rp=p.SEAR_ROLLER_MU, mu_sp=0.15, f=None):
+def sear_contact(th):
+    """Roller contact with the sear turned th deg clockwise from latched, the
+    pawl following so that the two stay touching. Returns the lever arm of the
+    roller's load about the sear pin and about the pawl pin (mm), and the
+    load's direction (the roller goes from the flat ledge onto the corner)."""
+    _, ul, nl, C0, Q0 = p.sear_geometry()
+    P, S, K, r = p.pawl_pivot(), p.SEAR_S, p.tail_corner(), p.SEAR_ROLLER_D / 2
+    Q = p._turn(Q0, -th, S)
+
+    def solve(gap):
+        """Pawl angle (deg) that brings gap(angle) to zero."""
+        lo, hi = -3.0, 3.0
+        up = gap(hi) > 0
+        for _ in range(50):
+            m = (lo + hi) / 2
+            lo, hi = (lo, m) if (gap(m) > 0) == up else (m, hi)
+        return (lo + hi) / 2
+
+    def ledge_gap(a):
+        n, c = p._rot(nl, a), p._turn(C0, a, P)
+        return n[0] * (Q[0] - c[0]) + n[1] * (Q[1] - c[1]) - r
+
+    a = solve(ledge_gap)
+    n, u, k = p._rot(nl, a), p._rot(ul, a), p._turn(K, a, P)
+    C = (Q[0] - r * n[0], Q[1] - r * n[1])
+    corner = u[0] * (C[0] - k[0]) + u[1] * (C[1] - k[1]) > 0
+    if corner:
+        def corner_gap(b):
+            c = p._turn(K, b, P)
+            return math.hypot(Q[0] - c[0], Q[1] - c[1]) - r
+        a = solve(corner_gap)
+        C = p._turn(K, a, P)
+        n = ((Q[0] - C[0]) / r, (Q[1] - C[1]) / r)
+    # clockwise = opening for the sear, so its load resists with a positive arm
+    return _cross((Q[0] - S[0], Q[1] - S[1]), n), _cross((C[0] - P[0], C[1] - P[1]), n), n
+
+
+def sear_numbers(F_line, mu_rp=p.SEAR_ROLLER_MU, mu_sp=0.15, f=None, th=0.0):
+    """Loads in the sear stage with the sear turned th deg (0 = first push)."""
     M, N = pawl_open_moment(F_line, 0.0, f)
-    _, _, nl, C0, Q = p.sear_geometry()
-    P = p.pawl_pivot()
-    arm = _cross((C0[0] - P[0], C0[1] - P[1]), nl)
+    h, arm, n = sear_contact(th)
     Fs = max(M, 0.0) / arm
-    rho = math.hypot(Q[0] - p.SEAR_S[0], Q[1] - p.SEAR_S[1])
-    Mt = Fs * (rho * (math.sin(math.radians(p.SEAR_LOCK)) + mu_rp * (p.SEAR_ROLLER_PIN / 2) / (p.SEAR_ROLLER_D / 2)) + mu_sp * 1.5) + SSPRING_NMM
-    return dict(N=N, M_open=M, F_sear=Fs, arm=arm, rho=rho, M_trip=Mt, F_sol=Mt / p.sol_arm(0.0))
+    rho = math.hypot(p.sear_geometry()[4][0] - p.SEAR_S[0], p.sear_geometry()[4][1] - p.SEAR_S[1])
+    Mt = 0.0
+    for _ in range(20):  # the solenoid's push adds to the pin's load, so to its friction
+        R = math.hypot(Fs * n[0], Fs * n[1] + Mt / p.sol_arm(th))
+        Mt = Fs * (h + rho * mu_rp * (p.SEAR_ROLLER_PIN / 2) / (p.SEAR_ROLLER_D / 2)) + mu_sp * 1.5 * R + SSPRING_NMM
+    return dict(N=N, M_open=M, F_sear=Fs, arm=arm, h=h, rho=rho, M_trip=Mt, F_sol=Mt / p.sol_arm(th))
+
+
+def sear_path(n=40):
+    """(sear angle, solenoid gap) from the first push until the sear has tripped."""
+    for i in range(n + 1):
+        th = p.sear_trip_rot() * i / n
+        yield th, p.SOL_STOP - p.SOL_PREGAP - p.nub_lift(th)
+
+
+def sear_worst(F_line, d, force=None):
+    """The point of the stroke with the least force to spare: (margin, needed,
+    available, gap). force(gap) = what the solenoid gives; default the dump."""
+    force = force or (lambda g: solenoid_available(g, True))
+    pts = [(sear_numbers(F_line, d["mu_rp"], d["mu_sp"], d.get("f"), th)["F_sol"], force(g), g) for th, g in sear_path()]
+    return min((a / f, f, a, g) for f, a, g in pts)
 
 
 MAGNET_N = 1.5  # 5 x 1 mm N52 disc on 2 mm 420 through the 0.8 mm pocket skin: about 1-2 N breakaway (estimate)
@@ -120,10 +175,12 @@ MAGNET_N = 1.5  # 5 x 1 mm N52 disc on 2 mm 420 through the 0.8 mm pocket skin: 
 
 def manual_pull(F_line, mu_sp=0.15):
     """Pull on the lever tab (N) to trip the sear: the trip pin lifts the
-    sear's standing dowel; plus the detent magnet."""
+    sear's standing dowel; plus the detent magnet. Taken at the hardest point
+    of the sear's travel, with the lever arms as latched."""
     import latch_model as lm
     P, S = p.pawl_pivot(), p.SEAR_S
-    F_dowel = sear_numbers(F_line, p.SEAR_ROLLER_MU, mu_sp)["M_trip"] / abs(S[0] - lm.sear_dowel_xy()[0])
+    M_trip = max(sear_numbers(F_line, p.SEAR_ROLLER_MU, mu_sp, th=th)["M_trip"] for th, _ in sear_path())
+    F_dowel = M_trip / abs(S[0] - lm.sear_dowel_xy()[0])
     M = F_dowel * (lm.trip_pin_xy()[0] - P[0]) + MAGNET_N * (P[0] - hs_magnet_x())
     return M / p.MAN_L
 
@@ -162,14 +219,15 @@ def stroke_of(d):
 
 
 def solenoid_available(gap_mm, overdrive=False):
-    """Force at the START of the stroke, where the release friction must be beaten."""
+    """Force with gap_mm still to close."""
     f = SOL_F0 * (SOL_X0 / (gap_mm + SOL_X0)) ** 2
     return f * (SOL_OVERDRIVE if overdrive else 1.0)
 
 
 def solenoid_force(F, d):
+    """Force needed at the first push, and the pawl's contact force."""
     if d.get("sear_model"):
-        r = sear_numbers(F, d["mu_rp"], d["mu_sp"])
+        r = sear_numbers(F, d["mu_rp"], d["mu_sp"], d.get("f"))
         return r["F_sol"], r["N"]
     N = F * d["ratio"] * d["a"] / d["r_c"]
     T = N * d["r_p"] * (d["mu"] + math.tan(math.radians(d["beta"])))
@@ -177,16 +235,26 @@ def solenoid_force(F, d):
     return f, N
 
 
-def max_releasable(F_sol, d):
-    lo, hi = 0.0, 50000.0
-    if solenoid_force(0.0, d)[0] > F_sol:
+HOT_COIL = 0.75  # force left with the coil at 60 C: 15 % more resistance, so 1 / 1.15^2
+
+
+def margin(F, d, overdrive=True, derate=1.0):
+    """Solenoid force available / needed: over the whole stroke for the sear, at
+    the first push for the direct drives, where their friction peaks."""
+    derate *= d.get("derate", 1.0)
+    if d.get("sear_model"):
+        return sear_worst(F, d, lambda g: derate * solenoid_available(g, overdrive))[0]
+    return derate * solenoid_available(stroke_of(d), overdrive) / solenoid_force(F, d)[0]
+
+
+def max_releasable(d, overdrive=True, derate=1.0):
+    """Highest line load (N) the solenoid can release."""
+    lo, hi = 0.0, 5000.0
+    if margin(0.0, d, overdrive, derate) < 1:
         return 0.0
-    for _ in range(60):
+    for _ in range(20):
         mid = (lo + hi) / 2
-        if solenoid_force(mid, d)[0] <= F_sol:
-            lo = mid
-        else:
-            hi = mid
+        lo, hi = (mid, hi) if margin(mid, d, overdrive, derate) >= 1 else (lo, mid)
     return lo
 
 
@@ -294,24 +362,25 @@ def housing_strength(F):
 def main():
     os.makedirs(RENDERS, exist_ok=True)
     print("## 1. Loads on one Scotch\n")
-    print("| Gap | Scotches | Spacing | Static | x2 dynamic | Wind 5 m/s | Wind 10 m/s |")
+    print("| Gaps either side | Line carried | Static | x2 dynamic | Wind 5 m/s | Wind 10 m/s | Static + wind 10 m/s |")
     print("|---|---|---|---|---|---|---|")
     rows = []
-    for gap, n in CASES:
-        s = spacing(gap, n)
-        st = static_load(s)
-        rows.append((f"{gap} m / {n}", st, st * DYN, wind_load(s, 5), wind_load(s, 10)))
-        print(f"| {gap} m | {n} | {s:.0f} m | {st:.0f} N | {st*DYN:.0f} N | {wind_load(s,5):.0f} N | {wind_load(s,10):.0f} N |")
+    for left, right in CASES:
+        s = carried(left, right)
+        st, w5, w10 = static_load(s), wind_load(s, 5), wind_load(s, 10)
+        rows.append((f"{left} m and {right} m", st, st * DYN, w5, w10))
+        print(f"| {left} m and {right} m | {s:.0f} m | {st:.0f} N | {st*DYN:.0f} N | {w5:.0f} N | {w10:.0f} N | {math.hypot(st, w10):.0f} N |")
 
     print("\n## 2. Solenoid force to release\n")
     print(f"Solenoid fit: F = {SOL_F0} N x ({SOL_X0:.2f} / (gap + {SOL_X0:.2f}))^2 at 12 V; x{SOL_OVERDRIVE:.1f} overdriven")
-    print("| Design | Stroke | Needed at 300 N | Available 12 V | Available 20 V dump | Max release 12 V | Max release 20 V |")
-    print("|---|---|---|---|---|---|---|")
+    print("First push only, except the last three columns, which take the worst point of the stroke.")
+    print(f"| Design | Stroke | Needed at {DESIGN_RELEASE_N:.0f} N | Available 12 V | Available 20 V dump | Margin at {DESIGN_RELEASE_N:.0f} N, 20 V | Max release 12 V | Max release 20 V |")
+    print("|---|---|---|---|---|---|---|---|")
     for name, d in DESIGNS.items():
         f, N = solenoid_force(DESIGN_RELEASE_N, d)
         st = stroke_of(d)
-        a12, a20 = solenoid_available(st), solenoid_available(st, True)
-        print(f"| {name} | {st:.1f} mm | {f:.2f} N | {a12:.2f} N | {a20:.2f} N | {max_releasable(a12, d):.0f} N | {max_releasable(a20, d):.0f} N |")
+        a12, a20 = (d.get("derate", 1.0) * solenoid_available(st, od) for od in (False, True))
+        print(f"| {name} | {st:.1f} mm | {f:.2f} N | {a12:.2f} N | {a20:.2f} N | {margin(DESIGN_RELEASE_N, d):.2f}x | {max_releasable(d, False):.0f} N | {max_releasable(d):.0f} N |")
 
     print("\n## 2b. Sear stage\n")
     print(f"Pawl lean at the nose: {p.pawl_lean():.1f} deg (negative = load opens it); tip bears {p.NOSE_F:.2f} of the way up the face")
@@ -324,10 +393,20 @@ def main():
     print(f"Pawl opens by itself after the trip while tip friction < {opening_limit_mu():.2f} (pivot mu {MU_PIVOT}); "
           f"min line load to open with a {PSPRING_NMM:.0f} N mm pawl spring: {min_opening_load():.0f} N at mu {MU_TIP}, "
           f"{min_opening_load(0.2):.0f} N at mu 0.2")
-    for W in (160.0, 300.0):
-        r = sear_numbers(W)
-        print(f"  at {W:.0f} N line load: solenoid needs {r['F_sol']:.2f} N (sear pin greased) / "
-              f"{sear_numbers(W, p.SEAR_ROLLER_MU, 0.25)['F_sol']:.2f} N (dry) / {sear_numbers(W, 0.25, 0.25)['F_sol']:.2f} N (plain roller, dry)")
+    print("| Line load, sear pin | First push | Hardest point: needed / available | Margin | Margin, 60 C coil |")
+    print("|---|---|---|---|---|")
+    for W in (160.0, DESIGN_RELEASE_N):
+        for name, d in DESIGNS.items():
+            if d.get("sear_model"):
+                k = d.get("derate", 1.0)
+                m, need, avail, g = sear_worst(W, d, lambda x: k * solenoid_available(x, True))
+                hot = f"{margin(W, d, True, HOT_COIL):.2f}x" if k == 1 else "included"
+                print(f"| {W:.0f} N, {name[3:]} | {solenoid_force(W, d)[0]:.2f} N | {need:.2f} / {avail:.2f} N at a {g:.2f} mm gap | "
+                      f"{m:.2f}x | {hot} |")
+    for name, d in DESIGNS.items():
+        if d.get("sear_model"):
+            print(f"  max release on the dump, {name[3:]}: {max_releasable(d):.0f} N"
+                  + ("" if "derate" in d else f" cold, {max_releasable(d, True, HOT_COIL):.0f} N at 60 C"))
     import latch_model as lm
     print(f"Manual lever: trips the sear after {lm.lever_trip_travel():.1f} deg of its {p.MAN_TRAVEL:.0f} deg; pull at the tab "
           f"{manual_pull(0.0):.1f} N with no load, {manual_pull(DESIGN_RELEASE_N):.1f} N (sear pin greased) / "
@@ -376,47 +455,46 @@ def charts(rows):
     # Chart 1: loads per rig
     fig, ax = plt.subplots(figsize=(9, 4.8), dpi=150)
     labels = [r[0] for r in rows]
-    series = [("Static weight", 1, blue), ("x2 dynamic", 2, orange), ("Wind 5 m/s", 3, aqua)]
-    w = 0.26
+    series = [("Static weight", 1, blue), ("x2 dynamic", 2, orange), ("Wind 5 m/s", 3, aqua), ("Wind 10 m/s", 4, yellow)]
+    w = 0.2
     for k, (name, idx, c) in enumerate(series):
-        xs = [i + (k - 1) * (w + 0.02) for i in range(len(rows))]
+        xs = [i + (k - 1.5) * (w + 0.02) for i in range(len(rows))]
         ax.bar(xs, [r[idx] for r in rows], width=w, color=c, label=name, zorder=3)
     ax.axhline(DESIGN_RELEASE_N, color="#666666", ls="--", lw=1.2, zorder=2)
-    ax.text(len(rows) - 0.55, DESIGN_RELEASE_N + 6, f"design release load {DESIGN_RELEASE_N:.0f} N",
-            ha="right", va="bottom", color=text, fontsize=10)
+    ax.text(0.5, DESIGN_RELEASE_N + 6, f"design release load {DESIGN_RELEASE_N:.0f} N",
+            ha="center", va="bottom", color=text, fontsize=10)
     ax.set_xticks(range(len(rows)), labels)
-    ax.set_xlabel("Gap / number of Scotches")
-    ax.set_ylabel("Load on one Scotch (N)")
-    ax.set_title("Load on each tape loop, main + backup webbing at 35 g/m", loc="left", color=text)
+    ax.set_xlabel("Gap on each side of the receiver")
+    ax.set_ylabel("Load on one receiver (N)")
+    ax.set_title("Load on each receiver, main + backup webbing at 35 g/m", loc="left", color=text, pad=30)
     ax.grid(axis="y", color=grid, lw=0.8, zorder=0)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.set_ylim(0, 360)
-    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0.0, 0.86))
+    ax.set_ylim(0, 450)
+    ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(-0.01, 1.0), ncols=4)
     fig.tight_layout()
     fig.savefig(os.path.join(RENDERS, "loads.png"))
     plt.close(fig)
 
     # Chart 2: solenoid margin vs line load (20 V capacitor dump)
     fig, ax = plt.subplots(figsize=(9, 5.2), dpi=150)
-    Fs = [i * 5 for i in range(1, 121)]
+    Fs = [i * 10 for i in range(1, 81)]
     violet = "#6a4ce2"
-    styles = [(orange, "-"), (blue, "-"), (aqua, "-"), (yellow, "-"), (violet, "-"), (violet, "--"), (violet, ":")]
+    styles = [(orange, "-"), (blue, "-"), (aqua, "-"), (yellow, "-"), (violet, "-"), (violet, "--"), ("#d6336c", "-"), (violet, ":")]
     for (name, d), (c, ls) in zip(DESIGNS.items(), styles):
-        avail = solenoid_available(stroke_of(d), True)
-        ys = [avail / solenoid_force(F, d)[0] for F in Fs]
+        ys = [margin(F, d) for F in Fs]
         ax.plot(Fs, ys, color=c, lw=2, ls=ls, label=name)
     ax.axhline(1.0, color="#666666", ls="-", lw=1.0)
-    ax.text(598, 1.04, "stalls below this line", ha="right", va="bottom", fontsize=9.5, color=text)
+    ax.text(110, 1.04, "stalls below this line", ha="left", va="bottom", fontsize=9.5, color=text)
     ax.axhline(2.0, color="#666666", ls=":", lw=1.2)
-    ax.text(598, 2.08, "2x margin wanted", ha="right", va="bottom", fontsize=9.5, color=text)
+    ax.text(798, 2.08, "2x margin wanted", ha="right", va="bottom", fontsize=9.5, color=text)
     ax.axvline(DESIGN_RELEASE_N, color="#666666", ls="--", lw=1.0)
     ax.text(DESIGN_RELEASE_N + 6, 0.035, "design release load", fontsize=9.5, color=text, va="bottom")
     ax.set_yscale("log")
-    ax.set_ylim(0.03, 40)
-    ax.set_xlim(0, 600)
+    ax.set_ylim(0.03, 100)
+    ax.set_xlim(0, 800)
     ax.set_xlabel("Line load on the hook (N)")
-    ax.set_ylabel("Solenoid force available / needed (log)")
-    ax.set_title("Adafruit 412 on the 19.7 V capacitor dump: only the sear stage releases at 300 N", loc="left", color=text)
+    ax.set_ylabel("Solenoid force available / needed, worst point (log)")
+    ax.set_title(f"Adafruit 412 on the 19.7 V capacitor dump: only the sear stage releases at {DESIGN_RELEASE_N:.0f} N", loc="left", color=text)
     ax.grid(color=grid, lw=0.8, which="major")
     ax.spines[["top", "right"]].set_visible(False)
     ax.legend(frameon=False, loc="upper right", fontsize=8.5, ncol=2)

@@ -1,19 +1,24 @@
 # Curtain rod remote release: comms proof of concept design
 
 Date: 2026-12-09
-Status: approved and built. Updated 2026-12-12: two physical switches on the remote and synchronised release (sections 7.4 and 7.6).
+Status: approved; firmware written and unit tested, bench and field tests (section 9) still to do. Updated 2026-12-12: two physical switches on the remote and synchronised release (sections 7.4 and 7.6). Later decisions are listed just below; the numbered sections are the original design.
 
-## Updates since this design (2026-12-20)
+## Updates since this design (2026-12-23)
 
 The protocol, arm/fire flow and test plan below still stand and are implemented in this repo. These decisions came later and change parts of the context:
 
 - **Names.** During development the remote is the **transmitter** and the receivers stay **receivers** (nicknames Porterhouse and Scotch). The code keeps the `remote` environment name.
-- **Range.** Lines of 1 km and more are expected (the world record is 4 km), so the link is now sized for about **5 km**, not the 200 to 1000 m in sections 1 and 9. The range test should go past 1 km once the custom board exists.
-- **Release mechanism.** No longer a non-goal: a solenoid-tripped rotary catch holding a hook jaw on the highline's soft shackles is modelled in `mechanical/latch/`. The receiver's release output on GPIO6 drives its solenoid.
-- **Receiver battery.** The receiver box is sized for a 1500 mAh cell, not 3000 mAh (section 5 and 7.7). In LNA bypass that is about 1.5 weeks, still above the 1 week target; light sleep should add margin.
-- **Custom PCB.** No longer a non-goal: an ESP32-S3-WROOM-1 + Ebyte E22-900M22S board with USB-C charging and a TPS63802 buck-boost is being drawn in `hardware/Scotch/`. It has no KCT8103L front end, so the LNA/bypass modes in section 5 apply to the Heltec only. The transmitter gets a 1.54" e-paper screen and both units get green and red LEDs; receivers have no screen.
-- **Enclosures.** 3D printed in ASA or similar (not metal, not carbon-filled), so receivers can use internal antennas. The transmitter may get an external SMA antenna.
+- **Range.** Lines of 1 km and more are expected (the world record is 4 km), so the target is now about **5 km**, not the 200 to 1000 m in sections 1 and 9. The range test should go past 1 km once the custom boards exist.
+- **Number of receivers.** Receivers sit every 50 m, with a few 100 m gaps in the middle of bigger lines, so a 1 km line needs up to 19, not "at least five". The firmware stops at 16 and arming gets slow. See the [main README](../../README.md#how-many-receivers).
+- **Antennas and link budget.** Both units use a 54 mm Taoglas TI.08.C.0111 stub, inside the box on the receiver. Section 7.2's 60 dB margin at 1 km is free space only. Allowing for ground reflection and these antennas, flat-ground range is estimated at 3 to 4.5 km at SF9 and about 5 km at SF10 to SF12. Not measured. See the [main README](../../README.md#radio-link-budget). The range test should include SF12.
+- **Release mechanism.** No longer a non-goal. The model in `mechanical/latch/` is a hook jaw on the highline's soft shackles, held by a catch, pawl and sear and tripped by a solenoid. How its load-carrying parts will be made isn't decided (3D printed or from AliExpress only), so the latch is under review until home tests are done.
+- **Solenoid supply.** The custom receiver board fires from a capacitor at 19.7 V. ARM charges it, and the receiver answers "armed" only once it is charged (about half a second), so the transmitter usually needs a second try. The pulse is 80 ms there and 200 ms on the Heltec. STATUS has two new flags: supply fault, and capacitor still live.
+- **Battery.** Both units use a 1500 mAh cell, not 3000 mAh (sections 5 and 7.7). In LNA bypass that is about 1.5 weeks on the Heltec, still above the 1 week target; light sleep should add margin.
+- **Custom PCBs.** No longer a non-goal: a transmitter board (`hardware/Scotch/`) and a receiver board (`hardware/Receiver/`), each an ESP32-S3-WROOM-1 + Ebyte E22-900M22S with USB-C charging and a TPS63802 buck-boost. Both are laid out and neither has been ordered. They have no KCT8103L front end, so the LNA/bypass modes in section 5 apply to the Heltec only. The transmitter gets a 1.54" e-paper screen and both units get green and red LEDs; receivers have no screen.
+- **Enclosures.** 3D printed, most likely in PETG (not metal, not carbon-filled).
+- **Front-end pins.** Section 5's open question is settled: VFEM_Ctrl is GPIO7 and CPS is driven by the SX1262's DIO2.
 - **Phone dashboard.** The transmitter also serves a Bluetooth LE status feed to a Web Bluetooth page (`dashboard/`). Status only; arming and firing stay on the switches. This relaxes the "no Wi-Fi and Bluetooth features" non-goal for the transmitter only.
+- **Not built yet:** range test mode and its log (7.6), light sleep on the receivers (7.5).
 
 ## 1. Intent
 

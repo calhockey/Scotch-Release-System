@@ -1,6 +1,6 @@
 # Reference documents
 
-Datasheets for the parts on the Scotch custom boards (transmitter here, receiver in `../../Receiver`), plus the course notes the design cites. The master copy also lives in the project files; add new datasheets to both.
+Datasheets for the parts on both custom boards (transmitter here, receiver in `../../Receiver`), plus the course notes the design cites. The master copy also lives in the project files; add new datasheets to both.
 
 | File | Covers | Used for |
 |---|---|---|
@@ -27,7 +27,8 @@ Datasheets for the parts on the Scotch custom boards (transmitter here, receiver
 | `TAU0730TM-14_Chaocheng_solenoid_datasheet.pdf` | Chaocheng TAU0730TM-14, sold as Adafruit 412 | Latch solenoid: 12 V, 40 Ohm, about 0.5 N at 4 mm, at least 5 N closed, -5 to 60 C |
 | `TAU0730TM-14_Chaocheng_solenoid_drawing.pdf` | The same, dimension drawing | 29.7 x 17 x 14 mm frame, 51.9 mm overall, 4.9 mm stroke |
 | `D2F_Omron_latch_switch_datasheet.pdf` | Omron D2F series, D2F-01L | Latch switch: gold contacts, minimum load 1 mA at 5 V |
-| `TI.92.2113_Taoglas_antenna_datasheet.pdf` | Taoglas TI.92.2113 | 915 MHz whip, both units |
+| `TI.08.C.0111_Taoglas_antenna_datasheet.pdf` | Taoglas TI.08.C.0111, 54 mm stub, SMA male | The antenna on both units |
+| `TI.92.2113_Taoglas_antenna_datasheet.pdf` | Taoglas TI.92.2113, 198 mm whip | Not used since 2026-12-23. Fits the transmitter's SMA if more range is needed |
 | `CAB.011_Taoglas_UFL-SMA_cable_datasheet.pdf` | Taoglas CAB.011 | U.FL to SMA bulkhead cable, both units |
 | `SX1261-2_Semtech_radio_datasheet_rev1.1.pdf` | Semtech SX1262, rev 1.1 (2017) | Radio chip inside the E22: registers and IRQs. A newer revision exists at Semtech |
 | `AO3401A_AOS_P-FET_datasheet.pdf` | Alpha & Omega AO3401A | Q1, Q3, both boards. 30 V, VGS 12 V max, 85 mOhm at 2.5 V |

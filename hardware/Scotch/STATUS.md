@@ -1,26 +1,29 @@
-# Scotch PCB: status
+# Transmitter board: status and change log
 
-KiCad 10 project for the custom board (ESP32-S3-WROOM-1 + Ebyte E22-900M22S).
-During development the units are called **receiver** (on the highline, fires the
-solenoid) and **transmitter** (the remote: ARM/FIRE + e-paper).
+KiCad 10 project for the transmitter (the remote: ARM/FIRE + e-paper), built on an ESP32-S3-WROOM-1 and an Ebyte E22-900M22S. Design notes, part choices and the full pin map: [`README.md`](README.md). The receiver is its own project in [`../Receiver`](../Receiver/README.md).
 
-Project libraries: `lib/Scotch.kicad_sym`, `lib/Scotch.pretty` (via `${KIPRJMOD}`).
-Datasheets are in `reference/`.
-Design notes, part choices and the full pin map: [`README.md`](README.md).
+## Where it stands (2026-12-23)
+- Schematic, layout (52 x 84 mm, 4 layers), review and JLCPCB order files are done and on `main`. KiCad's checks give 0 errors and 0 unconnected.
+- Nothing has been ordered, built or measured.
+- `Scotch.kicad_pcb` is the source of truth. Don't rerun the scripts in `hardware/tools/layout` over it.
 
-## Board split (Cal, 2026-12-21)
-Two separate projects. **This project is the transmitter.** The receiver will be a copy
-of it, with the solenoid driver and latch input in place of the e-paper and ARM/FIRE.
+## Still to do
+- **Before ordering:** try a real e-paper screen in an AFC07-S24FCA-00 connector (contact side is checked on paper only).
+- **After ordering, on the bench:** unplug USB with the cell at about 3.5 V and check the board doesn't reset; measure the battery cutoff (2.96 V off, 3.26 V on planned); check the LEDs in sunlight; compare packet loss with and without a screen refresh.
+- **Firmware:** a build for this board, see [`README.md`](README.md#firmware-notes-for-the-new-board).
+- In KiCad, "Update PCB from Schematic" must have "Delete footprints with no symbols" unticked, or the four mounting holes go.
+
+**Everything below is a log in the order it happened. Later sections replace earlier ones where they differ.**
 
 ## Done in the schematic (transmitter, 2026-12-21)
-Sheet is now A3. ERC: see the latest run in PR 9.
+Sheet is A3.
 - ESP32-S3-WROOM-1: 3V3 with 22 uF + 100 nF, EN RC 10k/1 uF + RESET button, BOOT button on IO0 (10k pull-up). Unused GPIOs have no-connect flags.
 - E22-900M22S on SPI (NSS IO8 with 10k pull-up, SCK IO9, MOSI IO10, MISO IO11, RST IO12, BUSY IO13, DIO1 IO14, RXEN IO7); DIO2 tied to TXEN; ANT no-connect (IPX antenna). Pin types set from the Ebyte manual pin table.
 - SPI nets renamed SPI_SCK / SPI_MOSI / SPI_MISO because the e-paper shares SCK and MOSI.
 - USB-C (16P USB2.0): CC1/CC2 each 5.1k to GND, SBU no-connect, USBLC6-2SC6 (U5) on USB_D+/USB_D-/VBUS.
 - TPS63802 buck-boost 3V3 from V_SYS; MCP73831 charger; load-sharing power path.
 - Power path fix (2026-12-21 review): Q1 DMG2305UX was drawn with S on V_BATT and D on V_SYS, so with USB in, V_SYS (~4.7 V) charged the cell through the body diode and bypassed the MCP73831. Now S = V_SYS, D = V_BATT, G = VBUS (symbol mirrored top to bottom). Pinout 1 = G, 2 = S, 3 = D per Diodes DMG2305UX datasheet.
-- Battery connector J5 (added 2026-12-21, was missing): JST-PH 2-pin B2B-PH-K, pin 1 = V_BATT, pin 2 = GND. 1S LiPo with its own protection PCB; there is no reverse-polarity protection, so check the lead order.
+- Battery connector J5 (added 2026-12-21, was missing): JST-PH 2-pin B2B-PH-K, pin 1 = V_BATT, pin 2 = GND. 1S LiPo with its own protection PCB. Check the lead order before the first plug-in (Q3 was added later the same day for reverse polarity).
 - Power switch (Cal chose 2026-12-21: sealed panel switch, replaces the on-board PCM12 SW3): J6 JST-ZH 2-pin (B2B-ZR, deliberately not PH so it can't be swapped with the J5 battery lead) to a sealed SPST toggle/rocker in the housing. V_SYS -> R24 1M -> J6.1; J6.2 -> net PWR_SW -> R25 1k -> PWR_EN (TPS63802 EN); R23 499k pull-down and C25 220 nF at EN (low-battery cutoff 3.0 V off / 3.3 V on). Closed = on (about 2.5 uA through the divider), open = off (about 2-4 uA from the cell: battery divider plus MCP73831 leakage). R24 limits current if the harness shorts; R25 + C25 per Hayes Fig 5.6 p33. USB charging works when off.
 - BATT_ADC on IO1: R12/R13 1M 1% divider from V_BATT, C12 100 nF.
 - Status LEDs: IO38 -> 150R -> red APT1608SURCK, IO21 -> 150R -> green APT1608CGCK, about 8-9 mA so they show in daylight (Hayes Fig 6.16, eq 6.2 p45).
@@ -42,7 +45,7 @@ Datasheet links not fetched from here (proxy): Murata, Yageo, Kingbright, Taiyo 
 | LoRa transmit burst | about 120 mA extra | E22 TX 119 mA at 22 dBm (Ebyte manual) |
 | E-paper refresh | about 1 mA for 1-3 s | SSD1681 VCI operating current; deep sleep about 1 uA, image held with no power |
 | Deep sleep | about 25 uA | ESP32 7-8 uA, E22 sleep 2 uA, TPS63802 Iq 11 uA, divider 2 uA, charger leakage up to 2 uA |
-| Switched off (SW3) | about 2-4 uA | divider + MCP73831 leakage; TPS63802 shutdown 45 nA |
+| Switched off (panel switch on J6) | about 2-4 uA | divider + MCP73831 leakage; TPS63802 shutdown 45 nA |
 The screen is not the big load; the ESP32 awake time is. Four hours awake is roughly 140-180 mAh.
 Cell (Cal, 2026-12-21): 1500 mAh 3.7 V 1S LiPo with protection PCB, same as the receivers. About 22-30 h always awake after 20% cold/ageing derating; days with firmware deep sleep on idle (wake on ARM/FIRE, RTC pins IO4/IO6). Charge at 450 mA (PROG 2.2k) takes about 3.5-4 h. MCP73831 has no thermistor input: do not charge below 0 C.
 
@@ -68,7 +71,7 @@ Checked, no change needed:
 - Ch12/13/17: layout items (ground plane under E22, short USB pair, no slots) are in the layout reminders.
 - Good Display section 9: every booster part matches; TSCL/TSDA/VPP left open as in the reference circuit and SSD1681 pin table.
 Firmware notes from the review: before deep sleep, hold or pull the SPI, EPD and RXEN pins (gpio_hold_en / rtc pulls) so the E22 and SSD1681 inputs do not float near the switching voltage (Hayes Ch4 p28 crowbar current). Put the E22 and SSD1681 into their sleep modes first.
-Antenna: the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) stays no-connect; use an IPEX-to-bulkhead-SMA pigtail through the housing (Ebyte manual: antenna outside any metal case).
+Antenna (chosen since: a 54 mm TI.08.C.0111 on a CAB.011 cable): the E22-900M22S has its own IPEX socket, so pin 21 (stamp-hole ANT) stays no-connect; use an IPEX-to-bulkhead-SMA pigtail through the housing (Ebyte manual: antenna outside any metal case).
 
 ## Multimeter-friendly extras (2026-12-21, Cal chose)
 - Test pads TP4-TP11 (1.5 mm) on VBUS, V_SYS, V_BATT, 3V3, PWR_EN, EN, BOOT and GND, in a row at the top of the sheet.
@@ -91,17 +94,11 @@ Where this differs from anything above, this section is current. How to order: [
 - **Stackup:** JLC04161H-7628 is now in the board file. `Scotch.kicad_dru` has the receiver's hole clearances: 0.2 mm from unplated holes, 0.3 mm from plated part holes.
 - Nothing else moved. DRC: 0 errors, 0 unconnected. ERC: 0 errors. The board matches the schematic apart from the four mounting holes.
 
-## Still to do
-- After pulling this schematic, Tools > Update PCB from Schematic to bring in J5, J6, R23-R25, C25, the Q1 net change, and the new D2 (SMA) and C20/C22 (0805) footprints, Q3, R26-R29, TP1-TP3, R30/R31 (USB detect), TP4-TP11, R32/R33 and C26.
-- Q1 / Q2 library mismatch warnings: in Eeschema, Tools > Update Symbols from Library for Q1 and Q2 (the embedded copies differ from the installed library copies; pins are the same).
-- Layout: first pass done 2026-12-21, USB moved and mounting holes added the same day (see below). Review it in KiCad.
-- Receiver project: copy this one, swap the e-paper/ARM/FIRE for the solenoid driver on IO6 (+ flyback, bulk) and latch switch on IO5 (move USB_DET to IO48 or IO2 on the receiver).
-
 ## Enclosure notes for the e-paper (2026-12-21)
 **Decided (Cal, 2026-12-21): keep the e-paper. The transmitter housing must have a protective window over the screen.** Alternatives looked at: Sharp memory LCD, 2.42" SSD1309 OLED as on the LineScale 3 (which sits behind a 1.5-2 mm polycarbonate window).
 The transmitter is used outdoors. Good Display rates the GDEM0154D67WT -25 to +50 C operating, -25 to +70 C storage (spec p9, reliability tests p28), but warns that high temperature, humidity, sunlight or fluorescent light degrade the **unprotected** panel (p36).
 - UV-blocking window in front of the panel (polycarbonate or UV-filter acrylic, or UV-cut film inside). Clear PETG/PLA passes UV.
-- Gasket or clear silicone bead round the window, small desiccant pack inside. Do not coat the panel.
+- Do not coat the panel. (A sealed window and a desiccant pack were planned here; waterproofing was dropped on 2026-12-23.)
 - Light-coloured shell or a sliding/flip cover over the screen, so it stays under 50 C in full sun.
 - Cold: refresh slows below about 0 C; the SSD1681 internal temperature sensor picks the waveform.
 

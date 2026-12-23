@@ -1,6 +1,8 @@
 # Transmitter housing (handheld remote)
 
-A 3D-printed case (PETG or ASA) for the transmitter PCB (`hardware/Scotch`, layout in PR 12, commit 7111e9c): **landscape, 91 × 80 × 30 mm** without the antenna, sealed for outdoor use, with the e-paper behind a UV-stabilised polycarbonate window. Hold it with the antenna end on the right: ARM is under your left thumb, FIRE under your right.
+> **Status (2026-12-23):** modelled, not printed. It has a few [known faults](#known-faults) to fix before a final print. The receiver's latch review doesn't affect it.
+
+A 3D-printed case (PETG or ASA) for the transmitter PCB ([`hardware/Scotch`](../../hardware/Scotch/README.md)): **landscape, 91 × 80 × 30 mm** without the antenna, with the e-paper behind a UV-stabilised polycarbonate window. Hold it with the antenna end on the right: ARM is under your left thumb, FIRE under your right.
 
 | Front | Back |
 |---|---|
@@ -31,6 +33,22 @@ Landscape (Cal, 2026-12-22). The PCB lies on its side: its antenna edge is the c
 - **Light-coloured filament** (white or light grey) keeps the e-paper below its 50 °C limit in sun. An optional magnetic sun cover goes over the window.
 
 Total depth: 3 mm lid + 1 mm foam + 8.5 mm battery space + 0.5 mm + 1.6 mm PCB + 12.5 mm over the board + 3 mm front = 30.1 mm. The 12.5 mm over the board is set by the mated vertical JST-PH plugs on J3/J5 (about 10.5 mm plus the wire bend). Side-entry JSTs would make it about 3 mm thinner.
+
+## Known faults
+
+The case doesn't need to be waterproof (Cal, 2026-12-23), so the inspection's gasket and screw-sealing findings are left out. The gasket is still in the model, build steps and parts list below until they are updated.
+
+From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw). **None of these is fixed in the model yet.** The one fault it found on the board, a diode in the way of the screen's ribbon, is fixed.
+
+| Fault | Suggested fix |
+|---|---|
+| The screen frame's opening is 12.0 mm and the real ribbon is 12.5 mm wide (the model has 9.6 mm) | Open it to at least 13.5 mm |
+| The USB-C socket clears the wall by only about 0.03 mm as the board goes in | A relief channel from the USB opening to the back rim |
+| A FIRE button at the old 20 mm depth limit leaves its terminals 0.1 mm from the lid, with no room for wires | Buy one that is 16 mm at most behind the panel, terminals included (the parts list below now says so) |
+| The display pocket has 0.2 mm per side, the same as the panel's own tolerance | 0.35 to 0.4 mm per side |
+| The antenna cable's tail clears the screen frame by 0.89 mm | Acceptable. Check it on the first print |
+
+The [printing report](https://claude.ai/artifact/N4auEwcDgAFiLK8JK6Kb8o) found the case prints without supports. It suggests small changes: stepped ledges for the window, FIRE and ARM recesses, 45° chamfers at the bed, and thicker lid hooks.
 
 ## PCB interface (agreed with the layout thread, 2026-12-21)
 
@@ -73,7 +91,7 @@ To service it, take out 6 screws and lift the lid. The battery lifts out on its 
 | `screen_frame` | PETG or ASA, black | Sleeve top on the bed, pocket up | 0.15 mm layers, 100 % infill. About 2 g. Test-fit on the tunnel; scale the crush ribs in `params.py` if it's too tight or loose |
 | `usb_bung_tpu` | TPU 95A | On its side | 100 % infill |
 | `sun_cover_optional` | PETG or ASA | Outer face on the bed | Glue the magnets in after printing |
-| window | 1.5 mm UV-stabilised polycarbonate | Laser cut from `out/window_pc_1.5mm.dxf` (35 × 35 mm, R1) | Plain clear PETG/PLA/acrylic passes UV. Get UV-stabilised PC, or stick UV-cut film to the inside |
+| window | 1.5 mm UV-stabilised polycarbonate | 35 × 35 mm, R1 corners (outline in `out/window_pc_1.5mm.dxf`). Buy it cut to size, or saw and file it from sheet | Plain clear PETG/PLA/acrylic passes UV. Get UV-stabilised PC, or stick UV-cut film to the inside |
 
 **PETG notes** (Cal plans to print in PETG, 2026-12-22):
 - Settings: about 240 °C nozzle, 80 °C bed, 30-50 % fan, no enclosure. Dry the filament first (4 h at 65 °C), because wet PETG strings and leaves bubbles, which spoil the gasket face and the window pocket.
@@ -97,12 +115,12 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 | 6 | Heat-set inserts | M3 × 5.7 brass (4.0 mm hole) |
 | 4 | Screws | M3 × 20 countersunk (ISO 10642), stainless |
 | 2 | Screws | M3 × 10 countersunk, stainless |
-| 1 | FIRE button | 12 mm IP67 momentary, panel ≤ 3 mm, body ≤ 20 mm behind the panel, red cap |
+| 1 | FIRE button | 12 mm IP67 momentary, panel ≤ 3 mm, **≤ 16 mm behind the panel including the terminals**, red cap |
 | 1 | ARM toggle | sub-mini SPST/SPDT toggle, 1/4" (6.35 mm) bushing, sealed with a rubber boot (IP67), body ≤ 8 × 13 × 16 mm behind the panel. Anti-rotation tab goes in the 2.6 mm hole above the bushing |
 | 1 | POWER rocker | SPST snap-in mini rocker, IP65 sealed (KCD11-size), 19.2 × 12.9 mm cutout, panel 0.8-2.5 mm (the case gives 1.8 mm), body ≤ 18.8 × 12.6 × 18 mm behind the panel. Check the cutout on the one you buy and set `PWR_CUT` to match |
 | 1 | Pigtail + SMA bulkhead | Taoglas CAB.011: U.FL (I-PEX MHF I) to SMA female rear-mount bulkhead, 95 mm of 1.13 mm coax, brass nut and washer. 1/4-36 UNS thread in the 6.5 mm D-flat hole (5.8 mm across the flat), 2.5 mm wall |
 | 1 | O-ring | nitrile, about 6 mm ID × 1.5 mm, on the outside under the SMA's outer nut/antenna (not supplied with the CAB.011) |
-| 1 | Antenna | Taoglas TI.08.C.0111: 868/915 MHz stub, SMA male straight, 54 mm × 7 mm, the same part as the receiver. Stands straight up from the top face. It's about 3 dB down on a half-wave whip (25-39 % efficient in free space), so it costs range. A Taoglas TI.92.2113 198 mm whip screws onto the same SMA if more range is ever needed |
+| 1 | Antenna | Taoglas TI.08.C.0111: 868/915 MHz stub, SMA male straight, 54 mm × 7 mm, the same part as the receiver. Stands straight up from the top face. It's about 3 dB down on a half-wave whip (25-39 % efficient in free space), so it costs range (estimated 3 to 4.5 km at SF9 over flat ground, see the [main README](../../README.md#radio-link-budget)). A Taoglas TI.92.2113 198 mm whip screws onto the same SMA if more range is ever needed |
 | 1 | Light pipe | 3 mm clear PC or acrylic rod, 13 mm |
 | — | Foam | 0.5 mm foam ring (e-paper), 1 mm foam (battery), small foam pads |
 | 1 | Silica gel | 1 g sachet |
@@ -122,7 +140,7 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 
 The STEP files are B-rep solids with no feature history. They open as components in Fusion, Onshape, SolidWorks and FreeCAD. For history, edit `params.py` and run `python3 export.py && python3 render.py` (needs `pip install cadquery`).
 
-Clearance check against the PR 12 layout (7111e9c): no part intersects the shell, lid or screen frame. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm).
+Clearance check, made against the board layout of commit 7111e9c: no part intersects the shell, lid or screen frame. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm). The board has changed since (diode D2 moved, and the BOOT and RESET buttons are 0.7 mm lower). Its outline, connectors and holes are the same, but re-run `pcb_envelope.py` and the check before printing.
 
 ## Open points
 

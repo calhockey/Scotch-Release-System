@@ -1,59 +1,44 @@
-# Scotch latch: solenoid-tripped hook jaw on the highline's soft shackles
+# Receiver latch and box
 
-> **Antenna inside (2026-12-22).** Cal called the 198 mm whip huge and chose the 54 mm stub, kept inside as far as it goes: "I don't want anything to have the chance of being snagged". The receiver now uses a **Taoglas TI.08.C.0111** (54.5 × 7 mm, 868/915 MHz, SMA male; [datasheet](../../hardware/Scotch/reference/TI.08.C.0111_Taoglas_antenna_datasheet.pdf)). The transmitter keeps its whip.
->
-> - **Where:** standing upright in the free strip beside the board and battery (the right side as it hangs), 10 to 11 mm from the board, the battery and the solenoid's frame. It stays vertical, like the transmitter's whip, so the polarisation matches.
-> - **Why the top pokes out:** the CAB.011 pigtail's bulkhead (8 mm hex, 11.4 mm thread) and its stiff crimp and heat-shrink tail (17 ± 5 mm) sit in line with the antenna, so the stack is about 84 mm, and the box is 70 mm tall inside. The bulkhead sits in a printed **shelf** inside the tub with its tail hanging down to 4 mm above the floor. The antenna's top 15 mm stands in a 15 mm **chimney** on the top face, beside the tab, closed by a printed **domed cap**. The dome is 18.6 mm above the top face (the tab is 17), smooth, with nothing to hook. Cal chose this over a 15 mm taller box or a flat flex antenna.
-> - **Assembly:** lid off, push the bulkhead up through the shelf's D-hole from below, washer and nut on top. Drop the antenna in through the chimney from outside (its 8 mm hex passes the 10 mm bore), start it by hand through the open back, and nip it with an 8 mm spanner. Plug the U.FL into the board (the E22's socket is at about (-12, 9) in latch coordinates, about 41 mm from the bottom of the strip, so the 95 mm coax has about 25 mm spare: tuck the slack against the bulkhead, away from the 10.2 mm tall capacitor C19 at (-27.5, 12.3)). Keep the solenoid, switch and battery wires out of the antenna's strip, short and against the bulkhead. Push the cap into the chimney over a bead of silicone: that seals the dry bay and holds the cap (cut it to swap the antenna). The cap's bore clears an antenna up to 3 mm over length.
-> - **Range:** the stub is about 3 dB down on the whip in free space (39 % vs 80 % efficient). Inside the box, beside the battery and board, it will lose more, probably 3 to 10 dB. On the flat-ground link budget that is roughly 3.5 to 5 km with 10 dB spare, plenty for today's 1 to 2 km lines. **Check it on the bench:** two Heltecs, compare the RSSI with the stub in the printed box against the stub in free air at the same spot.
-> - Gone: the SMA turret, the outside O-ring and the 198 mm whip.
+> **Under review: don't make these parts yet (2026-12-23).** The latch below is modelled with stainless steel parts, but how they will be made isn't decided: "only 3D print or AliExpress" (Cal). That waits on home tests, and the release may change with it. See [What happens next](#what-happens-next). Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
 
-> **Hangs symmetrically (2026-12-22).** Cal didn't like the solenoid pod and asked for a box that hangs symmetrically from the curtain line. The latch now stands on its end inside the box: the hook pivot is at the bottom, the catch above it, and the Adafruit 412 lies across the top. The dogbone tab is straight above the shackles' seat in the jaw, and the box is symmetric about that line. ![box](renders/box_iso.png)
->
-> - **Box: 65 wide × 74 tall × 55 deep**, plus the tab and the jaw. The pod is gone. Same 4 mm bulkhead, 2 mm PETG walls, same depth.
-> - **The hook is now an L.** Its tail points up into the catch and its jaw hangs below the pivot, with the same jaw, keeper and shackle seat. The leverage is the same (the load sits 6 mm from the pivot, the roller 13 mm out), so the catch, pawl and sear carry the same loads as before. What changes is the hook pin: the roller now pushes square to the line load instead of against it, so **the hook pin takes about 1.1× the line load** (0.54× before). It is now a 4 × 30 dowel and its front end sits in a 5 mm boss on the cover (was 2 mm), so PETG bearing is 15 to 17 MPa at 1 kN, the same as the catch pin.
-> - **Release:** the hook opens clockwise as before. The roller leaves the catch at 45° and the jaw's back stops against the end of its slot at about 48° (it was 46°, with no real stop). As it opens, the jaw passes out through the bottom-left corner of the box, as it did before.
-> - **Sear and solenoid:** the sear's trip arm moved up beside its roller, so the solenoid sits 10.5 mm further along its axis and fits inside the box. The plunger now pushes 8.5 mm from the sear pivot (it was 6.7 mm), so **at 300 N it needs 1.3 N (1.6 N with a dry sear pin): a 3.3× margin on the 19.7 V dump (2.7× dry)**, and it can release about 1.1 kN (0.9 kN dry). The sear trips 1.24 mm into the 1.7 mm stroke. The sear's dowel for the manual lever is now 2 mm.
-> - **Solenoid mounting, no screws.** The ears are on the back plate now (on the front they would hit the catch). The back plate and both ears sit in a 1.8 mm pocket in the bulkhead, shaped to them, so the solenoid can't move sideways or along its axis. A pad on the inside of the front cover presses on its front plate. The pad stops 0.3 mm short: fill that with a 0.5 mm silicone or foam pad. The M2.5 ear screws are gone. **Hold the real part against the print to check which side each ear is on.**
-> - **Manual lever:** the same lever, but as the box hangs its tab is low on the left and you pull it sideways, toward the middle of the box. About 2 N at 300 N; it trips after 3.4° of its 8°.
-> - **Screws:** 6 M3 in the front cover and 6 in the back lid, clear of the hook's swing, the sear's swing and the lever's pocket. The back lid keeps the four bosses that the receiver board's corner notches clear. The drain is in the floor at the far end from the hook slot.
-> - **Electronics are unchanged relative to the latch**, so the receiver board's outline is unchanged. As the box hangs, the board stands on its end with **USB-C facing down** through the floor: charge it off the line and keep the dust plug in. The dry bay has about 21 mm of empty space beside the board's end (on the right as it hangs), if the board ever needs to grow (the antenna now stands in it; see the note above).
-> - **Model coordinates:** the Python model works in "core" coordinates, the old drawing frame (catch pivot at the origin). Renders, STEP files and the 3D viewer show the box hanging. See `params.py`.
+This folder models one **receiver** (nickname Scotch): the latch that holds and drops the highline, and the box round it with the electronics. The latch is based on a cabinet-style electric lock. A hook jaw grips the soft shackles that already join two highline sections. A catch, a pawl and a small sear hold the hook shut with no power, and a short solenoid pulse trips the sear. The line load does the rest, and nothing is left on the highline.
 
-> **Adafruit 412 (2026-12-22).** Cal chose the real Adafruit 412 (Chaocheng TAU0730TM-14: [drawing](../../hardware/Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf), [spec](../../hardware/Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_datasheet.pdf)) over smaller solenoids, nitinol wire and a gearmotor, keeping the one sear stage. Its frame is 29.7 × 17 × 14 mm, and 52 mm long with its push cap and armature tail. It first went in a pod below the right half of the box, which the symmetric layout above replaced the same day.
->
-> - **Stroke spacer.** A 4.6 mm tube with a 3.4 mm bore on the rod, under the cap, stops the return stroke 1.7 mm short of closed, where the solenoid is strong (left alone it rests 4.9 mm out). Cut it to the cap-to-frame gap measured with the coil energised, minus 1.7 mm: about 3.7 mm. Print it in PETG or cut it from brass tube.
-> - **Force, from the maker's numbers.** 0.5 N at 4 mm and 5 N closed give 1.6 N at the 1.4 mm first push on 12 V, and **4.4 N on the receiver board's 19.7 V dump**. These are for a 20 °C coil: at 60 °C the coil's resistance is about 15 % higher and it loses roughly a quarter of its force.
+**The box is 65 wide × 74 tall × 55 mm deep**, plus the dogbone tab, the jaw and the antenna's dome. It hangs symmetrically: the tab is straight above the shackles.
 
-> **Tab, catch pin and antenna (2026-12-22).** Cal will print the housing in **PETG**, so the strength numbers are PETG again.
->
-> - **Dogbone tab:** the full-depth lug is now a tab 20 mm wide and 10 mm thick with a 10 mm hole, rounded 2 mm where the rope bends, for a spliced eye or a girth hitch in 12-strand HMPE. It sits on the hook's plane, over the jaw, so the box hangs plumb under load. Since the symmetric layout it is also over the box's middle. Empty (after a release) the box leans about 5° sideways and 20 to 25° back, because the battery and board sit behind the hook's plane (estimate from the model, with the whip it had then). Its back slopes at 45° into the top wall, so it prints without support. About 10 MPa in the tab at 1 kN. ![tab](renders/dogbone_tab.png)
-> - **Catch pin 4 mm** (was 3 mm): a 4 × 36 dowel in a 9 mm boss that stands 5 mm behind the bulkhead, and in an 8 mm boss 5 mm proud of the front cover (was 2 mm). PETG bearing at 1 kN is about 12 MPa in the bulkhead and 16 MPa in the cover, down from 40 to 43 MPa. See [Strength in PETG](#strength-in-petg).
-> - **The Heltec build is 5 mm deeper.** The Heltec has no room for a hole round the rear boss, so the board, battery and back lid sit 5 mm further back (`electronics.SETBACK`). A custom receiver board with a 10 mm hole round the boss can sit at `SETBACK = 0` and get the 5 mm back.
-> - **External whip antenna** (replaced by the stub inside, see the top note): the internal helical is gone. A Taoglas TI.92.2113 915 MHz whip (198 mm, hinged, no ground plane needed) screws onto a Taoglas CAB.011 pigtail (U.FL to SMA female rear-mount bulkhead, 95 mm of 1.13 coax). The bulkhead sits in a 15 mm turret on the top face, at the back, behind the tab. (Since the symmetric layout the solenoid's steel frame lies across the top inside the box, about 18 mm in front of the bulkhead's body with the bulkhead between them, so steel is closer to the whip's base than the 32 mm before. Check the match with the real box.) The hole is 6.5 mm with a D-flat 5.8 mm across, in a 3 mm cap. A nitrile O-ring goes under the nut outside. The bulkhead's shape behind the panel is an envelope until the real part is measured; check the thread leaves at least 4 mm for the whip's nut.
+How the design got here, including the dropped tape-loop version, is in [`HISTORY.md`](HISTORY.md).
 
-> **Sear stage (2026-12-21).** The solenoid no longer drives the pawl. It trips a small **sear** that holds the pawl's tail on a 4 mm ball-bearing roller, and the line load then opens the pawl. The catch's notch face is tilted 22° to make that happen. The manual lever trips the same sear. At 300 N the solenoid needs **1.3 N over a 1.7 mm stroke** (1.6 N if the sear pin runs dry; 1.7 and 2.0 N before the symmetric layout lengthened the trip arm). With the real Adafruit 412, the receiver board's 19.7 V dump gives about 4.4 N, a 2.7 to 3.3× margin. See [Sear stage](#sear-stage-2026-12-21).
->
-> **Changes since this model (2026-12-20).** The enclosure is printed in **PETG** (Cal, 2026-12-22; ASA was considered). Not carbon-filled, so the radio isn't screened. The electronics are moving from the Heltec V4 to a custom board (ESP32-S3-WROOM-1 + E22-900M22S, see [`hardware/Scotch/`](../../hardware/Scotch/README.md)), which saves some depth; the box envelope below still assumes the Heltec. During development the Scotch unit is called the **receiver**.
->
-> **Current design (2026-12-13): hook jaw.** Following Cal's sketch, the release no longer uses a TESA tape loop. A 5 mm stainless hook pivots on a 4 mm pin in the box. Its jaw hangs below the box and, with a fixed keeper, closes round the two double-wrapped 3 mm soft shackles that already join two highline sections every 50 to 100 m. The hook's tail carries an 8 mm roller where the tape toggle used to be, and the same rotary catch, pawl and solenoid hold it. Nothing is added to the highline.
->
-> - **Load path:** the line load sits 6 mm right of the hook pivot and the tail roller is 13 mm out, so the roller pushes on the catch with 0.46× the load. The catch's 8 mm lever and 13 mm pawl radius take that down to **0.28× the line load at the pawl** (0.62× with the tape loop).
-> - **Release:** the line load turns the hook clockwise as soon as the catch lets go. The roller leaves the catch after 45° of hook travel and the hook stops at about 48°.
-> - **Angular jaw (no cup):** the jaw is a top bar, a back wall and a flat floor with a square end. Latched, the floor rises 8° toward the mouth so the shackles settle against the back wall (6 mm from the pivot). Open, it tips 38° the other way, so there is no hollow for the shackles to stay in. Dyneema slides on stainless at well under 15°, so they leave once the hook has swung about 20°. Edges are rounded 0.8 mm.
-> - **Attach:** with the jaw open, offer the shackles into its mouth and push up. That swings the hook shut, the roller turns the catch and the pawl clicks in.
-> - **Solenoid margin with the sear (E):** see the sear stage section. The 0.45 N figure quoted here earlier was wrong.
-> - **Box:** 65 wide × 74 tall × 55 deep with the Heltec since the symmetric layout (2026-12-22), plus the tab (over the jaw, so the box hangs plumb), the jaw and the antenna's dome.
->
-> The sections below on the TESA loop and the throat describe the previous design and are kept for reference. `analysis.py`'s solenoid table uses the hook lever chain.
+## What happens next
 
-A concept model and first-pass engineering numbers for the Scotch release, based on a cabinet-style electric lock: a spring-loaded rotary catch, held shut by a pawl, tripped by a short solenoid pulse. It holds with no power (fail-secure) and only uses the battery to release.
+Cal is testing options at home with a LineScale 3 load cell before choosing. The [routine](https://claude.ai/artifact/5y3qjpMMHx6A1rdFbmiaXE) covers three:
 
-The strike is **tape only**. A loop of **TESA filament tape, 12 mm wide**, is wound 5 times round the highline webbing. At its top end it wraps an 8 mm toggle of tightly rolled TESA, 20 mm long, so a bare 4 mm end sticks out each side of the tape. The catch is two 3 mm plates with the cabinet-lock profile, joined by a hub round the pin and one spacer pin. The plates sit just outside the tape and grip the toggle's bare ends, so they never touch the tape. After release, only tape is left on the highline.
+| Option | What it would mean |
+|---|---|
+| **Forged carbon hook**, moulded in 3D-printed moulds (recommended before testing) | Keeps the single-stage latch, the solenoid and the receiver board. Steel is bonded in where the pawl bears. About 10 mm thick |
+| **Thick PETG hook** | The simplest to make. Needs a much deeper jaw than the steel one. Expected to break near 1 kN |
+| **Three-ring release** | Bought welded rings and Dyneema. The line load goes through cord, not the box. The small solenoid is probably too weak, so it would likely need a servo and a redesigned receiver board. It releases in several stages, and Cal prefers one |
 
-The mechanism plate is **57 × 39 mm**, and the stack is 27 mm deep including the 4 mm PETG bulkhead and cover. The earlier stirrup version was 78 × 70 mm.
+The other parts also need a new way to be made. As plain prints, the hook, catch plates, pawls and sear drawn here are not safe: the hook would see about 140 MPa at 400 N, and PETG's friction at the notch (about 0.3 to 0.5) is over the 0.26 limit, so the pawl might not open. The manual lever can be printed.
 
-**The whole Scotch box comes out at 65 wide × 74 tall × 55 deep**, plus the dogbone tab, the jaw and the antenna's dome, with the Heltec V4, a 1500 mAh LiPo, the boost converter and a 1000 µF capacitor (see [Whole box](#whole-box-electronics-antenna-battery)). The previous version, with 20 mm tape, a 69 mm flexible antenna and 3000 mAh, was 72 × 76 × 45 mm (about 245 cm³).
+The review of what to print and what to buy, with print-time savings, is in the [printing report](https://claude.ai/artifact/N4auEwcDgAFiLK8JK6Kb8o).
+
+## Known faults
+
+From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) and the hook stress check after it. **None of these is fixed in the model, STLs or STEP files yet.** The box doesn't need to be waterproof (Cal, 2026-12-23), so the gasket and screw-sealing findings are left out. The gasket is still in the model, build steps and parts list until they are updated.
+
+| Fault | Suggested fix |
+|---|---|
+| **The solenoid has almost no margin in the worst case at the 400 N release target.** It is about 1.7× as designed (1.6× with a dry sear pin), but only about 1.0× with the coil at 60 °C, a dry sear pin and the pawl tip bearing at the edge of the notch, where it can release only about 410 to 420 N. The force needed rises from 1.7 N at the first push to 4.1 N just before the trip, because the roller's leverage grows as it crosses the ledge | A smaller lock angle or ledge overlap |
+| **The steel hook starts to bend at about 570 N** (annealed 316), so it doesn't hold the 1 kN target without a permanent bend | A deeper back wall and bigger inside corners |
+| **The sear may not click back when re-latched.** The pawl tip has only 0.15 mm to spare; with 0.2 mm of print error, about 1 build in 4 fails | 0.40 mm of clearance (about 1 in 80 fail) |
+| **The latch switch can't tell** whether the sear has re-armed, because it reads the catch | A sensor on the sear |
+| **The box has no mounts for the custom board:** no M2 standoffs, peg or LED light pipe, and the USB slot is the Heltec's. The board's USB shell catches the wall going in | Add them, and a relief for the shell. Positions are in the [board README](../../hardware/Receiver/README.md#layout-v02-2026-12-22) |
+| The closed jaw leaves a 2.9 mm gap at the tip, so a slack 3 mm shackle could work out | A longer finger, gap under about 1.5 mm |
+| Three cover holes are the same size as their pins and must all line up at once | Open them to 4.2, 4.2 and 3.2 mm |
+| The latch switch has no mount, and its trip point varies by ±1.5 mm | A Hall sensor, or a switch on a slotted mount |
+| The stroke spacer is a closed tube that can't pass the solenoid's pressed-on cap | Print it as a C-shaped clip |
+| The 3 mm wire hole is too tight for four wires | About 5 mm |
+| Nothing holds the battery | A pocket or strap |
 
 | Latched | Released |
 |---|---|
@@ -67,6 +52,18 @@ The mechanism plate is **57 × 39 mm**, and the stack is 27 mm deep including th
 |---|---|
 | ![box](renders/box_iso.png) | ![box front](renders/box_front.png) |
 
+## The design as modelled
+
+- **Load path:** the line load sits 6 mm from the hook pivot and the tail roller 13 mm out, so the roller pushes on the catch with 0.46× the load. The catch's 8 mm lever and 13 mm pawl radius take that down to 0.28× at the pawl. The hook pin carries about 1.1× the line load.
+- **Hook:** an L-shaped 5 mm stainless plate, tail up into the catch and jaw hanging out through the floor. With a fixed keeper, the jaw closes round the two double-wrapped 3 mm soft shackles that join two highline sections every 50 to 100 m.
+- **Catch, pawls and sear:** two 3 mm catch plates, each held by its own pawl with 2.5 mm of engagement. The notch face is tilted so the load pushes the pawls open, and the [sear](#sear-stage-2026-12-21) stops them.
+- **Release:** the roller leaves the catch at 45° of hook travel and the hook stops at about 48° against the end of its slot. The open jaw's floor tips 38° down, so the shackles have no hollow to stay in.
+- **Attach:** with the jaw open, offer the shackles into its mouth and push up. That swings the hook shut, the roller turns the catch and the pawls click in.
+- **Solenoid:** a real Adafruit 412 (Chaocheng TAU0730TM-14: [drawing](../../hardware/Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_drawing.pdf), [spec](../../hardware/Scotch/reference/TAU0730TM-14_Chaocheng_solenoid_datasheet.pdf)), lying across the top. It has no screws: its back plate and ears sit in a 1.8 mm pocket in the bulkhead, and a pad on the front cover clamps it over a 0.5 mm silicone or foam pad. Check the real part's ears against the print. A spacer on the rod cuts its stroke to 1.7 mm, where it is strong.
+- **Dogbone tab:** 20 mm wide, 10 mm thick, with a 10 mm hole rounded 2 mm where the rope bends, for a spliced eye or girth hitch in 12-strand HMPE. Empty, the box leans about 5° sideways and 20 to 25° back (estimate), because the battery and board sit behind the hook.
+- **Antenna:** a 54 mm Taoglas TI.08.C.0111 stub ([datasheet](../../hardware/Scotch/reference/TI.08.C.0111_Taoglas_antenna_datasheet.pdf)), the same part as on the transmitter, standing upright inside the box beside the board and battery. It screws onto a CAB.011 bulkhead on a printed shelf. Its top 15 mm stands in a chimney beside the tab, under a smooth domed cap 18.6 mm above the top face, so nothing can snag. See [Whole box](#whole-box-electronics-antenna-battery).
+- **Coordinates:** the Python model works in "core" coordinates, the old drawing frame with the catch pivot at the origin. Renders, STEP files and the 3D viewer show the box as it hangs. See `params.py`.
+
 ## Files
 
 | File | What it is |
@@ -74,22 +71,24 @@ The mechanism plate is **57 × 39 mm**, and the stack is 27 mm deep including th
 | `params.py` | Every dimension, in one place |
 | `step_export.py` | Editable STEP of the whole receiver: `out/step/scotch_receiver_assembly.step` (nested assembly, every part a named solid) and `out/step/parts/*.step` (each made part on its own, in assembly coordinates). See "Editing in CAD" below |
 | `latch_model.py` | CadQuery model. `python3 latch_model.py` writes `out/` (STEP assembly and print-ready STLs of every printed part: catch plates and sleeves, pawl, housing) and the renders |
-| `BOM.md` | Parts list for one unit: printed parts with print settings, hardware, electronics, tape |
+| `HISTORY.md` | Earlier versions, and why each was replaced |
+| `BOM.md` | Parts list for one unit: printed parts with print settings, hardware, electronics |
 | `anim.py` | Looping animation of attach, release, reattach (`renders/latch_cycle.gif` and `.mp4`) |
 | `render.py` | Headless renderer (numpy z-buffer, no OpenGL) |
 | `housing.py` | The PETG tub, front cover and back lid, with insert holes, pins, gasket groove, hook slot, dogbone tab and the antenna's shelf, chimney and cap. `python3 housing.py` exports their STLs |
 | `electronics.py` | Envelopes of the board, battery, boost, capacitor, SMA bulkhead and the 54 mm antenna. `python3 electronics.py` prints the box size and the antenna's clearances |
-| `analysis.py` | Loads, release force, tape strength and drive energy. `python3 analysis.py` prints the tables below and draws the charts |
+| `analysis.py` | Loads, release force, drive energy and housing stress (and the old tape loop's strength). `python3 analysis.py` prints its tables and draws the charts. |
+| `viewer_export.py`, `viewer/` | Browser 3D viewer. Serve the folder with `python3 -m http.server` and open it |
 
 Setup: `pip install cadquery matplotlib numpy pillow`.
 
-This is a concept model to check proportions and kinematics, not a manufacturing drawing. Clearances, spring seats, the cover fixings and the box are left out.
+This is a concept model to check proportions and kinematics, not a manufacturing drawing. See [Known faults](#known-faults) before printing.
 
 ## Sear stage (2026-12-21)
 
 ![sear stage](renders/sear_stage.png)
 
-Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather than fit a bigger one. That is the Adafruit 412; on 2026-12-22 its real size first put it in a pod below the box, and then the latch was stood on its end so the box hangs symmetrically (see the notes at the top). The sear's trip arm moved up beside the roller then; the numbers below are for that layout.
+Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather than fit a bigger one. That is the Adafruit 412; on 2026-12-22 its real size first put it in a pod below the box, and then the latch was stood on its end so the box hangs symmetrically (see [`HISTORY.md`](HISTORY.md)). The sear's trip arm moved up beside the roller then; the numbers below are for that layout.
 
 **Why the earlier "0.46 N" was wrong.** A sear only cuts the solenoid's work if the line load opens the pawl by itself once the sear lets go. In v3 the pawl leaned 3° the other way: the load pressed it *into* the notch. A sear on that pawl would still have had to lift it against the load, so the solenoid would have needed several newtons anyway. The old figure multiplied two lock-friction terms and missed this.
 
@@ -102,22 +101,23 @@ Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather tha
 - **Re-arm.** Push the hook shut and the pawl drops into the notch. With no load, the pawl spring takes the pawl about 0.6° past its loaded seat. That drops the ledge 0.2 mm under the roller, so the sear spring clicks the sear back over the tail.
 - **Twin pawls** are now coupled by a 3 mm dowel (the old drive pin is gone), and the **top-right front-cover screw** moved to the bottom right to make room for the sear's swing. The sear pin's front end sits in a pillar inside the cover.
 
-| At 300 N line load | |
+| At 400 N line load | |
 |---|---|
-| Pawl contact at the notch (both pawls) | 94 N |
-| Load on the sear roller | 14 N |
-| Trip moment on the sear | 11 N·mm (13 N·mm if the pawl tip bears at the rim edge, the worst case) |
-| **Solenoid force needed**, at the first push (1.4 mm gap) | **1.3 N** with the sear pin greased, 1.6 N dry. 3.3 N if the bearing is swapped for a plain roller |
-| Available from the Adafruit 412 at 12 V | 1.6 N: not enough on its own |
-| **Available on the receiver board's 19.7 V, 1000 µF dump** | **4.4 N: 3.3× (2.7× dry)** |
-| Highest line load it can release on the dump | about 1.1 kN (0.9 kN dry) |
+| Pawl contact at the notch (both pawls) | 126 N |
+| Load on the sear roller | 19 N |
+| Trip moment on the sear | 15 N·mm (17 N·mm if the pawl tip bears at the rim edge, the worst case) |
+| **Solenoid force needed**, at the first push (1.4 mm gap) | **1.7 N** with the sear pin greased, 2.1 N dry. 4.5 N if the bearing is swapped for a plain roller |
+| **Solenoid force needed just before the trip** | **4.1 N** (4.6 N dry), where the 19.7 V dump gives about 7.2 N |
+| Available from the Adafruit 412 at 12 V | 1.6 N at the first push: not enough, it would release only about 250 N |
+| **Available on the receiver board's 19.7 V, 1000 µF dump** | 4.4 N at the first push. **Margin at the hardest point of the stroke: about 1.7×** (1.6× dry), or 1.3× (1.2× dry) with the coil at 60 °C. **Worst case about 1.0×, so no margin**: hot, dry, and the pawl tip bearing at the edge of the notch |
+| Highest line load it can release on the dump | **about 700 N**, 530 N with the coil at 60 °C, or **about 410 to 420 N in the worst case** |
 | Solenoid stroke | 1.7 mm rest gap: 0.3 mm free, the sear trips at 1.24 mm, stop at 1.7 mm |
-| Manual lever pull at the tab | about 2 N, including the magnet. The sear trips after 3.4° of the lever's 8° |
-| Box | the latch stands on its end since 2026-12-22 (see the notes at the top) |
+| Manual lever pull at the tab | about 4 N at its hardest point, including the magnet. The sear trips after 3.4° of the lever's 8° |
+| Box | the latch stands on its end since 2026-12-22 (see [`HISTORY.md`](HISTORY.md)) |
 
 **Trade-offs, and what to watch on the bench:**
 
-- **The load opens the pawl, not the solenoid or the lever.** After the trip, the pawl opens only while friction at the notch face stays under about 0.26, and the line load is above about 9 N (16 N at friction 0.2) against the light 3 N·mm pawl spring. Cargo hooks work the same way. With hard stainless and a dry-film lube (PTFE or MoS2), friction should sit around 0.1 to 0.15. Bare 316 on 316 can gall well above 0.26, so don't skip the lube (see the BOM's note on steel).
+- **The load opens the pawl, not the solenoid or the lever.** After the trip, the pawl opens only while friction at the notch face stays under about 0.26, and the line load is above about 9 N (16 N at friction 0.2) against the light 3 N·mm pawl spring. Cargo hooks work the same way. With hard stainless and a dry-film lube (PTFE or MoS2), friction should sit around 0.1 to 0.15. Bare 316 on 316 can gall well above 0.26, so don't skip the lube (see the parts list's note on steel).
 - **No positive drive any more.** In v3, the solenoid and the lever pushed the pawl out. Now, if ice or grit jammed the pawl, neither would force it. That's accepted for the margin it buys, as on cargo hooks. The last resort is still to cut the soft shackles.
 - **Check the re-arm.** If the sear doesn't click back over the tail (grit, a weak spring), the pawl opens as soon as load comes on. The latch switch reads the catch, so it can't see this. Until there's a sensor on the sear, check the sear is set before loading. A Hall sensor on the sear is the better choice for the custom board.
 - **If the bench margin comes out short:** grease the sear pin, lengthen the trip arm (move the solenoid left, which costs stroke), or fit a solenoid with more force at 1.5 mm. Raising the dump voltage is limited by the 25 V capacitor.
@@ -129,30 +129,9 @@ Cal chose to add the sear and keep the small JF-0530B-class solenoid, rather tha
 If the solenoid, board or battery fails, someone rolls out to the receiver and pulls the red lever on the front cover. Its tab is low on the left as the box hangs; **pull it sideways, toward the middle of the box** (in the latch's own drawing frame that is "down"). Since the sear stage (2026-12-21) the lever trips the sear, exactly as the plunger does, and the line load opens the pawl and the hook.
 
 - The lever is 2 mm 420 stainless. It turns on the pawl pin, which runs right through the cover and is held by an e-clip. A 3 mm trip pin, pressed into the lever's short arm, comes down through an arc slot in the cover and sits just under a 2 mm dowel standing forward from the sear. Pulling the tab lifts the dowel and turns the sear.
-- **Hand force** at the finger tab, 26 mm from the pivot: about 2 N at a 300 N line load, including the magnet. The sear trips after 3.4° of pull, and the pocket allows 8°.
+- **Hand force** at the finger tab, 26 mm from the pivot: about 4 N at its hardest point at a 400 N line load, including the magnet. The sear trips after 3.4° of pull, and the pocket allows 8°.
 - **No accidental release:** the lever sits flush in a pocket (0.2 mm below the cover face), so webbing slides over it. The tab is at the end of the lever, with a finger scoop under it. It only moves one way. A 5 × 1 mm magnet under the lever holds it flush. Because the pull is now light, the magnet is most of what holds it. If it feels too easy on the bench, use a 6 × 2 mm magnet. With no load, a trip does nothing: the pawl stays shut and the sear clicks back when you let go. The tab has a 3.2 mm hole, so you can add a short pull cord if gloves make the scoop awkward.
 - The lever no longer drives the pawl itself, so it can't force a jammed pawl (see the trade-offs above). Last resort, if the hook or pawl is jammed: cut the soft shackles. They're the only part that has to be sacrificed.
-
-## Pawl engagement (2026-12-21)
-
-(Earlier the same day as the sear stage. The notch face has since been tilted, the solenoid no longer drives the pawl, and the steel note is in the BOM.)
-
-Cal looked at the 3D model and said there wasn't enough engagement to hold. Cal was right, and it was worse than it looked: the pawls were cut clear of the whole catch rim, so the tip sat *on* the rim with no engagement at all. That was a modelling error dating from the twin-plate redesign. Now:
-
-- **The tip drops into the notch.** The pawl is cut clear of the catch's real outline (0.15 mm), so the tip fills the notch and bears on its radial face. The back of the tip is trimmed so that it clears the rim once the pawl has turned the release angle.
-- **Deeper notch: 2.5 mm** (was 1.8). The pawl turns 16.9° to release. The tail is now 18 mm (was 20), so the solenoid stroke stays at 5.2 mm, inside its 5.5 mm.
-- **Twin pawls.** A second pawl on the front catch plate means both plates are held, not just the rear one. It sits on the same pawl pin, and a dowel through both pawls makes them turn together.
-- **Stainless load path.** The catch plates and both pawls are laser-cut from 3 mm 316, the same order as the hook, with DXFs in `out/`. A printed notch edge rounds over under the pawl tip, and an 8 mm roller on a printed plate is far past ASA's strength.
-
-| At the notch | Before | Now |
-|---|---|---|
-| Engagement depth | 0 in the model (1.8 mm intended) | 2.5 mm |
-| Plates held | rear only | both |
-| Bearing area | 5.4 mm² (as intended) | 2 × 2.35 × 3 ≈ 14 mm² |
-| Bearing stress at 300 N line load (85 N at the notch) | 16 MPa on ASA | 6 MPa on stainless |
-| At 1 kN (284 N at the notch) | 53 MPa: crushes ASA | 20 MPa: fine for 316 |
-
-The roller in the catch slot was already fully engaged: the slot wraps the whole 8 mm roller, and the roller runs the full 3 mm through each plate. But the contact stress at 300 N was about 70 MPa on ASA, which was another reason to move the plates to steel.
 
 ## Assembly
 
@@ -196,34 +175,25 @@ STEP carries solids only, not CadQuery's feature history. In CAD, edit by direct
 
 ![latch cycle](renders/latch_cycle.gif)
 
-The animation shows the current design: attach, release by radio, reattach, and release with the manual lever, with a close-up of the sear. The numbered steps below describe the earlier TESA-toggle version and are kept for reference; the [Sear stage](#sear-stage-2026-12-21) section describes the current release.
+The animation shows the design as modelled: attach, release by radio, reattach, and release with the manual lever, with a close-up of the sear. The [Sear stage](#sear-stage-2026-12-21) section explains the release.
 
-1. **Arm by hand:** push the tape toggle up through the mouth in the bottom of the box. The toggle is longer than the catch is wide, and its ends ride in a fixed vertical **throat**: a 2.2 mm deep slot in the bulkhead and a matching one in the front cover. It can only move straight up and down. It drives the catch round about 58° (clockwise in the front view) until the pawl drops into the notch. The latch switch closes.
-2. **Hold:** the toggle is trapped where the throat crosses the catch's slot: it can't go down the throat unless the catch turns, and it can't slide out along the catch slot because the throat walls stop it. The line load pulls the bar down and tries to turn the catch back (counter-clockwise). The pawl is a short strut bearing on a radial face of the notch. The strut leans 3° past neutral, so the load presses the pawl *into* the notch. Vibration or shock load can't shake it open. Holding needs no current.
-3. **Fire:** the solenoid stands beside the catch and pushes the pawl tail up about 5.2 mm. The tip lifts 2.9 mm, clear of the 2.5 mm notch, the load (helped by the catch spring when the load is small) spins the catch open, and the toggle and loop drop out with the webbing. The switch opens, which confirms the release.
+## 1. Loads on one receiver
 
-The lever ratios do the work:
+Receivers sit every 50 m along the line, with a few 100 m gaps in the middle of bigger lines (Cal, 2026-12-23). Each receiver carries half of the gap on each side of it, so the load depends on the gaps beside it and not on the length of the line.
 
-- When latched, the toggle sits level with the catch pivot, 8 mm to the side of it, so the catch slot is square to the throat (like a car door latch) and the lower horn, which reaches out to a 15 mm radius (the rest of the catch is 13 mm), wraps fully under the toggle with about 2.5 mm to spare. The load acts on an 8 mm lever. In general the effective lever is r²/x, because the throat guides the toggle (an earlier version put the toggle 5.5 mm below the pivot, where that came to 11 mm, and before that the README wrongly said 5 mm). The pawl holds the catch 13 mm out, so it sees **0.62 ×** the line load.
-- The pawl tip is 10 mm from its pivot, and the solenoid pushes 20 mm out, a 2 × gain on the solenoid.
+The other assumptions: main and backup webbing both hang from the receiver at 35 g/m each. Dynamic factor ×2 (carabiners rolling, jerks while hauling). Wind on both webbings broadside, Cd 1.2. These are calculated, not measured.
 
-## 1. Loads on one Scotch
-
-The assumptions: main and backup webbing both hang from the Scotch at 35 g/m each, and the Scotches split the gap into equal bays. Dynamic factor ×2 (carabiners rolling, jerks while hauling). Wind on both webbings broadside, Cd 1.2.
-
-| Gap | Scotches | Spacing | Static | ×2 dynamic | Wind 5 m/s | Wind 10 m/s |
+| Gaps either side | Line carried | Static | ×2 dynamic | Wind 5 m/s | Wind 10 m/s | Static + wind 10 m/s |
 |---|---|---|---|---|---|---|
-| 200 m | 5 | 33 m | 23 N | 46 N | 30 N | 120 N |
-| 500 m | 10 | 45 m | 31 N | 62 N | 41 N | 164 N |
-| 1000 m | 10 | 91 m | 62 N | 125 N | 82 N | 327 N |
-| 1000 m | 5 | 167 m | 114 N | 229 N | 150 N | 600 N |
-| 1000 m | 50 | 20 m | 13 N | 27 N | 18 N | 71 N |
+| 50 m and 50 m | 50 m | 34 N | 69 N | 45 N | 180 N | 183 N |
+| 50 m and 100 m | 75 m | 52 N | 103 N | 68 N | 270 N | 275 N |
+| 100 m and 100 m | 100 m | 69 N | 137 N | 90 N | 360 N | 366 N |
 
 ![loads](renders/loads.png)
 
-**Design targets used below: release cleanly at 300 N, hold 1000 N.** That covers the worst case (1000 m with only 5 Scotches) at ×2 dynamic. Two things to know:
+**Design targets: release cleanly at 400 N, hold 1000 N** (Cal raised the release target from 300 N on 2026-12-23). By calculation the model as drawn only just meets the first in the worst case, and it misses the second, because the steel hook starts to bend at about 570 N. Two things to know:
 
-- **Wind dominates long bays.** At 10 m/s the 167 m bay sees 600 N sideways. More Scotches on long gaps is the cheapest fix: 10 on 1000 m halves every number.
+- **Wind matters more than weight.** The 400 N release target covers every spacing at ×2 dynamic and in a 10 m/s side wind. A receiver between two 100 m gaps passes 400 N at about 10.5 m/s of wind broadside to flat webbing.
 - Once the mainline is tensioned it carries most of its own weight, so the real load at release time is probably well below the static figure. Measure it with a luggage scale on a real rig.
 
 ## 2. Will the solenoid release it under load?
@@ -253,70 +223,35 @@ trip moment    M_t = F_s × (ρ × (sin λ + μ_b × r_b / R) + μ_s × r_s) + s
 solenoid       F   = M_t / 8.5 mm                 (λ = 2° lock, ρ = 11 mm to the roller, bearing μ_b ≈ 0.01)
 ```
 
-| Design | Solenoid stroke | Needed at 300 N | Available at 12 V | Available, 20 V dump | Max release, 12 V | Max release, 20 V |
+| Design | Solenoid stroke | Needed at 400 N | Available at 12 V | Available, 20 V dump | Max release, 12 V | Max release, 20 V |
 |---|---|---|---|---|---|---|
-| A: cabinet lock as bought (estimated) | 4.0 mm | 62 N | 0.76 N | 2.1 N | 0 | 3 N |
-| B: this model, sliding pawl (μ 0.15, β 3°) | 5.2 mm | 10.6 N | 0.54 N | 1.5 N | 0 | 15 N |
-| C: B + roller on the pawl tip (μ 0.02) | 5.2 mm | 4.4 N | 0.54 N | 1.5 N | 0 | 43 N |
-| D: B + 3-ring stage, 1:15 | 5.2 mm | 1.6 N | 0.54 N | 1.5 N | 0 | 231 N |
-| **E: sear stage (this model), bearing roller, sear pin greased** | **1.4 mm** | **1.33 N** | **1.62 N** | **4.37 N** | **378 N** | **1128 N** |
-| E: same, sear pin dry | 1.4 mm | 1.59 N | 1.62 N | 4.37 N | 307 N | 917 N |
-| E: fallback, plain roller on a dry pin | 1.4 mm | 3.26 N | 1.62 N | 4.37 N | 137 N | 409 N |
+| A: cabinet lock as bought (estimated) | 4.0 mm | 82 N | 0.50 N | 1.4 N | 0 | 0 |
+| B: v3 model, sliding pawl (μ 0.15, β 3°) | 5.2 mm | 13.8 N | 0.34 N | 0.93 N | 0 | 0 |
+| C: B + roller on the pawl tip (μ 0.02) | 5.2 mm | 5.6 N | 0.34 N | 0.93 N | 0 | 0 |
+| D: B + 3-ring stage, 1:15 | 5.2 mm | 1.9 N | 0.34 N | 0.93 N | 0 | 0 |
+| **E: sear stage (this model), bearing roller, sear pin greased** | **1.4 mm** | **1.7 N, rising to 4.1 N** | **1.62 N** | **4.37 N, rising to 7.2 N** | **249 N** | **718 N** |
+| E: same, sear pin dry | 1.4 mm | 2.1 N, rising to 4.6 N | 1.62 N | 4.37 N, rising to 7.2 N | 222 N | 643 N |
+| **E: worst case: dry, coil at 60 °C, pawl tip bearing at the rim** | 1.4 mm | 2.4 N, rising to 5.3 N | 1.22 N | 3.27 N, rising to 5.4 N | 138 N | **410 N** |
+| E: fallback, plain roller on a dry pin | 1.4 mm | 4.5 N, rising to 5.2 N | 1.62 N | 4.37 N, rising to 5.0 N | 130 N | 386 N |
 
-(A to D updated 2026-12-21 for the hook, the 2.5 mm notch and the 18 mm pawl tail: the direct drive needs a 5.2 mm stroke because the deeper notch needs the pawl to turn 16.9°. E is the sear stage as modelled on 2026-12-21; its stroke is the gap at the first push, after 0.3 mm of free travel. E's available force was updated on 2026-12-22 to the maker's 0.5 N at 4 mm (it was 0.5 N at 5.5 mm, from a shop listing). A to D still use the old curve. E was updated again for the symmetric layout's 8.5 mm trip arm (it was 6.7 mm). The "20 V dump" column is the receiver board's 19.7 V. An earlier version of this table gave E as 0.46 N at a 1.5 mm stroke: that was wrong, see the sear stage section.)
+(A to D updated 2026-12-21 for the hook, the 2.5 mm notch and the 18 mm pawl tail: the direct drive needs a 5.2 mm stroke because the deeper notch needs the pawl to turn 16.9°. E is the sear stage as modelled on 2026-12-21; its stroke is the gap at the first push, after 0.3 mm of free travel. E's available force was updated on 2026-12-22 to the maker's 0.5 N at 4 mm (it was 0.5 N at 5.5 mm, from a shop listing). A to D use the same curve since 2026-12-23, when the table also moved from 300 N to 400 N. E was updated again for the symmetric layout's 8.5 mm trip arm (it was 6.7 mm). The "20 V dump" column is the receiver board's 19.7 V. An earlier version of this table gave E as 0.46 N at a 1.5 mm stroke: that was wrong, see the sear stage section.)
+
+The E rows were corrected on 2026-12-23: the force needed rises through the stroke, so the margin and the largest loads are taken at its hardest point, where the roller reaches the ledge's corner. The chart shows the margin there. At 300 N, the target before 2026-12-23, the margins were 2.3× as designed and 1.3× in the worst case; the inspection's separate estimate there was 2.3× and 1.4×.
 
 ![release force](renders/release_force.png)
 
 What the numbers say:
 
-- **An off-the-shelf cabinet lock will stall under load.** It releases a couple of kg at most. That matches how those locks behave when a door is pushed against them.
-- **Driving the pawl directly with the small solenoid doesn't work.** Even with good geometry and a roller (C), it needs 4.4 N at a 5.2 mm stroke, and this solenoid only gives about 1.5 N there when overdriven. An earlier version of this README assumed 5 N at 5 mm, which was too optimistic.
-- **Done: the sear stage (E).** The solenoid now only trips a sear, over a short stroke where it is strong, and the load opens the pawl. It needs 1.3 N at 300 N (1.6 N with a dry sear pin). The receiver board's 19.7 V dump gives about 4.4 N with the Adafruit 412, a 2.7 to 3.3× margin. At a plain 12 V it gives 1.6 N, which isn't enough, so **keep the boost and the dump**. The ball-bearing roller matters: a plain roller roughly doubles the force needed.
-- **A 3-ring stage (D)** would also work, but it puts more parts on the highline side. The sear does the same job inside the box.
+- **An off-the-shelf cabinet lock will stall under load.** It can't release any useful load. That matches how those locks behave when a door is pushed against them.
+- **Driving the pawl directly with the small solenoid doesn't work.** Even with good geometry and a roller (C), it needs 5.6 N at a 5.2 mm stroke, and this solenoid only gives about 0.9 N there when overdriven. An earlier version of this README assumed 5 N at 5 mm, which was too optimistic.
+- **Done: the sear stage (E).** The solenoid now only trips a sear, over a short stroke where it is strong, and the load opens the pawl. It needs 1.7 N at the first push at 400 N, rising to 4.1 N at the trip. The receiver board's 19.7 V dump covers that with a margin of about 1.7×, but about 1.0× in the worst case, so the sear needs an easier trip (see [Known faults](#known-faults)). A plain 12 V isn't enough, so **keep the boost and the dump** if this latch stays. The ball-bearing roller matters: a plain roller roughly doubles the force needed.
+- **A 3-ring stage (D)** on the old direct drive doesn't work with this solenoid either, and it puts more parts on the highline side. The sear does the same job inside the box.
 - Don't set the pawl or sear angle β to zero or negative to save force. With zero or negative β, tolerance or wear can let the load push them open by themselves.
 - **Keep springs light.** The sear spring (about 2 N·mm) adds 0.3 N at the plunger. The pawl spring (about 3 N·mm) sets the lowest line load at which the pawl still opens after the trip, about 9 N.
 
 Measure the real solenoid force at a 1.4 mm gap, at 12 V and on the 19.7 V dump (a kitchen scale and a feeler gauge will do), before trusting any of this.
 
-## 3. The TESA loop
-
-Datasheet values: [tesa 4590](https://www.tesa.com/en/industry/tesa-4590.html) is 105 µm thick with 250 N/cm tensile strength. [tesa 4591](https://www.tesa.com/en/industry/tesa-4591.html) is 115 µm, 250 N/cm, with 4 % elongation at break. Both have glass filament in a PET film. **At 12 mm wide that is 300 N per ply.**
-
-| Full turns round toggle and webbing | Plies in tension | Raw strength | After ×0.35 knockdown | Safety factor on 300 N |
-|---|---|---|---|---|
-| 3 | 6 | 1800 N | 630 N | 2.1 |
-| 4 | 8 | 2400 N | 840 N | 2.8 |
-| **5** | 10 | 3000 N | **1050 N** | **3.5** |
-| 6 | 12 | 3600 N | 1260 N | 4.2 |
-
-Going from 20 mm to 12 mm tape keeps the same strength with 5 turns instead of 3. Each Scotch's loop takes about 0.6 m of tape.
-
-The 0.35 knockdown is an assumption that lumps together bends, creep at the overlap, abrasion, UV and ageing. Break-test a few loops (a ratchet strap and a luggage scale will do) and replace it with real data.
-
-**Bending is what kills glass filament.** The fibres break at about 4 % strain. Strain in one ply bent to radius R is about t / 2R:
-
-| Bent round | Strain | Verdict |
-|---|---|---|
-| 8 mm rolled-tape toggle (R 4) | 1.3 % | fine |
-| Edge of one webbing (R ≈ 1) | 5.2 % | **filaments crack while you wrap it** |
-| Edge of main + backup stacked (R ≈ 2) | 2.6 % | marginal |
-| A fold or crease | very large | **filaments snap** |
-
-That leads to these rules:
-
-- **Never let the loop go into the catch as a bare fold.** The toggle keeps the tape's radius at 4 mm, and the catch plates only touch the toggle's bare ends outside the tape. The toggle spans 15.5 mm between plate centres, so it does have to resist bending: about 23 MPa at 300 N and 77 MPa at 1 kN on an 8 mm roll. Roll it across the tape (short lengths, so the glass filaments run along the toggle) to make it stiff. If a rolled toggle bends on the bench, a 4 mm carbon or glass-fibre rod as the toggle core is the fallback, but that would leave a non-tape part on the line.
-
-Why not a single thin plate like the photo: it grabs a rigid steel bar there. With a soft tape strike, one plate bears on a narrow slice in the middle of the toggle. The toggle bends round the plate edge and the tape folds there.
-- **Wind the loop as a continuous coil**, at least 5 full turns of 12 mm tape round the toggle and the webbing, finishing with a 50 mm overlap. Load is then carried by the filaments, not the adhesive. Adhesive alone creeps under constant load, and it won't stick well to dirty nylon or polyester anyway.
-- **Pad the webbing edges** (a strip of rubber or a folded layer of tape under the wrap), or wrap main and backup together, so the tape never turns round a 1 mm edge.
-- Keep the legs short and flat (laminated to each other) so they can't flop and crease in the wind.
-
-**What's left on the line:** only the loop and its toggle, both tape. They come off when the dogbones are collected, or they can stay on as a marker.
-
-- **Tape on the catch:** tape sliding on plastic catch plates has more friction than steel (μ about 0.3 to 0.4). The load still opens the catch, with about 2× margin (5 mm arm against about 2.6 mm of friction arm), and the catch spring helps. Polish the slot, or line it with a strip of PTFE tape.
-- **Webbing edges:** the bend table above still applies. Pad the edges, or wrap main and backup together.
-
-## 4. Solenoid drive and battery
+## 3. Solenoid drive and battery
 
 Two workable options on a single Li-ion cell:
 
@@ -330,11 +265,11 @@ Two workable options on a single Li-ion cell:
 
 Either way, the battery cost of a release is negligible. A 1500 mAh cell could fire about 4000 times on 5 % of its charge. The week-long battery budget is set by the radio, not the latch.
 
-The boost option fits the arm/fire protocol in [PR 2](https://github.com/calhockey/scotch-release-system/pull/2):
+The custom receiver board uses the boost and capacitor ([values and reasons](../../hardware/Receiver/README.md#solenoid-supply-and-driver)). It follows the arm/fire protocol:
 
-- **ARM** turns the boost converter on and charges the capacitor (a couple of seconds).
-- **FIRE** pulses `RELEASE_OUT` (GPIO6) into the MOSFET.
-- **Disarm or timeout** turns the boost off, so nothing draws current while holding.
+- **ARM** turns the boost converter on and charges the capacitor (about half a second on the custom board).
+- **FIRE** pulses GPIO6 into the MOSFET.
+- **Disarm or timeout** turns the boost off, so nothing draws current while holding. Treat the capacitor as live for 30 s after a disarm.
 
 ## Whole box: electronics, antenna, battery
 
@@ -355,11 +290,14 @@ Layout, with the box hanging from the dogbone:
 - The latch is at the front, standing on its end (2026-12-22): hook pivot at the bottom, catch above it, the Adafruit 412 lying across the top. The hook's jaw hangs out through the floor, under the middle of the box.
 - The Heltec stands behind the latch's base plate, 5 mm back to clear the catch pin's rear boss, with the capacitor and boost board beside it in the same layer. Its USB-C faces down through the floor.
 - The LiPo stands at the back.
-- The antenna stands upright in the strip beside the board and battery, on a shelf inside the tub; its top stands in a chimney on the top face under a domed cap (see the note at the top).
+- The custom board would stand on its end in the same bay with USB-C facing down, so charge the unit off the line. Its hole round the catch pin's boss would save the Heltec's 5 mm setback, though the mated plugs take 1.5 to 2 mm of that back.
+- The antenna stands upright in the strip beside the board and battery, on a shelf inside the tub; its top stands in a chimney on the top face under a domed cap.
 
 **Result: 65 wide × 74 tall × 55 deep outside, with 2 mm walls, plus the tab, the jaw and the antenna's dome.** The depth is the biggest dimension: 27 mm latch stack, 5 mm for the catch boss, 11 mm Heltec, 8 mm battery, and walls.
 
-The stub is rated with no ground plane (39 % efficient, about 3 dB down on the whip it replaced). With the whip, the 5 km link budget had about 17 dB of margin on flat ground; inside the box the stub should still reach a few km (see the note at the top) but needs a bench check.
+**Antenna fitting.** The bulkhead's 8 mm hex goes under the shelf, with the washer and nut on top and its stiff tail hanging down to 4 mm above the floor. Drop the antenna in through the chimney, start it by hand through the open back and nip it with an 8 mm spanner. The 95 mm cable reaches the board's U.FL socket with about 25 mm spare: tuck the slack against the bulkhead, away from the tall capacitor C19. Keep the solenoid, switch and battery wires out of the antenna's strip. The cap goes in over a bead of silicone; cut it to swap the antenna.
+
+**Range.** The stub needs no ground plane, but it is about 3 dB weaker than the whip it replaced (39 % against 80 % efficient), and being inside beside the board and battery is assumed to cost another 3 to 10 dB. With stubs on both units, flat-ground range is estimated at 3 to 4.5 km at SF9 and about 5 km at SF10 to SF12 (see the [main README](../../README.md#radio-link-budget)). Check it on the bench: with two Heltecs, compare the signal strength with the stub in the printed box and in free air at the same spot.
 
 Further ways to shrink it:
 
@@ -408,35 +346,37 @@ The catch return spring is a small torsion spring (6 mm OD, 0.5 mm wire) round t
 
 Bearing stress where each pin presses on the printed housing, and the tab's mean stress, in MPa. Per newton of line load the hook pin carries 1.10 N (0.54 N before the latch stood on its end), the catch pin 0.77 N and the pawl pin 0.27 N. `python3 analysis.py` prints this table (section 5).
 
-| Where | 160 N (100 m spacing, ×2) | 300 N (release target) | 1 kN (hold) |
+| Where | 160 N (above 100 m gaps at ×2, 137 N) | 400 N (release target) | 1 kN (hold) |
 |---|---|---|---|
-| Hook pin (4 mm) in the bulkhead boss | 2.7 | 5.0 | **16.7** |
-| Hook pin (4 mm) in the front cover, 7 mm (5 mm boss) | 2.4 | 4.5 | 15.0 |
-| Catch pin (4 mm) in the bulkhead and rear boss, 8.5 mm | 1.9 | 3.5 | 11.7 |
-| Catch pin (4 mm) in the front cover boss, 5.8 mm | 2.6 | 4.9 | **16.2** |
-| Pawl pin (3 mm) in the bulkhead | 2.2 | 4.2 | 14.0 |
-| Dogbone tab across the hole, and the crown in shear | 1.7 | 3.1 | 10.4 |
+| Hook pin (4 mm) in the bulkhead boss | 2.7 | 6.7 | **16.7** |
+| Hook pin (4 mm) in the front cover, 7 mm (5 mm boss) | 2.4 | 6.0 | 15.0 |
+| Catch pin (4 mm) in the bulkhead and rear boss, 8.5 mm | 1.9 | 4.7 | 11.7 |
+| Catch pin (4 mm) in the front cover boss, 5.8 mm | 2.6 | 6.5 | **16.2** |
+| Pawl pin (3 mm) in the bulkhead | 2.2 | 5.6 | 14.0 |
+| Dogbone tab across the hole, and the crown in shear | 1.7 | 4.1 | 10.4 |
 
-PETG takes about 40 MPa in bearing for a short pull and about 12 MPa held for days (creep, and less in hot sun). So the housing is comfortable at the release load and at the section's weight, and holds 1 kN for a short spike. For 1 kN held for hours, the hook pin's bulkhead boss, the cover's catch boss and the pawl pin are the first places to creep. The tab's hole edge sees about 2.5× its mean stress, about 26 MPa at 1 kN. Before the 4 mm catch pin, the catch pin was 40 to 43 MPa at 1 kN.
+PETG takes about 40 MPa in bearing for a short pull and about 12 MPa held for days (creep, and less in hot sun). So the housing is comfortable at the release load and at the section's weight, and should hold 1 kN for a short spike. That is the housing alone: the steel hook starts to bend at about 570 N. For 1 kN held for hours, the hook pin's bulkhead boss, the cover's catch boss and the pawl pin are the first places to creep. The tab's hole edge sees about 2.5× its mean stress, about 26 MPa at 1 kN. Before the 4 mm catch pin, the catch pin was 40 to 43 MPa at 1 kN.
 
 If more is needed later, a 1.5 mm stainless strap on the outside of the front cover, through the catch and pawl pins and up to the tab, puts the load in metal and leaves the PETG only locating.
 
-The model has been checked for interference between every pair of parts (latch, electronics, housing, pins). Re-checked on 2026-12-22 for the symmetric layout (latch on its end, solenoid clamped in its pocket), before that for the Adafruit 412 in its pod, after the tab, 4 mm catch pin and SMA turret (the antenna inside was checked against everything near it: no overlaps), and on 2026-12-21 for the sear stage: latched; fired with the plunger at its stop; the manual lever pulled; the pawl opening in steps to 16.9°; the hook swinging open in steps to 48°; and the re-arm, with the pawl coming home. All clear. Past 48.5° the jaw's back meets the end of its slot, which is the hook's stop. The one contact is meant: at the instant of the trip, the roller rolling over the ledge corner needs the pawl to close about 0.2° (lifting the load a hair). That's the sear's 2° lock, and the hook and catch have room to close that far. The only overlaps left are parts inside their own assembly, like the coil and armature inside the solenoid frame, the inserts melted into their holes, and the shackle bundle resting on the jaw.
+The model has been checked for interference between every pair of parts (latch, electronics, housing, pins). Re-checked on 2026-12-22 for the symmetric layout (latch on its end, solenoid clamped in its pocket), before that for the Adafruit 412 in its pod, after the tab, 4 mm catch pin and SMA turret (the antenna inside was checked against everything near it: no overlaps), and on 2026-12-21 for the sear stage: latched; fired with the plunger at its stop; the manual lever pulled; the pawl opening in steps to 16.9°; the hook swinging open in steps to 48°; and the re-arm, with the pawl coming home. All clear, for perfect parts; print error is covered in [Known faults](#known-faults). Past 48.5° the jaw's back meets the end of its slot, which is the hook's stop. The one contact is meant: at the instant of the trip, the roller rolling over the ledge corner needs the pawl to close about 0.2° (lifting the load a hair). That's the sear's 2° lock, and the hook and catch have room to close that far. The only overlaps left are parts inside their own assembly, like the coil and armature inside the solenoid frame, the inserts melted into their holes, and the shackle bundle resting on the jaw.
 
-Hardware per Scotch: see [BOM.md](BOM.md).
+Hardware per receiver: see [BOM.md](BOM.md).
 
-## 5. Firmware hooks
+## 4. Firmware
 
-- **Latch switch input.** On the Scotch, GPIO4 (the remote's arm switch pin) is free. Wire it to GND with a pull-up. Closed means latched.
-  - On ARM, refuse or warn if the switch reads open ("not loaded").
-  - The switch reads the catch, not the sear, so it can't tell whether the sear has clicked back over after a re-latch. A Hall sensor on the sear would, and is worth adding on the custom board.
-  - After FIRE, stop the pulse as soon as the switch opens, and report RELEASED. If it is still closed at the end of the pulse, report STUCK, and optionally retry once after the capacitor recharges.
-- **Boost enable.** This needs one more free header pin, still to be chosen. It is off by default and on only while ARMED.
-- **Pulse length.** The current 200 ms pulse is fine for the test LED. With the capacitor, most of the energy is delivered in the first 100 ms, so ending the pulse when the switch opens is the better rule.
+The custom receiver board's build (`receiver_board`) charges the solenoid supply on ARM, refuses to fire until it is charged, and pulses the coil for 80 ms. How it behaves is in the [main README](../../README.md#custom-receiver-board-how-it-arms). The board reads the latch switch on IO5.
+
+Ideas not built yet:
+
+- On ARM, refuse or warn if the latch switch reads open ("not loaded").
+- After FIRE, stop the pulse as soon as the switch opens and report RELEASED. If it is still closed at the end, report STUCK, and perhaps retry once after the capacitor recharges.
+- Read a sensor on the sear, so a unit that hasn't re-armed can't be loaded.
 
 ## Next steps on the bench
 
-1. Measure the solenoid's force at a 1.4 mm gap, at 12 V and on the 19.7 V capacitor dump. Check the plunger's 0.3 mm free travel with a feeler gauge.
-2. Cut the catch plates, pawls and sear (316 with a dry-film lube is fine for this). Hang weights from the hook and find: the stall load of the solenoid trip, the lowest load at which the pawl still opens after a trip, and that the sear clicks back over every time you re-latch. Repeat with the notch faces wet and gritty.
-3. Break-test TESA loops with rolled-tape toggles: 2, 3 and 4 turns round a webbing pair. Check that the toggle doesn't crush, bend or pull through between the catch plates.
+1. Run the [home tests](https://claude.ai/artifact/5y3qjpMMHx6A1rdFbmiaXE) of the carbon hook, PETG hook and three-ring release, then choose. The LineScale reads in 10 N steps, so use water and a kitchen scale for small forces.
+2. If the solenoid stays, measure its force at a 1.4 mm gap, at 12 V and on the 19.7 V capacitor dump. Check the plunger's 0.3 mm free travel with a feeler gauge.
+3. With the chosen parts, hang weights from the hook and find: the load at which the solenoid stalls (cold and warm coil), the lowest load at which the pawl still opens after a trip, and that the sear clicks back every time you re-latch. Repeat with the notch faces wet and gritty.
 4. Measure the dogbone load on a real rig, before and after tensioning the mainline.
+5. Have a qualified person review the latch and load-test it before any use over people.
