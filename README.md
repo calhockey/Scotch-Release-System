@@ -431,7 +431,7 @@ Build `receiver_servo_board`. It has not run on a board yet. The rules are in `l
 
 > **A box with its derig carabiner on still arms and reports `FIRED`, but can't release.** The board can't see the carabiner. Take every one off first.
 
-**Sending the arm home** (proposed, [Cal to confirm](https://github.com/calhockey/scotch-release-system/issues/43)): pull the knob out onto its post, then **plug a USB cable in, out and in again within 5 seconds**. The red light is on while the arm moves. Plugging in once to charge does nothing, and neither does this if the box is armed or its pin is home. The board has no button fitted. `reset` on the USB console does the same.
+**Sending the arm home** (Cal chose this, 2026-12-24): with the box switched on, pull the knob out onto its post, then **plug a USB cable in, out and in again within 5 seconds**. The red light is on while the arm moves. Plugging in once to charge does nothing, and neither does this if the box is armed or its pin is home. The board has no button fitted. `reset` on the USB console does the same.
 
 **Setting up a new box** (USB console, 115200 baud):
 
@@ -487,5 +487,5 @@ Everything left to do is in the [GitHub issues](https://github.com/calhockey/sco
 
 1. **Receiver:** do the hand test ([#37](https://github.com/calhockey/scotch-release-system/issues/37)), then repeat it with a real servo ([#38](https://github.com/calhockey/scotch-release-system/issues/38)). Print the rest of the box and order the board only after both pass.
 2. **Transmitter:** order the v0.2 board and a screen ([#47](https://github.com/calhockey/scotch-release-system/issues/47)), and print the case ([#49](https://github.com/calhockey/scotch-release-system/issues/49)).
-3. **Firmware and radio:** choose how to send the servo arm home ([#43](https://github.com/calhockey/scotch-release-system/issues/43)), bench test arming and firing ([#50](https://github.com/calhockey/scotch-release-system/issues/50)), and raise the transmit power ([#51](https://github.com/calhockey/scotch-release-system/issues/51)) before any range test. Every build starts at 0 dBm.
+3. **Firmware and radio:** bench test arming and firing ([#50](https://github.com/calhockey/scotch-release-system/issues/50)), and raise the transmit power ([#51](https://github.com/calhockey/scotch-release-system/issues/51)) before any range test. Every build starts at 0 dBm.
 4. **Before any use over people:** load test every box to 1,000 N ([#41](https://github.com/calhockey/scotch-release-system/issues/41)) and have a qualified person review the system ([#57](https://github.com/calhockey/scotch-release-system/issues/57)).

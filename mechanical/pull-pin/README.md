@@ -25,7 +25,9 @@
 
 > **A clipped box cannot release, by radio or by the knob.** Its pin can still be home, so it could look ready and even report FIRED. Take every carabiner off before relying on the release again.
 
-**For the next release, put the eye back on the pin.** Pull the knob and turn it so that it rests on its post. Pass the eye through the shackle and into the slot, then turn the knob back. Look in the window to see that the pin goes right through the eye, then tug the strop. After a radio release, the servo has to go back to its home position first.
+**For the next release, put the eye back on the pin.** Pull the knob and turn it so that it rests on its post. Pass the eye through the shackle and into the slot, then turn the knob back. Look in the window to see that the pin goes right through the eye, then tug the strop.
+
+After a radio release, send the servo home before putting the eye on the pin. With the knob resting on its post and the box switched on, plug a USB cable in, out and in again within 5 seconds, then wait for the red light to go out. This does nothing if the box is armed or its pin is home.
 
 ## What hanging upside down changes
 

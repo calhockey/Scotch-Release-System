@@ -101,7 +101,7 @@ The build is `receiver_servo_board`: [how it works and how to set up a box](../.
    a pin that springs back could catch it.
 4. **Pin not out:** try again the same way, three times in all, then report a failed release. It doesn't go back to "home" between tries. `SRV_FLT` low is noted on the console, but the pin decides.
 5. **RESET:** drive the arm "home" for 0.8 s, only when a person asks for it and is holding the pin out with the knob. Never by itself at
-   power-up: if the board restarted in the middle of a release, that would let the pin spring back. The proposed way to ask is plugging in a USB cable twice within 5 s ([issue 43](https://github.com/calhockey/scotch-release-system/issues/43)).
+   power-up: if the board restarted in the middle of a release, that would let the pin spring back. Ask by [plugging in a USB cable twice within 5 s](../../README.md#custom-receiver-board-how-it-arms) (Cal, 2026-12-24).
 6. Never enable the ESP32's pull-ups on IO4, IO6 or IO17, except for the short board check on IO17.
 
 After a release the servo has no power. The arm stops just past centre, which should hold the pin out on its own (not tested). While the arm is there the pin
