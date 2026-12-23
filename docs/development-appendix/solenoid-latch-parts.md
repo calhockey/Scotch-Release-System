@@ -2,7 +2,7 @@
 
 > **Fallback only: don't buy or make these parts (2026-12-23).** The receiver has moved to a [pull-out pin](../../mechanical/pull-pin/README.md#the-box), which has its own list of parts to buy. The battery, antenna and antenna cable are expected to carry over. The latch parts, solenoid, printed box and board v0.2 are for the solenoid version only.
 
-This is the list for one **receiver** as modelled in this folder: the hook jaw that grips the two soft shackles at a highline joint, with the sear stage and an Adafruit 412 solenoid, in the box that hangs symmetrically (65 wide × 74 tall × 55 mm deep).
+This is the list for one **receiver** as modelled in [`mechanical/latch`](../../mechanical/latch): the hook jaw that grips the two soft shackles at a highline joint, with the sear stage and an Adafruit 412 solenoid, in the box that hangs symmetrically (65 wide × 74 tall × 55 mm deep).
 
 By calculation the solenoid has a margin at the 400 N release target of about 1.7× as designed on the receiver board's 19.7 V dump, but only about 1.0× in the worst case (coil at 60 °C, dry sear pin, pawl tip bearing at the edge of the notch). It should release up to about 700 N, or about 410 to 420 N in that worst case. The steel hook starts to bend at about 570 N. None of this has been measured. The release margin and the hook are the main [faults still open](solenoid-latch.md#known-faults). How the design changed is in [`HISTORY.md`](solenoid-latch-history.md).
 

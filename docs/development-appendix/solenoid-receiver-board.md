@@ -1,6 +1,6 @@
 # Receiver board
 
-**Status (2026-12-23): the fallback, don't order this version.** The board in this folder is v0.2, which fires a 12 V solenoid. It is laid out and reviewed,
+**Status (2026-12-23): the fallback, don't order this version.** The board in [`hardware/Receiver`](../../hardware/Receiver) is v0.2, which fires a 12 V solenoid. It is laid out and reviewed,
 with JLCPCB order files ready, but not ordered, built or measured. The receiver has moved to a [pull-out pin](../../mechanical/pull-pin/README.md) worked by a servo (Cal, 2026-12-23),
 which has its own board in [`../ReceiverServo`](../../hardware/ReceiverServo/README.md). Everything below describes the solenoid version.
 
