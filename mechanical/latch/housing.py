@@ -28,8 +28,13 @@ waterproofing isn't needed, so the back lid's gasket, the USB plug recess and
 the sealant are gone. The antenna is inside (Cal, 2026-12-22: nothing outside
 that can snag): a 54.5 mm stub standing on an SMA bulkhead in a shelf beside
 the board, its top 15 mm in a chimney on the top face closed by a domed cap.
-Solenoid and latch-switch wires pass through one 3 mm hole in the bulkhead.
+Solenoid and latch-switch wires pass through one 5 mm hole in the bulkhead.
+The custom receiver board screws to two M2 standoffs and a peg behind the
+bulkhead; the battery clips into a cradle on the back lid, which also carries
+the two LED light pipes (2026-12-23).
 """
+
+import math
 
 import cadquery as cq
 
@@ -66,7 +71,8 @@ HOOK_SPRING_BOSS = (-6.5, 22.5)     # up and right of the hook pivot, clear of t
 FRONT_SCREWS = [HOOK_SPRING_BOSS, (X0 + 2.5, -14.0), (X0 + 2.5, Y0 + 2.5), (0.0, Y0 + 2.5), (X1 - 2.5, Y0 + 2.5), (X1 - 2.5, -20.0)]
 SEAR_STOP_BOX = (32.8, X1, 10.0, 13.0)   # x0, x1, y0, y1 of the sear stop block on the right wall
 SEAR_STOP_Z1 = 14.0                      # the sear's ear stops under it, the sear spring's leg rests on top
-SOL_WIRE_XY = (30.5, -15.5)              # solenoid and switch wires through the bulkhead, past the board's edge
+SOL_WIRE_XY, SOL_WIRE_D = (31.6, -13.1), 5.0   # solenoid and switch wires (four) through the bulkhead, in the board's
+                                         # corner notch. Crimp the plug after threading them
 SOL_PAD_GAP = 0.3                        # cover pad to the solenoid's front plate: fill with a 0.5 mm silicone or foam pad
 # back lid screws: the four the receiver board's corner notches clear (y -12.5 and 22), plus two at the new bottom corners
 BACK_SCREWS = [(X0 + 2.5, el.BAY_Y0 + 2.5), (X1 - 2.5, el.BAY_Y0 + 2.5), (X0 + 2.5, Y1 - 2.5), (X1 - 2.5, Y1 - 2.5),
@@ -130,7 +136,11 @@ def tub():
     # the front cover clamps it into the pocket
     t = t.cut(sol_pocket())
     # wire pass-through for solenoid and switch
-    t = t.cut(cq.Workplane("XY").center(*SOL_WIRE_XY).circle(1.5).extrude(p.BASE_T))
+    t = t.cut(cq.Workplane("XY").center(*SOL_WIRE_XY).circle(SOL_WIRE_D / 2).extrude(p.BASE_T))
+    # standoffs and peg for the receiver board
+    t = board_mounts(t)
+    # slots for the latch switch's two screws, with the nuts trapped behind
+    t = t.cut(switch_slots())
     # USB-C charging port through the floor (core left wall), lined up with the board's connector
     t = t.cut(usb_port())
     # slot in the floor (the core left wall) that the hook's lower arm and jaw
@@ -324,15 +334,48 @@ def lug():
     return lm.to_core(body.translate((LUG_X, 0, 0)))
 
 
+def board_mounts(t):
+    """Two standoffs with M2 heat-set inserts (3.2 mm holes, 4 mm deep) and a peg
+    with a shoulder, on the bulkhead's back face."""
+    g = el.BOARD_GAP
+    at = lambda q, z: cq.Workplane("XY").workplane(offset=z).center(*q)
+    for q in el.BOARD_SCREWS:
+        t = t.union(at(q, -g).circle(M2_STANDOFF_D / 2).extrude(g + 0.1))
+    for q in el.BOARD_SCREWS:
+        t = t.cut(at(q, -g).circle(M2_INSERT_HOLE / 2).extrude(4.0))
+    t = t.union(at(el.BOARD_PEG, -g).circle(2.2).extrude(g + 0.1))
+    return t.union(at(el.BOARD_PEG, el.BOARD_Z - 0.4).circle(1.0).extrude(el.BOARD_T + 0.5))
+
+
+M2_STANDOFF_D, M2_INSERT_HOLE = 6.0, 3.2
+
+
+def switch_slots():
+    import latch_model as lm
+    nw, nd = p.SW_NUT
+    out = None
+    for u in (lm.SW_U1, lm.SW_U1 + p.SW_HOLES):
+        a, b = lm.sw_xy(u, -p.SW_ADJ), lm.sw_xy(u, p.SW_ADJ)
+        s = lm.slot2d(cq.Workplane("XY").workplane(offset=-0.1), a, b, 2.3).extrude(p.BASE_T + 0.2)
+        # nut slot: flat sides along the slot, so the nut can't turn
+        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        s = s.union(cq.Workplane("XY").workplane(offset=-0.1).center((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+                    .transformed(rotate=(0, 0, ang)).rect(2 * p.SW_ADJ + 4.8, nw).extrude(nd + 0.1))
+        out = s if out is None else out.union(s)
+    return out
+
+
 def usb_centre():
-    bx, by, bz = el.BOARD
-    w, hgt, th = el.BOARD_DIM
-    return (by + 12.75, bz + th - 3.45)  # y, z of the USB-C receptacle centre
+    return el.USB_YZ  # y, z of the USB-C receptacle centre
 
 
 def usb_port():
     yc, zc = usb_centre()
-    return box(X0 - W - 0.1, X0 + 0.1, yc - 4.9, yc + 4.9, zc - 2.0, zc + 2.0)
+    # 13 x 7.2 for the plug's overmold, as on the transmitter
+    port = cq.Workplane("YZ", origin=(X0 - W - 0.1, 0, 0)).center(yc, zc).slot2D(13.0, 7.2).extrude(W + 0.2)
+    # the board's USB shell stands 0.07 mm past the inner wall: a 0.6 mm deep channel
+    # from the port to the back rim lets the board drop straight in
+    return port.union(box(X0 - 0.6, X0 + 0.1, yc - 5.1, yc + 5.1, Z0 - 0.1, zc + 2.2))
 
 
 def front_cover():
@@ -351,22 +394,24 @@ def front_cover():
     S = p.SEAR_S
     zp = lm.z_sear() + p.SEAR_T + 0.3 + p.SSPRING_WIRE * p.SSPRING_TURNS + 0.2
     c = c.union(cq.Workplane("XY").workplane(offset=zp).center(*S).circle(2.8).extrude(ZF - zp + 0.5))
-    c = c.cut(cq.Workplane("XY").workplane(offset=zp).center(*S).circle(1.5).extrude(ZF + 3.0 - zp))
+    c = c.cut(cq.Workplane("XY").workplane(offset=zp).center(*S).circle(1.5 + PIN_CLR).extrude(ZF + 3.0 - zp))
     # catch return spring: pocket round the catch pin, clear of the throat, with
     # a hole for the spring's fixed leg. A 5 mm boss on the outside gives the
     # 4 mm catch pin 5.8 mm of bearing past the pocket: 8.5 mm blind hole. The
     # boss is 8 mm round so the spring's leg comes out of its slot beside it
     c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).circle(p.CATCH_COVER_BOSS_D / 2).extrude(p.CATCH_COVER_BOSS))
     c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CSPRING_POCKET_R).extrude(p.CSPRING_POCKET_D))
-    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CATCH_PIN_D / 2).extrude(catch_cover_hole()))
+    c = c.cut(cq.Workplane("XY").workplane(offset=ZF).circle(p.CATCH_PIN_D / 2 + PIN_CLR).extrude(catch_cover_hole()))
     c = c.cut(catch_spring_slot())
     # hook pivot pin, 4 mm, front end: blind hole in a 5 mm boss. Since the latch
     # stands on its end the hook pin carries about 1.1 x the line load (it was 0.54),
     # so it gets the same 7 mm of bearing in the cover as the catch pin
     c = c.union(cq.Workplane("XY").workplane(offset=ZF + p.COVER_T).center(*p.HOOK_PIVOT).circle(4.5).extrude(HOOK_COVER_BOSS))
-    return c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.HOOK_PIVOT).circle(2.0).extrude(HOOK_PIN_Z1 - ZF))
+    return c.cut(cq.Workplane("XY").workplane(offset=ZF).center(*p.HOOK_PIVOT).circle(2.0 + PIN_CLR).extrude(HOOK_PIN_Z1 - ZF))
 
 
+PIN_CLR = 0.1                       # cover holes 0.2 mm over the pins (press fit in the bulkhead only), so the
+                                    # cover drops onto all of them at once
 HOOK_COVER_BOSS = 5.0               # boss on the front of the cover round the hook pin's front end
 HOOK_PIN_L = 30.0                   # 4 x 30 hardened dowel
 HOOK_PIN_Z1 = HOOK_PIN_Z0 + HOOK_PIN_L + 0.1   # end of its blind hole in the cover boss
@@ -450,8 +495,32 @@ def throat_slot(z0):
 
 
 def back_lid():
+    """Back lid with the battery's cradle (low ribs round the cell and a clip at
+    each end; 1 mm foam tape under it) and the two LED light pipes' tubes."""
     lid = outline(W, Z0 - W, Z0).edges("|Z").fillet(3)
+    x, y, z = el.BATT
+    w, h, t = el.BATT_DIM
+    g, r, hr = 0.4, 1.2, 3.5                      # gap to the cell, rib thickness, rib height
+    zb = Z0 - 0.1
+    for x0, x1, y0, y1 in [(x + 4, x + w - 4, y - g - r, y - g), (x + 4, x + w - 4, y + h + g, y + h + g + r),
+                           (x + w + g, x + w + g + r, y + 5, y + h - 5), (x - g - r, x - g, y + 20, y + h - 4)]:
+        lid = lid.union(box(x0, x1, y0, y1, zb, Z0 + hr))
+    # clips: 1.4 mm arms with a 0.9 mm barb over the cell's ends
+    top = z + t + 0.3
+    for xe, s, yc in [(x - g, -1, BATT_CLIP_Y[0]), (x + w + g, +1, BATT_CLIP_Y[1])]:
+        prof = [(xe, zb), (xe, top), (xe - s * (g + 0.9), top + 0.4), (xe - s * (g + 0.9), top + 0.8), (xe + s * 0.4, top + 1.9),
+                (xe + s * 1.4, top + 1.9), (xe + s * 1.4, zb)]
+        lid = lid.union(cq.Workplane("XZ", origin=(0, yc + 4, 0)).polyline(prof).close().extrude(8.0))
+    # tubes that hold the light pipes square over D3 and D4 (they stop short of C19's can)
+    (xa, ya), (xb, yb) = el.LEDS
+    lid = lid.union(box(xb - 1.9, xa + 1.9, min(ya, yb) - 1.9, max(ya, yb) + 1.75, zb, PIPE_TUBE_Z))
+    for q in el.LEDS:
+        lid = lid.cut(cq.Workplane("XY").workplane(offset=Z0 - W - 0.1).center(*q).circle(el.PIPE_D / 2 + 0.05).extrude(30))
     return lid.cut(cq.Workplane("XY").workplane(offset=Z0 - W).pushPoints(BACK_SCREWS).circle(SCREW_CLEAR / 2).extrude(W))
+
+
+BATT_CLIP_Y = (-3.0, 5.0)           # core y of the clips: clear of C19, the plugs and the lid's bosses
+PIPE_TUBE_Z = Z0 + 10.0
 
 
 def pins():

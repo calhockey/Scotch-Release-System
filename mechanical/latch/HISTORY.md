@@ -6,6 +6,15 @@ Notes on earlier versions, kept for the reasoning. **The current design and its 
 
 ## Version notes, newest first
 
+**Inspection fixes and the custom board (2026-12-23).** The box is now drawn round the custom receiver board; the Heltec, separate capacitor and boost board are gone from it. Outside size unchanged.
+
+- **Board:** outline, holes and parts read from the KiCad file. Two M2 standoffs, a peg, a USB opening with a relief to the back rim, and two LED light pipes in the back lid. The battery is held on the lid.
+- **Re-arm:** 0.40 mm of clearance under the pawl tip (was 0.15). Opening the notch floor alone did nothing, because the tip then landed on the rim just outside the notch after 0.7°. The tip is trimmed there too, and the pawl now drops about 2.2° before it touches (was about 0.7°). The locking face, nose and lean are the same. In the tolerance simulation at 0.2 mm of print error, failures to re-arm went from about 25 % to 1.3 %.
+- **Keeper:** the finger passes each side of the hook's tip, so the closed jaw has no gap.
+- **Latch switch:** two slotted holes. The lobe moved from 150° to 130° round the catch and the switch sits at 122°, so at nominal it closes about 3° before the catch is home.
+- **Smaller:** 0.1 mm of clearance per side on three cover pin holes, a C-shaped stroke clip, a 5 mm wire hole.
+- **Not changed:** the sear's lock angle and ledge, and the hook. Both wait for the home tests.
+
 **Not waterproof (2026-12-23).** Cal: "not sure when waterproofing came in to this, not relevant, drop the gasket". Removed the back lid's gasket groove and cord, the USB-C dust-plug recess and plug, and the silicone that sealed the wire pass-through and the antenna cap. The cap is now held by a dab of silicone or glue. The bulkhead, the blind pin holes and the solenoid's pad stay because they do other jobs.
 
 **Antenna inside (2026-12-22).** Cal called the 198 mm whip huge and chose the 54 mm stub, kept inside as far as it goes: "I don't want anything to have the chance of being snagged". The receiver now uses a **Taoglas TI.08.C.0111** (54.5 × 7 mm, 868/915 MHz, SMA male; [datasheet](../../hardware/Scotch/reference/TI.08.C.0111_Taoglas_antenna_datasheet.pdf)). The transmitter kept its whip until 2026-12-23, when it moved to the same stub.

@@ -63,9 +63,10 @@ def latch_parts():
         ("solenoid_adafruit412_frame", built["solenoid_frame"]),
         ("solenoid_adafruit412_coil", built["solenoid_coil"]),
         ("solenoid_adafruit412_armature_and_cap", built["plunger"]),
-        ("solenoid_stroke_spacer", built["sol_spacer"]),
+        ("solenoid_stroke_clip", built["sol_spacer"]),
         ("microswitch", built["microswitch"]),
         ("microswitch_lever", built["switch_lever"]),
+        ("microswitch_screws_M2x10", built["switch_screws"]),
     ]
     out += [("pawl_coupling_dowel_3x18.5", built["coupling_dowel"]),
             ("sear", built["sear"]), ("sear_roller_bearing_681X_1.5x4x2", built["sear_roller"]), ("sear_roller_pin_1.5x6", built["sear_roller_pin"]),
@@ -108,7 +109,7 @@ def _groups():
 # Parts you make. Everything else is bought (or is reference geometry).
 MADE = ["tub", "front_cover", "back_lid", "antenna_cap", "hook", "hook_tail_roller", "catch_plate_rear", "catch_plate_front",
         "catch_hub_sleeve", "catch_spacer_sleeve", "pawl", "pawl_front", "sear", "manual_release_lever",
-        "solenoid_stroke_spacer"]
+        "solenoid_stroke_clip"]
 
 
 def main():

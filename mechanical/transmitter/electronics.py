@@ -76,10 +76,18 @@ def epaper():
     aa = _box(p.EPD_CX - p.EPD_AA / 2, p.EPD_AA_CY - p.EPD_AA / 2, p.EPD_Z + p.EPD_T,
               p.EPD_CX + p.EPD_AA / 2, p.EPD_AA_CY + p.EPD_AA / 2, p.EPD_Z + p.EPD_T + 0.02)
     # FPC tail folding back under the glass into J1
-    r = (p.EPD_Z + 0.5) / 2
-    fpc = (cq.Workplane("XZ").center(0, 0).moveTo(y0 + 0.01, p.EPD_Z).threePointArc(
-        (y0 - r, p.EPD_Z - r), (y0, p.EPD_Z - 2 * r)))
-    tail = _box(-4.8, y0 - r - 0.15, 0.6, 4.8, y0 + 0.2, p.EPD_Z + 0.15)
+    # (12.5 wide, 14.3 long on the panel drawing), drawn up to J1's mouth
+    t, zl, zu = p.EPD_FPC_T, p.EPD_FPC_Z, p.EPD_Z + p.EPD_FPC_T / 2
+    j1 = next(c["box"] for c in envelope() if c["ref"] == "J1")[1] + 0.25
+    r = (zu - zl) / 2
+    yb = (y0 + (j1 + 2.7) - (14.3 - math.pi * r)) / 2     # 2.7 mm goes into J1
+    side = (cq.Workplane("YZ").workplane(offset=p.EPD_CX - p.EPD_FPC_W / 2)
+            .moveTo(y0, zu + t / 2).lineTo(yb, zu + t / 2)
+            .threePointArc((yb - r - t / 2, (zu + zl) / 2), (yb, zl - t / 2))
+            .lineTo(j1, zl - t / 2).lineTo(j1, zl + t / 2).lineTo(yb, zl + t / 2)
+            .threePointArc((yb - r + t / 2, (zu + zl) / 2), (yb, zu - t / 2))
+            .lineTo(y0, zu - t / 2).close())
+    tail = side.extrude(p.EPD_FPC_W)
     return glass, aa, tail
 
 
@@ -87,9 +95,9 @@ def fire_button():
     x, y = p.FIRE_XY
     floor_out = p.Z_FRONT_OUT - p.FIRE_WELL_DEPTH
     floor_in = floor_out - p.FRONT_T
-    body = _cyl(12.0, floor_in - 17.0, floor_out, x, y)
+    body = _cyl(12.0, floor_in - (p.FIRE_DEPTH - 4.0), floor_out, x, y)
     nut = _cyl(16.0, floor_in - 2.0, floor_in, x, y)
-    lugs = _box(x - 3, y - 1, floor_in - 21.0, x + 3, y + 1, floor_in - 17.0)
+    lugs = _box(x - 3, y - 1, floor_in - p.FIRE_DEPTH, x + 3, y + 1, floor_in - (p.FIRE_DEPTH - 4.0))
     cap = _cyl(14.0, floor_out, floor_out + 2.2, x, y).union(_cyl(10.0, floor_out + 2.2, floor_out + 3.0, x, y))
     return body.union(nut).union(lugs), cap
 

@@ -1,6 +1,6 @@
 # Transmitter housing (handheld remote)
 
-> **Status (2026-12-23):** modelled, not printed. It has a few [known faults](#known-faults) to fix before a final print. The receiver's latch review doesn't affect it.
+> **Status (2026-12-23):** modelled, not printed. The inspection's [faults](#known-faults) are fixed in the model. The receiver's latch review doesn't affect it.
 
 A 3D-printed case (PETG or ASA) for the transmitter PCB ([`hardware/Scotch`](../../hardware/Scotch/README.md)): **landscape, 91 × 80 × 30 mm** without the antenna, with the e-paper behind a UV-stabilised polycarbonate window. Hold it with the antenna end on the right: ARM is under your left thumb, FIRE under your right.
 
@@ -40,15 +40,16 @@ Total depth: 3 mm lid + 1 mm foam + 8.5 mm battery space + 0.5 mm + 1.6 mm PCB +
 
 The case doesn't need to be waterproof (Cal, 2026-12-23), so the inspection's gasket and screw-sealing findings are left out. The gasket, USB bung and O-ring have since been removed from the model, build steps and parts list.
 
-From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw). **None of these is fixed in the model yet.** The one fault it found on the board, a diode in the way of the screen's ribbon, is fixed.
+The faults from the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) are fixed in the model (2026-12-23), not yet printed:
 
-| Fault | Suggested fix |
+| Fault | What changed |
 |---|---|
-| The screen frame's opening is 12.0 mm and the real ribbon is 12.5 mm wide (the model has 9.6 mm) | Open it to at least 13.5 mm |
-| The USB-C socket clears the wall by only about 0.03 mm as the board goes in | A relief channel from the USB opening to the back rim |
-| A FIRE button at the old 20 mm depth limit leaves its terminals 0.1 mm from the lid, with no room for wires | Buy one that is 16 mm at most behind the panel, terminals included (the parts list below now says so) |
-| The display pocket has 0.2 mm per side, the same as the panel's own tolerance | 0.35 to 0.4 mm per side |
-| The antenna cable's tail clears the screen frame by 0.89 mm | Acceptable. Check it on the first print |
+| The screen frame's opening was 12.0 mm and the real ribbon is 12.5 mm wide | The opening is 14.5 mm, and the ribbon is modelled at its real width |
+| The USB-C socket cleared the wall by only about 0.03 mm as the board went in | A 0.6 mm deep relief from the USB opening to the back rim |
+| A FIRE button at the old 20 mm depth limit left no room for wires | The limit is 16 mm behind the panel, in the model and the parts list |
+| The display pocket had 0.2 mm per side, the same as the panel's own tolerance | 0.35 mm per side |
+
+Still to check on the first print: the antenna cable's tail clears the screen frame by 0.89 mm, and the ribbon folds close over R23 and Q1.
 
 The [printing report](https://claude.ai/artifact/N4auEwcDgAFiLK8JK6Kb8o) found the case prints without supports. It suggests small changes: stepped ledges for the window, FIRE and ARM recesses, 45° chamfers at the bed, and thicker lid hooks.
 
@@ -136,7 +137,7 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 
 The STEP files are B-rep solids with no feature history. They open as components in Fusion, Onshape, SolidWorks and FreeCAD. For history, edit `params.py` and run `python3 export.py && python3 render.py` (needs `pip install cadquery`).
 
-Clearance check, made against the board layout of commit 7111e9c: no part intersects the shell, lid or screen frame. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm). The board has changed since (diode D2 moved, and the BOOT and RESET buttons are 0.7 mm lower). Its outline, connectors and holes are the same, but re-run `pcb_envelope.py` and the check before printing.
+Clearance check, made on 2026-12-23 against the current board layout: no part intersects the shell, lid or screen frame, and the board goes in from the back without touching. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm). Part heights are typical figures. Re-run `pcb_envelope.py` and the check after a layout change.
 
 ## Open points
 

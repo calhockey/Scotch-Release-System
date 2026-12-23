@@ -117,8 +117,8 @@ it for -5 to 60 C, half-time duty and 50,000 cycles.
 
 69 x 38.5 mm, 1.6 mm, 4 layers (F signal + GND pour, In1 solid GND, In2 3V3 plane, B signal + GND pour,
 as Hayes Table 13.2 p109), JLCPCB stackup JLC04161H-7628, set in the board file. KiCad
-10.0.9 DRC: **0 errors, 0 unconnected**, matches the schematic. All parts are on the back-lid side except SW1, JP1 and the test pads. Its outline fits the latch box's dry bay with `SETBACK = 0` (`mechanical/latch`). **The box model doesn't have
-this board's mounts yet**: the standoffs, peg, light pipe and USB opening below still have to be added, and it is still drawn for the Heltec. In latch coordinates
+10.0.9 DRC: **0 errors, 0 unconnected**, matches the schematic. All parts are on the back-lid side except SW1, JP1 and the test pads. Its outline fits the latch box's dry bay with `SETBACK = 0` (`mechanical/latch`). The [box model](../../mechanical/latch/README.md) has
+this board's mounts, light pipes and USB opening since 2026-12-23. In latch coordinates
 x = 136 - x_latch and y = 124.5 - y_latch.
 
 ![top](docs/layout/receiver-top-3d.png)
@@ -134,14 +134,14 @@ x = 136 - x_latch and y = 124.5 - y_latch.
 - The second screw is 5.6 mm from the hook pin's hole in the bulkhead, which leaves about 2 mm of wall beside a 3.2 mm
   insert hole.
 - Stack: 2.5 mm standoffs, board, 8 mm for parts and cable plugs, then the battery. The mated JST-PH plugs (J3, J5) take
-  all 8 mm (usual figure, measure a real plug) and sit under the battery, so the dry bay should be 1.5-2 mm deeper than `SETBACK = 0`. C19 is 10.2 mm tall and
+  all 8 mm (usual figure, measure a real plug) and sit under the battery, so the box leaves them 4.6 mm to the battery for the wires. C19 is 10.2 mm tall and
   stands beside the battery at the USB end.
 - Leave the J4 spare-pin header unfitted in the box: with pins fitted it is taller than the 8 mm.
 - USB-C centre at y 125.2 (y_latch -0.7), on the right edge in KiCad (the left wall in the latch drawings, which is the floor as the box hangs, so the port faces down). Its shell reaches
   x 170.07, 0.57 mm past the board edge, so the box opening must clear the shell.
 - **Bond C19 to the board with neutral-cure silicone** at assembly. It is a 10 mm can on two solder pads, in a unit
   that gets dropped. The note is on the F.Fab layer.
-- D3 (red) and D4 (green) sit side by side, 3 mm apart, beside C19, for one light pipe to the back lid.
+- D3 (red) and D4 (green) sit side by side, 3 mm apart, beside C19, for the two 2 mm light pipes in the back lid.
 - **Neither button is fitted.** SW1 (RST) is 5.0 mm tall and the gap behind the board is 2.5 mm. SW2 (BOOT) is out of stock at
   JLCPCB, and flashing over USB does not need it. TP9 to GND resets the chip, and so does the power switch. TP10 to GND while
   switching on forces the bootloader.
@@ -224,8 +224,8 @@ STPS1H100A (its low leakage when hot keeps `USB_DET` honest), the Kingbright gre
 1. **Before ordering:** wait for the latch choice. If it isn't this solenoid, the supply and driver need a redesign.
 2. **Before ordering:** measure the pull of the Adafruit 412 solenoid at a 1.4 mm gap on the
    19.7 V dump. It needs about 2.8 N to release 400 N, and 4.3 N in the worst case; 4.4 N is calculated.
-3. **Before ordering:** add this board's mounts to the box model and check the opening round the USB shell. The inspection found
-   that the shell catches the side wall going in.
+3. **Before ordering:** if the layout changes, re-run `mechanical/latch/board_envelope.py` and check the box again. Measure a mated JST-PH plug:
+   the box allows 8 mm over the board, and there is 4.6 mm from the plugs to the battery.
 4. **First power-up:** measure the voltage where the board cuts off and comes back (2.96 V and 3.26 V planned). EN leakage
    can raise it by 0.2 V; if so, lower R24 and R23 together.
 5. **First power-up:** unplug USB with a cell near 3.5 V and check that the board doesn't reset.

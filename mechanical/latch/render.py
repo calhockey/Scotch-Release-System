@@ -151,6 +151,9 @@ def render(parts, path, view=(0, 0), size=(1600, 1200), title=None, labels=None,
     return im
 
 
+BOARD = ("esp32", "e22", "usb_c", "plug_", "cap_C19", "board_", "receiver_pcb", "led_")   # parts of the receiver board
+
+
 def box_views():
     import electronics as el
     import housing as hs
@@ -184,10 +187,10 @@ def box_views():
                    ("antenna chimney + cap", ant(hs.cap_top() + 14)),
                    ("1500 mAh LiPo", (el.BATT[0] + 40, el.BATT[1] + 28, el.Z0 - dz / 2))])
     yc, zc = hs.usb_centre()
-    render([tub] + [q for q in inside if q[0].startswith(("heltec", "usb"))], os.path.join(RENDERS, "housing_usb.png"),
+    render([tub] + [q for q in inside if q[0].startswith(BOARD)], os.path.join(RENDERS, "housing_usb.png"),
            view=(-150, -35), size=(1300, 1100), title="USB-C charging port in the floor (faces down)",
-           labels=[("USB-C port", (el.X0 - el.WALL, yc, zc)), ("Heltec V4", (el.BOARD[0] + 30, el.BOARD[1] + 20, el.BOARD[2]))])
-    render([tub] + [q for q in inside if q[0] not in ("lipo_1500mAh",) and not q[0].startswith(("heltec", "usb", "cap", "boost"))],
+           labels=[("USB-C port", (el.X0 - el.WALL, yc, zc)), ("receiver board", (5, 5, el.BOARD_Z - 3))])
+    render([tub] + [q for q in inside if q[0] not in ("lipo_1500mAh",) and not q[0].startswith(BOARD)],
            os.path.join(RENDERS, "housing_front_open.png"), view=(-20, 18), size=(1500, 1300),
            title="Tub with the front cover off: latch bay",
            labels=[("hook pivot, 4 mm pin", (*lm.p.HOOK_PIVOT, hs.ZF + 2)),
@@ -197,18 +200,17 @@ def box_views():
                    ("Adafruit 412 in its pocket", (p.SOL_AXIS[0] - 3, p.sol_frame_top() - 20, hs.ZF - 4)),
                    ("dogbone tab", tab)])
     labels = [
-        ("Heltec V4 (behind latch)", (el.BOARD[0] + 50, el.BOARD[1] + 20, el.BOARD[2])),
+        ("receiver board (behind latch)", (25, 10, el.BOARD_Z - 3)),
         ("1500 mAh LiPo (back)", (el.BATT[0] + 48, el.BATT[1] + 30, el.BATT[2])),
         ("54 mm antenna, inside", ant(25)),
         ("antenna cap", ant(hs.cap_top())),
-        ("1000 uF cap + boost", (el.CAP_X + 18, el.BOARD[1] + el.BOARD_DIM[1] + 6, el.BOARD[2] + 5)),
         ("latch", (13, -9, p_stack())),
         ("hook jaw (highline joint)", H(p.JAW_C[0], p.JAW_C[1], 10)),
         ("Adafruit 412 solenoid", (p.SOL_AXIS[0] + 7, p.sol_frame_top() - 22, p.SOL_AXIS[1] + 8)),
     ]
     render(inside + shell + [cap], os.path.join(RENDERS, "box_iso.png"), view=(-35, 25), title=title, labels=labels)
     # the antenna inside: back lid off, looking in from the back right
-    ant_parts = [q for q in inside if q[0].startswith(("sma_", "antenna_", "lipo", "heltec", "cap_", "boost"))]
+    ant_parts = [q for q in inside if q[0].startswith(("sma_", "antenna_", "lipo") + BOARD)]
     xs = el.shelf_x0()
     render([("tub", hs.tub().val(), (0.55, 0.7, 0.85), 0.35), cap] + ant_parts,
            os.path.join(RENDERS, "antenna_inside.png"), view=(150, 18), size=(1400, 1300),
@@ -219,12 +221,12 @@ def box_views():
                    ("shelf, nut on top", (xs + 2, el.ANT_YZ[0] + 5, el.ANT_YZ[1] - 5)),
                    ("CAB.011 bulkhead + tail", ant(xs - 12)),
                    ("1500 mAh LiPo", (el.BATT[0] + 30, el.BATT[1] + 10, el.BATT[2])),
-                   ("board", (el.BOARD[0] + 45, el.BOARD[1] + 3, el.BOARD[2]))])
+                   ("receiver board", (25, -14, el.BOARD_Z))])
     render(inside, os.path.join(RENDERS, "box_front.png"), view=(-90, 0), size=(1400, 1100),
            title="Side view from the left, shell hidden: latch, then board, then battery",
            labels=[("1500 mAh LiPo", (el.BATT[0] + 2, -20, el.BATT[2] + 4)),
-                   ("Heltec V4", (el.BOARD[0] + 3, -20, el.BOARD[2] + 3)),
-                   ("1000 uF cap + boost", (el.BOARD[0] + 40, -20, el.BOARD[2] + 6)),
+                   ("receiver board", (-28, -14.5, el.BOARD_Z)),
+                   ("mated plugs", (22, -14, el.BOARD_Z - 7)),
                    ("antenna", ant(30)),
                    ("soft shackles in the jaw", H(-15, p.JAW_C[1], p_stack() - 6)),
                    ("Adafruit 412", (p.SOL_AXIS[0], -20, p.SOL_AXIS[1]))])
@@ -341,7 +343,7 @@ def main():
         ("twin catch plates", (3, -9, zf)),
         ("pawl", (P[0] + 9, P[1] - 2.5, zc)),
         ("Adafruit 412 solenoid (push)", (p.SOL_AXIS[0] + 7, p.sol_frame_top() - 12, p.SOL_AXIS[1] + 8.5)),
-        ("latch switch", (-16, 21, p.BASE_T + 6.5)),
+        ("latch switch", (-17, 15, p.BASE_T + 5.8)),
         ("hook pivot (4 mm pin)", (hp[0], hp[1] - 3, zf)),
         ("tail roller in the catch", (bx, by, zf)),
         ("stainless hook jaw", H(jx - 12, jy - 2, zf)),

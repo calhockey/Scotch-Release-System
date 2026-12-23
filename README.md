@@ -50,8 +50,8 @@ It has three parts:
 | Firmware for the custom transmitter board | Not started | |
 | Phone dashboard | Working (Web Bluetooth, status only) | [`dashboard/`](dashboard/README.md) |
 | Receiver latch | **Under review.** The model has a steel latch, and how its parts will be made isn't decided. That waits on home tests of a forged carbon hook, a thick PETG hook and a three-ring release | [`mechanical/latch/`](mechanical/latch/README.md) |
-| Receiver box | Modelled. Depends on the latch, and has [known faults](mechanical/latch/README.md#known-faults) to fix, including no mounts for the custom board | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
-| Transmitter box | Modelled. A few [known faults](mechanical/transmitter/README.md#known-faults) to fix before printing a final one | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
+| Receiver box | Modelled. Depends on the latch, and has [three faults still open](mechanical/latch/README.md#known-faults): release margin, hook strength and no sear sensor | [`mechanical/latch/`](mechanical/latch/README.md), [`BOM.md`](mechanical/latch/BOM.md) |
+| Transmitter box | Modelled, with the inspection's faults fixed. Not printed | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
 | Transmitter board | Laid out and reviewed, order files ready. **Before ordering, try a real e-paper screen in its connector (J1)** | [`hardware/Scotch/`](hardware/Scotch/README.md), log in [`STATUS.md`](hardware/Scotch/STATUS.md) |
 | Receiver board | Laid out and reviewed (v0.2), order files ready. **Don't order until the latch is chosen**: a three-ring release would probably need a servo, which this board can't drive | [`hardware/Receiver/`](hardware/Receiver/README.md) |
 | Board reviews | One PDF per board. The transmitter's predates its last change (moving D2) | [`hardware/reviews/`](hardware/reviews/) |
@@ -399,11 +399,11 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 **Latch (holds up the receiver box and board)**
 - Run the home tests with the LineScale 3 load cell: forged carbon hook, thick PETG hook and three-ring release. The [routine](https://claude.ai/artifact/5y3qjpMMHx6A1rdFbmiaXE) covers the order and what to record. Then choose the release.
 - If the solenoid stays, measure its pull at a 1.4 mm gap on the 19.7 V supply. Releasing 400 N takes at least 2.8 N, and about 4.3 N in the worst case.
-- Redesign the latch and box round the choice, and fix the [known faults](mechanical/latch/README.md#known-faults).
+- Redesign the latch and box round the choice, and fix the [faults still open](mechanical/latch/README.md#known-faults).
 
 **Transmitter**
 - Try a real e-paper screen in an AFC07-S24FCA-00 connector, then order the board.
-- Fix the [case's known faults](mechanical/transmitter/README.md#known-faults) and print it.
+- Print the [case](mechanical/transmitter/README.md) and check the fit.
 - Write the firmware build for the custom transmitter board.
 
 **Firmware and radio**
