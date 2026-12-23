@@ -22,7 +22,7 @@ It has three parts:
 
 1. **Holding.** The latch is held shut mechanically (a pawl, held in turn by a small sear), so a receiver holds the highline with no power. Receivers only listen; they never transmit on their own.
 2. **Arm.** The operator flips ARM. The transmitter sends ARM to every receiver and waits until each one answers "armed" with its battery voltage. If any unit stays silent, FIRE is blocked.
-3. **Fire.** The operator holds FIRE for 1 s within the 30 s arm window. The transmitter sends a countdown to a release instant about 3 s ahead and repeats it, so every unit fires at the same moment (within about 1 ms) even if it missed a packet.
+3. **Fire.** Once the ARMED light is on, the operator holds FIRE for 1 s. The transmitter sends a countdown to a release instant about 3 s ahead and repeats it, so every unit fires at the same moment (within about 1 ms) even if it missed a packet.
 4. **Release.** Each receiver pulses its solenoid, which trips the sear. The line load then opens the pawl and swings the hook open and the highline falls clear. Only the highline's own fibre joint goes with it; nothing of the box is left on the highline. Each unit reports FIRED back.
 5. **Retrieve.** The boxes stay on the curtain line. A stopper is fixed at the far end of that line, so hauling it in from the near end drags the stopper along, and it collects the boxes one by one until they all stack up at the near end.
 
@@ -67,7 +67,7 @@ Development runs in two hardware stages:
 
 ### The big picture
 
-One handheld **transmitter** talks over LoRa to the **receivers**. Each receiver hangs from the 4 mm curtain line on a dogbone and roller biner, and holds one attachment point of the highline. On command it fires its release so the webbing drops free; the receiver stays on the curtain line and nothing is left on the highline. The proof of concept is 1 transmitter and 2 receivers; a 1 km line needs up to 19.
+One handheld **transmitter** talks over LoRa to the **receivers**. Each receiver hangs from the 4 mm curtain line on a dogbone and roller biner, and holds one attachment point of the highline. On command it fires its release so the webbing drops free; the receiver stays on the curtain line and nothing is left on the highline. The proof of concept is 1 transmitter and 2 receivers; a 1 km line needs up to 19, and the firmware handles 80 (4 km).
 
 ```mermaid
 flowchart LR
@@ -95,15 +95,28 @@ Receivers sit every 50 m, with a few 100 m gaps in the middle of bigger lines (C
 | 1 km | 19 |
 | 4 km | 79 |
 
-**The transmitter firmware can't run a full 1 km line yet:**
+The firmware handles up to **80 receivers, a line of 4 km** with every gap 50 m. Number them 1, 2, 3 and so on with no gaps, because each one answers in a time slot set by its ID. The build stops if the ID list is too long, repeats an ID or has one above 80.
 
-- It holds at most 16 receivers (`MAX_RECEIVERS` in `lib/logic/src/remote_logic.h`). Don't list more than 16 in `RECEIVER_IDS`: nothing checks the length, and the extra IDs are written past the end of the list.
-- Arming takes too long. The custom receiver boards usually need a second ARM each while their capacitors charge, and the transmitter asks them one at a time. With no lost packets that is about 17 s for 16 receivers and 20 s for 19, out of the 26.5 s in which FIRE can still be pressed. From 26 receivers there is no time left at all. (Calculated from the firmware's timing at SF9, not measured.)
-- The transmitter's Heltec screen lists only the first 5 receivers.
+There is no time limit on arming. The more receivers there are, and the worse the signal, the longer the ARMED light takes to come on. These times are simulated at SF9 with a 0.5 s capacitor charge, not measured:
+
+| Receivers | ARMED light on, no lost packets | Typical, 1 packet in 10 lost each way |
+|---|---|---|
+| 9 (500 m) | 3 s | 4 s |
+| 19 (1 km) | 6 s | 10 s |
+| 40 (2 km) | 12 s | 20 s |
+| 79 (4 km) | 24 s | 50 s |
+
+A slower radio setting (SF10 to SF12) makes all of these longer.
+
+With more than 5 receivers the Heltec screen shows the 4 that most need attention (faults and failures first) and a count of the rest. The phone page and the `s` console command list them all.
 
 ### Releasing: arm, then fire
 
-The transmitter has two controls: an **ARM switch** and a **FIRE button**. The operator picks a target with PRG (ALL, or one receiver for testing and retries), flips ARM on, then holds FIRE for 1 s inside the 30 s arm window. FIRE is refused unless every targeted receiver confirmed armed.
+The transmitter has two controls: an **ARM switch** and a **FIRE button**. The operator picks a target with PRG (ALL, or one receiver for testing and retries), and flips ARM on. The transmitter asks every targeted receiver to arm and keeps asking the ones that haven't answered. **When all of them have confirmed, the ARMED light comes on, and only then does FIRE work.** The operator then holds FIRE for 1 s, whenever they are ready (Cal, 2026-12-23: no fixed time limit).
+
+While the light is on, the transmitter keeps checking each receiver, about every 10 s on a short line and every 40 s on a 4 km one. If one stops answering five times in a row, or says it is no longer armed, the light goes off and FIRE is refused until it confirms again. Switching ARM off disarms everyone, and the transmitter repeats DISARM to any receiver that doesn't confirm it.
+
+An armed receiver that hears nothing from the transmitter for 2 minutes disarms itself, in case the transmitter breaks, goes flat or goes out of range. This never limits the operator while the transmitter is working. **There is no timer for a forgotten ARM switch:** the line stays armed, with the capacitors charged, until ARM is switched off.
 
 All receivers release at the same instant. FIRE carries a countdown: the transmitter picks a release moment about 3 s ahead and repeats FIRE until then, each copy carrying the time left, so a receiver that missed the first copy still releases with the others (within about 1 ms). A receiver that hears no copy does not fire and shows as FAILED. Every command is signed with the kit key and carries a sequence number, so stray packets, other people's kit and replayed recordings are ignored.
 
@@ -119,9 +132,9 @@ sequenceDiagram
     TX->>R2: ARM
     R1-->>TX: STATUS armed + battery mV (own time slot)
     R2-->>TX: STATUS armed + battery mV (own time slot)
-    Note over TX: no answer: retry up to 5 times, then FAILED (fire stays blocked)
-    Note over TX: every target armed, screen shows HOLD FIRE
-    Op->>TX: hold FIRE button 1 s (within 30 s)
+    Note over TX: no answer: keep asking (FAILED after 5, fire stays blocked)
+    Note over TX: every target armed: ARMED light on, screen shows HOLD FIRE
+    Op->>TX: hold FIRE button 1 s, when ready
     Note over TX: release instant set 3 s ahead
     loop until just before the release instant
         TX->>R1: FIRE (id, ms left)
@@ -140,8 +153,8 @@ Each receiver only ever does one of three things:
 stateDiagram-v2
     [*] --> HOLDING: power on (never fires on boot)
     HOLDING --> ARMED: ARM
-    ARMED --> HOLDING: DISARM or 30 s window expires
-    ARMED --> RELEASED: FIRE inside the window
+    ARMED --> HOLDING: DISARM, or no contact for 2 min
+    ARMED --> RELEASED: FIRE
     RELEASED --> HOLDING: RESET after the latch is re-set by hand
 ```
 
@@ -354,7 +367,7 @@ Every build checks which board it is on before it drives or pulls any pin (flash
 
 ### Custom receiver board: how it arms
 
-ARM turns the 20 V supply on. The receiver only answers "armed" once the capacitor reads 17.6 V, about half a second later, so the transmitter usually needs a second try before it shows ARMED. After that the supply pauses until the voltage sags to 18.2 V, which keeps it quiet for the radio most of the time. If it doesn't charge within 1 s, or goes above 23 V, the receiver disarms and the transmitter shows FAULT. FIRE is ignored unless the capacitor is charged. After a disarm the transmitter shows LIVE until the capacitor is below 1.5 V, about 26 s.
+ARM turns the 20 V supply on. The receiver only answers "armed" once the capacitor reads 17.6 V, about half a second later, which is usually before its turn to answer. If not, the transmitter asks it again. After that the supply pauses until the voltage sags to 18.2 V, which keeps it quiet for the radio most of the time. If it doesn't charge within 1 s, or goes above 23 V, the receiver disarms and the transmitter shows FAULT. FIRE is ignored unless the capacitor is charged. After a disarm the transmitter shows LIVE until the capacitor is below 1.5 V, about 26 s.
 
 LEDs: red is on whenever the capacitor is live. Green blips every 5 s when holding, is steady when armed, flashes slowly when released, and flashes fast when the unit has no ID. `s` on the serial console prints the capacitor voltage and the latch switch.
 
@@ -372,7 +385,7 @@ Bench output defaults to about 0 dBm at the antenna. `w <dBm>` changes it; the c
 
 1. Generate the kit key once: `python3 tools/gen_secrets.py`. It writes `include/secrets.h` (gitignored). Every board in the kit must be flashed from the same file.
 2. Flash `receiver` to each receiver, open the monitor and type `id 1`, `id 2`, ... (one ID per unit, stored in flash).
-3. List the IDs (16 at most) in `RECEIVER_IDS` in `src/remote/main.cpp` and flash `remote` to the transmitter.
+3. List the IDs (1 to 80, no gaps) in `RECEIVER_IDS` in `src/remote/main.cpp` and flash `remote` to the transmitter.
 4. Wiring: transmitter ARM toggle between GPIO4 and GND, FIRE push button between GPIO6 and GND. Receiver release output GPIO6 drives the MOSFET gate, with a pull-down resistor (10 kOhm to GND) so it stays off during reset. For the bench the MOSFET drives an LED and resistor. On the custom receiver board all of this is on the board: flash `receiver_board` instead of `receiver`.
 
 Console commands: transmitter `arm`, `disarm`, `fire`, `ping`, `t` (target), `w <dBm>`, `s`; receiver `id <n>`, `s`.
@@ -407,7 +420,6 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 - Write the firmware build for the custom transmitter board.
 
 **Firmware and radio**
-- Raise the 16-receiver limit and shorten arming so a full 1 km line works (see [How many receivers](#how-many-receivers)).
 - Bench test the arm/fire flow on three Heltec boards, including the synchronised release (needs a scope or logic analyser on two receiver outputs, which Cal doesn't have).
 - Compare signal strength with the stub inside the printed receiver box and in free air.
 - Range test mode on the transmitter, then a field test at 1 km and beyond.

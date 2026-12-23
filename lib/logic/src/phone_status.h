@@ -15,7 +15,7 @@
 // when the phase changes, and when the phone writes CMD_SNAPSHOT.
 //
 // Summary record, 16 bytes, little-endian:
-//   0  REC_SUMMARY        6-7  remote battery mV     12  arm seconds left
+//   0  REC_SUMMARY        6-7  remote battery mV     12  reserved, 0
 //   1  PHONE_PROTO        8-11 remote uptime s       13  flags (SUMMARY_*)
 //   2  remote fw version                             14  poll period s
 //   3  phase (logic::Phase)                          15  reserved, 0

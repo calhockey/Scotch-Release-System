@@ -3,7 +3,7 @@
 // Controls:
 //   ARM switch (toggle, GPIO4 to GND): on = arm the target, off = disarm.
 //   FIRE button (GPIO6 to GND): hold 1 s to fire. Only works while every
-//     target has answered ARMED and the arm window has time left.
+//     target has answered ARMED, which is when the ARMED LED (GPIO35) is on.
 //   PRG: short press cycles the target (ALL, then each Scotch); long press pings.
 // Serial console mirrors these for bench work: h for help.
 // Phone: advertises over Bluetooth LE as "SCOTCH Porterhouse" for the status
@@ -28,9 +28,12 @@
 
 namespace {
 
-constexpr uint8_t FW_VERSION = 2;
+constexpr uint8_t FW_VERSION = 3;
 // The Scotch units in this kit. Adding a receiver means adding its ID here.
+// Number them 1, 2, 3 ... with no gaps: every round waits for the highest ID's slot.
 constexpr uint8_t RECEIVER_IDS[] = {1, 2};
+static_assert(logic::validIds(RECEIVER_IDS, sizeof RECEIVER_IDS),
+              "RECEIVER_IDS: 1 to MAX_RECEIVERS different IDs, each from 1 to MAX_RECEIVERS");
 constexpr uint32_t FIRE_HOLD_MS = 1000;
 constexpr uint32_t PRG_LONG_MS = 1500;
 constexpr uint32_t POLL_MS = 30000;
@@ -97,13 +100,20 @@ void draw(uint32_t now) {
   char head[40];
   snprintf(head, sizeof head, "%s > %s", targetName(t, sizeof t), phase);
   oled.drawStr(0, 9, head);
-  if (remote->phase() == logic::Phase::Armed) {
-    int32_t left = (int32_t)(remote->armExpiresMs() - now) / 1000;
-    snprintf(buf, sizeof buf, "%lds", (long)(left > 0 ? left : 0));
-    oled.drawStr(104, 9, buf);
+  if (remote->phase() == logic::Phase::Arming) {
+    snprintf(buf, sizeof buf, "%d/%d", remote->countResult(logic::Result::Armed), remote->countTargeted());
+    oled.drawStr(98, 9, buf);
   }
-  for (int i = 0; i < remote->rowCount() && i < 5; ++i) {
-    const logic::ReceiverRow &r = remote->rows()[i];
+  // Five lines fit. With more receivers, show the four that most need attention
+  // and a count of all of them.
+  constexpr int LINES = 5;
+  int order[LINES];
+  bool all = remote->rowCount() <= LINES;
+  int shown = remote->attentionOrder(order, all ? LINES : LINES - 1);
+  if (all)
+    for (int i = 0; i < shown; ++i) order[i] = i;  // keep the line order
+  for (int i = 0; i < shown; ++i) {
+    const logic::ReceiverRow &r = remote->rows()[order[i]];
     const char *word = logic::rowWord(r);
     if (r.heard) {
       unsigned age = (now - r.lastHeardMs) / 1000;
@@ -113,6 +123,11 @@ void draw(uint32_t now) {
       snprintf(buf, sizeof buf, "S%-2u %-7.7s not heard", r.id, word);
     }
     oled.drawStr(0, 21 + i * 10, buf);
+  }
+  if (!all) {
+    snprintf(buf, sizeof buf, "of %d: %dA %dR %dfail", remote->rowCount(), remote->countState(proto::RxState::Armed),
+             remote->countState(proto::RxState::Released), remote->countResult(logic::Result::Failed));
+    oled.drawStr(0, 21 + (LINES - 1) * 10, buf);
   }
   oled.sendBuffer();
 }
@@ -301,5 +316,7 @@ void loop() {
     lastDraw = now;
     draw(now);
   }
+  // The ARMED light: every target has confirmed, or the release is under way.
+  board::led(remote->fireAllowed(now) || remote->phase() == logic::Phase::Firing);
   handleSerial(now);
 }

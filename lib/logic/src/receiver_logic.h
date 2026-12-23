@@ -11,7 +11,10 @@ namespace logic {
 struct ReceiverConfig {
   uint8_t id = 1;                 // 1..254
   uint16_t kit = 0;
-  uint32_t armWindowMs = 30000;
+  // Armed lasts until DISARM, or until this long after the last ARM: the
+  // transmitter is off, broken or out of range. It repeats ARM well inside this.
+  // At most 255 s, because STATUS reports it in one byte.
+  uint32_t lostContactMs = 120000;
   uint32_t maxCountdownMs = 10000;  // FIRE countdowns longer than this are refused
   uint32_t slotMs = 300;            // reply slot width (airtime + guard)
   uint8_t fwVersion = 1;
@@ -42,6 +45,11 @@ class ReceiverLogic {
   // Feed every packet that decoded with this kit's key. Returns a reply to send.
   Reply onPacket(const proto::Packet &p, const RxInfo &rx);
 
+  // Call on a queued reply just before sending it. A STATUS then says how things
+  // are now, not when the request arrived: the capacitor usually finishes charging
+  // while the receiver waits for its slot, which saves the transmitter asking again.
+  void refresh(Reply &r, uint32_t nowMs, bool charged, uint8_t flags);
+
   // Call often. Returns true exactly once, at the release instant: pulse now.
   bool tick(uint32_t nowMs);
 
@@ -67,6 +75,7 @@ class ReceiverLogic {
  private:
   Reply status(const proto::Packet &req, const RxInfo &rx);
   uint32_t replyTime(const proto::Packet &req, uint32_t nowMs) const;
+  proto::RxState reportedState(bool charged) const;
   uint8_t armSecondsLeft(uint32_t nowMs) const;
 
   ReceiverConfig cfg_;

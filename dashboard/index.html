@@ -145,7 +145,7 @@ function decodeRecord(dv) {
     return {
       type, proto: dv.getUint8(1), fw: dv.getUint8(2), phase: dv.getUint8(3), target: dv.getUint8(4),
       count: dv.getUint8(5), batteryMv: dv.getUint16(6, true), uptimeS: dv.getUint32(8, true),
-      armLeftS: dv.getUint8(12), fireAllowed: !!(flags & SUMMARY_FIRE_ALLOWED),
+      fireAllowed: !!(flags & SUMMARY_FIRE_ALLOWED),
       lowBattery: !!(flags & SUMMARY_LOW_BATTERY), armSwitchOn: !!(flags & SUMMARY_ARM_SWITCH_ON),
       pollS: dv.getUint8(14),
     };
@@ -333,7 +333,6 @@ function render() {
 
   let phase = PHASES[remote.phase] || '?';
   if (remote.phase === 2 && remote.fireAllowed) phase = 'READY TO FIRE';
-  if (remote.phase === 2 && remote.armLeftS) phase += ` · ${remote.armLeftS}s`;
   const ph = $('phase');
   ph.textContent = phase;
   ph.className = 'phase ' + (['idle','arming','armed','firing','idle','done','arming'][remote.phase] || 'idle');
@@ -387,7 +386,6 @@ function encodeSummary(s) {
   const b = new DataView(new ArrayBuffer(RECORD_LEN));
   b.setUint8(0, REC_SUMMARY); b.setUint8(1, PHONE_PROTO); b.setUint8(2, s.fw); b.setUint8(3, s.phase);
   b.setUint8(4, s.target); b.setUint8(5, s.count); b.setUint16(6, s.batteryMv, true); b.setUint32(8, s.uptimeS, true);
-  b.setUint8(12, s.armLeftS || 0);
   b.setUint8(13, (s.fireAllowed ? 1 : 0) | (s.lowBattery ? 2 : 0) | (s.armSwitchOn ? 4 : 0)); b.setUint8(14, s.pollS);
   return b;
 }
