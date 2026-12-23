@@ -83,9 +83,11 @@ LED_XY = (16.8, 23.5)
 LIGHTPIPE_D = 3.0             # 3 mm clear PC/acrylic rod
 
 # --- Controls ---------------------------------------------------------------
-# ARM: 1/4" (6.35 mm) bushing sub-miniature sealed toggle with a boot, in a
-# slot well so the lever can't be knocked. FIRE: 12 mm IP67 momentary
-# push button in a guard well. POWER: sealed sub-mini toggle in the bottom end.
+# No waterproofing (Cal, 2026-12-23: "not relevant, drop the gasket"), so
+# ordinary switches are fine. ARM: 1/4" (6.35 mm) bushing sub-miniature
+# toggle in a slot well so the lever can't be knocked. FIRE: 12 mm panel
+# momentary push button in a guard well. The wells stay: they stop accidental
+# presses, not water.
 DECK_CX = IN_X + DECK_LEN / 2 # 37.6
 ARM_XY = (DECK_CX, -28.0)     # bottom-left as held
 FIRE_XY = (DECK_CX, 28.0)     # bottom-right as held
@@ -94,8 +96,8 @@ FIRE_HOLE = 12.2
 ARM_WELL = (20.0, 11.0, 4.0)  # x, y, depth of the lever slot (lever throws along X = up/down as held)
 ARM_KEY = (-6.0, 0.0)         # anti-rotation hole offset from the bushing
 FIRE_WELL_D, FIRE_WELL_DEPTH = 21.0, 3.0
-# POWER: snap-in mini rocker (Cal, 2026-12-22: "a simple rocker"), sealed
-# IP65 type with a 19.2 x 12.9 mm cutout (KCD11 size), in the +X end wall
+# POWER: snap-in mini rocker (Cal, 2026-12-22: "a simple rocker"), plain
+# KCD11 size with a 19.2 x 12.9 mm cutout, in the +X end wall
 # (bottom face as held), between ARM and FIRE, rocking left/right as held.
 PWR_Y, PWR_Z = 0.0, 0.5
 PWR_CUT = (19.4, 13.1)        # y, z: panel cutout
@@ -109,8 +111,7 @@ PWR_BODY = (18.8, 12.6, 18.0) # body behind the panel incl. tabs (check your swi
 USB_SIDE = -1                 # -1 left wall, +1 right wall
 USB_Y = 20.2
 USB_Z = 1.63                  # centre of a top-mount USB4105 (3.26 tall)
-USB_OPEN = (13.0, 7.2)        # fits common plug overmolds; TPU bung seals it
-TETHER_DY = -11.0             # tether peg hole, below the port (away from the antenna)
+USB_OPEN = (13.0, 7.2)        # fits common plug overmolds; left open (no bung)
 
 # SMA bulkhead (Taoglas CAB.011 pigtail from the E22) in the -X wall (top face
 # as held); the Taoglas TI.08.C.0111 54 mm stub stands straight up. At y = 0 the
@@ -139,10 +140,6 @@ LANYARD_D = 3.5
 # Lid hooks at the antenna end (no metal there)
 HOOK_X = (-14.0, 14.0)
 HOOK_W, HOOK_T, HOOK_H, HOOK_BARB = 8.0, 1.6, 6.0, 1.0
-
-# Gasket: 1.5 mm silicone cord in a groove in the lid, under the shell rim
-GASKET_CORD = 1.5
-GROOVE_W, GROOVE_D = 1.6, 1.1
 
 # Optional magnetic sun cover over the window: 2 x 6 x 2 mm N52 discs each side
 MAG_D, MAG_T = 6.1, 2.1  # 6 x 2 mm N52 discs, glued in

@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # group -> explode offset along Z (mm, toward the back)
 GROUPS = {"Shell": 0, "Window": 0, "Screen frame": -4, "E-paper": -8, "PCB": -16,
           "Controls": 0, "Antenna": 0, "Battery": -30, "Lid": -46, "Screws": -60,
-          "Inserts": 0, "USB bung": 0, "Sun cover": 14}
+          "Inserts": 0, "Sun cover": 14}
 
 
 def group(name):
@@ -37,9 +37,8 @@ def group(name):
 
 def collect():
     out = [("shell", hs.shell(), ex.ASA, "Shell"), ("lid", hs.lid(), ex.ASA_LID, "Lid"),
-           ("gasket", hs.gasket(), ex.TPU, "Lid"),
            ("window", hs.window(), ex.PC, "Window"), ("screen_frame", hs.screen_frame(), (0.15, 0.15, 0.17), "Screen frame"),
-           ("usb_bung", hs.usb_bung(), ex.TPU, "USB bung"), ("sun_cover", hs.sun_cover(), ex.ASA, "Sun cover"),
+           ("sun_cover", hs.sun_cover(), ex.ASA, "Sun cover"),
            ("inserts", hs.inserts(), ex.BRASS, "Inserts"), ("screws", hs.screws(), ex.STEEL, "Screws")]
     out += [(n, s, c, group(n)) for n, s, c in el.parts()]
     return out
