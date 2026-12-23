@@ -138,7 +138,6 @@ SMA_HEX = (8.0, 3.4)       # bulkhead hex: 8 mm across flats, 3.4 thick, seats o
 SMA_THREAD = (6.35, 11.4)  # 1/4-36 UNS, 11.4 long from the hex face, flat 5.8 across
 SMA_FERRULE = (3.8, 5.0)   # crimp ferrule behind the hex
 SMA_TAIL = (2.33, 17.0)    # heat-shrink strain relief, 17 +-5 from the hex's back face
-SMA_ORING = (9.0, 1.1)     # nitrile 6 ID x 1.5, squashed to about 1.1
 SMA_WASHER = (10.2, 0.45)
 SMA_NUT = (8.0, 1.8)
 SMA_ENGAGE = 4.6           # thread the antenna's coupling nut takes up
@@ -147,8 +146,8 @@ ANT_HEX = (8.0, 5.0)       # its SMA plug: 8 mm hex, about 5 mm long
 
 
 def sma_stack():
-    """Thread left for the antenna after wall, O-ring, washer and nut (mm)."""
-    return SMA_THREAD[1] - p.WALL - SMA_ORING[1] - SMA_WASHER[1] - SMA_NUT[1]
+    """Thread left for the antenna after wall, washer and nut (mm)."""
+    return SMA_THREAD[1] - p.WALL - SMA_WASHER[1] - SMA_NUT[1]
 
 
 def _xhex(af, x0, x1, y, z):
@@ -157,7 +156,7 @@ def _xhex(af, x0, x1, y, z):
 
 def sma():
     """CAB.011 rear-mount bulkhead: hex against the inside of the -X wall (top
-    face as held), thread out through the D-flat hole, O-ring, washer and nut
+    face as held), thread out through the D-flat hole, washer and nut
     outside, crimp ferrule and heat-shrink tail inside toward the E22.
     TI.08.C.0111 stub screwed on, standing straight up as held."""
     y, z = p.SMA_Y, p.SMA_Z
@@ -171,12 +170,10 @@ def sma():
     tail = _xcyl(SMA_TAIL[0], xi + SMA_HEX[1], xi + SMA_HEX[1] + SMA_TAIL[1], y, z)
     body = hexb.union(thread).union(ferrule).union(tail)
     x = xo
-    ring = _xcyl(SMA_ORING[0], x - SMA_ORING[1], x, y, z)
-    x -= SMA_ORING[1]
     washer = _xcyl(SMA_WASHER[0], x - SMA_WASHER[1], x, y, z)
     x -= SMA_WASHER[1]
     nut = _xhex(SMA_NUT[0], x - SMA_NUT[1], x, y, z)
-    hw = ring.union(washer).union(nut).cut(_xcyl(6.4, xo - 10, xo + 1, y, z))
+    hw = washer.union(nut).cut(_xcyl(6.4, xo - 10, xo + 1, y, z))
     # stub: coupling nut seats SMA_ENGAGE down the thread from its end, then
     # the TPEE body straight up as held (-X)
     xb = xi - SMA_THREAD[1] + SMA_ENGAGE
@@ -210,7 +207,7 @@ def parts():
     pb, pl = power_rocker()
     out += [("power_rocker_body", pb, SILVER), ("power_rocker_cap", pl, SILVER)]
     sb, sn, sw = sma()
-    out += [("sma_bulkhead_CAB011", sb, GOLD), ("sma_oring_washer_nut", sn, GOLD),
+    out += [("sma_bulkhead_CAB011", sb, GOLD), ("sma_washer_nut", sn, GOLD),
             ("antenna_915MHz", sw, BLACK)]
     out.append(("light_pipe", light_pipe(), (0.85, 0.95, 1.0)))
     return out

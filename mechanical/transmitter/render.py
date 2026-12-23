@@ -37,14 +37,13 @@ def main():
     inside.append(("screen_frame", _v(hs.screen_frame()), (0.15, 0.15, 0.17), 1.0))
     fast = [("inserts", _v(hs.inserts()), ex.BRASS, 1.0), ("screws", _v(hs.screws()), ex.STEEL, 1.0)]
     win = ("window", _v(hs.window()), ex.PC, 0.35)
-    bung = ("usb_bung", _v(hs.usb_bung()), ex.TPU, 1.0)
     W, H, D = hs.outer_size()
     wx, wy = hs.win_centre()
     zf = p.Z_FRONT_OUT
 
-    closed = [("shell", shell, ex.ASA, 1.0), ("lid", lid, ex.ASA_LID, 1.0), win, bung] + \
+    closed = [("shell", shell, ex.ASA, 1.0), ("lid", lid, ex.ASA_LID, 1.0), win] + \
         [q for q in inside if q[0] in ("fire_button_cap", "arm_toggle_lever", "power_rocker_cap",
-                                       "antenna_915MHz", "sma_bulkhead_CAB011", "sma_oring_washer_nut", "light_pipe", "epaper_active_area")]
+                                       "antenna_915MHz", "sma_bulkhead_CAB011", "sma_washer_nut", "light_pipe", "epaper_active_area")]
     render(closed, os.path.join(RENDERS, "front_iso.png"), view=(-30, 25),
            title=f"Transmitter, landscape, {W:.0f} x {H:.0f} x {D:.0f} mm (without the antenna)",
            labels=[("e-paper behind UV polycarbonate", (wx + 10, wy + 10, zf)),
@@ -53,11 +52,11 @@ def main():
                    ("status LED light pipe", (p.LED_XY[0], p.LED_XY[1], zf)),
                    ("magnets for sun cover", (p.MAG_XY[1][0], p.MAG_XY[1][1], zf)),
                    ("Taoglas TI.08.C.0111 stub, 54 mm", (-hs.XO - 35, p.SMA_Y, p.SMA_Z)),
-                   ("USB-C + bung", (-hs.XO, p.USB_Y, p.USB_Z)),
+                   ("USB-C", (-hs.XO, p.USB_Y, p.USB_Z)),
                    ("ESP32 antenna end: plastic only", (-10, hs.Y_TOP_O, zf - 4))])
     render(closed, os.path.join(RENDERS, "back_iso.png"), view=(-150, -28),
-           title="Back: lid with gasket, 6 x M3 countersunk, power rocker in the bottom face",
-           labels=[("USB-C + TPU bung", (-hs.XO, p.USB_Y, p.USB_Z)),
+           title="Back: lid, 6 x M3 countersunk, power rocker in the bottom face",
+           labels=[("USB-C", (-hs.XO, p.USB_Y, p.USB_Z)),
                    ("POWER rocker", (hs.X1_O, p.PWR_Y, p.PWR_Z)),
                    ("lanyard hole", (*p.LANYARD_XY, p.Z_BACK_OUT))])
 
@@ -71,9 +70,9 @@ def main():
                    ("hook slots", (p.HOOK_X[1], p.IN_TOP, p.Z_BACK_IN + 5)),
                    ("ARM / FIRE / POWER bodies", (p.FIRE_XY[0], p.FIRE_XY[1], -8)),
                    ("deck insert", (p.DECK_BOSSES[0][0], p.DECK_BOSSES[0][1], p.Z_BACK_IN))])
-    render([("lid", lid, ex.ASA_LID, 1.0), ("gasket", _v(hs.gasket()), ex.TPU, 1.0)],
+    render([("lid", lid, ex.ASA_LID, 1.0)],
            os.path.join(RENDERS, "lid_inside.png"), view=(-25, 40), size=(1300, 1300),
-           title="Lid, inside face: standoffs, battery ribs, hooks, gasket groove",
+           title="Lid, inside face: standoffs, battery ribs, hooks",
            labels=[("standoff (clamps PCB)", (p.HOLES[1][0], p.HOLES[1][1], p.Z_BOARD_BACK)),
                    ("hooks", (p.HOOK_X[0], p.IN_TOP, p.Z_BACK_IN + p.HOOK_H)),
                    ("1.5 mm silicone cord", (hs.X1_O - 1.25, -20, p.Z_BACK_IN)),
@@ -134,7 +133,7 @@ def main():
     render(sec, os.path.join(RENDERS, "section_x0.png"), view=(90, 0), size=(1200, 1300),
            title="Section through the middle, seen from the right end (front face on the left)",
            labels=[("UV PC window", (6, 0, zf)), ("e-paper", (-10, 0, p.EPD_Z + 1)),
-                   ("PCB", (-22, 0, -0.8)), ("LiPo", (5, 0, -6)), ("lid + gasket", (20, 0, p.Z_BACK_OUT + 1)),
+                   ("PCB", (-22, 0, -0.8)), ("LiPo", (5, 0, -6)), ("lid", (20, 0, p.Z_BACK_OUT + 1)),
                    ("POWER rocker", (hs.X1_O - 4, 0, p.PWR_Z)),
                    ("ARM/FIRE deck", (p.DECK_CX, 0, p.Z_FRONT_IN))])
 
