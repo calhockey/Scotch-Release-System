@@ -1,7 +1,7 @@
 // Scotch: the release receiver on the curtain rod.
 //
 // Listens all the time (front-end LNA bypassed), answers the Porterhouse, and
-// releases only after ARM followed by FIRE inside the arm window, at the
+// releases only after ARM followed by FIRE while still armed, at the
 // instant the FIRE countdown points to. Never transmits unprompted.
 //
 // Two builds: `receiver` for the Heltec (OLED, MOSFET on GPIO6) and
@@ -29,7 +29,7 @@
 
 namespace {
 
-constexpr uint8_t FW_VERSION = 2;
+constexpr uint8_t FW_VERSION = 3;
 constexpr uint32_t BATTERY_PERIOD_MS = 10UL * 60 * 1000;
 constexpr uint32_t LONG_PRESS_MS = 3000;
 
@@ -227,6 +227,7 @@ void loop() {
   output::arm(rx->state() == proto::RxState::Armed);
 
   if (queued.valid && logic::reached(millis(), queued.sendAtMs)) {
+    rx->refresh(queued, millis(), output::charged(), output::statusFlags());
     radiolink::send(queued.packet);
     queued.valid = false;
   }

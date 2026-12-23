@@ -11,21 +11,35 @@
 
 namespace logic {
 
-constexpr int MAX_RECEIVERS = 16;
+// Receivers hang every 50 m, so 80 covers a 4 km line.
+constexpr int MAX_RECEIVERS = 80;
 constexpr uint8_t TARGET_ALL = proto::ADDR_ALL;
 
 struct RemoteConfig {
   uint16_t kit = 0;
   uint8_t receiverIds[MAX_RECEIVERS] = {1, 2};
   int receiverCount = 2;
-  uint32_t armWindowMs = 30000;   // must match the receivers
   uint32_t fireLeadMs = 3000;     // release instant this far after the FIRE button
   uint32_t fireGapMs = 100;       // gap between FIRE copies
   uint32_t airtimeMs = 260;       // airtime of the longest packet at current settings
   uint32_t slotMs = 300;          // must match the receivers
   uint32_t pulseMs = 200;         // receiver pulse length
-  int maxAttempts = 5;
+  uint32_t renewMs = 10000;       // while armed, ask each receiver again this long after its last answer
+  uint32_t renewWhileWaitingMs = 30000;  // the same while some haven't answered yet: ask those first
+  int maxAttempts = 5;            // unanswered in a row before a receiver shows FAILED
 };
+
+// For a static_assert on the kit's ID list: 1 to MAX_RECEIVERS IDs, each from 1 to
+// MAX_RECEIVERS (the ID sets the reply slot, so a high ID makes every round slow),
+// none twice. Recursive because the ESP32 build is C++11.
+constexpr bool idInList(const uint8_t *ids, int n, uint8_t id) {
+  return n > 0 && (ids[0] == id || idInList(ids + 1, n - 1, id));
+}
+constexpr bool idsAreUnique(const uint8_t *ids, int n) {
+  return n <= 0 || (ids[0] >= 1 && ids[0] <= MAX_RECEIVERS && !idInList(ids + 1, n - 1, ids[0]) &&
+                    idsAreUnique(ids + 1, n - 1));
+}
+constexpr bool validIds(const uint8_t *ids, int n) { return n >= 1 && n <= MAX_RECEIVERS && idsAreUnique(ids, n); }
 
 enum class Phase : uint8_t { Idle, Arming, Armed, Firing, Collecting, Done, Disarming };
 const char *phaseName(Phase p);
@@ -48,6 +62,9 @@ struct ReceiverRow {
   uint32_t lastHeardMs = 0;
   Result result = Result::None;
   int attempts = 0;
+  int missed = 0;                 // asked this many times since it last did what was asked
+  uint32_t confirmedMs = 0;       // when it last answered "armed"
+  uint32_t armedUntilMs = 0;      // when it disarms itself if it hears nothing more
   bool targeted = false;
   uint16_t firedBatteryMinMv = 0;
 };
@@ -65,6 +82,9 @@ class RemoteLogic {
   uint8_t target() const { return target_; }
 
   // ARM switch moved. A switch found on at power-up must be seen off first.
+  // On: ask every target until all have answered "armed" (Phase::Armed, the ARMED
+  // light), then keep asking so the light stays true. There is no time limit.
+  // Off: disarm, and ask again anyone who doesn't confirm it.
   void armSwitch(bool on, uint32_t nowMs);
   // FIRE button held long enough. Ignored unless fireAllowed().
   bool fireButton(uint32_t nowMs);
@@ -76,19 +96,30 @@ class RemoteLogic {
   bool nextTx(uint32_t nowMs, proto::Packet &out);
 
   Phase phase() const { return phase_; }
+  // Row indexes with the ones needing attention first (fault, failed, waiting,
+  // live capacitor, not heard, low battery), for a screen too small for them all.
+  // Fills at most cap; returns how many.
+  int attentionOrder(int *out, int cap) const;
+  int countState(proto::RxState s) const;
+  int countResult(Result r) const;
+  int countTargeted() const;
+
   const ReceiverRow *rows() const { return rows_; }
   int rowCount() const { return cfg_.receiverCount; }
   ReceiverRow *row(uint8_t id);
   uint32_t lastSeq() const { return seq_; }
   uint32_t releaseAtMs() const { return releaseAtMs_; }
-  uint32_t armExpiresMs() const { return armSentMs_ + cfg_.armWindowMs; }
 
  private:
   void startRound(Phase phase, uint32_t nowMs);
   proto::Packet make(proto::Type t, uint8_t dst);
   bool retryNext(proto::Type t, uint32_t nowMs, proto::Packet &out);
-  void finishArming();
-  void finishCollecting();
+  // Answered "armed", and stays armed past a release started now.
+  bool armedFor(const ReceiverRow &r, uint32_t nowMs) const;
+  void updateArmed(uint32_t nowMs);
+  ReceiverRow *nextToArm(uint32_t nowMs);
+  void startDisarm(uint32_t nowMs);
+  void finishCollecting(uint32_t nowMs);
   uint32_t broadcastWaitMs() const;
   uint32_t unicastWaitMs() const { return 2 * cfg_.airtimeMs + 250; }
 
@@ -101,7 +132,9 @@ class RemoteLogic {
   bool firstSent_ = false;
   bool pingPending_ = false;
   uint32_t busyUntilMs_ = 0;
-  uint32_t armSentMs_ = 0;
+  uint8_t askedId_ = 0;       // the one receiver we are waiting for, or 0
+  int armCursor_ = 0;
+  bool renewTurn_ = false;
   uint32_t releaseAtMs_ = 0;
   uint32_t fireId_ = 0;
   uint32_t seq_;

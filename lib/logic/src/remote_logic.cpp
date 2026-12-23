@@ -86,9 +86,10 @@ void RemoteLogic::startRound(Phase phase, uint32_t nowMs) {
   for (int i = 0; i < cfg_.receiverCount; ++i) {
     ReceiverRow &r = rows_[i];
     r.targeted = target_ == TARGET_ALL || r.id == target_;
-    r.attempts = 0;
+    r.attempts = r.missed = 0;
     if (r.targeted) r.result = Result::Pending;
   }
+  askedId_ = 0;
   busyUntilMs_ = nowMs;
 }
 
@@ -97,26 +98,87 @@ void RemoteLogic::armSwitch(bool on, uint32_t nowMs) {
   if (!on) {
     armSwitchSeenOff_ = true;
     if (phase_ == Phase::Arming || phase_ == Phase::Armed) {
-      phase_ = Phase::Disarming;
-      disarmCopies_ = 0;
-      busyUntilMs_ = nowMs;
+      startDisarm(nowMs);
     } else if (phase_ == Phase::Done) {
-      phase_ = Phase::Idle;
+      // A receiver that missed FIRE is still armed.
+      bool allFired = true;
+      for (int i = 0; i < cfg_.receiverCount; ++i)
+        if (rows_[i].targeted && rows_[i].result != Result::Fired) allFired = false;
+      if (allFired)
+        phase_ = Phase::Idle;
+      else
+        startDisarm(nowMs);
     }
     return;
   }
   if (!armSwitchSeenOff_) return;  // on at power-up: ignore until it has been off
-  if (phase_ != Phase::Idle && phase_ != Phase::Done) return;
+  if (phase_ != Phase::Idle && phase_ != Phase::Done && phase_ != Phase::Disarming) return;
   startRound(Phase::Arming, nowMs);
-  armSentMs_ = nowMs;
+}
+
+void RemoteLogic::startDisarm(uint32_t nowMs) {
+  phase_ = Phase::Disarming;
+  disarmCopies_ = 0;
+  askedId_ = 0;
+  for (int i = 0; i < cfg_.receiverCount; ++i) {
+    ReceiverRow &r = rows_[i];
+    if (!r.targeted || r.result == Result::Fired) continue;
+    r.result = Result::Pending;
+    r.attempts = 0;
+  }
+  busyUntilMs_ = nowMs;
 }
 
 bool RemoteLogic::fireAllowed(uint32_t nowMs) const {
   if (phase_ != Phase::Armed || !armSwitchOn_) return false;
   for (int i = 0; i < cfg_.receiverCount; ++i)
-    if (rows_[i].targeted && rows_[i].result != Result::Armed) return false;
-  // The release instant must land inside every receiver's arm window.
-  return !reached(nowMs + cfg_.fireLeadMs + 500, armSentMs_ + cfg_.armWindowMs);
+    if (rows_[i].targeted && !armedFor(rows_[i], nowMs)) return false;
+  return true;
+}
+
+bool RemoteLogic::armedFor(const ReceiverRow &r, uint32_t nowMs) const {
+  return r.result == Result::Armed && !reached(nowMs + cfg_.fireLeadMs + 500, r.armedUntilMs);
+}
+
+// Work out who counts as armed right now, and with it the phase (the ARMED light).
+void RemoteLogic::updateArmed(uint32_t nowMs) {
+  bool all = true;
+  for (int i = 0; i < cfg_.receiverCount; ++i) {
+    ReceiverRow &r = rows_[i];
+    if (!r.targeted) continue;
+    if (r.result == Result::Armed && !armedFor(r, nowMs)) r.result = Result::Pending;
+    if (r.missed >= cfg_.maxAttempts) r.result = Result::Failed;
+    if (r.result != Result::Armed) all = false;
+  }
+  phase_ = all ? Phase::Armed : Phase::Arming;
+}
+
+// Who to send ARM to next: one still to answer, or one whose answer is getting
+// old. The two take turns, so a dead receiver can't make the others lapse.
+ReceiverRow *RemoteLogic::nextToArm(uint32_t nowMs) {
+  ReceiverRow *waiting = nullptr, *oldest = nullptr;
+  int waitingAt = 0;
+  for (int k = 0; k < cfg_.receiverCount; ++k) {
+    int i = (armCursor_ + k) % cfg_.receiverCount;
+    ReceiverRow &r = rows_[i];
+    if (!r.targeted) continue;
+    if (r.result != Result::Armed || r.missed) {
+      // Its solenoid supply keeps failing: stop switching it on.
+      bool givenUp = r.supplyFault && r.attempts >= cfg_.maxAttempts;
+      if (!waiting && !givenUp) {
+        waiting = &r;
+        waitingAt = i;
+      }
+    } else if (!oldest || !reached(r.confirmedMs, oldest->confirmedMs)) {
+      oldest = &r;
+    }
+  }
+  if (oldest && !reached(nowMs, oldest->confirmedMs + (waiting ? cfg_.renewWhileWaitingMs : cfg_.renewMs)))
+    oldest = nullptr;
+  ReceiverRow *next = waiting && !(renewTurn_ && oldest) ? waiting : oldest;
+  if (next && next == waiting) armCursor_ = waitingAt + 1;
+  renewTurn_ = next == waiting;
+  return next;
 }
 
 bool RemoteLogic::fireButton(uint32_t nowMs) {
@@ -160,7 +222,21 @@ void RemoteLogic::onPacket(const Packet &p, int16_t rssi, float snr, uint32_t no
     r->rssiUp = s.rssi;
     r->snrUp = s.snrQuarterDb / 4.0f;
     if (!r->targeted) return;
-    if (phase_ == Phase::Arming && s.state == RxState::Armed) r->result = Result::Armed;
+    if (phase_ == Phase::Arming || phase_ == Phase::Armed) {
+      if (s.state == RxState::Armed) {
+        r->result = Result::Armed;
+        r->missed = 0;
+        r->confirmedMs = nowMs;
+        // Its own count, rounded up to a second when it started this reply.
+        r->armedUntilMs = nowMs + s.armSecondsLeft * 1000u - 1000u - cfg_.airtimeMs;
+      } else if (r->result == Result::Armed) {
+        r->result = Result::Pending;  // it has disarmed itself
+      }
+      if (r->id == askedId_) busyUntilMs_ = nowMs;  // no need to wait any longer
+    }
+    // A receiver still charging says HOLDING, but with seconds left: not disarmed.
+    if ((phase_ == Phase::Disarming || phase_ == Phase::Idle) && s.state != RxState::Armed && !s.armSecondsLeft)
+      r->result = Result::None;
     if (phase_ == Phase::Collecting) {
       // Follow-up PING after a missing FIRED: the state is the truth.
       r->result = s.state == RxState::Released ? Result::Fired : Result::Failed;
@@ -188,21 +264,47 @@ bool RemoteLogic::retryNext(Type t, uint32_t nowMs, Packet &out) {
   return false;
 }
 
-void RemoteLogic::finishArming() {
-  bool all = true;
-  for (int i = 0; i < cfg_.receiverCount; ++i) {
-    if (!rows_[i].targeted) continue;
-    if (rows_[i].result == Result::Pending) rows_[i].result = Result::Failed;
-    if (rows_[i].result != Result::Armed) all = false;
-  }
-  (void)all;  // fireAllowed() checks every row; the operator sees which failed
-  phase_ = Phase::Armed;
+static int attentionRank(const ReceiverRow &r) {
+  if (r.supplyFault) return 0;
+  if (r.result == Result::Failed) return 1;
+  if (r.result == Result::Pending) return 2;
+  if (r.capLive && r.state == RxState::Holding) return 3;
+  if (!r.heard) return 4;
+  if (r.lowBattery) return 5;
+  return 6;
 }
 
-void RemoteLogic::finishCollecting() {
+int RemoteLogic::attentionOrder(int *out, int cap) const {
+  int n = 0;
+  for (int rank = 0; rank <= 6; ++rank)
+    for (int i = 0; i < cfg_.receiverCount && n < cap; ++i)
+      if (attentionRank(rows_[i]) == rank) out[n++] = i;
+  return n;
+}
+
+int RemoteLogic::countState(RxState s) const {
+  int n = 0;
+  for (int i = 0; i < cfg_.receiverCount; ++i) n += rows_[i].heard && rows_[i].state == s;
+  return n;
+}
+
+int RemoteLogic::countTargeted() const {
+  int n = 0;
+  for (int i = 0; i < cfg_.receiverCount; ++i) n += rows_[i].targeted;
+  return n;
+}
+
+int RemoteLogic::countResult(Result r) const {
+  int n = 0;
+  for (int i = 0; i < cfg_.receiverCount; ++i) n += rows_[i].result == r;
+  return n;
+}
+
+void RemoteLogic::finishCollecting(uint32_t nowMs) {
   for (int i = 0; i < cfg_.receiverCount; ++i)
     if (rows_[i].targeted && rows_[i].result == Result::Pending) rows_[i].result = Result::Failed;
   phase_ = Phase::Done;
+  if (!armSwitchOn_) armSwitch(false, nowMs);  // switched off during the release
 }
 
 bool RemoteLogic::nextTx(uint32_t nowMs, Packet &out) {
@@ -221,17 +323,25 @@ bool RemoteLogic::nextTx(uint32_t nowMs, Packet &out) {
       return true;
 
     case Phase::Arming:
+    case Phase::Armed: {
       if (!firstSent_) {
         firstSent_ = true;
         out = make(Type::Arm, dst);
         for (int i = 0; i < cfg_.receiverCount; ++i)
-          if (rows_[i].targeted) rows_[i].attempts = 1;
+          if (rows_[i].targeted) rows_[i].attempts = rows_[i].missed = 1;
         busyUntilMs_ = nowMs + (dst == TARGET_ALL ? broadcastWaitMs() : unicastWaitMs());
         return true;
       }
-      if (retryNext(Type::Arm, nowMs, out)) return true;
-      finishArming();
-      return false;
+      updateArmed(nowMs);
+      ReceiverRow *r = nextToArm(nowMs);
+      askedId_ = r ? r->id : 0;
+      if (!r) return false;
+      r->attempts++;
+      r->missed++;
+      out = make(Type::Arm, r->id);
+      busyUntilMs_ = nowMs + unicastWaitMs();
+      return true;
+    }
 
     case Phase::Firing: {
       // Last copy must finish arriving before the release instant.
@@ -252,19 +362,29 @@ bool RemoteLogic::nextTx(uint32_t nowMs, Packet &out) {
     case Phase::Collecting:
       // Anyone without a FIRED gets asked for STATUS.
       if (retryNext(Type::Ping, nowMs, out)) return true;
-      finishCollecting();
+      finishCollecting(nowMs);
       return false;
 
     case Phase::Disarming:
       if (disarmCopies_ < 2) {
         disarmCopies_++;
         out = make(Type::Disarm, dst);
-        busyUntilMs_ = nowMs + (dst == TARGET_ALL ? broadcastWaitMs() : unicastWaitMs());
+        if (dst != TARGET_ALL)
+          busyUntilMs_ = nowMs + unicastWaitMs();
+        else if (disarmCopies_ < 2)
+          // Straight after the first, before receiver 1's reply slot: waiting for
+          // every reply first would take 12 s with 40 receivers.
+          busyUntilMs_ = nowMs + cfg_.airtimeMs + 20;
+        else
+          busyUntilMs_ = nowMs + broadcastWaitMs();
         return true;
       }
-      phase_ = Phase::Idle;
+      if (retryNext(Type::Disarm, nowMs, out)) return true;
+      // Still no answer: leave it showing FAILED. It disarms itself once it has
+      // heard nothing for a while.
       for (int i = 0; i < cfg_.receiverCount; ++i)
-        if (rows_[i].targeted) rows_[i].result = Result::None;
+        if (rows_[i].targeted && rows_[i].result == Result::Pending) rows_[i].result = Result::Failed;
+      phase_ = Phase::Idle;
       return false;
 
     default:

@@ -16,6 +16,20 @@ uint8_t ReceiverLogic::armSecondsLeft(uint32_t nowMs) const {
   return (uint8_t)((armUntilMs_ - nowMs + 999) / 1000);
 }
 
+RxState ReceiverLogic::reportedState(bool charged) const {
+  // Not charged yet: say so, and the transmitter asks again.
+  return state_ == RxState::Armed && !charged ? RxState::Holding : state_;
+}
+
+void ReceiverLogic::refresh(Reply &r, uint32_t nowMs, bool charged, uint8_t flags) {
+  proto::StatusPayload s;
+  if (!r.valid || !proto::get(r.packet, s)) return;
+  s.state = reportedState(charged);
+  s.flags = flags | (s.flags & proto::STATUS_FLAG_LOW_BATTERY);
+  s.armSecondsLeft = armSecondsLeft(nowMs);
+  proto::put(r.packet, s);
+}
+
 Reply ReceiverLogic::status(const Packet &req, const RxInfo &rx) {
   Reply r;
   r.valid = true;
@@ -25,8 +39,7 @@ Reply ReceiverLogic::status(const Packet &req, const RxInfo &rx) {
   r.packet.dst = proto::ADDR_REMOTE;
   r.packet.seq = ++mySeq_;
   proto::StatusPayload s{};
-  // Not charged yet: say so, and the transmitter asks again.
-  s.state = state_ == RxState::Armed && !rx.charged ? RxState::Holding : state_;
+  s.state = reportedState(rx.charged);
   s.batteryMv = rx.batteryMv;
   s.rssi = (int8_t)(rx.rssi < -128 ? -128 : rx.rssi > 127 ? 127 : rx.rssi);
   s.snrQuarterDb = (int8_t)(rx.snr * 4);
@@ -46,7 +59,7 @@ Reply ReceiverLogic::onPacket(const Packet &p, const RxInfo &rx) {
   if (p.type == Type::Reset && p.dst != cfg_.id) return none;  // RESET is never broadcast
   if (!replay_.accept(p.seq)) return none;
 
-  tick(rx.endMs);  // expire the arm window first
+  tick(rx.endMs);  // disarm first if contact was lost
 
   switch (p.type) {
     case Type::Ping:
@@ -55,7 +68,7 @@ Reply ReceiverLogic::onPacket(const Packet &p, const RxInfo &rx) {
     case Type::Arm:
       if (state_ != RxState::Released && !scheduled_) {
         state_ = RxState::Armed;
-        armUntilMs_ = rx.endMs + cfg_.armWindowMs;
+        armUntilMs_ = rx.endMs + cfg_.lostContactMs;
         persist_ = true;
       }
       return status(p, rx);
