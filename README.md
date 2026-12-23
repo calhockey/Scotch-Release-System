@@ -259,7 +259,7 @@ Three KiCad 10 projects: the **transmitter** in [`hardware/Scotch/`](hardware/Sc
 ```mermaid
 flowchart LR
     USB["USB-C<br/>flash, serial, charge"] --> ESD["USBLC6-2SC6<br/>ESD"]
-    ESD -- "VBUS" --> CHG["MCP73831<br/>LiPo charger<br/>455 mA transmitter, 303 mA receiver"]
+    ESD -- "VBUS" --> CHG["MCP73831<br/>LiPo charger<br/>303 mA"]
     ESD -- "VBUS via Schottky" --> VSYS(("V_SYS"))
     CHG --> BAT["1S LiPo"]
     BAT -- "P-FET load share<br/>(off while USB is in)" --> VSYS
