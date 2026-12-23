@@ -2,7 +2,7 @@
 
 > **Fallback only: don't make these parts (2026-12-23).** The receiver has moved to a [pull-out pin](../../mechanical/pull-pin/README.md) worked by a servo (Cal, 2026-12-23), with its own box and board. This solenoid latch stays here in case that release fails its tests. Nothing here has been built or tested, and every force is an estimate. **Don't hang anything over people on it.**
 
-This folder models one **receiver** (nickname Scotch): the latch that holds and drops the highline, and the box round it with the electronics. The latch is based on a cabinet-style electric lock. A hook jaw grips the soft shackles that already join two highline sections. A catch, a pawl and a small sear hold the hook shut with no power, and a short solenoid pulse trips the sear. The line load does the rest, and nothing is left on the highline.
+[`mechanical/latch`](../../mechanical/latch) models one **receiver** (nickname Scotch): the latch that holds and drops the highline, and the box round it with the electronics. The latch is based on a cabinet-style electric lock. A hook jaw grips the soft shackles that already join two highline sections. A catch, a pawl and a small sear hold the hook shut with no power, and a short solenoid pulse trips the sear. The line load does the rest, and nothing is left on the highline.
 
 **The box is 65 wide × 74 tall × 55 mm deep**, plus the dogbone tab, the jaw and the antenna's dome. It hangs symmetrically: the tab is straight above the shackles.
 
@@ -68,6 +68,8 @@ From the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7
 - **Coordinates:** the Python model works in "core" coordinates, the old drawing frame with the catch pivot at the origin. Renders, STEP files and the 3D viewer show the box as it hangs. See `params.py`.
 
 ## Files
+
+The design files are in [`mechanical/latch`](../../mechanical/latch).
 
 | File | What it is |
 |---|---|
