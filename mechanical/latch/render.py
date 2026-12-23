@@ -178,18 +178,18 @@ def box_views():
     expl += [(n, s.translate((0, 0, -dz / 2)).val(), c, 1.0) for n, s, c in el.parts() if n == "lipo_1500mAh"]
     render(expl, os.path.join(RENDERS, "housing_exploded.png"), view=(-145, 22),
            title="PETG housing, exploded: back lid, tub with bulkhead, front cover (M3 into brass inserts)",
-           labels=[("back lid + gasket", (el.X0 + 8, el.Y0 + 5, el.Z0 - dz)),
+           labels=[("back lid", (el.X0 + 8, el.Y0 + 5, el.Z0 - dz)),
                    ("tub (bulkhead = latch base)", (el.X0, el.Y0, el.Z0 + 5)),
                    ("dogbone tab", tab),
                    ("antenna chimney + cap", ant(hs.cap_top() + 14)),
                    ("1500 mAh LiPo", (el.BATT[0] + 40, el.BATT[1] + 28, el.Z0 - dz / 2))])
     yc, zc = hs.usb_centre()
     render([tub] + [q for q in inside if q[0].startswith(("heltec", "usb"))], os.path.join(RENDERS, "housing_usb.png"),
-           view=(-150, -35), size=(1300, 1100), title="USB-C charging port in the floor (faces down), recessed for a dust plug",
+           view=(-150, -35), size=(1300, 1100), title="USB-C charging port in the floor (faces down)",
            labels=[("USB-C port", (el.X0 - el.WALL, yc, zc)), ("Heltec V4", (el.BOARD[0] + 30, el.BOARD[1] + 20, el.BOARD[2]))])
     render([tub] + [q for q in inside if q[0] not in ("lipo_1500mAh",) and not q[0].startswith(("heltec", "usb", "cap", "boost"))],
            os.path.join(RENDERS, "housing_front_open.png"), view=(-20, 18), size=(1500, 1300),
-           title="Tub with the front cover off: latch bay (wet, drains through the hook slot)",
+           title="Tub with the front cover off: latch bay",
            labels=[("hook pivot, 4 mm pin", (*lm.p.HOOK_PIVOT, hs.ZF + 2)),
                    ("M3 insert", (hs.FRONT_SCREWS[3][0], hs.FRONT_SCREWS[3][1], hs.ZF)),
                    ("twin catch plates", (8, -9, p_stack())),
@@ -213,7 +213,7 @@ def box_views():
     render([("tub", hs.tub().val(), (0.55, 0.7, 0.85), 0.35), cap] + ant_parts,
            os.path.join(RENDERS, "antenna_inside.png"), view=(150, 18), size=(1400, 1300),
            title="54 mm antenna inside (back lid off), its top under a domed cap",
-           labels=[("antenna cap (silicone-bedded)", ant(hs.cap_top() - 2)),
+           labels=[("antenna cap", ant(hs.cap_top() - 2)),
                    ("chimney", (el.X1 + el.WALL + 6, el.ANT_YZ[0] - 7.5, el.ANT_YZ[1])),
                    ("Taoglas TI.08.C.0111", ant(22)),
                    ("shelf, nut on top", (xs + 2, el.ANT_YZ[0] + 5, el.ANT_YZ[1] - 5)),

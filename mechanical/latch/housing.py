@@ -10,9 +10,10 @@ Three printed parts, held with M3 screws into brass heat-set inserts:
   layers.
 - front cover: closes the latch bay, carries the front ends of the steel
   pins and clamps the solenoid. 5 x M3 x 10 countersunk screws into inserts.
-- back lid: closes the dry electronics bay. 6 x M3 x 8 screws into inserts,
-  with a 1.5 mm cord gasket (or a printed TPU gasket) in a groove.
-- antenna cap: the dome that closes the antenna's chimney, bedded on silicone.
+- back lid: closes the electronics bay. 6 x M3 x 8 screws into inserts. No
+  gasket: the box doesn't need to be waterproof (Cal, 2026-12-23).
+- antenna cap: the dome that closes the antenna's chimney, held by a dab of
+  silicone or glue.
 
 Since 2026-12-22 (Cal: "redesign so it hangs symmetrical from the curtain
 line") the latch stands on its end in the box: the box is modelled in core
@@ -21,14 +22,13 @@ floor slot and the keeper are drawn upright in hang
 coordinates and turned into core coordinates. The tab is straight above the
 jaw and the box is symmetric about that line.
 
-The latch bay is wet by design: the hook's slot in the floor is open, so water
-drains out the same way. The electronics bay behind the bulkhead is the dry
-side. The antenna is inside it (Cal, 2026-12-22: nothing outside that can
-snag): a 54.5 mm stub standing on an SMA bulkhead in a shelf beside the board,
-its top 15 mm in a chimney on the top face closed by a domed cap bedded on
-silicone, which seals the dry bay. Solenoid and latch-switch
-wires pass through one 3 mm hole in the bulkhead, sealed with silicone or hot
-glue.
+The latch bay is open at the bottom (the hook's slot in the floor). The
+electronics sit behind the bulkhead. Nothing is sealed: Cal (2026-12-23) said
+waterproofing isn't needed, so the back lid's gasket, the USB plug recess and
+the sealant are gone. The antenna is inside (Cal, 2026-12-22: nothing outside
+that can snag): a 54.5 mm stub standing on an SMA bulkhead in a shelf beside
+the board, its top 15 mm in a chimney on the top face closed by a domed cap.
+Solenoid and latch-switch wires pass through one 3 mm hole in the bulkhead.
 """
 
 import cadquery as cq
@@ -102,16 +102,15 @@ def tub():
     t = t.union(bosses(FRONT_SCREWS, p.BASE_T, ZF)).cut(insert_holes(FRONT_SCREWS, ZF, 6.5))
     t = t.union(bosses(BACK_SCREWS, Z0, Z0 + 8.0)).cut(insert_holes(BACK_SCREWS, Z0, 6.5, +1))
     # pin holes in the bulkhead: hardened dowels, blind (0.5 mm skin left) so
-    # the dry bay stays sealed; press fit. Pawl: 3 mm in the 4 mm bulkhead
+    # they can't walk out the back; press fit. Pawl: 3 mm in the 4 mm bulkhead
     P = p.pawl_pivot()
     t = t.cut(cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*P).circle(1.5).extrude(p.BASE_T - HOOK_PIN_Z0))
     # catch: 4 mm pin in a 9 mm boss that stands 5 mm behind the bulkhead
-    # (into the dry bay; the board sits behind it), 8.5 mm of bearing
+    # (into the electronics bay; the board sits behind it), 8.5 mm of bearing
     t = t.union(cq.Workplane("XY").workplane(offset=-p.CATCH_REAR_BOSS).circle(p.CATCH_BOSS_D / 2).extrude(p.CATCH_REAR_BOSS + 0.1))
     t = t.cut(cq.Workplane("XY").workplane(offset=CATCH_PIN_Z0).circle(p.CATCH_PIN_D / 2).extrude(p.BASE_T - CATCH_PIN_Z0))
-    # hook pivot: 4 mm stainless pin in a blind hole so the dry bay stays
-    # sealed. The boss stands on the FRONT of the bulkhead, up to 0.5 mm behind
-    # the hook plate (a rear boss hit the board in the dry bay).
+    # hook pivot: 4 mm stainless pin in a blind hole. The boss stands on the FRONT of the bulkhead, up to 0.5 mm behind
+    # the hook plate (a rear boss hit the board in the electronics bay).
     zb = lm_z_hook() - 0.5
     t = t.union(cq.Workplane("XY").workplane(offset=p.BASE_T).center(*p.HOOK_PIVOT).circle(4.5).extrude(zb - p.BASE_T))
     t = t.cut(cq.Workplane("XY").workplane(offset=HOOK_PIN_Z0).center(*p.HOOK_PIVOT).circle(2.0).extrude(zb - HOOK_PIN_Z0 + 0.1))
@@ -130,10 +129,9 @@ def tub():
     # bulkhead, shaped to them, so it can't move sideways or along its axis; a pad on
     # the front cover clamps it into the pocket
     t = t.cut(sol_pocket())
-    # wire pass-through for solenoid and switch (seal with silicone)
+    # wire pass-through for solenoid and switch
     t = t.cut(cq.Workplane("XY").center(*SOL_WIRE_XY).circle(1.5).extrude(p.BASE_T))
-    # USB-C charging port through the left wall, lined up with the Heltec's connector,
-    # with a recess for a silicone dust plug (or a printed TPU plug)
+    # USB-C charging port through the floor (core left wall), lined up with the board's connector
     t = t.cut(usb_port())
     # slot in the floor (the core left wall) that the hook's lower arm and jaw
     # swing through, and the fixed keeper below the floor that closes the jaw
@@ -231,8 +229,8 @@ def antenna_mount(t):
 
 def antenna_cap():
     """Dome that closes the chimney: a 15 mm hemisphere flush with it, on a
-    12.2 mm spigot that pushes into the counterbore over a bead of silicone
-    (seals the dry bay and holds it; cut the silicone to swap the antenna).
+    12.2 mm spigot that pushes into the counterbore, held by a dab of
+    silicone or glue (cut it to swap the antenna).
     Inside, an 8.6 mm bore with a rounded end clears the tip of a +3 mm
     antenna. Print it dome up."""
     y, z = el.ANT_YZ
@@ -276,7 +274,7 @@ def lug():
     """Dogbone tab on top of the tub, for a spliced eye in 12-strand HMPE.
     Front view: a 20 mm neck with a 10 mm hole and 6 mm root fillets. Side
     view: 10 mm thick at the crown where the eye bears, widening at 45 deg
-    toward the back so it lands over the bulkhead and the dry bay (the load
+    toward the back so it lands over the bulkhead and the electronics bay (the load
     goes into the bulkhead and walls, not into bending the 2 mm top wall) and
     prints without support. The eye passes through the hole (front to back)
     and sits on the crown. Drawn in hang coordinates, then turned into core."""
@@ -297,7 +295,7 @@ def lug():
         cut = cq.Workplane("XY").workplane(offset=zlo - 1).center(x_out, y0 + LUG_ROOT_R).circle(LUG_ROOT_R).extrude(zhi - zlo + 2)
         front = front.union(blk.cut(cut))
     # side view: 10 mm at the crown. The back face slopes at 45 deg down into the
-    # top wall (over the bulkhead and dry bay), so the tab prints with no
+    # top wall (over the bulkhead and electronics bay), so the tab prints with no
     # support with the tub on its back; the front face is vertical with a
     # concave flare onto the front rim.
     X = LUG_NECK / 2 + LUG_ROOT_R + 1
@@ -334,9 +332,7 @@ def usb_centre():
 
 def usb_port():
     yc, zc = usb_centre()
-    hole = box(X0 - W - 0.1, X0 + 0.1, yc - 4.9, yc + 4.9, zc - 2.0, zc + 2.0)
-    recess = box(X0 - W - 0.1, X0 - W + 1.2, yc - 6.5, yc + 6.5, zc - 3.5, zc + 3.5)
-    return hole.union(recess)
+    return box(X0 - W - 0.1, X0 + 0.1, yc - 4.9, yc + 4.9, zc - 2.0, zc + 2.0)
 
 
 def front_cover():
@@ -455,11 +451,7 @@ def throat_slot(z0):
 
 def back_lid():
     lid = outline(W, Z0 - W, Z0).edges("|Z").fillet(3)
-    lid = lid.cut(cq.Workplane("XY").workplane(offset=Z0 - W).pushPoints(BACK_SCREWS).circle(SCREW_CLEAR / 2).extrude(W))
-    # gasket groove on the inner face, on the wall centreline
-    g = W / 2
-    ring = outline(g + 0.75, Z0 - 0.9, Z0).cut(outline(g - 0.75, Z0 - 1.0, Z0 + 0.1))
-    return lid.cut(ring)
+    return lid.cut(cq.Workplane("XY").workplane(offset=Z0 - W).pushPoints(BACK_SCREWS).circle(SCREW_CLEAR / 2).extrude(W))
 
 
 def pins():
