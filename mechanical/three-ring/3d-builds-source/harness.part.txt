@@ -14,9 +14,9 @@ part "Dyneema harness" {
   // Strop leg: carries on below the box
   strop_leg = tube(along: [[2.2, -5.5, 78], [14, -5.5, -5], [13.7, -5.5, -11]], d: cord, bend: 4)
   // Ring leg: runs down to the middle ring
-  ring_leg = tube(along: [[-2.2, -5.5, 78], [-13.9, -5.5, -3], [-14, -7.6, -7.2], [-14, -15, -7.2]], d: cord, bend: 2.5)
+  ring_leg = tube(along: [[-2.2, -5.5, 78], [-13.07, -5.5, 2.78], [-13.5, -7.6, -1.42], [-13.6, -15.56, -1.42]], d: cord, bend: 2.5)
   // Spliced eye round the middle ring, two turns wide so the ring bends less
-  sketch eye_section on yz(-14) { ring = circle(r: 5.8, center: [-18.84, -6.1]) - circle(r: 2.75, center: [-18.84, -6.1]) }
-  ring_eye = extrude(eye_section, 8, both: true)
+  sketch eye_section on yz(-14) { ring = circle(r: 5.8, center: [-19.4, -0.32]) - circle(r: 2.75, center: [-19.4, -0.32]) }
+  ring_eye = extrude(eye_section, 6.5, both: true)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

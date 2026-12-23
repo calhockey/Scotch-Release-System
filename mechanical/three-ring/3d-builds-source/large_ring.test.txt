@@ -8,53 +8,31 @@
   "strop_eye",
   "middle_ring"
  ],
- "partMaterial": "304 stainless",
+ "partMaterial": "316 stainless",
  "partMade": {
   "formedBy": "Bought",
   "mark": 3637985209,
-  "touchedWhenRun": [
-   0,
-   1
-  ],
-  "ranOn": "d1lg9ww62166136261z 3049548067 1829218969 [0.046,0,0.999] 1872629598 2"
+  "figuresMark": 4020342310,
+  "yieldWhenRun": 205,
+  "others": "drk53in2166136261:0wlaq vkjm1 nyp8k 0.00695 9900 5.2 0.2 -2.4 24.3,1y3aj,26gw2,2hyzw,4h9r5,593qj,5gu83,5rywu,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,gwwew,hp2qs,ience,m83mg,n9ypy 4x4qu r2ugj 0.0022 42700 0 11.5 2.9 -62.6,q1ybk y89fl 4zma9 0.0004 1430 0 0 0 -25.1,qradu,qusya,r7baz,sd6xh,stak5,talwn,xkiuz,xxjmy",
+  "touchedWhenRun": [0.28,1],
+  "ranOn": "drk53in2166136261z 67341577 3709331282 [0.046,0,0.999] 2624577901 3"
  },
  "partBox": [
-  [
-   -21,
-   -3,
-   -20.99
-  ],
-  [
-   21,
-   3,
-   21
-  ]
+  [-18.5,-3,-18.5],
+  [18.49,3,18.49]
  ],
- "partUp": [
-  0.046,
-  0,
-  0.999
- ],
- "down": [
-  0,
-  0,
-  -1
- ],
+ "partUp": [0.046,0,0.999],
+ "down": [0,0,-1],
  "clamps": [
   {
    "name": "Middle ring",
    "faces": [
-    "ring curved [0,0,0] from [-21,-3,-20.99] to [21,3,21] 0t7z-lpm3-121-@dn86"
+    "ring curved [0,0,0] from [-18.5,-3,-18.5] to [18.49,3,18.49] 0t7z-lpm3-134-@dn86"
    ],
    "between": {
-    "x": [
-     -3,
-     3
-    ],
-    "z": [
-     0,
-     21
-    ]
+    "x": [-3,3],
+    "z": [0,18.49]
    }
   }
  ],
@@ -62,18 +40,10 @@
   {
    "name": "Strop",
    "faces": [
-    "ring curved [0,0,0] from [-21,-3,-20.99] to [21,3,21] 0t7z-lpm3-121-@dn86"
+    "ring curved [0,0,0] from [-18.5,-3,-18.5] to [18.49,3,18.49] 0t7z-lpm3-134-@dn86"
    ],
-   "spot": [
-    0,
-    0,
-    -15
-   ],
-   "newtons": [
-    0,
-    0,
-    -600
-   ]
+   "spot": [0,0,-12.5],
+   "newtons": [0,0,-600]
   }
  ]
 }

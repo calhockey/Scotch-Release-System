@@ -23,14 +23,14 @@ The solenoid latch in [`../latch`](../latch/README.md) stays as the fallback unt
 | Decision | Detail |
 |---|---|
 | Strop route | Through the soft shackles, not under them (Cal, 2026-12-23) |
-| Large ring | Welded 304 stainless, 6 mm wire, 30 mm inside, 42 mm across, spliced onto the strop (Cal, 2026-12-23: a soft loop might not hold its shape). It replaces the soft loop, which is in the git history |
+| Large ring | Welded 316 stainless, 6 mm wire, 25 mm inside, 37 mm across, spliced onto the strop (Cal, 2026-12-23: a soft loop might not hold its shape; use 316; make it smaller). It replaces the soft loop, which is in the git history. **Open:** Cal is worried the ring will snag in the soft shackles. A spliced loop with a printed TPU sleeve has been offered instead |
 | Splice | Buried tail to Samson's published instructions (Cal): 3.5 fids, which is 221 mm in 3 mm cord. See [the cord](#the-cord) |
 | Derig clip | One carabiner from the large ring to the middle ring (Cal) |
-| Rings | Bought, welded 304 stainless. Middle: 4 mm wire, 20 mm inside. Small: 3 mm wire, 12 mm inside |
+| Rings | Bought, welded 316 stainless (Cal). Middle: 4 mm wire, 15 mm inside. Small: 2 mm wire, 10 mm inside. Each has to fit through the next, which sets how small the large ring can be |
 | Servo | MG90S size, 8 mm arm |
 | Load targets | Unchanged: release cleanly at 400 N and hold 1000 N. The loads per receiver are in the [latch notes](../latch/README.md#1-loads-on-one-receiver) |
 
-**The highline it has to fit:** Path webbing by Cong Gear, 20 mm wide. From Cal's photo of a tensioned line, the opening through the shackles is roughly 13 to 15 mm wide and 19 to 20 mm long. That is scaled by eye from the webbing, so measure it on the real rig. **The 42 mm ring has to come out through the shackle edge-on**, and needs about 45 mm between the webbing loops and 14 mm between the strands. The photo shows less than half that length, so the model is drawn with a longer shackle, 48 mm. Check it on the real rig.
+**The highline it has to fit:** Path webbing by Cong Gear, 20 mm wide. From Cal's photo of a tensioned line, the opening through the shackles is roughly 13 to 15 mm wide and 19 to 20 mm long. That is scaled by eye from the webbing, so measure it on the real rig. **The 37 mm ring has to come out through the shackle edge-on**, and needs about 40 mm between the webbing loops and 14 mm between the strands. The photo shows about half that length, so the model is drawn with a longer shackle, 43 mm. Check it on the real rig.
 
 ## The board and servo
 
@@ -72,7 +72,7 @@ The box and board were drawn together. Both are first versions, so expect change
 
 One length of 3 mm 12-strand Dyneema runs from the middle ring, up through the box, round the top eye and down to the strop's large ring. Samson's AmSteel-Blue in 3 mm is listed at [1,000 kg minimum, spliced](https://www.samsonrope.com/amsteel--blue).
 
-Samson's [Class II eye splice](https://www.manualsdir.com/manuals/627943/samson-12-strand-class-ii-eye-splice.html) buries the tail over 3.5 fid lengths, tapers it, then lock-stitches it. A fid is about 21 times the cord's thickness ([size table](https://osha.oregon.gov/edu/grants/wrd/Documents/osuforest/eyesplice12strand.pdf); it starts at 3/8 in, so 3 mm is scaled down from it). That makes 221 mm for each end. The strop was made 48 mm longer so that both tails fit end to end, about 440 mm in the 455 mm between the eyes, which hangs the line 24 mm lower. Don't shorten the strop.
+Samson's [Class II eye splice](https://www.manualsdir.com/manuals/627943/samson-12-strand-class-ii-eye-splice.html) buries the tail over 3.5 fid lengths, tapers it, then lock-stitches it. A fid is about 21 times the cord's thickness ([size table](https://osha.oregon.gov/edu/grants/wrd/Documents/osuforest/eyesplice12strand.pdf); it starts at 3/8 in, so 3 mm is scaled down from it). That makes 221 mm for each end. The strop was made 48 mm longer so that both tails fit end to end, about 440 mm in the roughly 460 mm between the eyes, which hangs the line 24 mm lower. Don't shorten the strop.
 
 Samson's product page names a shorter splice, the Tuck Bury, for this rope. It could shorten the strop later.
 
@@ -80,11 +80,11 @@ Samson's product page names a shorter splice, the Tuck Bury, for this rope. It c
 
 | Question | Why it matters |
 |---|---|
-| **Do the rings stay round enough?** | They are far from breaking: one seller lists [2,200 lb (9.8 kN) for a 4 × 20 mm welded ring and 5,900 lb (26 kN) for 6 × 30 mm](https://usstainless.com/hardware/rings-d-rings-and-triangles/stainless-steel-316-round-ring-welded-5-32-x-1-3-16-4mm-x-30mm-marine-grade/), in 316, against about 600 N on each at 1 kN on the line. The calculated 1.37× (large) and 1.29× (middle) are margins on where the steel first starts to bend, with the weakest usual 304. Check that they don't go oval when pulled to full load |
+| **Do the rings stay round enough?** | In 316, the large ring calculates at 1.52× on where the steel first starts to bend, at 1 kN on the line. The middle ring calculates at 0.6× (target 1.25), all of it at the two small spots where the large ring presses on it; the rest of the ring is lightly stressed. Breaking is a different and much higher number: one seller lists [2,200 lb (9.8 kN) for a 4 × 20 mm welded ring and 5,900 lb (26 kN) for 6 × 30 mm](https://usstainless.com/hardware/rings-d-rings-and-triangles/stainless-steel-316-round-ring-welded-5-32-x-1-3-16-4mm-x-30mm-marine-grade/), against about 600 N on each. No rating was found for these exact sizes. Check for dents and ovalness after pulling to full load |
 | **Does it release at light load?** | The line load is what flips the rings. In still air with 50 m gaps, each leg carries only about 17 N |
-| **Does the strop come back out through the shackles** without snagging? | The 42 mm ring has to turn edge-on and leave through the shackle, so it needs the longer opening above. The model doesn't test this |
+| **Does the strop come back out through the shackles** without snagging? | The 37 mm ring has to turn edge-on and leave through the shackle, so it needs the longer opening above. The model doesn't test this |
 | **Everything else in the load path** | The small ring, cord, splice, carabiner, printed parts, ring welds and sudden loads haven't been checked |
-| **Does the splice hold in cord this thin?** | The full tail fits, with only about 15 mm to spare. Pull-test a sample |
+| **Does the splice hold in cord this thin?** | The full tail fits, with only about 20 mm to spare. Pull-test a sample |
 | **Can a hand push the pin back down?** | It has to turn the unpowered servo backwards. Try it with the real servo |
 
 ## First tests

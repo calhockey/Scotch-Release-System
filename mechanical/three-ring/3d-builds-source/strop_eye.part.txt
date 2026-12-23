@@ -4,8 +4,8 @@ part "Strop eye" {
   color "#f0913a"
   made by cut then "splicing"
   // Spliced eye round the large ring
-  sketch eye_section on yz { eye = circle(r: 5.8, center: [0, -18]) - circle(r: 3.1, center: [0, -18]) }
+  sketch eye_section on yz { eye = circle(r: 5.8, center: [0, -15.5]) - circle(r: 3.1, center: [0, -15.5]) }
   eye = extrude(eye_section, 3.4, both: true)
-  neck = tube(along: [[0, 0, -23.3], [0, 0, -43]], d: 4)
+  neck = tube(along: [[0, 0, -20.8], [0, 0, -40.5]], d: 4)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

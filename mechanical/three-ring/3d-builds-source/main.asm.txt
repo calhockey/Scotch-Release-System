@@ -12,9 +12,9 @@ assembly "Three-ring release receiver" {
   use harness = part("harness.part")
   use dropper = part("dropper.part")
   use strop = part("strop.part", released: released)
-  use middle_ring = part("ring.part", wire: 4, inside: 20)
-  use small_ring = part("ring.part", wire: 3, inside: 12)
-  use large_ring = part("ring.part", wire: 6, inside: 30)
+  use middle_ring = part("ring.part", wire: 4, inside: 15)
+  use small_ring = part("ring.part", wire: 2, inside: 10)
+  use large_ring = part("ring.part", wire: 6, inside: 25)
   use strop_eye = part("strop_eye.part")
   use bail = part("small_bail.part")
   use loop = part("closing_loop.part", released: released)
@@ -72,10 +72,10 @@ assembly "Three-ring release receiver" {
   joint collar_top_seat = fixed(pin.home, collars[1].seat, same_way: true, offset_a: place(origin: [-16, -3.5, 86], z: [0, 0, 1]))
 
   // Each ring flips forward about its own cord
-  frame middle_root = place(origin: [-14, -18.84, -6.1], z: [1, 0, 0], x: [0, 0.36, 0.933])
-  frame small_root = place(origin: [-14, -15.8, 12.81], z: [1, 0, 0], x: [0, 0.4069, 0.9135])
-  joint middle_flip = revolute(middle_root, middle_ring.root, same_way: true, limit: 0..202 deg, at: [0 deg, 185 deg, 201.1 deg][released])
-  joint small_flip = revolute(small_root, small_ring.root, same_way: true, limit: 0..150 deg, at: 150 deg * open)
+  frame middle_root = place(origin: [-14, -19.4, -0.32], z: [1, 0, 0], x: [0, 0.4842, 0.875])
+  frame small_root = place(origin: [-14, -15.8, 13.1], z: [1, 0, 0], x: [0, 0.525, 0.8511])
+  joint middle_flip = revolute(middle_root, middle_ring.root, same_way: true, limit: 0..210 deg, at: [0 deg, 193 deg, 208.96 deg][released])
+  joint small_flip = revolute(small_root, small_ring.root, same_way: true, limit: 0..158 deg, at: 158 deg * open)
 
   // The strop and the welded ring spliced onto its end
   joint strop_seat = fixed(front.home, strop.home, same_way: true)
@@ -86,8 +86,8 @@ assembly "Three-ring release receiver" {
   joint clip_seat = fixed(front.home, clip.home, same_way: true)
 
   // The highline: the strop goes through the shackles, under their top strands. It drops away once the strop lets go
-  frame line_place = place(origin: [[0, -9, -138.7], [30, -9, -360], [0, -11.5, -170.8]][released], z: [1, 0, 0], x: [0, 0, 1])
-  frame line_place_front = place(origin: [[0, -9, -138.7], [30, -9, -360], [0, -11.5, -170.8]][released], z: [1, 0, 0], x: [0, 0, -1])
+  frame line_place = place(origin: [[0, -9, -138.7], [30, -9, -360], [0, -11.5, -167.1]][released], z: [1, 0, 0], x: [0, 0, 1])
+  frame line_place_front = place(origin: [[0, -9, -138.7], [30, -9, -360], [0, -11.5, -167.1]][released], z: [1, 0, 0], x: [0, 0, -1])
   joint shackle_seat = fixed(line_place, shackles.middle, same_way: true)
   joint web_back_seat = fixed(line_place, web_back.middle, same_way: true)
   joint web_front_seat = fixed(line_place_front, web_front.middle, same_way: true)

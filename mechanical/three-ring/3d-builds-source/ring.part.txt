@@ -1,11 +1,11 @@
 partdown 2
 part "Steel ring" {
-  material "304 stainless"
+  material "316 stainless" (density: 0.008 g/mm3, modulus: 193000 MPa, yield: 205 MPa, ultimate: 515 MPa)
   color "#b9bec4"
   bought
-  designation "Welded round ring, {wire} mm wire, {inside} mm inside"
+  designation "Welded 316 round ring, {wire} mm wire, {inside} mm inside"
   param wire: length = 6 in 2..10 "Wire thickness"
-  param inside: length = 30 in 8..60 "Inside diameter"
+  param inside: length = 25 in 8..60 "Inside diameter"
   let r = (inside + wire) / 2
 
   // The ring, lying in the XZ plane

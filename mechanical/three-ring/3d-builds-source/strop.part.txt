@@ -6,12 +6,12 @@ part "Strop" {
   param cord: length = 4 in 3..5 "Thickness of 3 mm cord with a tail buried in it"
   param released: count = 0 in 0..2 "0 held, 1 released, 2 derig clip"
   // Goes through the shackle and up to the welded ring, hangs straight once let go, or goes back up to the derig clip
-  let held_path = [[13.7, -5.5, -11], [8.9, -8, -133.4], [-8.9, -10, -133.4], [-11.1, -11.3, -62]]
-  let free_path = [[13.7, -5.5, -11], [13.8, -5.5, -50], [14, -5.5, -120], [14, -5.5, -222.1]]
-  let clip_path = [[13.7, -5.5, -11], [8.9, -9, -165.5], [-8.9, -14, -165.5], [-14, -18.84, -147], [-14, -18.84, -126.2]]
+  let held_path = [[13.7, -5.5, -11], [8.9, -8, -133.4], [-8.9, -10, -133.4], [-11.22, -11.3, -51.65]]
+  let free_path = [[13.7, -5.5, -11], [13.8, -5.5, -50], [14, -5.5, -120], [14, -5.5, -233.2]]
+  let clip_path = [[13.7, -5.5, -11], [8.9, -9, -161.8], [-8.9, -14, -161.8], [-14, -19.4, -143.3], [-14, -19.4, -110.3]]
   rope = tube(along: [held_path, free_path, clip_path][released], d: cord, bend: 4)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // The ring eye's buried tail is 3.5 fids, 221 mm for 3 mm cord: down this strop, up into the box and round to the top eye
   // Middle of the welded ring
-  frame ring_seat = place(origin: [[-13.1, -11.3, -19], [14, -5.5, -265.1], [-14, -18.84, -83.1]][released], z: [[-0.0463, 0, 0.9989], [0, 0, -1], [0, 0, 1]][released], x: [[0.9989, 0, 0.0463], [1, 0, 0], [1, 0, 0]][released])
+  frame ring_seat = place(origin: [[-13.1, -11.3, -11.2], [14, -5.5, -273.7], [-14, -19.4, -69.8]][released], z: [[-0.0463, 0, 0.9989], [0, 0, -1], [0, 0, 1]][released], x: [[0.9989, 0, 0.0463], [1, 0, 0], [1, 0, 0]][released])
 }
