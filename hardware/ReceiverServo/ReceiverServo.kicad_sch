@@ -7,7 +7,7 @@
 	(title_block
 		(title "SCOTCH RECEIVER, PULL-PIN")
 		(date "23/12/2026")
-		(rev "2")
+		(rev "2.1")
 		(company "CALLUM HOCKEY")
 	)
 	(lib_symbols
@@ -27502,7 +27502,7 @@
 				)
 			)
 		)
-		(property "Description" "Reads the magnet on the release pin through the box wall. 1.65 V with no magnet, about 0.6 V away from that with the pin home"
+		(property "Description" "Reads the magnet on the release pin through the box wall. 1.65 V with no magnet, about 0.7 V away from that with the pin home"
 			(at 176.53 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -27892,7 +27892,7 @@
 			)
 		)
 	)
-	(text "IO47 powers U9 (6 mA), only while reading. Pin home: about\n0.6 V from 1.65 V (10 mT, estimated), either way round.\nStore each unit's own home reading in firmware."
+	(text "IO47 powers U9 (6 mA), only while reading. Pin home: about\n0.7 V from 1.65 V (12 mT, estimated), either way round.\nStore each unit's own home reading in firmware."
 		(exclude_from_sim yes)
 		(at 160 154.5 0)
 		(effects
