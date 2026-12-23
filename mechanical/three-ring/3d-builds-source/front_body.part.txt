@@ -63,13 +63,13 @@ part "Front body" {
 
   // Holes for the anchor cords, with pockets behind for their knots
   sketch anchor_plan on xz(8) {
-    loop_hole = slot(from: [-15, 22.6], to: [-17, 22.6], width: 2.4)
+    loop_hole = slot(from: [-15, 19.6], to: [-17, 19.6], width: 2.4)
     bail_low = circle(d: 2.6, center: [-15.3, 9.2])
     bail_high = circle(d: 2.6, center: [-15.3, 12.4])
     anchors = loop_hole + bail_low + bail_high
   }
   anchor_holes = cut(anchor_plan, depth: 9)
-  sketch knot_plan on xz(2.8) { pockets = circle(d: 6.5, center: [-16, 22.2]) + slot(from: [-15.3, 9], to: [-15.3, 12.6], width: 6.5) }
+  sketch knot_plan on xz(2.8) { pockets = circle(d: 6.5, center: [-16, 19]) + slot(from: [-15.3, 9], to: [-15.3, 12.6], width: 6.5) }
   knot_pockets = cut(knot_plan, depth: 4)
 
   // Brass inserts for the cover, the cord clamp and the back shell
