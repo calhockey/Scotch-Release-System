@@ -357,7 +357,8 @@ void test_pin_position_from_this_units_own_readings() {
     TEST_ASSERT_EQUAL((int)PinPos::Partly, (int)at(6));
     TEST_ASSERT_EQUAL((int)PinPos::Out, (int)at(4));
     TEST_ASSERT_EQUAL((int)PinPos::Out, (int)at(-4));
-    TEST_ASSERT_EQUAL((int)PinPos::Partly, (int)at(-6));
+    TEST_ASSERT_EQUAL((int)PinPos::Out, (int)at(-14));  // past the stored out reading: drift, or a longer pull
+    TEST_ASSERT_EQUAL((int)PinPos::Partly, (int)at(-16));
   }
 }
 

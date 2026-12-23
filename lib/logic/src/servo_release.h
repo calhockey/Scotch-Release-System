@@ -26,9 +26,10 @@ struct PinLevels {
   bool valid() const;
 };
 
-// Home: within 20 % of the way from the home reading. Out: within 5 % of the out
-// reading, because the field barely changes over the last few millimetres. A missing
-// magnet or a dead sensor must never read Home.
+// Home: within 20 % of the way from the home reading. Out: at most 5 %
+// short of the out reading, because the field barely changes over the last few
+// millimetres, or up to 15 % past it, because the sensor drifts with temperature. A
+// dead sensor must read neither.
 PinPos classifyPin(uint32_t mv, const PinLevels &levels);
 
 // ---- Servo --------------------------------------------------------------------
