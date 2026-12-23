@@ -1,10 +1,10 @@
 # Scotch-Release-System (SCOTCH)
 
-SCOTCH lets go of a long highline's curtain line by radio, so nobody has to roll out along the line to unclip it. The highline goes across hanging under the curtain line. Once it is tensioned it holds itself up, and the curtain line can drop away. One handheld transmitter arms a row of receivers, checks that every one is ready, and then releases them all together. This repo holds the firmware, the mechanical models, the circuit boards and the phone dashboard.
+SCOTCH lets go of a long highline's curtain line by radio, so nobody has to roll out along the line to unclip it. The highline goes across hanging under the curtain line. Once it is tensioned it holds itself up, with the slack curtain line hanging below it, and the curtain line can drop away. One handheld transmitter arms a row of receivers, checks that every one is ready, and then releases them all together. This repo holds the firmware, the mechanical models, the circuit boards and the phone dashboard.
 
 > **Nothing custom has been built or tested yet (2026-12-23).** The boards, boxes and release are designs checked on the computer. **Do not hang anything over people on it.** See [Where things are up to](#where-things-are-up-to).
 
-| Receiver, holding the highline | Transmitter |
+| Receiver, while the highline is hauled out | Transmitter |
 |---|---|
 | ![receiver](docs/images/receiver-pull-pin.png) | ![transmitter](mechanical/transmitter/renders/front_iso.png) |
 
@@ -34,19 +34,24 @@ SCOTCH lets go of a long highline's curtain line by radio, so nobody has to roll
 
 It has three parts:
 
-1. **The rigging.** A 4 mm HMPE curtain line runs above the highline. Every 50 m, with a few 100 m gaps in the middle of bigger lines, a roller biner rides on it, and a spliced dogbone (about 400 mm) hangs from the biner down to a receiver box.
-2. **The receivers** (the "magic box"). Each one hangs from its dogbone by the attachment point on top and holds the highline underneath, by the fibre joint (soft shackles) that already links two highline sections. Inside: the electronics, a LiPo cell, the release and the antenna. A 3 mm Dyneema strop runs from the box down through the soft shackles and back up, and its end eye sits on a steel [pull-out pin](mechanical/pull-pin/README.md) worked by a small servo. The proof of concept has two receivers; a real line needs one every 50 m (see [How many receivers](#how-many-receivers)).
+1. **The rigging.** A 4 mm HMPE curtain line runs above the highline while it is hauled across. Every 50 m, with a few 100 m gaps in the middle of bigger lines, a roller biner rides on it, and a spliced dogbone (about 400 mm) hangs from the biner down to a receiver box.
+2. **The receivers** (the "magic box"). Each one hangs from its dogbone by the attachment point on top and holds the highline by the fibre joint (soft shackles) that already links two highline sections. Inside: the electronics, a LiPo cell, the release and the antenna. A 3 mm Dyneema strop runs from the box down through the soft shackles and back up, and its end eye sits on a steel [pull-out pin](mechanical/pull-pin/README.md) worked by a small servo. The proof of concept has two receivers; a real line needs one every 50 m (see [How many receivers](#how-many-receivers)).
 3. **The transmitter.** The operator holds a remote with an ARM switch and a FIRE button. It talks to every receiver over LoRa.
 
 **Range.** The first lines are 200 m to 1 km, but lines of 1 km and more are expected (the highline world record is 4 km). The target for the radio link is therefore about **5 km**, the farthest a receiver could be from the transmitter. With the antennas chosen, the estimate is 3 to 4.5 km at today's radio setting and about 5 km at slower ones. Nothing has been measured yet, see [Radio link budget](#radio-link-budget).
 
 ### How a release goes
 
-1. **Holding.** While the highline is hauled across and tensioned, each receiver holds it by the strop. A spring keeps the pin in, so this needs no power. Receivers only listen; they never transmit on their own.
+![While hauling out, before the release, and clipped for the derig](mechanical/pull-pin/positions.jpg)
+
+1. **Holding.** While the highline is hauled across, the curtain line is on top and each receiver holds the highline below it by the strop. A spring keeps the pin in, so this needs no power. Once the highline is tight it sits on top, with each box upside down under its shackle and the slack curtain line below. (Cal hasn't confirmed that position yet.) Receivers only listen; they never transmit on their own.
 2. **Arm.** The operator flips ARM. The transmitter sends ARM to every receiver and waits until each one answers "armed" with its battery voltage. A unit that can't hear the transmitter is asked through one of its neighbours. If any unit stays silent, FIRE is blocked.
 3. **Fire.** Once the ARMED light is on, the operator holds FIRE for 1 s. The transmitter sends a countdown to a release instant about 3 s ahead and repeats it, so every unit fires at the same moment (within about 1 ms) even if it missed a packet.
-4. **Release.** Each receiver's servo pulls its pin sideways and the strop's eye drops off. The curtain line falls, taking the boxes and strops with it, and each strop pulls out through its soft shackle. The highline stays up, with only its own fibre joints on it. Each unit reports FIRED back. If the electronics fail, a red knob on the side of the box pulls the same pin by hand.
+4. **Release.** Each receiver's servo pulls its pin sideways. The curtain line and boxes fall and leave the strop's eye behind, and each strop runs out through its soft shackle after them. The highline stays up, with only its own fibre joints on it. Each unit reports FIRED back, which means that its pin moved, not that the box was seen to fall. If the electronics fail, a red knob on the side of the box pulls the same pin by hand.
 5. **Retrieve.** The boxes are still on the curtain line, so hauling it in brings them back. The plan is a stopper at the far end that collects them into a stack at the near end. That plan was made before the release sequence was corrected, so check it against a line that has dropped.
+6. **Derig.** To hang the highline from the curtain line again, pass the strop's eye back through the shackle and clip a carabiner through the eye and round the strop's own long leg (Cal, 2026-12-23: a carabiner is preferred). It needs no pin, servo or battery. See [Reattaching](mechanical/pull-pin/README.md#reattaching).
+
+> **A clipped box can't release, by radio or by the knob.** Its pin can still read as home, so it could arm and even report FIRED. Take every carabiner off before relying on the release again.
 
 ### Design rules
 
@@ -92,7 +97,7 @@ Development runs in two hardware stages:
 
 ### The big picture
 
-One handheld **transmitter** talks over LoRa to the **receivers**. Each receiver hangs from the 4 mm curtain line on a dogbone and roller biner, and holds one attachment point of the highline. On command it lets go, and the curtain line falls away with the receivers still on it. The highline stays up with nothing left on it. The proof of concept is 1 transmitter and 2 receivers; a 1 km line needs up to 19, and the firmware handles 80 (4 km).
+One handheld **transmitter** talks over LoRa to the **receivers**. Each receiver hangs from the 4 mm curtain line on a dogbone and roller biner, and holds one attachment point of the highline. On command, once the highline is tight, it lets go and the curtain line falls away with the receivers still on it. The highline stays up with nothing left on it. The proof of concept is 1 transmitter and 2 receivers; a 1 km line needs up to 19, and the firmware handles 80 (4 km).
 
 ```mermaid
 flowchart LR
@@ -509,7 +514,7 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 ## Next
 
 **Receiver, in this order**
-1. Do the [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX), which has a shopping list and needs three printed parts (front, carrier and knob). It shows whether the eye slips off the pin with almost no load, and whether it comes out through a real, tight soft shackle.
+1. Do the [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX), which has a shopping list and needs three printed parts (front, carrier and knob). It shows whether the eye slips off the pin at the low load of a real release, whether it comes out through a real, tight soft shackle, and whether the strop wraps round the webbing as the box turns over.
 2. Repeat it with a real MG90S servo on a bench 5 V supply. It must stall under 0.8 A. Test it at the load the last box could hold, about 85 N on a 1 km line and 170 N on 2 km: by estimate a weak servo might stop at about 75 N.
 3. Print the rest of the [box](mechanical/pull-pin/README.md#the-box) and check the fit.
 4. Order the [board](hardware/ReceiverServo/README.md), once steps 1 and 2 have passed, and write [its firmware](hardware/ReceiverServo/README.md#what-the-firmware-has-to-do).
