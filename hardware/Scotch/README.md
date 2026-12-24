@@ -1,12 +1,12 @@
 # Transmitter board: design notes
 
-This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../ReceiverServo/README.md) board, which hangs on the curtain line and drives the release, is a separate KiCad project (Cal, 2026-12-21) that started as a copy of this one. Both share the same core: ESP32-S3, E22, power and USB. They replace the Heltec WiFi LoRa 32 V4.3.1 boards used for the proof of concept.
+This is the **transmitter** board (the handheld remote with ARM, FIRE and an e-paper screen). The folder and project are called `Scotch` for historical reasons. The [**receiver**](../ReceiverServo/README.md) board, which hangs on the curtain line and drives the release, is a separate KiCad project (Cal, 2026-12-21). Both share the same core: ESP32-S3, E22, power and USB.
 
 **Status (2026-12-23):** board v0.2, laid out (52 × 84 mm, 4 layers), every review finding that needed a board change fixed, with JLCPCB order files ready. Not ordered or built.
 
 - KiCad 10 project: `Scotch.kicad_pro` / `.kicad_sch` / `.kicad_pcb`
 - Project libraries: `lib/Scotch.kicad_sym` and `lib/Scotch.pretty`, loaded through `${KIPRJMOD}` so the project opens on any clone
-- What is left to do, and the log of every change and check: [`STATUS.md`](STATUS.md)
+- What is left to do, layout rules and the e-paper check: [`STATUS.md`](STATUS.md). Every earlier change is in the [change log](../../docs/development-appendix/transmitter-board-log.md)
 - Schematic and layout review: [`../reviews`](../reviews/transmitter-schematic-and-pcb-review-2026-12-22.pdf) (updated for board v0.2)
 - Case: [`mechanical/transmitter`](../../mechanical/transmitter/README.md)
 - JLCPCB order files: [Ordering from JLCPCB](#ordering-from-jlcpcb-2026-12-22)
@@ -25,7 +25,7 @@ Design advice here cites Dr Michael P. Hayes, *ENCE461 Embedded Systems II: High
 | Flash, serial monitor and charge over one USB-C port | Cal, 2026-12-19 |
 | Serial monitor over USB works with no battery fitted | Cal, 2026-12-19 |
 | Fits in a small 3D-printed plastic box | Enclosure decision below |
-| Same firmware radio code as the Heltec | Keeps `lib/link` unchanged |
+| Same firmware radio code as the [Heltec prototype](../../docs/development-appendix/heltec-prototype.md) | Keeps `lib/link` unchanged |
 
 ## Architecture
 
@@ -57,7 +57,7 @@ USB-C ──USBLC6── VBUS ──┬── MCP73831 charger ── V_BATT (1S
 | Indicators | Green LED IO21, red LED IO38 (Hayes eq 6.2, p45) | Instant daylight feedback on both units. Red only ever means live (armed or firing). Raised to about 8-9 mA on 2026-12-22 so they show in daylight | 2026-12-19 |
 | Transmitter screen | Good Display GDEM0154D67WT, 1.54" 200 × 200 e-paper, SSD1681 driver | −25 to 50 °C (the standard panel stops at 0 °C), about US$5.40, holds its image with no power, 0.3 s partial refresh. Needs Good Display's small boost circuit (47 µH, Si1308EDL, 3 × MBR0530, 25 V and 50 V caps) | 2026-12-19 |
 | Receiver screen | None | Cal, 2026-12-19 | 2026-12-19 |
-| Off-board switches | ARM, FIRE and the receiver's latch microswitch each get a 1 k series resistor plus a clamp at the connector | Hayes Ch 5 Fig 5.6, p33 | 2026-12-19 |
+| Off-board switches | ARM and FIRE each get a 1 k series resistor plus a clamp at the connector | Hayes Ch 5 Fig 5.6, p33 | 2026-12-19 |
 
 ### Enclosure and antennas
 
@@ -98,7 +98,7 @@ Checked against the ESP32-S3-WROOM-1 datasheet v1.8, Table 3-1, and the Ebyte E2
 | LED_GREEN | IO21 | 23 | 150 Ω, Kingbright APT1608CGCK (50 mcd at 20 mA, Vf about 2.1 V), about 8 mA for daylight |
 | LED_RED | IO38 | 31 | 150 Ω, Kento KT-0603R (Kingbright APT1608SURCK before 2026-12-22), about 9 mA for daylight. GPIO drives high to light, Hayes Fig 6.16 / eq 6.2 p45 |
 
-The receiver uses IO2, IO4, IO5, IO6 and IO16 differently, see [its pin map](../Receiver/README.md#pin-map-changes-from-the-transmitter).
+The receiver uses some pins differently, see [its pin map](../ReceiverServo/README.md#pins-only-this-board-uses).
 
 **Transmitter only**
 
@@ -131,13 +131,13 @@ The build is `transmitter_board` ([how it works](../../README.md#custom-transmit
 
 ## Cost and sourcing
 
-JLCPCB makes and assembles the board, so the parts come from its own stock. Current prices are in the next section. They replace the rough per-unit estimate of 2026-12-19 that was here.
+JLCPCB makes and assembles the board, so the parts come from its own stock. Current prices are in the next section.
 
 For hand repairs, buy the ICs and modules (ESP32, E22, TPS63802, MCP73831, inductor) from LCSC, because AliExpress listings for these are often fake or relabelled. Connectors, diodes, LEDs and passives are fine from AliExpress.
 
 ## Ordering from JLCPCB (2026-12-22)
 
-JLCPCB fits every part except the J4 header, on the Standard service, as for the [receiver](../Receiver/README.md#ordering-from-jlcpcb-parts-reviewed-2026-12-22).
+JLCPCB fits every part except the J4 header, on the Standard service, as for the [receiver](../ReceiverServo/README.md#ordering-from-jlcpcb).
 The e-paper panel, battery, switches, antenna and cable are bought separately and plug in.
 
 Standard only takes boards of 70 x 70 mm and up, so two transmitters sit side by side in a 112 x 102 mm panel,

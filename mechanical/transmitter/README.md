@@ -1,6 +1,6 @@
 # Transmitter housing (handheld remote)
 
-> **Status (2026-12-23):** modelled, not printed. The inspection's [faults](#known-faults) are fixed in the model. The receiver's redesign doesn't affect it.
+> **Status (2026-12-23):** modelled, not printed. The inspection's [faults](#known-faults) are fixed in the model.
 
 A 3D-printed case (PETG or ASA) for the transmitter PCB ([`hardware/Scotch`](../../hardware/Scotch/README.md)): **landscape, 91 × 80 × 30 mm** without the antenna, with the e-paper behind a UV-stabilised polycarbonate window. Hold it with the antenna end on the right: ARM is under your left thumb, FIRE under your right.
 
@@ -27,7 +27,7 @@ Not waterproof (Cal, 2026-12-23: waterproofing isn't a requirement): no gasket, 
 Landscape (Cal, 2026-12-22). The PCB lies on its side: its antenna edge is the case's right end, and its left edge, where USB-C is, is the case's top. The square e-paper image is rotated 90° in firmware. In the CAD files everything stays in board coordinates (+Y = antenna end = right as held, +X = down as held); only the renders are turned.
 
 - **Right end (ESP32 antenna) is plastic only.** Nothing metal, no battery and no e-paper within 15 mm of the WROOM-1 antenna strip (Espressif keep-out). The lid's edge there is held by two printed hooks instead of screws and inserts.
-- **Top face: SMA and USB-C.** The SMA bulkhead is on the top face, 27 mm left of centre as held (below the screen in board coordinates, y −27), so the antenna stands straight up. It's the Taoglas TI.08.C.0111 54 mm stub, the same as the receiver (Cal, 2026-12-23). It moved there from the middle (2026-12-23) because the CAB.011 bulkhead's real body (8 mm hex, crimp ferrule and a 17 mm heat-shrink tail behind it) ran into the light tunnel and screen frame. It now clears the frame and the H1 boss by about 1 mm whichever way its hex sits. The 95 mm pigtail bends back from the end of the tail and runs up the strip between the wall and the screen frame to the E22's IPEX socket (about board (−17.5, 6.6)), about 75 mm of route. USB-C is to the right of the SMA (KiCad y 121.8, which keeps the USB pair to about 25 mm), left open. A D-flat hole stops the SMA turning.
+- **Top face: SMA and USB-C.** The SMA bulkhead is on the top face, 27 mm left of centre as held (below the screen in board coordinates, y −27), so the antenna stands straight up. It's the Taoglas TI.08.C.0111 54 mm stub, the same as the receiver (Cal, 2026-12-23). The CAB.011 bulkhead's body (8 mm hex, crimp ferrule and a 17 mm heat-shrink tail behind it) clears the frame and the H1 boss by about 1 mm whichever way its hex sits. The 95 mm pigtail bends back from the end of the tail and runs up the strip between the wall and the screen frame to the E22's IPEX socket (about board (−17.5, 6.6)), about 75 mm of route. USB-C is to the right of the SMA (KiCad y 121.8, which keeps the USB pair to about 25 mm), left open. A D-flat hole stops the SMA turning.
 - **E-paper in the middle**, lying 3.6 mm above the board (it clears the 3.0 mm E22) with its FPC folding back into J1, as the layout assumes. A light tunnel with 1.2 mm walls runs from the window down to the glass. A printed **screen frame** presses over the end of the tunnel and holds the glass by its edges (open on the FPC side, notched round J3), and a 0.5 mm foam ring between tunnel and glass takes up tolerance. The glass sits 0.3 mm left of J1's centre so its edge clears the J3 header body. The window is 1.5 mm UV-stabilised polycarbonate bonded into a pocket in the front face, so it is flush and easy to replace.
 - **Status LED light pipe**: a 3 mm clear rod over D3/D4, to the right of the screen.
 - **LiPo behind the board**, at the end away from the antenna, 28 mm from it. It sits between the four screw standoffs on 1 mm of foam. Its lead goes round the end of the board to J5.
@@ -38,16 +38,7 @@ Total depth: 3 mm lid + 1 mm foam + 8.5 mm battery space + 0.5 mm + 1.6 mm PCB +
 
 ## Known faults
 
-The case doesn't need to be waterproof (Cal, 2026-12-23), so the inspection's gasket and screw-sealing findings are left out. The gasket, USB bung and O-ring have since been removed from the model, build steps and parts list.
-
-The faults from the [inspection of 2026-12-22](https://claude.ai/artifact/AtMXJzpEaFMuySgj7KtAbw) are fixed in the model (2026-12-23), not yet printed:
-
-| Fault | What changed |
-|---|---|
-| The screen frame's opening was 12.0 mm and the real ribbon is 12.5 mm wide | The opening is 14.5 mm, and the ribbon is modelled at its real width |
-| The USB-C socket cleared the wall by only about 0.03 mm as the board went in | A 0.6 mm deep relief from the USB opening to the back rim |
-| A FIRE button at the old 20 mm depth limit left no room for wires | The limit is 16 mm behind the panel, in the model and the parts list |
-| The display pocket had 0.2 mm per side, the same as the panel's own tolerance | 0.35 mm per side |
+None are open in the model, which has not been printed yet. The inspection's faults and their fixes are in the [appendix](../../docs/development-appendix/changes-to-current-parts.md#transmitter-case).
 
 Still to check on the first print: the antenna cable's tail clears the screen frame by 0.89 mm, and the ribbon's loop passes close over Q1 (about 1.1 mm tall).
 
@@ -137,7 +128,7 @@ The shell is RF-transparent in PETG or ASA. Don't use a carbon-filled filament: 
 
 The STEP files are B-rep solids with no feature history. They open as components in Fusion, Onshape, SolidWorks and FreeCAD. For history, edit `params.py` and run `python3 export.py && python3 render.py` (needs `pip install cadquery`).
 
-Clearance check, made on 2026-12-23 against board v0.1: no part intersects the shell, lid or screen frame, and the board goes in from the back without touching. The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm). Part heights are typical figures. Board v0.2 keeps the same outline, holes and plugs. Its parts were checked against the shell, lid and screen frame and none touch. The notch it has at the ESP32 antenna isn't in this model yet. Re-run `pcb_envelope.py` and the check after a layout change.
+Clearance check (2026-12-23): no part of board v0.2 touches the shell, lid or screen frame, and the board goes in from the back without touching (checked with v0.1, which has the same outline). The SMA bulkhead and antenna are modelled at their real sizes (CAB.011 from the Taoglas drawing, the TI.08.C.0111 at 54.5 × 7 mm). Part heights are typical figures. The board's notch at the ESP32 antenna isn't in this model yet. Re-run `pcb_envelope.py` and the check after a layout change.
 
 ## Open points
 

@@ -25,7 +25,7 @@ part "Receiver board" {
   leds = extrude(led_plan, 0.8, down: true)
   color leds "#ffd84a"
   // Hall sensor that reads the pin's magnet, and the servo supply's coil
-  sketch hall_plan on xz(-5.1) { hall = rect(2.9, 2.4, center: [-20, 43.5]) }
+  sketch hall_plan on xz(-5.1) { hall = rect(2.9, 2.4, center: [-18, 43.5]) }
   hall = extrude(hall_plan, 1.1, down: true)
   color hall "#2b2e33"
   sketch coil_plan on xz(-5.1) { coil = rect(4, 4, center: [-17.8, 12.5]) }

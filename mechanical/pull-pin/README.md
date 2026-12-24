@@ -1,8 +1,8 @@
 # Pull-pin release for the receiver
 
-> **In progress (2026-12-23).** Cal chose this plain pin in place of the [three rings](../three-ring/README.md). Nothing here has been built or tested, and every number is an estimate. **Don't hang anything over people on it.**
+> **In progress (2026-12-23).** Cal chose this plain pin over [earlier designs](../../docs/development-appendix/README.md). Nothing here has been built or tested, and every number is an estimate. **Don't hang anything over people on it.**
 
-**Why it changed:** the release happens after the highline is tensioned. The highline holds itself up, and what drops is the curtain line, with little tension left in it. The rings were there to let a small servo release a heavy load, which is no longer the job. A plain pin has fewer parts, and only a slim cord eye has to come out through the soft shackle, not a 37 mm steel ring.
+**Why a plain pin:** the release happens after the highline is tensioned. The highline holds itself up, and what drops is the curtain line, with little tension left in it. So the pin only has to let go of a light load, and only a slim cord eye has to come out through the soft shackle.
 
 ![The three positions: hauling out, before the release, and clipped for the derig](positions.jpg)
 
@@ -25,7 +25,9 @@
 
 > **A clipped box cannot release, by radio or by the knob.** Its pin can still be home, so it could look ready and even report FIRED. Take every carabiner off before relying on the release again.
 
-**For the next release, put the eye back on the pin.** Pull the knob and turn it so that it rests on its post. Pass the eye through the shackle and into the slot, then turn the knob back. Look in the window to see that the pin goes right through the eye, then tug the strop. After a radio release, the servo has to go back to its home position first.
+**For the next release, put the eye back on the pin.** Pull the knob and turn it so that it rests on its post. Pass the eye through the shackle and into the slot, then turn the knob back. Look in the window to see that the pin goes right through the eye, then tug the strop.
+
+After a radio release, send the servo home before putting the eye on the pin. With the knob resting on its post and the box switched on, plug a USB cable in, out and in again within 5 seconds, then wait for the red light to go out. This does nothing if the box is armed or its pin is home.
 
 ## What hanging upside down changes
 
@@ -44,11 +46,19 @@
 | Most the servo should release | about 165 N, or 75 N with a weak servo and a sticky pin |
 | Holding target | 1,000 N |
 
-The first two rows assume a 10 g/m curtain line and 0.4 kg for each box and biner. **It will not release at 400 N**, which was the old target; Cal gave that up with this choice. On long lines the last box could hold more than a weak servo can release, so test the servo before relying on it there.
+The first two rows assume a 10 g/m curtain line and 0.4 kg for each box and biner. **It is not meant to release under a heavy load.** On long lines the last box could hold more than a weak servo can release, so test the servo before relying on it there.
+
+**While the highline is hauled out**, each box carries half of the gap on each side of it, so the load depends on the gaps and not on the length of the line. This assumes main and backup webbing at 35 g/m each, jerks doubling the load, and wind from the side. Calculated, not measured:
+
+| Gaps either side | Hanging still | With jerks (×2) | Still, in 10 m/s wind |
+|---|---|---|---|
+| 50 m and 50 m | 34 N | 69 N | 183 N |
+| 50 m and 100 m | 52 N | 103 N | 275 N |
+| 100 m and 100 m | 69 N | 137 N | 366 N |
 
 ## The box
 
-65 × 74 × 54 mm, for the [same board](../../hardware/ReceiverServo/README.md) as the three-ring box. The end nearest the highline is stepped back so that the strop hangs clear, and the tongue is gone.
+65 × 74 × 54 mm, for the [receiver board](../../hardware/ReceiverServo/README.md). The end nearest the highline is stepped back so that the strop hangs clear.
 
 | File | Print | Lay it on | Supports |
 |---|---|---|---|
@@ -71,11 +81,11 @@ One length of 3 mm 12-strand Dyneema. Each end eye has a buried tail to Samson's
 
 ## What the firmware needs to do
 
-There is no firmware for the servo board yet. For this box:
+The build is `receiver_servo_board` ([how it arms, fires and resets](../../README.md#custom-receiver-board-how-it-arms)). It has never run on a board. For this box:
 
 - The servo arm is 5.5 mm and swings 150° from home. At the far end it is just past centre, which should keep the pin back with the power off.
 - **Leave the arm at the far end until someone resets the box.** The strop can be slack for a moment, and a pin that springs back early could catch it.
-- The magnet now moves sideways and is smaller (4 × 2 mm). By rough scaling the sensor sees about 10 mT with the pin home and about 0 with it out. Measure both on the first box.
+- The magnet (4 × 2 mm) moves sideways with the pin. By calculation the sensor sees about 12 mT with the pin home and almost nothing with it out ([readings](../../hardware/ReceiverServo/README.md#pin-sensor)). Measure both on the first box.
 
 ## Checked, and not checked
 

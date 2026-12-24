@@ -1,38 +1,33 @@
-# Scotch receiver board, pull-pin version
+# Receiver board
 
-KiCad 10 project for the receiver that lets go by [pulling out a pin](../../mechanical/pull-pin/README.md). A small servo (MG90S size) pulls the
-pin, instead of a solenoid tripping a latch. The board was drawn for a three-ring release (Cal, 2026-12-23: "Redesign the board and box"). Later that day
-Cal chose a plain pin instead. The electronics, holes and plugs are the same for both; only the name printed on the board changed.
+KiCad 10 project for the receiver, which lets go by [pulling out a pin](../../mechanical/pull-pin/README.md) with a small servo (MG90S size).
 
-It is a separate board. The solenoid board in [`../Receiver`](../Receiver/README.md) is unchanged and stays the fallback, because the
-pin release has not been tested yet. **Status: designed and checked in KiCad, not ordered, never built. It has no firmware yet.**
-Don't flash the `receiver_board` build: that is for the solenoid board. It would report "armed" and then not release, because it never
-switches the servo's power on.
+**Status: designed and checked in KiCad, not ordered, never built. Its firmware build is `receiver_servo_board`, which has never run on a board.** Don't flash the `receiver_board` build: that is for an
+[earlier board](../../docs/development-appendix/solenoid-receiver-board.md). Builds from before 2026-12-24 would report "armed" here and never release. Newer ones stop when they find the wrong board.
 
 **Board v0.2.1 (2026-12-24).** Don't build or order from v0.1 or v0.2 files: by calculation v0.1 would not have switched on, and v0.2 could read a pin that is 6 mm out as [home](#pin-sensor).
-[What changed](#v02-review-fixes-2026-12-23).
+[What changed](../../docs/development-appendix/changes-to-current-parts.md#receiver-board-v021).
 
 ![top](docs/layout/receiver-servo-top-3d.png)
 ![bottom](docs/layout/receiver-servo-bottom-3d.png)
 
-## What changed from the solenoid board
+## Pins only this board uses
 
-- **Gone:** the 20 V boost, the 1000 uF capacitor, the coil driver, the latch switch input and the 10 mm hole in the middle of the board.
-- **New:** a 5 V servo supply that is off except during a release, a servo signal driver, and a magnetic sensor that sees whether the pin is home.
-- **Cut away:** the board under and beside the ESP32's antenna.
-- **Same:** the outer size, corner notches, screw holes, peg hole, USB-C, LEDs, battery and switch plugs, radio, ESP32, charger and 3.3 V supply.
+The other pins are the same as the transmitter's, see the [main README](../../README.md#custom-board-pin-map).
 
-| ESP32 pin | Solenoid board | This board |
-|---|---|---|
-| IO4 | `SOL_ARM` | `SRV_ARM`: start the 5 V boost |
-| IO5 | `LATCH_SW` | `PIN_ADC`: pin sensor |
-| IO6 | `SOL_FIRE` | `SRV_PWM`: servo pulses |
-| IO16 | `CAP_ADC` | `SRV_ADC`: boost voltage x 0.4 |
-| IO17 | not connected | `SRV_FIRE`: servo power. Its 10k pull-down R37 also tells firmware which board this is |
-| IO18 | not connected | `SRV_FLT`: low when the servo switch is limiting. Needs the ESP32's own pull-up |
-| IO47 | spare (J4) | `HALL_PWR`: powers the pin sensor while it is read |
-| IO48 | not connected | `PWR_HOLD`: keeps the 3.3 V supply on during a release |
-| IO37 | not connected | spare (J4 pin 7) |
+| ESP32 pin | Signal |
+|---|---|
+| IO2 | `USB_DET`: high when USB is plugged in |
+| IO4 | `SRV_ARM`: start the 5 V boost |
+| IO5 | `PIN_ADC`: pin sensor |
+| IO6 | `SRV_PWM`: servo pulses |
+| IO15 | spare (J4) |
+| IO16 | `SRV_ADC`: boost voltage x 0.4 |
+| IO17 | `SRV_FIRE`: servo power. Its 10k pull-down R37 also tells firmware which board this is |
+| IO18 | `SRV_FLT`: low when the servo switch is limiting. Needs the ESP32's own pull-up |
+| IO37 | spare (J4 pin 7) |
+| IO47 | `HALL_PWR`: powers the pin sensor while it is read |
+| IO48 | `PWR_HOLD`: keeps the 3.3 V supply on during a release |
 
 ## Plug J3 (JST PH, 3 pins)
 
@@ -106,7 +101,7 @@ The build is `receiver_servo_board`: [how it works and how to set up a box](../.
    a pin that springs back could catch it.
 4. **Pin not out:** try again the same way, three times in all, then report a failed release. It doesn't go back to "home" between tries. `SRV_FLT` low is noted on the console, but the pin decides.
 5. **RESET:** drive the arm "home" for 0.8 s, only when a person asks for it and is holding the pin out with the knob. Never by itself at
-   power-up: if the board restarted in the middle of a release, that would let the pin spring back. The proposed way to ask is plugging in a USB cable twice within 5 s ([issue 43](https://github.com/calhockey/scotch-release-system/issues/43)).
+   power-up: if the board restarted in the middle of a release, that would let the pin spring back. Ask by [plugging in a USB cable twice within 5 s](../../README.md#custom-receiver-board-how-it-arms) (Cal, 2026-12-24).
 6. Never enable the ESP32's pull-ups on IO4, IO6 or IO17, except for the short board check on IO17.
 
 After a release the servo has no power. The arm stops just past centre, which should hold the pin out on its own (not tested). While the arm is there the pin
@@ -114,65 +109,69 @@ can't read "home", so a box that hasn't been reset can't be armed. The exception
 
 **What this board can't tell:**
 
-- **Whether the box fell.** It only knows that the pin came out. `FIRED` means "pin out", so the transmitter shouldn't word it as "released", and someone still has to look at the line.
+- **Whether the box fell.** It only knows that the pin came out. `FIRED` means "pin out", so the transmitter says `ALL FIRED`, not "released", and someone still has to look at the line.
 - **Whether a derig carabiner is still on.** For the derig, a carabiner [clips the strop back to itself](../../mechanical/pull-pin/README.md#reattaching). That box can't release by
   radio or by the knob, but its pin can still be home, so it arms and reports `FIRED` as normal. Take every carabiner off before relying on a release.
 
 At the release the box hangs upside down under the tight highline, with its antenna pointing down. The servo and the pin sensor work the same either way up.
 
-## v0.2: review fixes (2026-12-23)
+## Battery cutoff
 
-Cal asked for the findings in the [transmitter board review](../reviews/transmitter-schematic-and-pcb-review-2026-12-22.pdf) to be fixed. These are the ones that also applied here, plus a fault found
-while checking them. Nothing here has been measured.
-
-| Finding | v0.1 | v0.2 |
-|---|---|---|
-| **The board would probably not start** (new) | R38 joined IO48 straight to the regulator's enable pin. Until the 3.3 V supply is up, the unpowered ESP32 clamps IO48 near 0 V, so the enable pin only reached about 0.6 V of the 1.1 V it needs | D5 (1N4148WS) in series. IO48 can lift the enable pin but never hold it down |
-| **Battery cutoff drift** (7) | R24 1M, R23 510k: off at 2.96 V, on at 3.26 V. The enable pin's leakage (0.2 uA at most) could move that by 0.2 V | R24 200k, R23 100k, C25 1 uF, same as the transmitter: off at 3.01 V, on at 3.31 V, moved by 0.04 V at most. Uses about 14 uA while switched on |
-| **Narrow power tracks** (8) | Battery, `V_SYS` and `VBUS` runs partly 0.4 to 0.6 mm | 0.8 mm, and wide copper from C4 and C5 right up to the 3.3 V regulator. Narrower only where the USB plug's pads limit it (0.55 mm), and where `VBUS` only feeds Q1's gate and the USB sensing |
-| **ESP32 antenna** (10) | Board under and beside the antenna | Cut away from the top left corner notch to y 126.5, 5.9 mm deep, 1 mm inside corner. The arm left around the peg hole has no copper |
-
+The 3.3 V supply switches off at 3.01 V and back on at 3.31 V (R24 200k, R23 100k, C25 1 uF, as on the transmitter). The divider uses about 14 uA while switched on.
 The enable threshold is 1.07 to 1.13 V rising and 0.97 to 1.03 V falling ([TPS63802 datasheet](../Scotch/reference/TPS63802_TI_buck-boost_datasheet.pdf), section 8.5), so the cutoff
-can sit anywhere from 2.92 to 3.10 V. D5 is needed because of R38; the transmitter and the solenoid board have no such link.
+can sit anywhere from 2.92 to 3.10 V. D5 is needed because of R38: without it, the unpowered ESP32 would hold IO48 down and the board could not switch on.
 
-**About the cut-out:**
+## Layout (v0.2.1, 2026-12-24)
+
+69 x 38.5 mm, 1.6 mm, 4 layers (signal and ground, solid ground, 3.3 V plane, signal and ground; JLCPCB stackup JLC04161H-7628). KiCad 10.0.9: **0 errors, 0 unconnected, matches the
+schematic**. Two warnings are left, both where the ESP32's printed outline crosses the board edge.
+
+![copper](docs/layout/receiver-servo-copper-front-back.png)
+
+Positions use x = 136 - x_latch and y = 124.5 - y_latch, in the box model's own coordinates.
+
+- **Heights:** the mated plugs are the tallest parts, about 8 mm (usual figure, measure a real plug). L2 is 3.0 mm.
+- **Boost (TPS61023 datasheet, Fig 10-1):** in the top right corner. Output capacitors right beside U6, switch copper about
+  6 mm long, and ground vias round it. It only runs for moments, never while the radio is listening.
+- **Servo and main power:** 0.8 to 1.0 mm tracks, over the solid ground layer all the way (Hayes Ch 13 p107).
+- **Pin sensor:** C21 beside it. It is 4 mm from the radio module, so read it while the radio is not sending.
+- 46 part references are hidden because there was no room for them; they are still on F.Fab.
+- H1 and H2 are not in the schematic: leave "Delete footprints with no symbols" unticked in F8.
+
+`ReceiverServo.kicad_pcb` is the source of truth.
+
+**The cut-out at the ESP32's antenna:**
 
 - The last 6 mm of the ESP32 module sits over air. Don't press on it.
 - The hole at (103.5, 128.8) is now 2.3 mm from the cut edge. Use a nylon M2 screw with a head no wider than 4 mm, and no washer.
 - One of the box's steel back screws runs a few millimetres from the antenna, which will still cost some Wi-Fi and Bluetooth range.
   The receiver uses neither today: its radio link is the E22.
 
-## Layout (v0.2.1, 2026-12-24)
-
-69 x 38.5 mm, 1.6 mm, 4 layers, the same stackup as the solenoid board. KiCad 10.0.9: **0 errors, 0 unconnected, matches the
-schematic**. Two warnings are left, both where the ESP32's printed outline crosses the board edge.
-
-![copper](docs/layout/receiver-servo-copper-front-back.png)
-
-Positions use x = 136 - x_latch and y = 124.5 - y_latch, as before.
-
-- **Heights:** the mated plugs are the tallest parts, about 8 mm (usual figure, measure a real plug). L2 is 3.0 mm.
-- **Boost (TPS61023 datasheet, Fig 10-1):** in the top right corner, where the capacitor was. Output capacitors right beside U6, switch copper about
-  6 mm long, and ground vias round it. It only runs for moments, never while the radio is listening.
-- **Servo and main power:** 0.8 to 1.0 mm tracks, over the solid ground layer all the way (Hayes Ch 13 p107).
-- **Pin sensor:** C21 beside it. It is 4 mm from the radio module, so read it while the radio is not sending.
-- **R15** moved next to D4, to make room for the pin sensor.
-- 46 part references are hidden because there was no room for them; they are still on F.Fab.
-- H1 and H2 are not in the schematic: leave "Delete footprints with no symbols" unticked in F8.
-
-`ReceiverServo.kicad_pcb` is the source of truth. It started as a copy of `Receiver.kicad_pcb`.
-
 ## Ordering from JLCPCB
 
-**Don't order until the release and the servo have been tested**, see below. The files are ready:
-[`jlcpcb/gerbers.zip`](jlcpcb/gerbers.zip), [`bom.csv`](jlcpcb/bom.csv) and [`cpl.csv`](jlcpcb/cpl.csv). The order form answers are the
-[same as the solenoid board's](../Receiver/README.md#ordering-from-jlcpcb-parts-reviewed-2026-12-22): Standard assembly, top side, panels of two, 75 x 97 mm.
+**Don't order until the release and the servo have been tested**, see below. The files are ready. JLCPCB fits every part, on
+the Standard service. Standard only takes boards of 70 x 70 mm and up, so two receivers are joined in a 75 x 97 mm [panel](panel/ReceiverServo-panel.kicad_pcb).
 
-Parts and assembly come to about US$213 for four receivers or US$301 for ten (JLCPCB prices on 2026-12-23), about US$10 less than the solenoid board on
-the same day. That leaves out bare boards, shipping, GST and the servos.
+| Question on the order form | Answer |
+|---|---|
+| Gerber file | [`jlcpcb/gerbers.zip`](jlcpcb/gerbers.zip), 4 layers, 75 x 97 mm |
+| Delivery format | Panel by Customer, 1 column x 2 rows |
+| PCB quantity | 5 panels (the minimum), which is 10 bare boards |
+| Board options | 1.6 mm, lead-free HASL, tented vias, regular 0.2 mm outline tolerance, no special stackup or impedance control |
+| Order number | Specify position (it is printed over `JLCJLCJLCJLC` on the bottom rail) |
+| Assembly | Standard, top side |
+| Assembly quantity | It counts panels: 2 panels make 4 receivers, 5 make 10 |
+| Edge rails, alignment marks and tooling holes | Added by customer |
+| Confirm parts placement | Yes (US$0.45), JLCPCB then shows its placement for approval first |
+| Parts list and placement | [`jlcpcb/bom.csv`](jlcpcb/bom.csv) and [`jlcpcb/cpl.csv`](jlcpcb/cpl.csv). Choose "Complete File", because they list both boards: `C1` on the first is `C1_2` on the second |
 
-All parts are in stock. Extended on purpose: U6, U7, U8, U9 and L2, beside the ones the solenoid board already had. In JLCPCB's preview, check pin 1 on U1 to
+Parts and assembly come to about US$213 for four receivers or US$301 for ten (JLCPCB prices on 2026-12-23). That leaves out bare boards, shipping, GST and the servos.
+
+All parts are in stock. Extended on purpose: U6, U7, U8, U9, L2 and the parts the transmitter also has as Extended. In JLCPCB's preview, check pin 1 on U1 to
 U9, Q1, Q3 and the plugs, and the polarity of D1 to D5.
+
+**Snapping the boards apart.** Bend each tab a little at a time with the parts facing you, holding the board right beside the tab, and file the stubs flush so
+the board drops into the box. Do it before plugging anything in.
 
 After changing the board, run `python3 hardware/tools/jlcpcb/order_files.py ReceiverServo` ([how](../tools/jlcpcb/README.md)).
 
@@ -189,4 +188,6 @@ After changing the board, run `python3 hardware/tools/jlcpcb/order_files.py Rece
 2. With nothing in J3, start the boost and measure TP12: about 5.06 V. TP13 should stay at 0 V until `SRV_FIRE` goes high.
 3. Release on a cell near 3.5 V and check that the board doesn't reset.
 4. Note `PIN_ADC` with the pin home, partly out and fully out.
-5. The [solenoid board's checks](../Receiver/README.md#before-ordering-and-at-bring-up) for USB unplugging and the radio apply here too, and for the battery cutoff, which is 3.01 V off and 3.31 V on here.
+5. Unplug USB with a cell near 3.5 V and check that the board doesn't reset.
+6. Measure the voltage where the board cuts off and comes back: 3.01 V and 3.31 V planned.
+7. Compare signal strength and lost packets with the 5 V boost on and off, at the same distance, in the closed box.
