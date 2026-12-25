@@ -11,9 +11,9 @@
  "partMade": {
   "formedBy": "Bought",
   "mark": 3637985209,
-  "others": "df0gmtq2166136261:1y3aj,26gw2,2hyzw,4h9r5,593qj,5rywu,5whc5,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,m83mg 7ut1b hq8g5 0.0666 142000 0 -5.1 -11.8 37,n9ypy ftyta m8u2i 0.00332 86600 0 1.4 -10.8 -48.2,qradu,qusya,r7baz,sd6xh,stak5,xkiuz,xxjmy",
+  "others": "d1xh9arl2166136261:1y3aj,26gw2,2hyzw,4h9r5,593qj,5rywu,5whc5,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,m83mg 7ut1b hq8g5 0.0666 142000 0 -5.1 -11.8 37,n9ypy 28k3j m8u2i 0.00134 37400 0 1.4 -10.8 1.3,qradu,qusya,r7baz,sd6xh,stak5,xkiuz,xxjmy",
   "touchedWhenRun": [1,1,1],
-  "ranOn": "df0gmtq2166136261z 1939751210 1829218969 [0,0,1] 254701259 1"
+  "ranOn": "d1xh9arl2166136261z 1939751210 1829218969 [0,0,1] 254701259 2"
  },
  "partBox": [
   [-49.7,-14.5,30.5],

@@ -12,9 +12,9 @@
  "partMaterial": "PETG",
  "partMade": {
   "formedBy": "",
-  "others": "df0gmtq2166136261:1y3aj,26gw2,2hyzw,4h9r5,593qj,5rywu,5whc5 trl4k nf8xa 0.00373 599 0 19.2 -12 50,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,n9ypy rc33x ny5yp 0.00332 86600 0 1.4 -10.8 -48.2,qradu ensh3 fpcdu 0.00207 57900 0 1.2 -10.5 43.9,qusya,r7baz,sd6xh,stak5,talwn hm198 6cjbu 0.0113 1820 0 -13.2 -12 33,xkiuz,xxjmy",
+  "others": "d1xh9arl2166136261:1y3aj,26gw2,2hyzw,4h9r5,593qj,5rywu,5whc5 trl4k nf8xa 0.00373 599 0 19.2 -12 50,9htx2,czyni,dm4tu,g5jpm,gbql8,gr9li,n9ypy 2mn0a ny5yp 0.00134 37400 0 1.4 -10.8 1.3,qradu ensh3 fpcdu 0.00207 57900 0 1.2 -10.5 43.9,qusya,r7baz,sd6xh,stak5,talwn hm198 6cjbu 0.0113 1820 0 -13.2 -12 33,xkiuz,xxjmy",
   "touchedWhenRun": [1,1,1,0.81],
-  "ranOn": "df0gmtq2166136261z 2705301846 382509824 [0,0,1] 3449665714 1"
+  "ranOn": "d1xh9arl2166136261z 2705301846 382509824 [0,0,1] 3449665714 10"
  },
  "partBox": [
   [-42.8,-24.5,0],

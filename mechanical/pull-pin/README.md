@@ -16,25 +16,25 @@
 
 1. **Hauling out.** The curtain line is on top and the highline hangs below it, through the box. One 3 mm Dyneema cord does the holding. One end is fixed to a steel bar in the box. The other end is the strop: it goes through the soft shackle and back to the box, where its spliced eye sits on a 5 mm steel pin. A spring keeps the pin in, so it holds with no power.
 2. **Tensioned.** The highline pulls tight and ends up on top. The slack curtain line now hangs below it, with each box **upside down** under its shackle. Cal confirmed this position on 2026-12-23.
-3. **Release.** The servo pulls the pin 10 mm sideways. The box and curtain line start to fall and leave the eye behind. The strop runs out over the shackle and falls with the box. The highline stays up, with nothing left on it.
+3. **Release.** The servo pulls the pin 10 mm sideways. The box and curtain line start to fall and leave the eye behind. The strop runs out over the shackle and falls with the box. About 86 mm of cord slides over the shackle, once per release. The highline stays up, with nothing left on it.
 4. **By hand.** Pull the red knob on the side of the box. It moves the same pin.
 
 ## Reattaching
 
-**For the derig, use a carabiner** (Cal, 2026-12-23). Pass the strop's end eye through the shackle, then clip a 5 × 50 mm carabiner through the eye and round the strop's own long leg. That makes a noose on the shackle. It skips the pin, servo and battery, and the load goes straight up the cord to the top ring, not through the printed box. The highline then hangs about 145 mm further from the box than on the pin. The rigger carries the carabiners, so they add nothing to the box before a release.
+**For the derig, use a carabiner** (Cal, 2026-12-23). Pass the strop's end eye through the shackle, then clip a 5 × 50 mm carabiner through the eye and round the strop's own long leg. That makes a noose on the shackle. It skips the pin, servo and battery, and the load goes straight up the cord to the top ring, not through the printed box. The highline then hangs about 55 mm further from the box than on the pin. The rigger carries the carabiners, so they add nothing to the box before a release.
 
 > **A clipped box cannot release, by radio or by the knob.** Its pin can still be home, so it could look ready and even report FIRED. Take every carabiner off before relying on the release again.
 
 **For the next release, put the eye back on the pin.** Pull the knob and turn it so that it rests on its post. Pass the eye through the shackle and into the slot, then turn the knob back. Look in the window to see that the pin goes right through the eye, then tug the strop.
 
-After a radio release, send the servo home before putting the eye on the pin. With the knob resting on its post and the box switched on, plug a USB cable in, out and in again within 5 seconds, then wait for the red light to go out. This does nothing if the box is armed or its pin is home.
+After a radio release, send the servo home before threading the strop. The USB opening faces the highline, and there is only about 30 mm between them once the strop is on. With the knob resting on its post and the box switched on, plug a USB cable in, out and in again within 5 seconds, then wait for the red light to go out. This does nothing if the box is armed or its pin is home.
 
 ## What hanging upside down changes
 
 - **Eye:** the slot opens towards the highline in both positions, so the pull on the eye is always out of the slot. But the eye no longer falls out by itself. The box has to drop away from it, so the least load is the weight of the box.
-- **Strop and highline:** the box hangs about 125 mm below the highline. Nothing touches in the model. In wind, or while the box turns over as the highline comes up, the strop could wrap round the webbing. The model can't show that, so it is in the hand test.
+- **Strop and highline:** the box hangs about 30 mm below the highline. Nothing touches in the model, but a swinging box could now bump the webbing. In wind, or while the box turns over as the highline comes up, the strop could wrap round the webbing. The model can't show that, so it is in the hand test.
 - **Antenna:** it points down, still upright, so its pattern round the line should be the same. The dome hangs beside the curtain line's loop, and may be the first thing to hit the ground.
-- **Knob and window:** both still face out to the side. The pin end is nearest the highline, about 160 mm below it.
+- **Knob and window:** both still face out to the side. The pin end is nearest the highline, about 60 mm below it.
 - **Strength:** the cord pulls on the pin and bar the same way in both positions.
 
 ## Loads
@@ -77,7 +77,11 @@ The first two rows assume a 10 g/m curtain line and 0.4 kg for each box and bine
 
 ## The cord
 
-One length of 3 mm 12-strand Dyneema. Each end eye has a buried tail to Samson's instructions (Cal): 3.5 fids, which is 221 mm in 3 mm cord. Both tails need 442 mm and there is about 464 mm between the eyes, so don't shorten the strop. Make the eye for the pin 10 mm long inside, so that the carabiner's nose fits through. It is soft, so it still folds through the shackle.
+One length of 3 mm 12-strand Dyneema, about 266 mm between the end eyes. Cal asked for it to be as short as possible (2026-12-25), because cord sliding over the soft shackle at a release could wear it. It was about 464 mm. That cuts the slide from about 185 mm to about 86 mm, measured in the model.
+
+**The buried tails are the limit.** Two tails of 126 mm (2 fids) need 252 mm, so don't make it any shorter. Samson's [Tuck Bury splice](https://www.samsonrope.com/docs/default-source/splice-instructions/12strand_c2_tuck_bury_eye_splice_hmpe_web.pdf?sfvrsn=c0f746b0_2) uses about that length, plus strand tucks. The tucks are fiddly and bulky in 3 mm cord, so the plan is a plain bury of the same length, locked and lock-stitched. **That is not a published Samson splice.** Their plain bury is 3.5 fids, or 221 mm, and two of those don't fit. Pull-test a sample before trusting it.
+
+Make the eye for the pin 10 mm long inside, so that the carabiner's nose fits through. It is soft, so it still folds through the shackle. After the hand test releases, check the shackle for fuzz or glazing where the cord ran.
 
 ## What the firmware needs to do
 
@@ -92,7 +96,7 @@ The build is `receiver_servo_board` ([how it arms, fires and resets](../../READM
 - **Fit:** nothing overlaps in the model when held, halfway, released or pulled by hand. Clipped for the derig, the only overlap is the soft eye pressing 0.4 mm into the carabiner's wire.
 - **Printed front at 1 kN for an hour:** 1.58 times what is needed, against a target of 1.5. **A poor print could break at 0.83 times that load, about 830 N**, so print it solid and load test every one.
 - **Pin at 1 kN:** 2.99 times what is needed, against the same target.
-- **Not checked:** the cover, knob, bar, cord and splices, the carabiner and noose, sudden loads, and whether the eye snags in a tight shackle. The shackle opening is drawn at about 15 × 20 mm, scaled from Cal's photos.
+- **Not checked:** the cover, knob, bar, cord and splices (including the shorter tails), wear on the shackle, the carabiner and noose, sudden loads, and whether the eye snags in a tight shackle. The shackle opening is drawn at about 15 × 20 mm, scaled from Cal's photos.
 
 ## Next
 
