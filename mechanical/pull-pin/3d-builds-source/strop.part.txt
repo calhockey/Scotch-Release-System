@@ -6,16 +6,16 @@ part "Strop" {
   param cord: length = 4 in 3..5 "Thickness of 3 mm cord with a tail buried in it"
   param released: count = 0 in 0..2 "0 held, 1 released, 2 clipped for the derig"
   // Goes through the shackle and up to the pin, hangs straight once let go, or is clipped back to its own long leg for the derig
-  let held_path = [[-13.7, -5.5, -11], [-8.9, -8, -133.4], [8.9, -10, -133.4], [16.4, -12, 24]]
-  let free_path = [[-13.7, -5.5, -11], [-13.8, -5.5, -50], [-14, -5.5, -120], [-14, -5.5, -306]]
-  let clip_path = [[-13.7, -5.5, -11], [1, 1, -216], [2, -9, -226.5], [-1, -16, -235], [-8.5, -14.5, -256], [-7.5, -9, -272], [-6, -9, -278], [7, -9, -278], [8, -9, -272]]
+  let held_path = [[-13.7, -5.5, -11], [-8.9, -8, -34.4], [8.9, -10, -34.4], [16.4, -12, 24]]
+  let free_path = [[-13.7, -5.5, -11], [-13.3, -5.5, -20], [-13.8, -5.5, -60], [-14, -5.5, -109]]
+  let clip_path = [[-13.7, -5.5, -11], [-13.4, -5.5, -17], [-7, 1, -26], [-6, -9, -36.5], [-9, -16, -45], [-16.5, -14.5, -66], [-15.5, -9, -82], [-14, -9, -88], [-1, -9, -88], [0, -9, -82]]
   rope = tube(along: [held_path, free_path, clip_path][released], d: cord, bend: 4)
   // Plain spliced eye that the pin goes through, 10 mm long inside so that a carabiner's nose fits too
-  let eye_x = [16.4, -14, 8][released]
+  let eye_x = [16.4, -14, 0][released]
   let eye_y = [-12, -5.5, -9][released]
-  let eye_z = [30.5, -312.5, -265.5][released]
+  let eye_z = [30.5, -115.5, -75.5][released]
   sketch eye_section on yz(eye_x) { eye = slot(from: [eye_y, eye_z - 2.4], to: [eye_y, eye_z + 2.4], width: 12.2) - slot(from: [eye_y, eye_z - 2.4], to: [eye_y, eye_z + 2.4], width: 5.2) }
   eye = extrude(eye_section, 3.6, both: true)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  // Each end eye has a buried tail of 3.5 fids, 221 mm for 3 mm cord
+  // Kept short, so that less cord slides over the shackle at a release. Each end eye has a buried tail of 2 fids, 126 mm for 3 mm cord, and the two fill the cord between the eyes
 }

@@ -49,9 +49,14 @@ part "Back shell" {
   sketch pipe_plan on xz(-15) { pipes = circle(d: 2.1, center: [-11.1, 7.35]) + circle(d: 2.1, center: [-11.25, 4.35]) }
   pipe_holes = cut(pipe_plan, depth: 12)
 
-  // Power switch: snap-in rocker, 10 x 15 mm bezel. rough: check the cutout against the switch
-  sketch switch_plan on yz(33) { switch = rect(8.6, 13.6, center: [19, 15.6]) }
+  // Power switch: KCD11 snap-in rocker. Hanxia's drawing asks for a 9 x 14 mm hole in a panel 0.6 to 1.5 mm thick, and its body can be 9.2 mm wide
+  param switch_wide: length = 9.2 in 8.4..10 "Switch hole width"
+  param switch_long: length = 14 in 13..15 "Switch hole length"
+  sketch switch_plan on yz(33) { switch = rect(switch_wide, switch_long, center: [19, 16.4]) }
   switch_hole = cut(switch_plan, depth: 4)
+  // Thins the 2 mm wall to 1.4 mm from inside, so that the switch's clips can lock
+  sketch thin_plan on yz(31.1) { thin = rect(switch_wide + 0.4, switch_long + 3, center: [19, 16.4]) }
+  switch_recess = cut(thin_plan, depth: 0.6)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(block.back, at: [0, 37])

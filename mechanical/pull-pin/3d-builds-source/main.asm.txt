@@ -64,14 +64,14 @@ assembly "Pull-pin release receiver" {
 
 
   // The strop, with a plain eye on its end. For the derig a carabiner clips that eye round the strop's own long leg, which makes a noose on the shackle
-  frame clip_place = place(origin: [4.7, 0, -240.9], z: [-0.15, 0, 1], x: [1, 0, 0.15])
+  frame clip_place = place(origin: [-3.3, 0, -50.9], z: [-0.15, 0, 1], x: [1, 0, 0.15])
   joint clip_seat = fixed(clip_place, clip.home, same_way: true)
   joint strop_seat = fixed(front.home, strop.home, same_way: true)
 
 
   // The highline: the strop goes through the shackles, under their top strands. This is drawn as for the haul, with the curtain line on top. Turn it over for the release: the highline is then tight and on top, and the box falls away from it
-  frame line_place = place(origin: [[0, -9, -138.7], [0, -9, -370], [0, -9, -283.3]][released], z: [1, 0, 0], x: [0, 0, 1])
-  frame line_place_front = place(origin: [[0, -9, -138.7], [0, -9, -370], [0, -9, -283.3]][released], z: [1, 0, 0], x: [0, 0, -1])
+  frame line_place = place(origin: [[0, -9, -39.7], [0, -9, -175], [-8, -9, -93.3]][released], z: [1, 0, 0], x: [0, 0, 1])
+  frame line_place_front = place(origin: [[0, -9, -39.7], [0, -9, -175], [-8, -9, -93.3]][released], z: [1, 0, 0], x: [0, 0, -1])
   joint shackle_seat = fixed(line_place, shackles.middle, same_way: true)
   joint web_back_seat = fixed(line_place, web_back.middle, same_way: true)
   joint web_front_seat = fixed(line_place_front, web_front.middle, same_way: true)
