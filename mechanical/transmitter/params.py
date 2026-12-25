@@ -102,14 +102,15 @@ ARM_KEY = (-6.0, 0.0)         # anti-rotation hole offset from the bushing
 FIRE_WELL_D, FIRE_WELL_DEPTH = 21.0, 3.0
 # POWER: KCD11 snap-in mini rocker (Cal, 2026-12-23: "let's do the kcd11", same
 # switch as the receiver), 15 x 10.5 mm face, in the +X end wall (bottom face as
-# held), between ARM and FIRE, rocking left/right as held. Sellers give the hole
-# as about 13.5 x 9: measure a real switch and change PWR_CUT to suit (the
-# receiver's hole is the same size, keep them matched).
+# held), between ARM and FIRE, rocking left/right as held. Hanxia KCD11-2P drawing
+# (reference/KCD11-2P_Hanxia_rocker_switch_drawing.pdf): 9 x 14 hole, panel 0.6-1.5,
+# body 9 x 13.2 (+-0.2), 17.4 behind the face with terminals. Same hole as the
+# receiver: keep them matched, and check a real switch before printing.
 PWR_Y, PWR_Z = 0.0, 0.5
-PWR_CUT = (13.6, 9.0)         # y, z: panel cutout
+PWR_CUT = (14.0, 9.2)         # y, z: panel cutout
 PWR_FLANGE = (15.8, 11.3, 1.5)  # y, z, depth of the recess the bezel sits in (keeps it near flush)
-PWR_PANEL = 1.8               # wall left for the snap clips (KCD11 clips suit about 1-2 mm)
-PWR_BODY = (13.4, 8.8, 14.0)  # body behind the panel incl. PC pins (check your switch)
+PWR_PANEL = 1.4               # wall left for the snap clips (drawing: 0.6-1.5 mm)
+PWR_BODY = (13.6, 9.4, 16.5)  # body behind the panel incl. terminals (drawing: 17.4 behind the face)
 
 # --- Ports ------------------------------------------------------------------
 # USB-C on the LEFT edge, high, next to the ESP32 USB pins (layout thread
