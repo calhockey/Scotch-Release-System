@@ -4,6 +4,9 @@
 with JLCPCB order files ready, but not ordered, built or measured. The receiver has moved to a [pull-out pin](../../mechanical/pull-pin/README.md) worked by a servo (Cal, 2026-12-23),
 which has its own board in [`../ReceiverServo`](../../hardware/ReceiverServo/README.md). Everything below describes the solenoid version.
 
+**Two known faults, not fixed here (2026-12-26):** R8 (10k) lets the USB pull-up keep Q1 partly off on battery, and U3's ground pad has a via drilled through it.
+The servo board's [v0.3](changes-to-current-parts.md#receiver-board-v03) fixes both. Make the same changes here before ever ordering this version.
+
 KiCad 10 project for the receiver (the unit on the curtain line that fires the latch solenoid).
 It is a copy of the transmitter project in [`../Scotch`](../../hardware/Scotch/README.md) (Cal, 2026-12-21:
 two separate projects), with these changes:

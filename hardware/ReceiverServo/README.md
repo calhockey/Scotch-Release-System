@@ -5,8 +5,8 @@ KiCad 10 project for the receiver, which lets go by [pulling out a pin](../../me
 **Status: designed and checked in KiCad, not ordered, never built. Its firmware build is `receiver_servo_board`, which has never run on a board.** Don't flash the `receiver_board` build: that is for an
 [earlier board](../../docs/development-appendix/solenoid-receiver-board.md). Builds from before 2026-12-24 would report "armed" here and never release. Newer ones stop when they find the wrong board.
 
-**Board v0.2.1 (2026-12-24).** Don't build or order from v0.1 or v0.2 files: by calculation v0.1 would not have switched on, and v0.2 could read a pin that is 6 mm out as [home](#pin-sensor).
-[What changed](../../docs/development-appendix/changes-to-current-parts.md#receiver-board-v021).
+**Board v0.3 (2026-12-26).** Don't build or order from older files. By calculation v0.1 would not have switched on, v0.2 could read a pin that is 6 mm out as [home](#pin-sensor),
+and v0.2.1 could switch itself off on a part-used battery, even during a release. [What changed](../../docs/development-appendix/changes-to-current-parts.md#receiver-board-v03).
 
 ![top](docs/layout/receiver-servo-top-3d.png)
 ![bottom](docs/layout/receiver-servo-bottom-3d.png)
@@ -66,7 +66,7 @@ valid pulses. Each has a pull-down, so all three are off while the ESP32 starts.
 |---|---|---|---|
 | 3.85 V | 3.39 V | 3.01 V | 3.58 V |
 | 3.6 V | 3.10 V | 2.65 V | 3.31 V |
-| 3.3 V | 2.73 V | 2.10 V | 2.97 V |
+| 3.3 V | 2.73 V | about 2.1 V at best, may collapse | 2.97 V |
 
 The numbers are `V_SYS`, the voltage left for the whole board. The 3.3 V supply runs down to 1.3 V, but the battery cutoff trips at 3.01 V, so a stalled servo could switch the receiver off in the
 middle of a release. `PWR_HOLD` stops that: firmware drives it high just before a release and turns it back into an input afterwards.
@@ -80,7 +80,7 @@ in front of it. The readings below are calculated for that magnet, not measured,
 
 | Pin pulled out by | 0 mm (home) | 2 mm | 4 mm | 6 mm | 8 mm | 10.3 mm (out) |
 |---|---|---|---|---|---|---|
-| v0.2.1, `PIN_ADC` away from 1.65 V | 0.73 V | 0.73 V | 0.51 V | 0.26 V | 0.10 V | 0.02 V |
+| `PIN_ADC` away from 1.65 V | 0.73 V | 0.73 V | 0.51 V | 0.26 V | 0.10 V | 0.02 V |
 | v0.2, for comparison | 0.51 V | 0.73 V | 0.73 V | 0.51 V | 0.26 V | 0.09 V |
 
 **v0.2.1 moved the sensor 2 mm towards the magnet's home position.** On v0.2 the magnet passed right over the sensor, so a pin 6 mm out read the same as home, although
@@ -117,11 +117,25 @@ At the release the box hangs upside down under the tight highline, with its ante
 
 ## Battery cutoff
 
-The 3.3 V supply switches off at 3.01 V and back on at 3.31 V (R24 200k, R23 100k, C25 1 uF, as on the transmitter). The divider uses about 14 uA while switched on.
+The 3.3 V supply switches off at 3.01 V and back on at 3.31 V (R24 200k, R23 100k, C25 4.7 uF, as on the transmitter). The divider uses about 14 uA while switched on.
+C25 keeps the supply on through about 70 ms of a bouncing power switch, and makes switching on take 0.4 to 1 s.
 The enable threshold is 1.07 to 1.13 V rising and 0.97 to 1.03 V falling ([TPS63802 datasheet](../Scotch/reference/TPS63802_TI_buck-boost_datasheet.pdf), section 8.5), so the cutoff
 can sit anywhere from 2.92 to 3.10 V. D5 is needed because of R38: without it, the unpowered ESP32 would hold IO48 down and the board could not switch on.
 
-## Layout (v0.2.1, 2026-12-24)
+## USB pull-up on battery
+
+The ESP32's USB pull-up is on from every reset. On battery it feeds the `VBUS` net through the diodes inside U5, and `VBUS` drives the gate of Q1, the battery's switch.
+R8 has to hold `VBUS` low enough for Q1 to turn fully on, so it is **470R**: `VBUS` sits at about 0.6 V. At the old 10k it sat at about 2.3 V. These are calculated, from the AO3401A's datasheet curves:
+
+| `V_SYS` on a 3.6 V cell, worst-case Q1 | R8 10k (up to v0.2.1) | R8 470R (v0.3) |
+|---|---|---|
+| Waiting, 25 C | 2.88 V, below the 3.01 V cutoff | 3.53 V |
+| Servo stalled, 25 C | 2.35 V | 3.12 V |
+| Servo stalled, 0 C | collapses | 2.61 V |
+
+With the servo stalled, a typical Q1 did no better at 10k. The firmware doesn't arm below 3.6 V. The 470R costs about 1.4 mA from the battery while the pull-up is on. The transmitter uses 680R. Here the last row would still collapse at 680R, because of the servo's current.
+
+## Layout (v0.3, 2026-12-26)
 
 69 x 38.5 mm, 1.6 mm, 4 layers (signal and ground, solid ground, 3.3 V plane, signal and ground; JLCPCB stackup JLC04161H-7628). KiCad 10.0.9: **0 errors, 0 unconnected, matches the
 schematic**. Two warnings are left, both where the ESP32's printed outline crosses the board edge.
@@ -133,6 +147,7 @@ Positions use x = 136 - x_latch and y = 124.5 - y_latch, in the box model's own 
 - **Heights:** the mated plugs are the tallest parts, about 8 mm (usual figure, measure a real plug). L2 is 3.0 mm.
 - **Boost (TPS61023 datasheet, Fig 10-1):** in the top right corner. Output capacitors right beside U6, switch copper about
   6 mm long, and ground vias round it. It only runs for moments, never while the radio is listening.
+- **3.3 V supply:** the top ground runs unbroken from C4 through U3's ground pad to C5, with two vias beside the pad and none in it (TPS63802 datasheet Fig 12-1).
 - **Servo and main power:** 0.8 to 1.0 mm tracks, over the solid ground layer all the way (Hayes Ch 13 p107).
 - **Pin sensor:** C21 beside it. It is 4 mm from the radio module, so read it while the radio is not sending.
 - 46 part references are hidden because there was no room for them; they are still on F.Fab.
@@ -165,7 +180,7 @@ the Standard service. Standard only takes boards of 70 x 70 mm and up, so two re
 | Confirm parts placement | Yes (US$0.45), JLCPCB then shows its placement for approval first |
 | Parts list and placement | [`jlcpcb/bom.csv`](jlcpcb/bom.csv) and [`jlcpcb/cpl.csv`](jlcpcb/cpl.csv). Choose "Complete File", because they list both boards: `C1` on the first is `C1_2` on the second |
 
-Parts and assembly come to about US$213 for four receivers or US$301 for ten (JLCPCB prices on 2026-12-23). That leaves out bare boards, shipping, GST and the servos.
+Parts and assembly come to about US$211 for four receivers or US$300 for ten (JLCPCB prices on 2026-12-26). That leaves out bare boards, shipping, GST and the servos.
 
 All parts are in stock. Extended on purpose: U6, U7, U8, U9, L2 and the parts the transmitter also has as Extended. In JLCPCB's preview, check pin 1 on U1 to
 U9, Q1, Q3 and the plugs, and the polarity of D1 to D5.
@@ -184,7 +199,8 @@ After changing the board, run `python3 hardware/tools/jlcpcb/order_files.py Rece
 
 ## At first power-up
 
-1. Switch it on from a battery with no USB plugged in. The 3.3 V supply (TP7) must come up: that checks D5.
+1. Switch it on from a battery with no USB plugged in. The 3.3 V supply (TP7) must come up within about a second: that checks D5.
+   Then measure TP4 (`VBUS`), which should be about 1 V or less, and TP5, which should be within 0.1 V of TP6. That checks R8.
 2. With nothing in J3, start the boost and measure TP12: about 5.06 V. TP13 should stay at 0 V until `SRV_FIRE` goes high.
 3. Release on a cell near 3.5 V and check that the board doesn't reset.
 4. Note `PIN_ADC` with the pin home, partly out and fully out.

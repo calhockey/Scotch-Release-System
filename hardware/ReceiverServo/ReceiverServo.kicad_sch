@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "SCOTCH RECEIVER, PULL-PIN")
-		(date "23/12/2026")
-		(rev "2.1")
+		(date "26/12/2026")
+		(rev "3")
 		(company "CALLUM HOCKEY")
 	)
 	(lib_symbols
@@ -10417,7 +10417,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "470"
 			(at 30.48 233.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10439,7 +10439,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C25804.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23179.pdf"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -10450,7 +10450,7 @@
 				)
 			)
 		)
-		(property "Description" "Q1 gate pull-down. 10k (was 100k) empties C7 fast so Q1 turns on in about 13 ms when USB is unplugged"
+		(property "Description" "VBUS bleed and Q1 gate pull-down. On battery the ESP32 USB D+ pull-up (about 1.5k) feeds VBUS through U5. 470R holds VBUS near 0.6 V, so Q1 stays fully on during a release and USB_DET reads low (onsemi AND8230 p6). 53 mW on USB"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -10472,7 +10472,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1002T5E"
+		(property "MPN" "0603WAF4700T5E"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -10483,7 +10483,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25804"
+		(property "LCSC" "C23179"
 			(at 27.94 232.41 0)
 			(hide yes)
 			(show_name no)
@@ -10777,7 +10777,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "510k"
 			(at 271.78 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10799,7 +10799,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C25803.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C23192.pdf"
 			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -10810,7 +10810,7 @@
 				)
 			)
 		)
-		(property "Description" "USB detect divider top: VBUS 5 V to about 3.0 V at IO5. Also limits current into IO5 when 3V3 is off (max about 50 uA, Hayes Ch5 p33)"
+		(property "Description" "USB detect divider top: VBUS 5 V gives 3.3 V at IO2. High value: at most 9 uA into IO2 when 3V3 is off (Hayes Ch5 p33)"
 			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -10832,7 +10832,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1003T5E"
+		(property "MPN" "0603WAF5103T5E"
 			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -10843,7 +10843,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25803"
+		(property "LCSC" "C23192"
 			(at 269.24 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -15317,7 +15317,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "22uF"
 			(at 29.21 187.9599 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15339,7 +15339,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C15850.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C45783.pdf"
 			(at 26.67 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -15350,7 +15350,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "TPS63802 input capacitor. Same part as the other bulk capacitors, and it lowers the USB plug-in peak on V_SYS"
 			(at 26.67 196.85 0)
 			(hide yes)
 			(show_name no)
@@ -15372,7 +15372,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A106KAYNNNE"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 26.67 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -15383,7 +15383,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C45783"
 			(at 26.67 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -19672,7 +19672,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "4.7uF"
 			(at 148.844 274.574 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19694,7 +19694,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C15849.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C19666.pdf"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -19705,7 +19705,7 @@
 				)
 			)
 		)
-		(property "Description" "Holds EN through the USB-unplug dip, absorbs ESD on the switch line"
+		(property "Description" "Holds EN through a 70 ms knock or bounce at the power switch and the USB-unplug dip, absorbs ESD on the switch line. Switching on takes 0.4 to 1 s"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -19727,7 +19727,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10A105KB8NNNC"
+		(property "MPN" "CL10A475KO8NNNC"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -19738,7 +19738,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15849"
+		(property "LCSC" "C19666"
 			(at 154.94 273.05 0)
 			(hide yes)
 			(show_name no)
@@ -20012,7 +20012,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "150k"
+		(property "Value" "1M"
 			(at 271.78 124.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20034,7 +20034,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C22807.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C22935.pdf"
 			(at 269.24 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -20045,7 +20045,7 @@
 				)
 			)
 		)
-		(property "Description" "USB detect divider bottom. 4.5-5.5 V VBUS gives 2.7-3.3 V, above ESP32 VIH 0.75 x VDD"
+		(property "Description" "USB detect divider bottom. 4.4 V VBUS gives 2.9 V, above ESP32 VIH 0.75 x VDD. 0.9 V back-fed VBUS gives 0.6 V, below VIL 0.25 x VDD"
 			(at 269.24 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -20067,7 +20067,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF1503T5E"
+		(property "MPN" "0603WAF1004T5E"
 			(at 269.24 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -20078,7 +20078,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22807"
+		(property "LCSC" "C22935"
 			(at 269.24 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -27902,6 +27902,217 @@
 			(justify left bottom)
 		)
 		(uuid "2e6892b5-3fbe-5749-b309-8ae3637b6ded")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 251.46 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4f1e6cd4-ace3-5fe5-bd17-69740ef1ad2f")
+		(property "Reference" "C32"
+			(at 254 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 254 39.37 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 251.46 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C14663.pdf"
+			(at 251.46 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "VBUS bypass for U5 (USBLC6-2 datasheet p11)"
+			(at 251.46 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 251.46 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 251.46 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 251.46 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d6e729d7-acd0-5723-a405-0de8fb1e2eb8")
+		)
+		(pin "2"
+			(uuid "f44bdaf8-7817-5ac3-8ea1-cb4d79e6ad62")
+		)
+		(instances
+			(project "ReceiverServo"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "C32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 251.46 35.56) (xy 251.46 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33e1d47c-0b59-5db1-8bb1-d85af3ddd312")
+	)
+	(label "VBUS"
+		(at 251.46 33.02 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0b19ae38-9385-5cdd-a10c-547998e70aa4")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 251.46 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d976f7a4-d5f3-5fa2-83dc-f97e2319d8b0")
+		(property "Reference" "#PWR221"
+			(at 251.46 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 251.46 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 251.46 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 251.46 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 251.46 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "384a1b51-978e-5091-aeaf-76a956a033cc")
+		)
+		(instances
+			(project "ReceiverServo"
+				(path "/f4c94b23-6527-40b1-a292-d6b2f2b8e423"
+					(reference "#PWR221")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"
