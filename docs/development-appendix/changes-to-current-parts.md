@@ -39,6 +39,22 @@ while checking them. Nothing here has been measured.
 
 The pin sensor moved 2 mm towards the magnet's home position (2026-12-24). By calculation, on v0.2 a pin about 6 mm out read the same as home, although its tip leaves the far cheek after 4.3 mm and is then held on one side only. The readings for both versions are in the [board's notes](../../hardware/ReceiverServo/README.md#pin-sensor).
 
+## Receiver board v0.3
+
+The [second review of the transmitter board](transmitter-board-log.md) (2026-12-25) found two faults that this board shared. Both are fixed here (2026-12-26), with the smaller changes that also apply. Everything is calculated, nothing is measured. The outline, holes, plugs and pin map have not changed.
+
+| Finding | v0.2.1 | v0.3 |
+|---|---|---|
+| **The USB pull-up kept Q1 partly off on battery** | R8 10k let `VBUS` sit at about 2.3 V. On a 3.6 V cell a worst-case Q1 left 2.88 V, below the cutoff, while waiting. A stalled servo at 0 C collapsed the supply | R8 470R, `VBUS` about 0.6 V. The numbers are in the [board's notes](../../hardware/ReceiverServo/README.md#usb-pull-up-on-battery) |
+| **The 3.3 V regulator's ground hung on one hole** | A 0.3 mm via drilled through U3's 0.25 mm wide ground pad, where solder can drain away | No hole in the pad. The top ground runs from C4 through the pad to C5, with two vias beside it |
+| Power switch bounce | C25 1 uF | 4.7 uF, rides through about 70 ms. Switching on takes 0.4 to 1 s |
+| Peak when USB is plugged in | C4 10 uF | 22 uF |
+| USB sensing fed the ESP32 while it was off | R30 100k, R31 150k | 510k and 1M |
+| USB surge part | no capacitor beside U5 | C32 100 nF |
+| Other holes in solder pads | Q1, U4 | Moved out. Only the ESP32's ground pad has any left |
+
+The servo's 5 V track and the regulator's enable track moved a little to make room. No part that was already on the board moved.
+
 ## Transmitter case
 
 The SMA socket moved from the middle of the top face on 2026-12-23, because the cable's bulkhead ran into the light tunnel and screen frame.
