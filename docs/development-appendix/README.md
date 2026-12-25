@@ -23,4 +23,4 @@ Everything here is **not in the current build**: earlier designs, the first prot
 | Log | Covers |
 |---|---|
 | [Transmitter board](transmitter-board-log.md) | Every schematic and layout change up to v0.2 |
-| [Other current parts](changes-to-current-parts.md) | Receiver board v0.1 to v0.3, and the transmitter case |
+| [Other current parts](changes-to-current-parts.md) | Receiver board v0.1 to v0.2.1, and the transmitter case |
