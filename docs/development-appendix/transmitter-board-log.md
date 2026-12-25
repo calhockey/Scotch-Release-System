@@ -1,6 +1,6 @@
 # Transmitter board: change log
 
-How the transmitter board in [`hardware/Scotch`](../../hardware/Scotch/README.md) got to v0.2. The current state is in that README and [`STATUS.md`](../../hardware/Scotch/STATUS.md).
+How the transmitter board in [`hardware/Scotch`](../../hardware/Scotch/README.md) got to v0.3. The current state is in that README and [`STATUS.md`](../../hardware/Scotch/STATUS.md).
 
 **This is in the order it happened. Later sections replace earlier ones where they differ.**
 
@@ -156,3 +156,12 @@ Cal asked for the rest of the review's findings to be fixed, including the optio
 - **Also:** TP8 (PWREN) moved to (130.6, 169.4), and three GND vias moved. `panel.py` can now cut a panel whose top edge has a notch; the tabs did not move.
 - **Checks:** KiCad 10 DRC 0 errors, 0 unconnected; the PCB matches the schematic apart from the four mounting holes. Order files remade: all 168 parts land within 0.3 mm of their pads in JLCPCB's own drawings (no drawing exists for L2), and the panel's copper matches the board's apart from the trim at the break holes.
 - **Not a board change:** the firmware pins (13) and keeping screen refreshes out of radio traffic (14) are done in the `transmitter_board` build. The packet-loss comparison is still a bench test.
+
+## Second review against Hayes' further readings, board v0.3 (2026-12-25)
+Cal asked for another review against Hayes and in particular his further readings, by several reviewers who check each other. Three reviewed board v0.2 on their own, then checked each other's findings. Report: [`hardware/reviews`](../../hardware/reviews/transmitter-further-readings-review-2026-12-25.pdf). Where this differs from the notes above, this section is current. Connectors, mounting holes and the outline have not moved. Everything below is calculated, simulated or measured in the board file, not measured on hardware.
+- **USB pull-up feeding VBUS on battery (held the order):** the ESP32-S3's pull-up on D+ is on from reset and feeds VBUS through the diode inside U5 (onsemi AND8230 p6, Hayes p33). With R8 at 10k that left VBUS at about 2.3 V, so Q1 had only 1.0 to 1.4 V of gate drive at a 3.3 to 3.7 V cell and the remote could switch off with charge left, and USB_DET sat at an undefined level. R8 is now 680R (VBUS about 0.8 V, 1.1 V at worst). It costs about 1.2 mA from the battery while the pull-up is on and 40 mW on USB.
+- **Regulator ground (held the order):** U3's ground pins reached the ground plane through one 0.3 mm hole drilled in pad 8, which is only 0.25 mm wide, and the top ground stopped 0.25 mm short on both sides. Solder could drain into the hole under a part nobody can see or rework. The hole is gone, the top ground now runs from C4 through pad 8 to C5, and two vias sit beside the pad (TPS63802 datasheet Fig 12-1 p28, TI SLYP173 p23).
+- **ARM and FIRE:** 100 pF C0G (C28, C29) at the clamp diodes so they don't rectify the radio signal picked up on the switch wires (TI SLYA014 p23), 100 nF (C30, C31) at the diodes' 3V3 pins (AND8230 p4), pull-ups R16 and R18 10k to 3.3k. D5, R16 and R18 moved 1.7 mm down to make room.
+- **ESP32 supply:** C3 and C2 now reach pin 2 on the top layer, not only through vias (SLYP173 p23).
+- **Values:** C25 1 uF to 4.7 uF (rides through about 70 ms of switch bounce; switch-on takes 0.4 to 1 s). C4 10 to 22 uF (keeps a USB plug-in peak under U3's 6 V limit). R30/R31 100k/150k to 510k/1M (less current into the ESP32 when it is off). C32 100 nF on VBUS near U5. A second GND via at the charger.
+- **Checks:** KiCad 10 DRC 0 errors, 0 unconnected; the PCB matches the schematic apart from the four mounting holes; no via hole in any part's solder pad except the ESP32's ground pad. Two of the reviewers checked v0.3 again and found no fault in the copper or the values. Order files remade.

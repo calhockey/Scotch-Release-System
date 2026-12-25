@@ -81,9 +81,9 @@ It has three parts:
 | Receiver release | **A plain pull-out pin** worked by a servo (Cal, 2026-12-23). Modelled, not tested. The [hand test](https://claude.ai/artifact/HqqDaAU52un8mA2tb5PYcX) comes first | [`mechanical/pull-pin/`](mechanical/pull-pin/README.md) |
 | Receiver box | Drawn around the pin, with print files. Not printed. By estimate the printed front holds 1,000 N, but a poor print could break at about 830 N, so load test every one | [`mechanical/pull-pin/`](mechanical/pull-pin/README.md#the-box) |
 | Transmitter box | Modelled, with the inspection's faults fixed. Not printed | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
-| Transmitter board | v0.2, with every review finding that needed a board change fixed. Order files ready, not ordered or built. **Don't use v0.1 order files** | [`hardware/Scotch/`](hardware/Scotch/README.md), [`STATUS.md`](hardware/Scotch/STATUS.md) |
-| Receiver board | v0.2.1, laid out with order files ready, not built. It fits the pull-out pin's box. **Don't order it until the hand test and a servo test pass, and never from v0.1 or v0.2 files**: by calculation v0.1 would not have switched on, and v0.2 could read a half-pulled pin as home | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
-| Board reviews | The transmitter's is up to date with v0.2. The receiver board has had the same fixes, but no full review of its own | [`hardware/reviews/`](hardware/reviews/) |
+| Transmitter board | v0.3, which fixes two faults a second review found in v0.2. Order files ready, not ordered or built. **Don't use v0.1 or v0.2 order files** | [`hardware/Scotch/`](hardware/Scotch/README.md), [`STATUS.md`](hardware/Scotch/STATUS.md) |
+| Receiver board | Laid out with order files ready, not built. It fits the pull-out pin's box. **Don't order it until the hand test and a servo test pass, and never from files older than v0.3**: each earlier version has a fault that could stop a release | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
+| Board reviews | The transmitter has had two, the second against Hayes' further readings (v0.3). The receiver board has had the same fixes, but no full review of its own | [`hardware/reviews/`](hardware/reviews/) |
 | Retrieval | Open. The stopper and haul-in above are the current plan, to be checked against a dropped line; hauling could be by hand or a drill-driven reel | |
 
 Earlier designs that are not in the current build are in the [development appendix](docs/development-appendix/README.md).
@@ -486,6 +486,6 @@ Datasheets for the custom board's parts and Dr Michael P. Hayes' ENCE461 *High-S
 Everything left to do is in the [GitHub issues](https://github.com/calhockey/scotch-release-system/issues), with labels for the receiver, transmitter, firmware, radio and safety. In short:
 
 1. **Receiver:** do the hand test ([#37](https://github.com/calhockey/scotch-release-system/issues/37)), then repeat it with a real servo ([#38](https://github.com/calhockey/scotch-release-system/issues/38)). Print the rest of the box and order the board only after both pass.
-2. **Transmitter:** order the v0.2 board and a screen ([#47](https://github.com/calhockey/scotch-release-system/issues/47)), and print the case ([#49](https://github.com/calhockey/scotch-release-system/issues/49)).
+2. **Transmitter:** order the v0.3 board and a screen ([#47](https://github.com/calhockey/scotch-release-system/issues/47)), and print the case ([#49](https://github.com/calhockey/scotch-release-system/issues/49)).
 3. **Firmware and radio:** bench test arming and firing ([#50](https://github.com/calhockey/scotch-release-system/issues/50)), and raise the transmit power ([#51](https://github.com/calhockey/scotch-release-system/issues/51)) before any range test. Every build starts at 0 dBm.
 4. **Before any use over people:** load test every box to 1,000 N ([#41](https://github.com/calhockey/scotch-release-system/issues/41)) and have a qualified person review the system ([#57](https://github.com/calhockey/scotch-release-system/issues/57)).
