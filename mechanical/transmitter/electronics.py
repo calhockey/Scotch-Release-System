@@ -126,7 +126,8 @@ def power_rocker():
     by, bz, bd = p.PWR_BODY
     body = _box(x_in - bd, y - by / 2, z - bz / 2, x_in, y + by / 2, z + bz / 2)
     bezel = _box(x_out, y - (fy_ - 0.6) / 2, z - (fz_ - 0.6) / 2, x_out + 1.2, y + (fy_ - 0.6) / 2, z + (fz_ - 0.6) / 2)
-    rocker = (_box(x_out + 1.2, y - 8.0, z - 5.0, x_out + 3.0, y + 8.0, z + 5.0)
+    ry, rz = (fy_ - 3.0) / 2, (fz_ - 2.6) / 2
+    rocker = (_box(x_out + 1.2, y - ry, z - rz, x_out + 3.0, y + ry, z + rz)
               .rotate((x_out + 1.2, y, z), (x_out + 1.2, y, z + 1), 8))
     return body, bezel.union(rocker)
 
