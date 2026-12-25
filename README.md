@@ -82,7 +82,7 @@ It has three parts:
 | Receiver box | Drawn around the pin, with print files. Not printed. By estimate the printed front holds 1,000 N, but a poor print could break at about 830 N, so load test every one | [`mechanical/pull-pin/`](mechanical/pull-pin/README.md#the-box) |
 | Transmitter box | Modelled, with the inspection's faults fixed. Not printed | [`mechanical/transmitter/`](mechanical/transmitter/README.md) |
 | Transmitter board | v0.3, which fixes two faults a second review found in v0.2. Order files ready, not ordered or built. **Don't use v0.1 or v0.2 order files** | [`hardware/Scotch/`](hardware/Scotch/README.md), [`STATUS.md`](hardware/Scotch/STATUS.md) |
-| Receiver board | v0.2.1, laid out with order files ready, not built. It fits the pull-out pin's box. **Don't order it until the hand test and a servo test pass, and never from v0.1 or v0.2 files**: by calculation v0.1 would not have switched on, and v0.2 could read a half-pulled pin as home | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
+| Receiver board | Laid out with order files ready, not built. It fits the pull-out pin's box. **Don't order it until the hand test and a servo test pass, and never from files older than v0.3**: each earlier version has a fault that could stop a release | [`hardware/ReceiverServo/`](hardware/ReceiverServo/README.md) |
 | Board reviews | The transmitter has had two, the second against Hayes' further readings (v0.3). The receiver board has had the same fixes, but no full review of its own | [`hardware/reviews/`](hardware/reviews/) |
 | Retrieval | Open. The stopper and haul-in above are the current plan, to be checked against a dropped line; hauling could be by hand or a drill-driven reel | |
 
