@@ -73,7 +73,7 @@ The first two rows assume a 10 g/m curtain line and 0.4 kg for each box and bine
 
 **To buy:** MG90S servo; 5 mm stainless rod, cut to 73 mm, inner end rounded and polished, with a flat for the grub screw; 5 × 24 mm stainless dowel pin; two shaft collars, 5 mm bore, 10 mm outside, 6 mm wide; spring, 0.5 mm wire, 7 mm outside, 25 mm free; 4 × 2 mm N52 magnet; M3 × 28 (4) and M3 × 10 (4) screws; M3 grub screw; M3 and M2 brass inserts; three 2.5 mm nylon spacers; a 5 × 50 mm 316 spring-gate carabiner for the derig, marked with its load rating ([one seller lists 100 kg](https://www.galaxus.nl/en/s3/product/kleinsorge-snap-hook-din-5299-form-c-length-50-mm-wire-thickness-5-mm-load-capacity-100-kg-galvanise-22183777) for a galvanised one; it carries about half the load on the strop); M2 screws, one of them nylon with a head of 4 mm or less for the hole beside the radio antenna.
 
-**Power switch:** the hole fits a 10 × 15 mm snap-in rocker (KCD11 size). Cal hasn't confirmed this choice.
+**Power switch:** a KCD11 mini rocker, 2 pin, 10 × 15 mm face (Cal, 2026-12-24). The hole is 9.2 × 14.0 mm in a wall thinned to 1.4 mm. [Hanxia's drawing](../../hardware/Scotch/reference/KCD11-2P_Hanxia_rocker_switch_drawing.pdf) asks for 9 × 14 mm in a panel 0.6 to 1.5 mm thick, but sellers differ, so **measure a real switch before printing**. To change the hole, set `switch_wide` and `switch_long` in the 3D model's back shell. Buy one marked 3 A or more: Hanxia's is rated only 1 A at 250 V AC and no lower than 0 °C, and a stalled servo can briefly draw about 2 A from a cold, low battery.
 
 ## The cord
 

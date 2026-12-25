@@ -3,13 +3,13 @@ part "Power switch" {
   mass 3 g
   color "#2b2e33"
   bought
-  designation "KCD11 mini rocker switch, 10 x 15 mm, snap-in"
-  // rough: usual KCD11 sizes; check against the real switch
-  sketch bezel_plan on yz(32.5) { bezel = rect(10.4, 15, center: [19, 15.6], corner: 0.8) }
-  bezel = extrude(bezel_plan, 1.6)
-  sketch body_plan on yz(32.6) { body = rect(8.4, 13.4, center: [19, 15.6]) }
-  body = extrude(body_plan, 12, down: true)
-  sketch tab_plan on yz(21) { tabs = rect(4, 0.8, center: [19, 12]) + rect(4, 0.8, center: [19, 19]) }
-  tabs = extrude(tab_plan, 5, down: true)
+  designation "KCD11 mini rocker switch, 2 pin, 10 x 15 mm face, marked 3 A or more"
+  // Sizes from Hanxia's KCD11-2P drawing. Other makers differ a little, so measure the real one
+  sketch bezel_plan on yz(32.5) { bezel = rect(10.5, 15, center: [19, 16.4], corner: 0.8) }
+  bezel = extrude(bezel_plan, 1.5)
+  sketch body_plan on yz(32.6) { body = rect(9, 13.2, center: [19, 16.4]) }
+  body = extrude(body_plan, 10.4, down: true)
+  sketch tab_plan on yz(22.4) { tabs = rect(3, 0.8, center: [19, 11.4]) + rect(3, 0.8, center: [19, 16.4]) }
+  tabs = extrude(tab_plan, 7.3, down: true)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

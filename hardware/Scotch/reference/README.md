@@ -27,6 +27,7 @@ Datasheets for the parts on both custom boards (transmitter here, receiver in `.
 | `FNR-S_Changjiang_inductor_series_datasheet.pdf` | Changjiang FNR-S series, FNR4030S1R0 | Receiver: L2, 1 uH. 5.26 A minimum saturation (p9) |
 | `SER0039_DFRobot_9g_servo_datasheet.pdf` | DFRobot SER0039, an MG90S-size servo | Release servo, for size and speed. It gives 0.3 A stalled; an MG90S was [measured at 0.7 A](https://protosupplies.com/product/servo-motor-micro-mg90s/), which the board is sized for |
 | `TI.08.C.0111_Taoglas_antenna_datasheet.pdf` | Taoglas TI.08.C.0111, 54 mm stub, SMA male | The antenna on both units |
+| `KCD11-2P_Hanxia_rocker_switch_drawing.pdf` | Hanxia HX KCD11-2P (LCSC C6917319 family) | Power switch on both units: hole 9 x 14 mm, panel 0.6 to 1.5 mm. Rated 1 A at 250 V AC, so buy a 3 A one of the same size |
 | `CAB.011_Taoglas_UFL-SMA_cable_datasheet.pdf` | Taoglas CAB.011 | U.FL to SMA bulkhead cable, both units |
 | `SX1261-2_Semtech_radio_datasheet_rev1.1.pdf` | Semtech SX1262, rev 1.1 (2017) | Radio chip inside the E22: registers and IRQs. A newer revision exists at Semtech |
 | `AO3401A_AOS_P-FET_datasheet.pdf` | Alpha & Omega AO3401A | Q1, Q3, both boards. 30 V, VGS 12 V max, 85 mOhm at 2.5 V |
